@@ -7,9 +7,9 @@ const server=await createServer({
  server:{middlewareMode:true,hmr:false,watch:null},appType:'custom'
 })
 try {
- const {gpus,attributes,metrics,categories,unit}=await server.ssrLoadModule('/data.ts')
- const {inspectField}=await server.ssrLoadModule('/audit.mts')
- const {translate,modelName}=await server.ssrLoadModule('/i18n.ts')
+ const {gpus,attributes,metrics,categories,unit}=await server.ssrLoadModule('/src/catalog/data.ts')
+ const {inspectField}=await server.ssrLoadModule('/src/catalog/audit.ts')
+ const {translate,modelName}=await server.ssrLoadModule('/src/i18n/index.ts')
  const fields={...attributes,...metrics,codename:'核心代号'}
  const check=text=>assert.doesNotMatch(text,/[\p{Script=Han}，。]/u)
  for(const label of [...Object.values(fields),...Object.values(categories),...Object.keys(metrics).map(unit)]){

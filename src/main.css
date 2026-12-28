@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@source "./main.tsx";
+@source "./App.tsx";
 @source "./components";
 @custom-variant dark (&:where(.dark,.dark *));
 html{scrollbar-gutter:stable}

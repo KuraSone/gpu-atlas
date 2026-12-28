@@ -1,5 +1,7 @@
 # GPU Atlas · NVIDIA 显卡天梯榜
 
+[在线使用 GPU Atlas](https://kurasone.github.io/gpu-atlas/)
+
 GPU Atlas 是一个支持中英文的 NVIDIA GPU 规格查询与对比工具，收录消费级、工作站和数据中心产品。你可以按算力或显存指标排序，查看每项规格的来源，也可以把选中的配置导出为 CSV。
 
 首次访问默认使用简体中文。点击右上角的 **EN** 或 **中文** 切换语言，浏览器会记住选择。切换时保留当前筛选、排序和对比清单。CSV 的表头与说明随界面语言切换，状态码保持一致。
@@ -39,6 +41,8 @@ npm run dev
 
 ## 构建和部署
 
+推送到 `main` 后，[GitHub Actions](./.github/workflows/pages.yml) 会检查英文翻译、构建项目并将 `dist/` 发布到 GitHub Pages。也可以在 Actions 页面手动运行部署工作流。
+
 ```sh
 npm run build
 npm run preview
@@ -46,17 +50,31 @@ npm run preview
 
 `npm run build` 先执行 TypeScript 类型检查，再将静态文件生成到 `dist/`。`npm run preview` 用于本地预览构建结果。部署时将 `dist/` 内的文件和目录一起上传到静态站点即可。
 
+## 项目结构
+
+| 目录 | 用途 |
+| --- | --- |
+| [src/](./src/) | `main.tsx` 挂载应用，`App.tsx` 组织天梯、规格库和对比页，`main.css` 管理样式 |
+| [src/components/](./src/components/) | 显卡插图和通用界面组件 |
+| [src/catalog/](./src/catalog/) | 合并规格、核查来源、筛选配置和导出 CSV |
+| [src/i18n/](./src/i18n/) | 语言设置、界面翻译和英文数据说明 |
+| [data/sources/](./data/sources/) | 构建必需的原始规格、算力、核心代号和来源记录 |
+| [data/archive/](./data/archive/) | 历史表格、核查记录和早期数据说明，不参与构建 |
+| [scripts/](./scripts/) | 数据导出和翻译检查脚本 |
+| [outputs/](./outputs/) | 最新的[完整数据](./outputs/gpu-atlas.json)和[逐项缺失清单](./outputs/gpu-gaps.csv) |
+
 ## 维护数据
 
-- [outputs/](./outputs/) 存放构建所需的原始规格、算力、核心代号和来源记录。清理构建产物时请保留这个目录。
-- [data.ts](./data.ts) 合并各份 JSON，定义指标名称、单位和字段来源。修订数据前，先从这里确认对应字段读取哪份文件。
-- [completeSpecs.ts](./completeSpecs.ts) 在合并后补充规格，区分原厂列值、第三方参考和推算。魔改版不套用原卡参数。
-- [tensorSpecs.ts](./tensorSpecs.ts) 补充 AI TOPS、厂商 Tensor 标称算力和 GPU 间 NVLink 带宽。型号详情中的“AI、Tensor 算力与 NVLink”列出逐项依据。
-- [referenceSpecs.ts](./referenceSpecs.ts) 按配置 ID 记录 Technical City 的型号页面、规格和开售日期。第三方日期和建议价均按资料原文记录。大学计算中心和社区的 CUDA 检测记录也标为第三方参考，具体链接见完整数据的 `evidence` 或 CSV 对应字段的来源列。
-- [audit.mts](./audit.mts) 定义来源分类和未核实原因，供详情页展示。
-- [main.tsx](./main.tsx) 实现筛选、排名、对比和 CSV 导出。`visibleKeys` 决定页面展示的指标，CSV 使用完整字段列表。
+1. 从 [data.ts](./src/catalog/data.ts) 确认字段来源。修改前核对型号、显存版本和板卡形态，保留来源链接。
+2. [completeSpecs.ts](./src/catalog/completeSpecs.ts) 补充常规规格，[referenceSpecs.ts](./src/catalog/referenceSpecs.ts) 按配置 ID 记录第三方资料，[tensorSpecs.ts](./src/catalog/tensorSpecs.ts) 处理 AI TOPS、Tensor 算力和 NVLink。[audit.ts](./src/catalog/audit.ts) 给出来源分类和未核实原因。
+3. 新增说明时同步更新 [英文词条](./src/i18n/catalog.en.json)。页面展示指标由 [App.tsx](./src/App.tsx) 的 `visibleKeys` 控制，[CSV 导出](./src/catalog/download.ts) 保留完整字段。
+4. 在项目根目录运行以下命令，刷新导出文件、检查翻译并验证构建。
 
-更新规格时，请核对具体型号、显存版本和板卡形态，并保留来源链接。运行 `node export-data.mjs` 检查缺失原因并刷新[完整数据](./outputs/gpu-atlas.json)和[逐项缺失清单](./outputs/gpu-gaps.csv)。`field-audit.csv` 和 `field-review.csv` 为早期核查记录。最后运行 `npm run build`，再到预览页核对型号详情和导出的 CSV。
+```sh
+npm run export:data
+npm run check:i18n
+npm run build
+```
 
 ### AI 与互联数据口径
 

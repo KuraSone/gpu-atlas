@@ -1,16 +1,16 @@
 import {completeSpecs} from './completeSpecs'
 import {tensorSpecs} from './tensorSpecs'
-import mods from './outputs/modded-gpus.json'
-import catalog from './outputs/spec-evidence.json'
-import additionalEvidence from './outputs/round2.json'
-import thirdEvidence from './outputs/round3.json'
-import fourthEvidence from './outputs/round4.json'
-import specs from './outputs/nvidia-gpus.json'
-import expanded from './outputs/expanded-gpus.json'
-import chips from './outputs/gpu-codenames.json'
-import verified from './outputs/verified-metrics.json'
+import mods from '../../data/sources/modded-gpus.json'
+import catalog from '../../data/sources/spec-evidence.json'
+import additionalEvidence from '../../data/sources/spec-evidence-2.json'
+import thirdEvidence from '../../data/sources/spec-evidence-3.json'
+import fourthEvidence from '../../data/sources/spec-evidence-4.json'
+import specs from '../../data/sources/nvidia-gpus.json'
+import expanded from '../../data/sources/expanded-gpus.json'
+import chips from '../../data/sources/gpu-codenames.json'
+import verified from '../../data/sources/verified-metrics.json'
 const records:Record<string,Record<string,{value:number,source:string,status:string}>>=verified
-import dense from './outputs/01a2b0fe-4578-7233-b522-8720bedea015/gpu-dense.json'
+import dense from '../../data/sources/gpu-dense.json'
 export const categories:Record<string,string>={consumer:'消费级',workstation:'工作站',datacenter:'数据中心'}
 export const metrics:Record<string,string>={fp32:'FP32',tf32:'TF32',fp16_acc32:'FP16',bf16_acc32:'BF16',int8:'INT8',fp8_acc32:'FP8',fp6_acc32:'FP6',int4:'INT4',fp4_acc32:'FP4',bandwidth_GBps:'显存带宽',memory_gb:'显存容量',power_w:'功耗',cuda_cores:'CUDA 核心'}
 export const extraMetrics:Record<string,string>={

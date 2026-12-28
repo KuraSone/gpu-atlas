@@ -1,12 +1,12 @@
 import {useState,useLayoutEffect,useRef} from 'react'
-import {createRoot} from 'react-dom/client'
 import {Moon,Sun,Info,Search,SlidersHorizontal,RotateCcw,Plus,Check,Download,ArrowDownWideNarrow,ArrowUpNarrowWide,X,ExternalLink,ChevronLeft,ChevronRight,ChevronDown} from 'lucide-react'
 import {Button} from './components/ui/button'
-import {metrics as catalogMetrics,attributes as catalogAttributes,unit,gpus,categories,architectures,type GPU} from './data'
+import {metrics as catalogMetrics,attributes as catalogAttributes,unit,gpus,type GPU} from './catalog/data'
 import {initialLanguage,modelName,preference,translate} from './i18n'
-import Card from './Card'
-import './main.css'
-import {inspectField} from './audit.mjs'
+import Card from './components/Card'
+import {groups,headings,options,isSingle,emptyFilters,matchesOption,type Group} from './catalog/filters'
+import {downloadCsv} from './catalog/download'
+import {inspectField} from './catalog/audit'
 // The catalog and CSV retain the full schema. Only the UI uses this list.
 const defaultMetric='fp32'
 const visibleKeys=[defaultMetric,'tf32','fp16_acc32','bf16_acc32','memory_gb','bandwidth_GBps']
@@ -20,40 +20,9 @@ const notes=[
 const fmt=(g:GPU,k:string)=>g.attrs?.[k]??g.values[k]?.toLocaleString('en-US',{maximumFractionDigits:3})??inspectField(g,k).kind
 const names=['算力天梯','规格库','显卡对比']
 const titles=['NVIDIA 显卡天梯榜','NVIDIA 显卡规格库','显卡对比']
-const groups=['scope','category','arch','memory'] as const
-type Group=typeof groups[number]
-const headings={scope:'配置类型',category:'产品类型',memory:'显存容量',arch:'GPU 架构'}
-const singleForms={desktop:'桌面卡',laptop:'笔记本',PCIe:'PCIe 加速卡',SXM:'SXM 模块',HGX:'HGX 平台',MXM:'MXM 模块'}
-const isSingle=(id:string)=>Object.hasOwn(singleForms,id)
-// 常用容量独立筛选，其余相邻容量按区间统计。
-const memoryRanges=[[10,11],[64,72],[80,84],[94,96],[141,144]]
-const memoryLabel=(n:number|null)=>{
- if(n==null)return '未收录容量'
- if(n<=6)return '6 GB 及以下'
- const range=memoryRanges.find(([lo,hi])=>n>=lo&&n<=hi)
- return (range?range.join('–'):n)+' GB'
-}
-const capacities=[...new Set(gpus.map(g=>g.values.memory_gb))]
- .sort((a,b)=>(a??Infinity)-(b??Infinity)).map(memoryLabel)
-const options:Record<Group,Record<string,string>>={
- scope:{single:'全部常规单卡',...singleForms,mod:'魔改版',multi:'多 GPU 显卡',superchip:'超级芯片'},
- category:categories,
- memory:Object.fromEntries(capacities.map(x=>[x,x])),arch:Object.fromEntries(architectures.map(x=>[x,x]))
-}
-function value(g:GPU,group:Group){
- if(group==='scope')return g.modded?'mod':g.form
- if(group!=='memory')return g[group]
- return memoryLabel(g.values.memory_gb)
-
-}
-function matchesOption(g:GPU,group:Group,id:string){
- const item=value(g,group)
- return group==='scope'&&id==='single'?isSingle(item):item===id
-}
-const emptyFilters={category:[],memory:[],arch:[],reported:false,query:''}
 const initialScope=new URLSearchParams(location.search).get('scope')
 const libraryScope=initialScope && Object.hasOwn(options.scope,initialScope)?[initialScope]:[]
-function App(){
+export default function App(){
 const [page,go]=useState(libraryScope.length?1:0),[dark,theme]=useState(false),[key,metric]=useState(defaultMetric),[asc,sort]=useState(false),[picked,set]=useState<GPU[]>([]),[modal,show]=useState<GPU|'info'|null>(null),[open,expand]=useState(false)
 const [language,setLanguage]=useState(initialLanguage)
 const english=language==='en'
@@ -133,23 +102,7 @@ const label=(g:GPU)=><button className="name" onClick={()=>show(g)}><b>{nameOf(g
 const number=(g:GPU,k:string)=>g.values[k]==null
  ?<span title={t(inspectField(g,k).reason)}>{t(fmt(g,k))}{modal&&<small className="block">{t(inspectField(g,k).reason)}</small>}</span>
  :<>{t(fmt(g,k))}{g.state[k]==='derived'&&<sup title={t(g.calculations?.[k]??'按规格推算')}>*</sup>}{g.state[k]==='reference'&&<sup title={t('第三方规格表')}>†</sup>}</>
-function download(){
-const fields=Object.entries({...catalogAttributes,...catalogMetrics})
-const data=[
- [...['型号','分类','架构','核心代号','核心代号来源','显存','形态','魔改说明'].map(t),
-  ...fields.flatMap(([k,title])=>[k in catalogMetrics?t(title)+' '+t(unit(k)):t(title),...['状态','来源','说明'].map(label=>t(title)+' '+t(label))]),t('来源')],
- ...(page===2?picked:rows).map(g=>[
-  nameOf(g),t(categories[g.category]),g.arch,g.codenames.join(' / '),g.evidence.codename.join(' '),t(g.mem),g.form,g.modded?t(g.notes??''):'',
-  ...fields.flatMap(([k])=>{
-   const {value,kind,reason,urls}=inspectField(g,k)
-   const status=value==null?(kind==='不适用'?'not_applicable':'unknown'):g.state[k]??'published'
-   return [typeof value==='string'?t(value):value??'',status,urls.join(' '),value==null||status==='derived'?t(reason):'']
-  }),g.sources.join(' ')
- ])
-]
-const link=document.createElement('a')
-link.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));link.download='GPU-Atlas.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
-}
+const download=()=>downloadCsv(page===2?picked:rows,t,nameOf)
 const chipName=(g:GPU)=>g.codenames.join(' / ')||'—'
 const refs=(g:GPU,k:string)=><>{modal&&g.evidence[k]?.slice().sort((a,b)=>g.sources.indexOf(a)-g.sources.indexOf(b)).map(url=><a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>[{g.sources.indexOf(url)+1}]</a>)}</>
 const specs=Array.from(new Set([key,'memory_gb','bandwidth_GBps',defaultMetric])).slice(0,3)
@@ -281,9 +234,3 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
 <h3>{t('参考来源')}</h3>
 <div className="source-list">{modal.sources.map((u,i)=><a key={u} href={u} target="_blank" rel="noreferrer"><span>{i+1}</span>{new URL(u).hostname}<ExternalLink/></a>)}</div></>}</div></section></dialog>}
 </div>}
-createRoot(document.getElementById('root')!).render(<App/>)
-
-
-
-
-

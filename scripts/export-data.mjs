@@ -4,8 +4,8 @@ import {createServer} from 'vite'
 
 const server=await createServer({configFile:false,optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,watch:null},appType:'custom'})
 try {
- const {gpus,metrics,attributes}=await server.ssrLoadModule('/data.ts')
- const {inspectField}=await server.ssrLoadModule('/audit.mts')
+ const {gpus,metrics,attributes}=await server.ssrLoadModule('/src/catalog/data.ts')
+ const {inspectField}=await server.ssrLoadModule('/src/catalog/audit.ts')
  const fields=Object.entries({...metrics,...attributes})
  const ids=new Set()
  const rows=[['型号','形态','显存','架构','核心代号','配置ID','字段名','指标','状态','缺失原因','来源']]

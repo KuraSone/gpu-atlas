@@ -23,6 +23,7 @@ GPU Atlas 是一个支持中英文的 NVIDIA GPU 规格查询与对比工具，�
 | --- | --- |
 | `*` | 根据其他规格推算或换算 |
 | `†` | 第三方规格表列出的数值 |
+| `‡` | 用户实测，由软件从真实设备读出并公开发布，附原始记录链接 |
 | 未核实 / 改装未核实 | 缺少对应版本的可靠数据，不能按零值解读 |
 | 不适用 | 该配置不支持此项，或不属于该字段的统计范围 |
 
@@ -68,8 +69,9 @@ npm run preview
 1. 从 [data.ts](./src/catalog/data.ts) 确认字段来源。修改前核对型号、显存版本和板卡形态，保留来源链接。
 2. [completeSpecs.ts](./src/catalog/completeSpecs.ts) 补充常规规格，[referenceSpecs.ts](./src/catalog/referenceSpecs.ts) 按配置 ID 记录第三方资料，[tensorSpecs.ts](./src/catalog/tensorSpecs.ts) 处理 AI TOPS、Tensor 算力和 NVLink。[audit.ts](./src/catalog/audit.ts) 给出来源分类和未核实原因。
 3. NVIDIA 官方列值写入 [official-specs.json](./data/sources/official-specs.json)，格式为 `配置 ID → 字段 → [值, 状态, 来源链接, 换算公式]`，优先级高于其他来源。[officialSpecs.ts](./src/catalog/officialSpecs.ts) 用官方数据换算其余字段，[officialGaps.ts](./src/catalog/officialGaps.ts) 说明仍非官方的字段查过哪些官方资料。
-4. 新增说明时同步更新 [英文词条](./src/i18n/catalog.en.json)。页面展示指标由 [App.tsx](./src/App.tsx) 的 `visibleKeys` 控制，[CSV 导出](./src/catalog/download.ts) 保留完整字段。
-5. 在项目根目录运行以下命令，刷新导出文件、检查翻译并验证构建。
+4. 用户实测写入 [measured-specs.json](./data/sources/measured-specs.json)，`specs` 记录读数、软件名、记录份数和原始链接，`gaps` 说明没有采用的原因。[measuredSpecs.ts](./src/catalog/measuredSpecs.ts) 只用它补缺口和替换第三方数值，不改动官方值，也不用于魔改版。时钟频率需要两处以上来源互相吻合。
+5. 新增说明时同步更新 [英文词条](./src/i18n/catalog.en.json)。页面展示指标由 [App.tsx](./src/App.tsx) 的 `visibleKeys` 控制，[CSV 导出](./src/catalog/download.ts) 保留完整字段。
+6. 在项目根目录运行以下命令，刷新导出文件、检查翻译并验证构建。
 
 ```sh
 npm run export:data

@@ -1,0 +1,2414 @@
+{
+"specs":{
+ "geforce-rtx-5090-desktop-32gb-gddr7":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/isaac-sim/IsaacSim/issues/370"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-5070-ti-desktop-16gb-gddr7":{
+  "lanes":{"value":16,"tools":["lspci"],"count":1,"urls":["https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1010"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-5070-desktop-12gb-gddr7":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/shkhln/libc6-shim/issues/14"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-5060-ti-desktop-16gb-gddr7":{
+  "codename":{"value":"GB206","tools":["Xorg 驱动日志","lspci"],"count":4,"urls":["https://github.com/nvdriver/nvdriver/issues/1720","https://github.com/ophub/fnnas/issues/674","https://github.com/Steam-Headless/docker-steam-headless/issues/230","https://github.com/mpv-player/mpv/issues/17420"],"reading":"读数对应核心 GB206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-5060-ti-desktop-8gb-gddr7":{
+  "codename":{"value":"GB206","tools":["Xorg 驱动日志","lspci"],"count":4,"urls":["https://github.com/nvdriver/nvdriver/issues/1720","https://github.com/ophub/fnnas/issues/674","https://github.com/Steam-Headless/docker-steam-headless/issues/230","https://github.com/mpv-player/mpv/issues/17420"],"reading":"读数对应核心 GB206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-4090-desktop-24gb-gddr6x":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/isaac-sim/IsaacSim/issues/586","https://github.com/isaac-sim/IsaacSim/issues/61"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4080-super-desktop-16gb-gddr6x":{
+  "codename":{"value":"AD103","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/ublue-os/bazzite/issues/6309","https://github.com/JustAResearcher/gpu-unlock-ada/issues/74","https://github.com/nils-skowasch/soundblaster-x-g6-cli/issues/5","https://github.com/pop-os/cosmic-epoch/issues/3369","https://github.com/linuxmint/muffin/issues/762","https://github.com/linuxmint/cinnamon/issues/12640"],"reading":"读数对应核心 AD103。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-4080-desktop-16gb-gddr6x":{
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/OrcaSlicer/OrcaSlicer/issues/4616"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4070-super-desktop-12gb-gddr6x":{
+  "codename":{"value":"AD104","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/mpv-player/mpv/issues/18259","https://github.com/mpv-player/mpv/issues/16961","https://github.com/hyprwm/hyprlock/issues/793","https://github.com/RinCat/RTL88x2BU-Linux-Driver/issues/232"],"reading":"读数对应核心 AD104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/RinCat/RTL88x2BU-Linux-Driver/issues/232"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4070-desktop-12gb-gddr6":{
+  "codename":{"value":"AD104","tools":["GPU-Z","inxi","lspci"],"count":3,"urls":["https://github.com/Zagitta/gpu-unlock/issues/290","https://github.com/pop-os/cosmic-comp/issues/2013","https://techpowerup.com/gpuz/details/gh7sp"],"reading":"读数对应核心 AD104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":36,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/ninjahawk/hollow-agentOS/issues/18"],"reading":"读数为 36 MB。"},
+  "lanes":{"value":16,"tools":["GPU-Z","inxi"],"count":2,"urls":["https://github.com/pop-os/cosmic-comp/issues/2013","https://techpowerup.com/gpuz/details/gh7sp"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4070-desktop-12gb-gddr6x":{
+  "lanes":{"value":16,"tools":["GPU-Z","inxi"],"count":2,"urls":["https://github.com/pop-os/cosmic-comp/issues/2013","https://techpowerup.com/gpuz/details/gh7sp"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4060-ti-desktop-16gb-gddr6":{
+  "codename":{"value":"AD106","tools":["lspci"],"count":7,"urls":["https://github.com/Zagitta/gpu-unlock/issues/419","https://github.com/vb2007/rgbgui/issues/7","https://github.com/JustAResearcher/gpu-unlock-ada/issues/98","https://github.com/ValveSoftware/gamescope/issues/2108","https://github.com/ewagner12/all-ways-egpu/issues/56","https://github.com/Scionero/MaxContextFinder/issues/6"],"reading":"读数对应核心 AD106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-4060-ti-desktop-8gb-gddr6":{
+  "codename":{"value":"AD106","tools":["inxi","lspci"],"count":17,"urls":["https://github.com/Lexonight1/thermalright-trcc-linux/issues/352","https://github.com/noon-at-cgn/geforce-sriov/issues/15","https://github.com/noon-at-cgn/geforce-sriov/issues/9","https://github.com/JustAResearcher/gpu-unlock-ada/issues/80","https://github.com/HyDE-Project/HyDE/issues/2018","https://github.com/VSLAM-LAB/VSLAM-LAB/issues/40"],"reading":"读数对应核心 AD106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":8,"tools":["inxi"],"count":5,"urls":["https://github.com/internxt/cli/issues/412","https://github.com/inulute/ai-gate/issues/15","https://github.com/thu-ml/SageAttention/issues/289","https://github.com/tychenjiajun/art/issues/8","https://github.com/mstampfer/gimp-mcp-gateway/issues/1"],"reading":"卡本身支持的最大宽度为 x8，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4060-desktop-8gb-gddr6":{
+  "codename":{"value":"AD107 / AD106","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/Zagitta/gpu-unlock/issues/413","https://github.com/luke/open-iov-rs/issues/53","https://github.com/lemonade-sdk/lemonade-snap/issues/63","https://github.com/nvdriver/nvdriver/issues/720","https://github.com/Zagitta/gpu-unlock/issues/385","https://github.com/xapp-project/xepub/issues/9"],"reading":"读数对应核心 AD107、AD106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":8,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/Project-HAMi/HAMi/issues/461"],"reading":"卡本身支持的最大宽度为 x8，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3090-ti-desktop-24gb-gddr6x":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/154"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3090-desktop-24gb-gddr6x":{
+  "lanes":{"value":16,"tools":["inxi","lspci","nvidia-smi -q"],"count":18,"urls":["https://github.com/oobabooga/textgen/issues/7315","https://github.com/elFarto/nvidia-vaapi-driver/issues/351","https://github.com/Project-HAMi/HAMi/issues/698","https://github.com/Project-HAMi/HAMi/issues/693","https://github.com/Project-HAMi/HAMi/issues/595","https://github.com/Project-HAMi/HAMi/issues/332"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3080-desktop-12gb-gddr6x":{
+  "codename":{"value":"GA102","tools":["lspci"],"count":10,"urls":["https://github.com/raphamorim/rio/issues/2156","https://github.com/noon-at-cgn/geforce-sriov/issues/5","https://github.com/brunoherbelin/vimix/issues/228","https://github.com/noon-at-cgn/geforce-bar1-resize/issues/1","https://github.com/noon-at-cgn/geforce-dynbar1-p2p/issues/1","https://github.com/noonghunna/club-3090/issues/845"],"reading":"读数对应核心 GA102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-3080-desktop-10gb-gddr6x":{
+  "lanes":{"value":16,"tools":["GPU-Z","nvidia-smi -q"],"count":5,"urls":["https://github.com/isaac-sim/IsaacSim/issues/279","https://techpowerup.com/gpuz/bd93z","https://techpowerup.com/gpuz/7z8nv","https://github.com/NVIDIA/nvidia-container-toolkit/issues/229","https://github.com/NVIDIA/nvidia-docker/issues/1637"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3070-ti-desktop-8gb-gddr6x":{
+  "codename":{"value":"GA104 / GA102","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/CaduGimenes/SanctuaryPort/issues/161","https://github.com/Zagitta/gpu-unlock/issues/280","https://github.com/Zagitta/gpu-unlock/issues/183","https://github.com/hyprwm/hyprlock/issues/990","https://github.com/CachyOS/distribution/issues/258","https://github.com/flutter/flutter/issues/173837"],"reading":"读数对应核心 GA104、GA102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-3070-desktop-8gb-gddr6":{
+  "lanes":{"value":16,"tools":["GPU-Z","inxi","nvidia-smi -q"],"count":11,"urls":["https://github.com/darktable-org/darktable/issues/23381","https://github.com/darktable-org/darktable/issues/23380","https://github.com/darktable-org/darktable/issues/22489","https://github.com/darktable-org/darktable/issues/20193","https://github.com/darktable-org/darktable/issues/16807","https://github.com/darktable-org/darktable/issues/16275"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3060-ti-desktop-8gb-gddr6":{
+  "codename":{"value":"GA104 / GA103","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/hyprwm/hyprlock/issues/525","https://github.com/getsolus/packages/issues/4060","https://github.com/hyprwm/Hyprland/issues/6992"],"reading":"读数对应核心 GA104、GA103。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":3,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/245","https://github.com/NVIDIA/nvidia-docker/issues/1666","https://github.com/NVIDIA/nvidia-container-toolkit/issues/261"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3060-ti-desktop-8gb-gddr6x":{
+  "codename":{"value":"GA104","tools":["lspci"],"count":2,"urls":["https://github.com/hyprwm/hyprlock/issues/525","https://github.com/hyprwm/Hyprland/issues/6992"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":3,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/245","https://github.com/NVIDIA/nvidia-docker/issues/1666","https://github.com/NVIDIA/nvidia-container-toolkit/issues/261"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3060-desktop-12gb-gddr6":{
+  "codename":{"value":"GA106 / GA104","tools":["inxi","lspci"],"count":7,"urls":["https://github.com/Zagitta/gpu-unlock/issues/149","https://github.com/speechdock/feedback/issues/10","https://github.com/speechdock/feedback/issues/5","https://github.com/PurpleI2P/i2pd/issues/2098","https://github.com/nomic-ai/gpt4all/issues/2712","https://github.com/zed-industries/zed/issues/11121"],"reading":"读数对应核心 GA106、GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2.25,"tools":["CUDA deviceQuery"],"count":2,"urls":["https://github.com/mirage-project/mirage/issues/158","https://github.com/PaddlePaddle/PaddleOCR/issues/11081"],"reading":"读数为 2.25 MB。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":10,"urls":["https://github.com/isaac-sim/IsaacSim/issues/338","https://github.com/isaac-sim/IsaacSim/issues/337","https://github.com/isaac-sim/IsaacSim/issues/280","https://github.com/isaac-sim/IsaacSim/issues/181","https://github.com/isaac-sim/IsaacSim/issues/138","https://github.com/isaac-sim/IsaacSim/issues/128"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3060-desktop-8gb-gddr6":{
+  "codename":{"value":"GA106 / GA104","tools":["GPU-Z","inxi","lspci"],"count":8,"urls":["https://github.com/Zagitta/gpu-unlock/issues/149","https://github.com/speechdock/feedback/issues/10","https://github.com/speechdock/feedback/issues/5","https://github.com/PurpleI2P/i2pd/issues/2098","https://github.com/nomic-ai/gpt4all/issues/2712","https://github.com/zed-industries/zed/issues/11121"],"reading":"读数对应核心 GA106、GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["GPU-Z","inxi"],"count":5,"urls":["https://github.com/PurpleI2P/i2pd/issues/2098","https://github.com/nomic-ai/gpt4all/issues/2712","https://github.com/zed-industries/zed/issues/11121","https://github.com/EpicCash/epic/issues/132","https://techpowerup.com/gpuz/details/6ncwq"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-3050-desktop-6gb-gddr6":{
+  "codename":{"value":"GA107","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/Zagitta/gpu-unlock/issues/380","https://github.com/jcelaya/hdrmerge/issues/230"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-2080-super-desktop-8gb-gddr6":{
+  "codename":{"value":"TU104","tools":["inxi"],"count":2,"urls":["https://github.com/ValveSoftware/Proton/issues/6234","https://github.com/ValveSoftware/Proton/issues/5745"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-2070-super-desktop-8gb-gddr6":{
+  "codename":{"value":"TU104","tools":["Xorg 驱动日志","inxi","lspci"],"count":8,"urls":["https://github.com/Zagitta/gpu-unlock/issues/287","https://github.com/Zagitta/gpu-unlock/issues/242","https://github.com/linuxmint/cinnamon/issues/13820","https://github.com/hyprwm/hyprlock/issues/894","https://github.com/linuxmint/cinnamon-spices-applets/issues/6734","https://github.com/flameshot-org/flameshot/issues/3568"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-2060-super-desktop-8gb-gddr6":{
+  "codename":{"value":"TU106","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/omacom/omarchy/issues/22351","https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1604","https://github.com/CaptSilver/wallpaper-engine-kde-plugin/issues/46","https://github.com/getsolus/packages/issues/11099","https://github.com/storytold/artcraft/issues/2294","https://github.com/JaKooLit/Hyprland-Dots/issues/706"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-2060-desktop-12gb-gddr6":{
+  "codename":{"value":"TU106","tools":["Xorg 驱动日志","inxi","lspci"],"count":13,"urls":["https://github.com/graysky2/kodi-standalone-service/issues/63","https://github.com/Almamu/linux-wallpaperengine/issues/352","https://github.com/modrinth/code/issues/2419","https://github.com/hyprwm/Hyprland/issues/6000","https://github.com/sourcegraph/app/issues/91","https://github.com/RinCat/RTL88x2BU-Linux-Driver/issues/192"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":2,"urls":["https://github.com/RinCat/RTL88x2BU-Linux-Driver/issues/192","https://github.com/RinCat/RTL88x2BU-Linux-Driver/issues/174"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-2060-desktop-6gb-gddr6":{
+  "codename":{"value":"TU106 / TU104","tools":["Xorg 驱动日志","inxi","lspci"],"count":14,"urls":["https://github.com/graysky2/kodi-standalone-service/issues/63","https://github.com/Almamu/linux-wallpaperengine/issues/352","https://github.com/modrinth/code/issues/2419","https://github.com/hyprwm/Hyprland/issues/6000","https://github.com/TheTumultuousUnicornOfDarkness/CPU-X/issues/311","https://github.com/sourcegraph/app/issues/91"],"reading":"读数对应核心 TU106、TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-gtx-1660-ti-desktop-6gb-gddr6":{
+  "codename":{"value":"TU116","tools":["inxi"],"count":1,"urls":["https://github.com/jaspwr/vol-applet/issues/4"],"reading":"读数对应核心 TU116。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-gtx-1660-super-desktop-6gb-gddr6":{
+  "codename":{"value":"TU116","tools":["inxi","lspci"],"count":12,"urls":["https://github.com/CachyOS/linux-cachyos/issues/1282","https://github.com/hyprwm/Hyprland/issues/17179","https://github.com/Zagitta/gpu-unlock/issues/242","https://github.com/avianphysics/avian/issues/877","https://github.com/hyprwm/hyprland-plugins/issues/519","https://github.com/aruiz/webp-pixbuf-loader/issues/88"],"reading":"读数对应核心 TU116。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/IQTLabs/anomaly_detector/issues/3","https://github.com/NVIDIA/nvidia-container-toolkit/issues/244"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-gtx-1660-desktop-6gb-gddr5":{
+  "codename":{"value":"TU116","tools":["lspci"],"count":2,"urls":["https://github.com/CachyOS/linux-cachyos/issues/1050","https://github.com/ollama/ollama/issues/2302"],"reading":"读数对应核心 TU116。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1.5,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/JigaoLuo/dogqc/issues/17"],"reading":"读数为 1.5 MB。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1424"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-gtx-1650-super-desktop-4gb-gddr6":{
+  "codename":{"value":"TU116","tools":["inxi","lspci"],"count":8,"urls":["https://github.com/y3owk1n/neru/issues/1720","https://github.com/parka6060/CSPenguin-Installer/issues/97","https://github.com/HyDE-Project/HyDE/issues/1485","https://github.com/hyprwm/Hyprland/issues/9407","https://github.com/hyprwm/Hyprland/issues/7517","https://github.com/TheAssassin/AppImageLauncher/issues/590"],"reading":"读数对应核心 TU116。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/TheAssassin/AppImageLauncher/issues/590"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr5":{
+  "codename":{"value":"TU117","tools":["Xorg 驱动日志","inxi","lspci"],"count":13,"urls":["https://github.com/X11Libre/xserver/issues/2949","https://github.com/getsolus/packages/issues/8746","https://github.com/andreas-hartmann/xdex-ui/issues/74","https://github.com/Gaming-Linux-FR/GLF-OS/issues/497","https://github.com/linuxmint/linuxmint/issues/665","https://github.com/linuxmint/linuxmint/issues/664"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi","lspci"],"count":2,"urls":["https://github.com/noon-at-cgn/geforce-bar1-resize/issues/5","https://github.com/python-poetry/poetry/issues/6320"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr6":{
+  "lanes":{"value":16,"tools":["inxi","lspci"],"count":2,"urls":["https://github.com/noon-at-cgn/geforce-bar1-resize/issues/5","https://github.com/python-poetry/poetry/issues/6320"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7":{
+  "codename":{"value":"GB205","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/shadps4-emu/shadps4-qtlauncher/issues/475","https://github.com/caelestia-dots/shell/issues/2019","https://github.com/yilozt/rounded-window-corners/issues/170","https://github.com/JaKooLit/Arch-Hyprland/issues/307"],"reading":"读数对应核心 GB205。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6":{
+  "codename":{"value":"AD103","tools":["GPU-Z"],"count":1,"urls":["https://techpowerup.com/gpuz/details/khdf2"],"reading":"读数对应核心 AD103。"},
+  "lanes":{"value":16,"tools":["GPU-Z"],"count":1,"urls":["https://techpowerup.com/gpuz/details/khdf2"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4070-laptop-gpu-laptop-8gb-gddr6":{
+  "l2":{"value":32,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/ludwig-cf/ludwig/issues/349"],"reading":"读数为 32 MB。"},
+  "lanes":{"value":8,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/ublue-os/bazzite/issues/1787","https://github.com/docker/docs/issues/19366"],"reading":"卡本身支持的最大宽度为 x8，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4060-laptop-gpu-laptop-8gb-gddr6":{
+  "lanes":{"value":8,"tools":["nvidia-smi -q"],"count":8,"urls":["https://github.com/isaac-sim/IsaacSim/issues/177","https://github.com/isaac-sim/IsaacSim/issues/163","https://github.com/isaac-sim/IsaacSim/issues/155","https://github.com/isaac-sim/IsaacSim/issues/152","https://github.com/isaac-sim/IsaacSim/issues/151","https://github.com/isaac-sim/IsaacSim/issues/145"],"reading":"卡本身支持的最大宽度为 x8，不是当时协商出的宽度。"}
+ },
+ "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6":{
+  "lanes":{"value":8,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/nvdriver/nvdriver-windows/issues/9"],"reading":"卡本身支持的最大宽度为 x8，不是当时协商出的宽度。"}
+ },
+ "rtx-5000-ada-generation-desktop-32gb-gddr6":{
+  "codename":{"value":"AD102","tools":["lspci"],"count":1,"urls":["https://github.com/geerlingguy/raspberry-pi-pcie-devices/issues/791"],"reading":"读数对应核心 AD102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "rtx-2000-ada-generation-desktop-16gb-gddr6":{
+  "codename":{"value":"AD107","tools":["lspci"],"count":1,"urls":["https://github.com/kata-containers/kata-containers/issues/12549"],"reading":"读数对应核心 AD107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "rtx-a5000-desktop-24gb-gddr6":{
+  "codename":{"value":"GA102","tools":["lspci"],"count":6,"urls":["https://github.com/noonghunna/club-3090/issues/1011","https://github.com/noonghunna/club-3090/issues/347","https://github.com/akash-network/provider-configs/issues/82","https://github.com/mbilker/vgpu_unlock-rs/issues/51","https://github.com/Dr-Noob/gpufetch/issues/61","https://github.com/mbilker/vgpu_unlock-rs/issues/37"],"reading":"读数对应核心 GA102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1695,"tools":["TensorFlow 日志","nvidia-smi -q"],"count":6,"urls":["https://github.com/openmm/openmm/issues/3950","https://github.com/google-deepmind/alphafold/issues/692","https://github.com/tensorflow/tensorflow/issues/58935","https://github.com/NVIDIA/k8s-device-plugin/issues/328","https://github.com/tensorflow/tensorflow/issues/55014","https://github.com/juglab/n2v/issues/119"],"reading":"驱动报告的额定加速频率为 1695 MHz。"}
+ },
+ "rtx-a4000-desktop-16gb-gddr6":{
+  "codename":{"value":"GA104","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/Zagitta/gpu-unlock/issues/179","https://github.com/flameshot-org/flameshot/issues/3549"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1560,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/tranluan/Nonlinear_Face_3DMM/issues/67","https://github.com/microsoft/Deep3DFaceReconstruction/issues/194"],"reading":"驱动报告的额定加速频率为 1560 MHz。"}
+ },
+ "rtx-a2000-desktop-6gb-gddr6":{
+  "codename":{"value":"GA106","tools":["Xorg 驱动日志","lspci"],"count":2,"urls":["https://github.com/bigstack-oss/cubecos/issues/480","https://github.com/Steam-Headless/docker-steam-headless/issues/44"],"reading":"读数对应核心 GA106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "rtx-a2000-desktop-12gb-gddr6":{
+  "codename":{"value":"GA106","tools":["Xorg 驱动日志","lspci"],"count":2,"urls":["https://github.com/bigstack-oss/cubecos/issues/480","https://github.com/Steam-Headless/docker-steam-headless/issues/44"],"reading":"读数对应核心 GA106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "rtx-a400-desktop-4gb-gddr6":{
+  "codename":{"value":"GA107","tools":["lspci"],"count":1,"urls":["https://github.com/Dr-Noob/gpufetch/issues/61"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "t1000-desktop-8gb-gddr6":{
+  "codename":{"value":"TU117","tools":["lspci"],"count":1,"urls":["https://github.com/wvthoog/proxmox-vgpu-installer/issues/12"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "t600-desktop-4gb-gddr6":{
+  "codename":{"value":"TU117","tools":["inxi"],"count":2,"urls":["https://github.com/linuxmint/linuxmint/issues/650","https://github.com/linuxmint/cinnamon/issues/12092"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "t400-desktop-4gb-gddr6":{
+  "codename":{"value":"TU117","tools":["lspci"],"count":1,"urls":["https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/issues/1191"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "l40s-pcie-48gb-gddr6":{
+  "boost_mhz":{"value":2520,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/isaac-sim/IsaacSim/issues/228","https://github.com/Project-HAMi/HAMi/issues/555"],"reading":"驱动报告的额定加速频率为 2520 MHz。"}
+ },
+ "l4-pcie-24gb-gddr6":{
+  "codename":{"value":"AD104","tools":["lspci"],"count":1,"urls":["https://github.com/vydd/sketch/issues/185"],"reading":"读数对应核心 AD104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "a100-sxm-80gb-hbm2e":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/k8s-device-plugin/issues/301"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "a100-sxm-40gb-hbm2":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/NVIDIA/k8s-device-plugin/issues/343","https://github.com/NVIDIA/nvidia-docker/issues/1648"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "base_mhz":{"value":1095,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/NVIDIA/k8s-device-plugin/issues/343","https://github.com/NVIDIA/nvidia-docker/issues/1648"],"reading":"nvidia-smi 的默认应用频率为 1095 MHz，同代专业卡的这项读数与官方基础频率一致。"}
+ },
+ "a40-pcie-48gb-gddr6":{
+  "codename":{"value":"GA102","tools":["Xorg 驱动日志"],"count":1,"urls":["https://github.com/neutrinolabs/xrdp/issues/2635"],"reading":"读数对应核心 GA102。"}
+ },
+ "a10-pcie-24gb-gddr6":{
+  "codename":{"value":"GA102","tools":["lspci"],"count":1,"urls":["https://github.com/SmartX-Team/smartx-k8s/issues/3"],"reading":"读数对应核心 GA102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":6,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/pytorch/pytorch/issues/105872"],"reading":"读数为 6 MB。"}
+ },
+ "TITAN RTX":{
+  "codename":{"value":"TU102","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/Zagitta/gpu-unlock/issues/411","https://github.com/flameshot-org/flameshot/issues/3322","https://github.com/kubevirt/kubevirt/issues/4950"],"reading":"读数对应核心 TU102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 950":{
+  "codename":{"value":"GM206","tools":["inxi","lspci"],"count":16,"urls":["https://github.com/bambulab/BambuStudio/issues/8288","https://github.com/FreeCAD/FreeCAD/issues/21410","https://github.com/bambulab/BambuStudio/issues/6178","https://github.com/bambulab/BambuStudio/issues/6102","https://github.com/TheAssassin/AppImageLauncher/issues/674","https://github.com/hyprwm/Hyprland/issues/8107"],"reading":"读数对应核心 GM206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/strands-project/strands_3d_mapping/issues/103"],"reading":"读数为 1 MB。"}
+ },
+ "GTX 960 2GB":{
+  "codename":{"value":"GM206","tools":["Xorg 驱动日志","inxi","lspci"],"count":7,"urls":["https://github.com/Polytoria/polytoria-game/issues/978","https://github.com/devleonardoamaral/debian-nvidia-installer/issues/41","https://github.com/linuxmint/cinnamon-spices-applets/issues/4312","https://github.com/superpermutators/superperm/issues/42","https://github.com/mviereck/x11docker/issues/63","https://github.com/Bumblebee-Project/bbswitch/issues/167"],"reading":"读数对应核心 GM206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/devleonardoamaral/debian-nvidia-installer/issues/41"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 960 4GB":{
+  "codename":{"value":"GM206","tools":["Xorg 驱动日志","inxi","lspci"],"count":7,"urls":["https://github.com/Polytoria/polytoria-game/issues/978","https://github.com/devleonardoamaral/debian-nvidia-installer/issues/41","https://github.com/linuxmint/cinnamon-spices-applets/issues/4312","https://github.com/superpermutators/superperm/issues/42","https://github.com/mviereck/x11docker/issues/63","https://github.com/Bumblebee-Project/bbswitch/issues/167"],"reading":"读数对应核心 GM206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/deeplearning4j/deeplearning4j-examples/issues/637"],"reading":"读数为 1 MB。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":3,"urls":["https://github.com/devleonardoamaral/debian-nvidia-installer/issues/41","https://github.com/NVIDIA/nvidia-docker/issues/1753","https://github.com/NVIDIA/k8s-device-plugin/issues/235"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 970":{
+  "codename":{"value":"GM204","tools":["Xorg 驱动日志","inxi","lspci"],"count":7,"urls":["https://github.com/NVIDIA/egl-wayland/issues/96","https://github.com/systemd/systemd/issues/23915","https://github.com/DaemonEngine/Daemon/issues/472","https://github.com/foxlet/macOS-Simple-KVM/issues/290","https://github.com/hertg/egpu-switcher/issues/22","https://github.com/linuxwacom/input-wacom/issues/55"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1.75,"tools":["CUDA deviceQuery"],"count":5,"urls":["https://github.com/AlexeyAB/darknet/issues/3334","https://github.com/rstudio/keras3/issues/31","https://github.com/tensorflow/tensorflow/issues/7145","https://github.com/gunrock/gunrock/issues/192","https://github.com/NVIDIA/nvidia-docker/issues/13"],"reading":"读数为 1.75 MB。"},
+  "lanes":{"value":16,"tools":["lspci"],"count":1,"urls":["https://github.com/DaemonEngine/Daemon/issues/472"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 980 Ti":{
+  "codename":{"value":"GM200","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/valentderah/totk-pc-recomp/issues/963","https://github.com/flameshot-org/flameshot/issues/3866","https://github.com/hyprwm/Hyprland/issues/5594","https://github.com/ValveSoftware/gamescope/issues/1111","https://github.com/hyprwm/Hyprland/issues/4274","https://github.com/yshui/picom/issues/1136"],"reading":"读数对应核心 GM200。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":4,"urls":["https://github.com/alicevision/Meshroom/issues/1458","https://github.com/torch/torch7/issues/1129","https://github.com/opencv/opencv/issues/7637","https://github.com/nagadomi/waifu2x/issues/134"],"reading":"读数为 3 MB。"}
+ },
+ "GTX TITAN X (Maxwell)":{
+  "codename":{"value":"GM200","tools":["inxi","lspci"],"count":11,"urls":["https://github.com/nvdriver/nvdriver/issues/24","https://github.com/ValveSoftware/Source-1-Games/issues/5324","https://github.com/NVIDIA/FasterTransformer/issues/592","https://github.com/cloud-hypervisor/cloud-hypervisor/issues/5295","https://github.com/ivadomed/ivadomed/issues/1188","https://github.com/shutter-project/shutter/issues/479"],"reading":"读数对应核心 GM200。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":3,"urls":["https://github.com/gpgpu-sim/gpgpu-sim_distribution/issues/169","https://github.com/ergoplatform/Autolykos-GPU-miner/issues/60","https://github.com/AstroAccelerateOrg/astro-accelerate/issues/86"],"reading":"读数为 3 MB。"}
+ },
+ "GT 1030 DDR4":{
+  "codename":{"value":"GP108","tools":["Xorg 驱动日志","inxi","lspci"],"count":60,"urls":["https://github.com/summythq/anathema-hwdb/issues/17","https://github.com/linuxmint/cinnamon-spices-applets/issues/9532","https://github.com/pithos/pithos/issues/733","https://github.com/Univers4craft/paint.software/issues/36","https://github.com/MythTV/mythtv/issues/1539","https://github.com/linuxmint/cinnamon/issues/14082"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":4,"tools":["inxi"],"count":3,"urls":["https://github.com/HHS81/c182s/issues/607","https://github.com/mpv-player/mpv/issues/16416","https://github.com/Euterpea/HSoM/issues/11"],"reading":"卡本身支持的最大宽度为 x4，不是当时协商出的宽度。"}
+ },
+ "GT 1030 GDDR5":{
+  "codename":{"value":"GP108","tools":["Xorg 驱动日志","inxi","lspci"],"count":60,"urls":["https://github.com/summythq/anathema-hwdb/issues/17","https://github.com/linuxmint/cinnamon-spices-applets/issues/9532","https://github.com/pithos/pithos/issues/733","https://github.com/Univers4craft/paint.software/issues/36","https://github.com/MythTV/mythtv/issues/1539","https://github.com/linuxmint/cinnamon/issues/14082"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":4,"tools":["inxi"],"count":3,"urls":["https://github.com/HHS81/c182s/issues/607","https://github.com/mpv-player/mpv/issues/16416","https://github.com/Euterpea/HSoM/issues/11"],"reading":"卡本身支持的最大宽度为 x4，不是当时协商出的宽度。"}
+ },
+ "GTX 1050 2GB":{
+  "codename":{"value":"GP107","tools":["inxi"],"count":4,"urls":["https://github.com/flameshot-org/flameshot/issues/4526","https://github.com/ValveSoftware/steam-for-linux/issues/10058","https://github.com/ValveSoftware/steam-for-linux/issues/9780","https://github.com/linuxmint/cinnamon/issues/11235"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/pytorch/pytorch/issues/5046"],"reading":"读数为 1 MB。"}
+ },
+ "GTX 1050 3GB":{
+  "codename":{"value":"GP107","tools":["inxi"],"count":4,"urls":["https://github.com/flameshot-org/flameshot/issues/4526","https://github.com/ValveSoftware/steam-for-linux/issues/10058","https://github.com/ValveSoftware/steam-for-linux/issues/9780","https://github.com/linuxmint/cinnamon/issues/11235"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 1050 Ti":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":25,"urls":["https://github.com/defold/defold/issues/12363","https://github.com/hyprwm/hyprlock/issues/960","https://github.com/OrcaSlicer/OrcaSlicer/issues/10325","https://github.com/Smithay/smithay/issues/1661","https://github.com/flathub/io.github.lime3ds.Lime3DS/issues/48","https://github.com/pieces-app/support/issues/565"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/PixlOne/logiops/issues/302"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 1060 3GB":{
+  "codename":{"value":"GP106","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/intuis/lemmynator/issues/19","https://github.com/amshafer/nvidia-driver/issues/8","https://github.com/foxlet/macOS-Simple-KVM/issues/275"],"reading":"读数对应核心 GP106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1.5,"tools":["CUDA deviceQuery"],"count":3,"urls":["https://github.com/keras-team/keras-cv/issues/976","https://github.com/svpino/stable-diffusion/issues/1","https://github.com/lwa-project/bifrost/issues/129"],"reading":"读数为 1.5 MB。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":4,"urls":["https://github.com/intuis/lemmynator/issues/19","https://github.com/NVIDIA/k8s-device-plugin/issues/332","https://github.com/NVIDIA/nvidia-docker/issues/1269","https://github.com/NVIDIA/nvidia-docker/issues/1018"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 1060 5GB":{
+  "codename":{"value":"GP106","tools":["lspci"],"count":1,"urls":["https://github.com/Bumblebee-Project/Bumblebee/issues/903"],"reading":"读数对应核心 GP106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 1070 Ti":{
+  "codename":{"value":"GP104","tools":["inxi"],"count":4,"urls":["https://github.com/linuxmint/mintreport/issues/115","https://github.com/alembics/disco-diffusion/issues/75","https://github.com/feren-OS/Bug-Reporting-Center/issues/267","https://github.com/yaroslavvb/tensorflow-community-wheels/issues/163"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "TITAN X (Pascal)":{
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/PaddlePaddle/Paddle/issues/6524"],"reading":"读数为 3 MB。"}
+ },
+ "TITAN Xp":{
+  "codename":{"value":"GP102","tools":["lspci"],"count":4,"urls":["https://github.com/intel/compute-runtime/issues/912","https://github.com/ROCm/amdgpu/issues/187","https://github.com/gazebosim/gz-sim/issues/1746","https://github.com/noonbiteun/noonbiteun-blog/issues/7"],"reading":"读数对应核心 GP102。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/noonbiteun/noonbiteun-blog/issues/8"],"reading":"读数为 3 MB。"},
+  "boost_mhz":{"value":1582,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":94,"urls":["https://github.com/azuki-miho/RFCR/issues/6","https://github.com/HaoZhang1018/SDNet/issues/3","https://github.com/onnx/onnx-tensorflow/issues/944","https://github.com/shivangi-aneja/COSMOS/issues/3","https://github.com/NJU-Jet/SR_Mobile_Quantization/issues/6","https://github.com/RameenAbdal/StyleFlow/issues/54"],"reading":"驱动报告的额定加速频率为 1582 MHz。"}
+ },
+ "GTX 750-desktop-1-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/janhq/jan/issues/7041","https://github.com/google-coral/edgetpu/issues/328","https://github.com/void-linux/void-packages/issues/12717","https://github.com/xmrig/xmrig-nvidia/issues/69","https://github.com/ValveSoftware/Dota-2/issues/435"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["lspci"],"count":1,"urls":["https://github.com/google-coral/edgetpu/issues/328"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 750-desktop-2-GDDR5-GM206":{
+  "lanes":{"value":16,"tools":["lspci"],"count":1,"urls":["https://github.com/google-coral/edgetpu/issues/328"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 750 Ti-desktop-2-GDDR5-GM107":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1026"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "TITAN V-desktop-12-HBM2-GV100":{
+  "codename":{"value":"GV100","tools":["lspci"],"count":2,"urls":["https://github.com/gazebosim/gz-sensors/issues/166","https://github.com/rnd-team-dev/plotoptix/issues/3"],"reading":"读数对应核心 GV100。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":3,"urls":["https://github.com/VLR-CVC/torchtitan/issues/4","https://github.com/4paradigm/k8s-vgpu-scheduler/issues/25","https://github.com/NVIDIA/nvidia-docker/issues/1352"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "840M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["Xorg 驱动日志","inxi","lspci"],"count":10,"urls":["https://github.com/JaKooLit/Fedora-Hyprland/issues/249","https://github.com/giuspen/cherrytree/issues/2075","https://github.com/neurobin/MT7630E/issues/104","https://github.com/rockowitz/ddcutil/issues/155","https://github.com/NixOS/nixpkgs/issues/30788","https://github.com/Bumblebee-Project/Bumblebee/issues/915"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1124,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/psf/requests/issues/5763","https://github.com/yuxng/PoseCNN/issues/34","https://github.com/iperov/DeepFaceLab/issues/1","https://github.com/davidsandberg/facenet/issues/674","https://github.com/deepfakes/faceswap/issues/119","https://github.com/atriumlts/subpixel/issues/53"],"reading":"驱动报告的额定加速频率为 1124 MHz。"}
+ },
+ "840M 笔记本-laptop-4-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["Xorg 驱动日志","inxi","lspci"],"count":10,"urls":["https://github.com/JaKooLit/Fedora-Hyprland/issues/249","https://github.com/giuspen/cherrytree/issues/2075","https://github.com/neurobin/MT7630E/issues/104","https://github.com/rockowitz/ddcutil/issues/155","https://github.com/NixOS/nixpkgs/issues/30788","https://github.com/Bumblebee-Project/Bumblebee/issues/915"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 850M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/brndnmtthws/conky/issues/343","https://github.com/Bumblebee-Project/Bumblebee/issues/694","https://github.com/NixOS/nixpkgs/issues/9755"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 850M 笔记本-laptop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/brndnmtthws/conky/issues/343","https://github.com/Bumblebee-Project/Bumblebee/issues/694","https://github.com/NixOS/nixpkgs/issues/9755"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 850M 笔记本-laptop-2-DDR3-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/brndnmtthws/conky/issues/343","https://github.com/Bumblebee-Project/Bumblebee/issues/694","https://github.com/NixOS/nixpkgs/issues/9755"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 850M 笔记本-laptop-4-DDR3-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/brndnmtthws/conky/issues/343","https://github.com/Bumblebee-Project/Bumblebee/issues/694","https://github.com/NixOS/nixpkgs/issues/9755"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 860M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":14,"urls":["https://github.com/yshui/picom/issues/1135","https://github.com/kiteco/issue-tracker/issues/260","https://github.com/destegabry/ricettario/issues/3","https://github.com/linuxdeepin/internal-discussion/issues/231","https://github.com/ValveSoftware/steam-for-linux/issues/5707","https://github.com/matthieugras/Prime-Ubuntu-18.04/issues/10"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/karlpauwels/simtrack/issues/3"],"reading":"读数为 2 MB。"}
+ },
+ "930M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/MediaBrowser/emby-theater-electron/issues/151","https://github.com/Try/OpenGothic/issues/596","https://github.com/neurobin/MT7630E/issues/87","https://github.com/amonakov/primus/issues/175"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":941,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/RasaHQ/rasa/issues/7696","https://github.com/yule-li/CosFace/issues/14","https://github.com/una-dinosauria/3d-pose-baseline/issues/12"],"reading":"驱动报告的额定加速频率为 941 MHz。"}
+ },
+ "940M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":8,"urls":["https://github.com/godotengine/godot/issues/53169","https://github.com/fawzi19871987/Installing-Nvidia-drivers-in-kali-linux/issues/1","https://github.com/skullops/containerschiff/issues/102","https://github.com/OpenKinect/libfreenect2/issues/993","https://github.com/YoheiKakiuchi/robotsimulation-docker/issues/8","https://github.com/neurobin/MT7630E/issues/44"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/denizyuret/Knet.jl/issues/181"],"reading":"读数为 1 MB。"},
+  "boost_mhz":{"value":1176,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":9,"urls":["https://github.com/mgharbi/hdrnet_legacy/issues/48","https://github.com/tensorflow/tensorflow/issues/36152","https://github.com/tensorflow/tensorflow/issues/34649","https://github.com/tensorflow/tensorflow/issues/20668","https://github.com/bgavran/DNC/issues/5","https://github.com/denizyuret/Knet.jl/issues/181"],"reading":"驱动报告的额定加速频率为 1176 MHz。"}
+ },
+ "940MX 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":27,"urls":["https://github.com/lordbasex/LordOS/issues/503","https://github.com/open-goal/launcher/issues/1046","https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5782","https://github.com/linuxmint/wayland/issues/210","https://github.com/endeavouros-team/PKGBUILDS/issues/371","https://github.com/JaKooLit/Arch-Hyprland/issues/285"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":2,"urls":["https://github.com/tensorflow/tensorflow/issues/23856","https://github.com/deeplearning4j/deeplearning4j/issues/1943"],"reading":"读数为 1 MB。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "940MX 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/linuxmint/cinnamon-settings-daemon/issues/447","https://github.com/janhq/jan/issues/7041","https://github.com/elFarto/nvidia-vaapi-driver/issues/408","https://github.com/linuxmint/linuxmint/issues/723","https://github.com/dr460nf1r3/dr460nixed/issues/45","https://github.com/slgobinath/safeeyes/issues/542"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":2,"urls":["https://github.com/tensorflow/tensorflow/issues/23856","https://github.com/deeplearning4j/deeplearning4j/issues/1943"],"reading":"读数为 1 MB。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 950M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["Xorg 驱动日志","inxi","lspci"],"count":9,"urls":["https://github.com/flameshot-org/flameshot/issues/4695","https://github.com/pop-os/pop/issues/3640","https://github.com/linuxmint/cinnamon/issues/12197","https://github.com/dr460nf1r3/dr460nixed/issues/45","https://github.com/OpenKinect/libfreenect2/issues/1123","https://github.com/foxlet/vmra1n/issues/5"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 950M 笔记本-laptop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["Xorg 驱动日志","inxi","lspci"],"count":9,"urls":["https://github.com/flameshot-org/flameshot/issues/4695","https://github.com/pop-os/pop/issues/3640","https://github.com/linuxmint/cinnamon/issues/12197","https://github.com/dr460nf1r3/dr460nixed/issues/45","https://github.com/OpenKinect/libfreenect2/issues/1123","https://github.com/foxlet/vmra1n/issues/5"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/koide3/fast_gicp/issues/82"],"reading":"读数为 2 MB。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":928,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/shenweichen/DeepCTR/issues/460","https://github.com/dathudeptrai/TensorFlowTTS/issues/557","https://github.com/tech-srl/code2vec/issues/52"],"reading":"驱动报告的额定加速频率为 928 MHz。"}
+ },
+ "GTX 950M 笔记本-laptop-2-DDR3-GM107":{
+  "codename":{"value":"GM107","tools":["Xorg 驱动日志","inxi","lspci"],"count":9,"urls":["https://github.com/flameshot-org/flameshot/issues/4695","https://github.com/pop-os/pop/issues/3640","https://github.com/linuxmint/cinnamon/issues/12197","https://github.com/dr460nf1r3/dr460nixed/issues/45","https://github.com/OpenKinect/libfreenect2/issues/1123","https://github.com/foxlet/vmra1n/issues/5"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 950M 笔记本-laptop-4-DDR3-GM107":{
+  "codename":{"value":"GM107","tools":["Xorg 驱动日志","inxi","lspci"],"count":9,"urls":["https://github.com/flameshot-org/flameshot/issues/4695","https://github.com/pop-os/pop/issues/3640","https://github.com/linuxmint/cinnamon/issues/12197","https://github.com/dr460nf1r3/dr460nixed/issues/45","https://github.com/OpenKinect/libfreenect2/issues/1123","https://github.com/foxlet/vmra1n/issues/5"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/koide3/fast_gicp/issues/82"],"reading":"读数为 2 MB。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/dr460nf1r3/dr460nixed/issues/45"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 960M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":21,"urls":["https://github.com/webadderallorg/Recordly/issues/364","https://github.com/hyprwm/hyprlock/issues/900","https://github.com/JaKooLit/Hyprland-Dots/issues/827","https://github.com/JaKooLit/Hyprland-Dots/issues/676","https://github.com/linuxmint/timeshift/issues/400","https://github.com/getsolus/packages/issues/4215"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 960M 笔记本-laptop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":21,"urls":["https://github.com/webadderallorg/Recordly/issues/364","https://github.com/hyprwm/hyprlock/issues/900","https://github.com/JaKooLit/Hyprland-Dots/issues/827","https://github.com/JaKooLit/Hyprland-Dots/issues/676","https://github.com/linuxmint/timeshift/issues/400","https://github.com/getsolus/packages/issues/4215"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1176,"tools":["TensorFlow 日志"],"count":28,"urls":["https://github.com/openvinotoolkit/openvino/issues/10333","https://github.com/RasaHQ/rasa/issues/8296","https://github.com/tensorflow/tensorflow/issues/47606","https://github.com/tensorflow/tensorflow/issues/44040","https://github.com/tensorflow/tensorflow/issues/43447","https://github.com/tensorflow/tensorflow/issues/42467"],"reading":"驱动报告的额定加速频率为 1176 MHz。"}
+ },
+ "GTX 965M 笔记本-laptop-2-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["lspci"],"count":1,"urls":["https://github.com/ublue-os/bazzite/issues/4982"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 965M 笔记本-laptop-4-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["lspci"],"count":1,"urls":["https://github.com/ublue-os/bazzite/issues/4982"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 970M 笔记本-laptop-3-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi","lspci"],"count":10,"urls":["https://github.com/flameshot-org/flameshot/issues/2449","https://github.com/piskelapp/piskel/issues/939","https://github.com/bulletmark/libinput-gestures/issues/244","https://github.com/LN-Zap/zap-desktop/issues/1451","https://github.com/xmrMiner/xmrMiner/issues/23","https://github.com/Bumblebee-Project/Bumblebee/issues/902"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1.5,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/Theano/Theano/issues/5496"],"reading":"读数为 1.5 MB。"},
+  "boost_mhz":{"value":1038,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":6,"urls":["https://github.com/tensorflow/tensorflow/issues/22476","https://github.com/tensorflow/tensorflow/issues/17485","https://github.com/deepfakes/faceswap/issues/185","https://github.com/tensorflow/tensorflow/issues/10827","https://github.com/Theano/Theano/issues/5496","https://github.com/tensorflow/tensorflow/issues/2715"],"reading":"驱动报告的额定加速频率为 1038 MHz。"}
+ },
+ "GTX 970M 笔记本-laptop-6-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi","lspci"],"count":10,"urls":["https://github.com/flameshot-org/flameshot/issues/2449","https://github.com/piskelapp/piskel/issues/939","https://github.com/bulletmark/libinput-gestures/issues/244","https://github.com/LN-Zap/zap-desktop/issues/1451","https://github.com/xmrMiner/xmrMiner/issues/23","https://github.com/Bumblebee-Project/Bumblebee/issues/902"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1038,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/EleutherAI/gpt-neo/issues/193","https://github.com/cyberfire/tensorflow-mtcnn/issues/5"],"reading":"驱动报告的额定加速频率为 1038 MHz。"}
+ },
+ "GTX 980M 笔记本-laptop-4-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/MControlSuite/msi-ec/issues/342","https://github.com/wezterm/wezterm/issues/4944","https://github.com/OpenMandrivaAssociation/distribution/issues/2184","https://github.com/gazebosim/gz-rendering/issues/427","https://github.com/gazebosim/gz-rendering/issues/341","https://github.com/Bumblebee-Project/Bumblebee/issues/1054"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":2,"urls":["https://github.com/MControlSuite/msi-ec/issues/342","https://github.com/NVIDIA/nvidia-docker/issues/1266"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1127,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":7,"urls":["https://github.com/tensorflow/tensorflow/issues/35115","https://github.com/Hvass-Labs/TensorFlow-Tutorials/issues/95","https://github.com/tensorflow/tensorflow/issues/24516","https://github.com/tensorflow/tensorflow/issues/19241","https://github.com/paninski-lab/yass/issues/225","https://github.com/gilbutITbook/006959/issues/1"],"reading":"驱动报告的额定加速频率为 1127 MHz。"}
+ },
+ "GTX 980M 笔记本-laptop-8-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/MControlSuite/msi-ec/issues/342","https://github.com/wezterm/wezterm/issues/4944","https://github.com/OpenMandrivaAssociation/distribution/issues/2184","https://github.com/gazebosim/gz-rendering/issues/427","https://github.com/gazebosim/gz-rendering/issues/341","https://github.com/Bumblebee-Project/Bumblebee/issues/1054"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/MControlSuite/msi-ec/issues/342"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1127,"tools":["TensorFlow 日志"],"count":6,"urls":["https://github.com/rolczynski/Automatic-Speech-Recognition/issues/31","https://github.com/tensorflow/tensorflow/issues/20550","https://github.com/tensorflow/tensorboard/issues/1249","https://github.com/eridgd/AdaIN-TF/issues/4","https://github.com/tensorflow/models/issues/669","https://github.com/carpedm20/DCGAN-tensorflow/issues/39"],"reading":"驱动报告的额定加速频率为 1127 MHz。"}
+ },
+ "GTX 1050 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":32,"urls":["https://github.com/nvdriver/nvdriver/issues/1960","https://github.com/rclone/rclone-ui/issues/235","https://github.com/rickyrockrat/parcellite/issues/129","https://github.com/pop-os/nvidia-graphics-drivers/issues/7","https://github.com/aardappel/treesheets/issues/1391","https://github.com/linuxmint/cinnamon/issues/13701"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":0.5,"tools":["CUDA deviceQuery"],"count":2,"urls":["https://github.com/NVIDIA/cudf/issues/10308","https://github.com/rapidsai/cugraph/issues/857"],"reading":"读数为 0.5 MB。"}
+ },
+ "GTX 1050 Ti 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":19,"urls":["https://github.com/nvdriver/nvdriver/issues/2145","https://github.com/dougcalobrisi/erm/issues/2","https://github.com/Castro-Fidel/PortWINE/issues/501","https://github.com/Castro-Fidel/PortWINE/issues/492","https://github.com/getsolus/packages/issues/4342","https://github.com/bayasdev/envycontrol/issues/135"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":3,"urls":["https://github.com/jacobaustin123/Titan/issues/25","https://github.com/tmcdonell/cuda/issues/66","https://github.com/tensorflow/tensorflow/issues/18316"],"reading":"读数为 1 MB。"}
+ },
+ "GTX 1060 笔记本-laptop-6-GDDR5-GP106":{
+  "codename":{"value":"GP106","tools":["inxi","lspci"],"count":21,"urls":["https://github.com/MControlSuite/msi-ec/issues/856","https://github.com/ValveSoftware/Dota-2/issues/3443","https://github.com/ValveSoftware/Dota2-Gameplay/issues/25775","https://github.com/linux-surface/linux-surface/issues/1686","https://github.com/Gaming-Linux-FR/GLF-OS/issues/125","https://github.com/linux-surface/linux-surface/issues/1598"],"reading":"读数对应核心 GP106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1088"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 1060 Max-Q 笔记本-laptop-6-GDDR5-GP106":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1038"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1480,"tools":["TensorFlow 日志"],"count":9,"urls":["https://github.com/schneider128k/yolov3-keras/issues/1","https://github.com/WildMeOrg/wildbook-ia/issues/192","https://github.com/Elvenson/piano_transformer/issues/5","https://github.com/shamangary/FSA-Net/issues/18","https://github.com/cysmith/neural-style-tf/issues/90","https://github.com/zhiguowang/BiMPM/issues/57"],"reading":"驱动报告的额定加速频率为 1480 MHz。"}
+ },
+ "GTX 1070 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":{"value":"GP104","tools":["Xorg 驱动日志","inxi","lspci"],"count":16,"urls":["https://github.com/johnfactotum/foliate/issues/1562","https://github.com/readest/readest/issues/1812","https://github.com/flameshot-org/flameshot/issues/4050","https://github.com/ubuntu/lightdm/issues/382","https://github.com/bottlesdevs/programs/issues/182","https://github.com/tuxedocomputers/tuxedo-control-center/issues/179"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/bottlesdevs/programs/issues/182"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "GTX 1070 Max-Q 笔记本-laptop-8-GDDR5-GP104":{
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/tensorflow/tensorflow/issues/24220"],"reading":"读数为 2 MB。"},
+  "boost_mhz":{"value":1379,"tools":["TensorFlow 日志"],"count":4,"urls":["https://github.com/tensorflow/tensorflow/issues/40099","https://github.com/WavX/bioacoustics/issues/9","https://github.com/fanhqme/PointSetGeneration/issues/25","https://github.com/AISangam/Facenet-Real-time-face-recognition-using-deep-learning-Tensorflow/issues/18"],"reading":"驱动报告的额定加速频率为 1379 MHz。"}
+ },
+ "GTX 1080 笔记本-laptop-8-GDDR5X-GP104":{
+  "codename":{"value":"GP104","tools":["inxi"],"count":1,"urls":["https://github.com/tahoma2d/tahoma2d/issues/850"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 1650 笔记本-laptop-4-GDDR5-TU117":{
+  "codename":{"value":"TU117","tools":["Xorg 驱动日志","inxi","lspci"],"count":53,"urls":["https://github.com/nvdriver/nvdriver/issues/1612","https://github.com/getsolus/packages/issues/9682","https://github.com/NixOS/nixpkgs/issues/531703","https://github.com/dotnet/website-feedback/issues/1490","https://github.com/X11Libre/xserver/issues/2949","https://github.com/LinuxBeginnings/Hyprland-Dots/issues/77"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":4,"urls":["https://github.com/NixOS/nixpkgs/issues/528962","https://github.com/NixOS/nixpkgs/issues/528958","https://github.com/qutebrowser/qutebrowser/issues/8965","https://github.com/catsout/wallpaper-engine-kde-plugin/issues/247"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1560,"tools":["TensorFlow 日志"],"count":16,"urls":["https://github.com/divamgupta/image-segmentation-keras/issues/330","https://github.com/nwojke/cosine_metric_learning/issues/93","https://github.com/tensorflow/models/issues/9897","https://github.com/EdjeElectronics/TensorFlow-Object-Detection-API-Tutorial-Train-Multiple-Objects-Windows-10/issues/556","https://github.com/nicknochnack/RealTimeObjectDetection/issues/5","https://github.com/mozilla/TTS/issues/666"],"reading":"驱动报告的额定加速频率为 1560 MHz。"}
+ },
+ "GTX 1650 Max-Q 笔记本-laptop-4-GDDR5-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":52,"urls":["https://github.com/nvdriver/nvdriver/issues/1612","https://github.com/getsolus/packages/issues/9682","https://github.com/NixOS/nixpkgs/issues/531703","https://github.com/dotnet/website-feedback/issues/1490","https://github.com/LinuxBeginnings/Hyprland-Dots/issues/77","https://github.com/NixOS/nixpkgs/issues/528962"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":5,"urls":["https://github.com/NixOS/nixpkgs/issues/528962","https://github.com/NixOS/nixpkgs/issues/528958","https://github.com/qutebrowser/qutebrowser/issues/8965","https://github.com/seerge/g-helper/issues/881","https://github.com/catsout/wallpaper-engine-kde-plugin/issues/247"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1245,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/sglvladi/TensorFlowObjectDetectionTutorial/issues/82","https://github.com/tensorflow/tensorflow/issues/50238"],"reading":"驱动报告的额定加速频率为 1245 MHz。"}
+ },
+ "GTX 1650 Ti Max-Q 笔记本-laptop-4-GDDR6-TU117":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/271"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1200,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/Accenture/AIR/issues/4","https://github.com/ivineetm007/Fall-detection/issues/4"],"reading":"驱动报告的额定加速频率为 1200 MHz。"}
+ },
+ "GTX 1650 Ti 笔记本-laptop-4-GDDR6-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":17,"urls":["https://github.com/nvdriver/nvdriver/issues/1252","https://github.com/omacom/omarchy/issues/15684","https://github.com/zed-industries/zed/issues/63301","https://github.com/thereisnotime/x11droid/issues/11","https://github.com/etternagame/etterna/issues/1392","https://github.com/JaKooLit/Hyprland-Dots/issues/798"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "GTX 1660 Ti Max-Q 笔记本-laptop-6-GDDR6-TU116":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1548"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1335,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/tensorflow/tensorflow/issues/53054","https://github.com/NeuromorphicProcessorProject/snn_toolbox/issues/80","https://github.com/tensorflow/tensorflow/issues/45842"],"reading":"驱动报告的额定加速频率为 1335 MHz。"}
+ },
+ "GTX 1660 Ti 笔记本-laptop-6-GDDR6-TU116":{
+  "codename":{"value":"TU116","tools":["inxi","lspci"],"count":20,"urls":["https://github.com/ranfdev/DistroShelf/issues/84","https://github.com/ublue-os/bazzite/issues/4005","https://github.com/andrewmd5/dawn/issues/24","https://github.com/JaKooLit/Arch-Hyprland/issues/356","https://github.com/JaKooLit/Hyprland-Dots/issues/553","https://github.com/open-quantum-safe/liboqs/issues/1693"],"reading":"读数对应核心 TU116。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/sddm-not-loading-on-switchable-graphics/180642"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 2060 笔记本-laptop-6-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["Xorg 驱动日志","inxi","lspci"],"count":25,"urls":["https://github.com/Kaspral1/gpu-unlock/issues/1","https://github.com/ValveSoftware/Proton/issues/9957","https://github.com/graysky2/kodi-standalone-service/issues/63","https://github.com/pop-os/pop/issues/3906","https://github.com/ublue-os/bazzite/issues/2162","https://github.com/CachyOS/linux-cachyos/issues/324"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/open-edge-platform/geti/issues/1035"],"reading":"读数为 3 MB。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":2,"urls":["https://github.com/CachyOS/linux-cachyos/issues/324","https://github.com/smplayer-dev/smplayer/issues/402"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1200,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":17,"urls":["https://github.com/NVIDIA/TensorRT/issues/4179","https://github.com/harvard-edge/airlearning-rl/issues/10","https://github.com/open-edge-platform/geti/issues/1035","https://github.com/SeldonIO/alibi-detect/issues/425","https://github.com/keras-team/keras/issues/15259","https://github.com/stardist/stardist/issues/121"],"reading":"驱动报告的额定加速频率为 1200 MHz。"}
+ },
+ "RTX 2060 Max-Q 笔记本-laptop-6-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/hyprwm/Hypr/issues/83","https://github.com/hyprwm/Hyprland/issues/206","https://github.com/flameshot-org/flameshot/issues/2105","https://github.com/intel/llvm/issues/3346"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/bitsandbytes-foundation/bitsandbytes/issues/449"],"reading":"读数为 3 MB。"},
+  "boost_mhz":{"value":1185,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":4,"urls":["https://github.com/bitsandbytes-foundation/bitsandbytes/issues/449","https://github.com/tensorflow/tensorflow/issues/52945","https://github.com/rstudio/keras3/issues/1250","https://github.com/I2PC/xmipp3/issues/395"],"reading":"驱动报告的额定加速频率为 1185 MHz。"}
+ },
+ "RTX 2070 笔记本-laptop-8-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["inxi","lspci"],"count":10,"urls":["https://github.com/omacom/omarchy/issues/11808","https://github.com/omacom/omarchy/issues/8328","https://github.com/bayasdev/envycontrol/issues/178","https://github.com/eonpatapon/gnome-shell-extension-caffeine/issues/335","https://github.com/flameshot-org/flameshot/issues/3090","https://github.com/flameshot-org/flameshot/issues/1554"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1440,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/fizyr/keras-retinanet/issues/1453","https://github.com/tensorflow/tfjs/issues/1469"],"reading":"驱动报告的额定加速频率为 1440 MHz。"}
+ },
+ "RTX 2070 Max-Q 笔记本-laptop-8-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["inxi"],"count":3,"urls":["https://github.com/getsolus/packages/issues/11995","https://github.com/omacom/omarchy/issues/8328","https://github.com/eonpatapon/gnome-shell-extension-caffeine/issues/335"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1232"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1185,"tools":["TensorFlow 日志"],"count":4,"urls":["https://github.com/triton-inference-server/server/issues/4488","https://github.com/talmolab/sleap/issues/480","https://github.com/hammerlab/flowdec/issues/31","https://github.com/keras-team/keras/issues/12954"],"reading":"驱动报告的额定加速频率为 1185 MHz。"}
+ },
+ "RTX 2070 Super 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["Xorg 驱动日志","inxi","lspci"],"count":4,"urls":["https://github.com/Zagitta/gpu-unlock/issues/315","https://github.com/flathub/org.yuzu_emu.yuzu/issues/630","https://github.com/flathub/org.yuzu_emu.yuzu/issues/608","https://github.com/phillipberndt/fakexrandr/issues/64"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX 2070 Super Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/Zagitta/gpu-unlock/issues/315","https://github.com/flathub/org.yuzu_emu.yuzu/issues/630","https://github.com/flathub/org.yuzu_emu.yuzu/issues/608"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1538"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 2080 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/dglt1/optimus-switch-sddm/issues/12","https://github.com/Bumblebee-Project/bbswitch/issues/186"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1590,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/mozilla/DeepSpeech/issues/3735","https://github.com/ylongqi/openrec/issues/52"],"reading":"驱动报告的额定加速频率为 1590 MHz。"}
+ },
+ "RTX 2080 Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "boost_mhz":{"value":1095,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/lsc-psd/modelib-classification/issues/63","https://github.com/Unity-Technologies/ml-agents/issues/3956","https://github.com/tensorflow/tensorrt/issues/181"],"reading":"驱动报告的额定加速频率为 1095 MHz。"}
+ },
+ "RTX 3050 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["inxi","lspci"],"count":28,"urls":["https://github.com/Zagitta/gpu-unlock/issues/200","https://github.com/Zagitta/gpu-unlock/issues/95","https://github.com/skyline69/balatro-mod-manager/issues/385","https://github.com/catppuccin/gnome-terminal/issues/27","https://github.com/brave/brave-browser/issues/52749","https://github.com/pop-os/cosmic-comp/issues/1953"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX 3050 笔记本-laptop-6-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["inxi"],"count":7,"urls":["https://github.com/linuxmint/cinnamon/issues/14298","https://github.com/LinuxBeginnings/Hyprland-Dots/issues/161","https://github.com/getsolus/packages/issues/9012","https://github.com/getsolus/packages/issues/9007","https://github.com/JaKooLit/Hyprland-Dots/issues/796","https://github.com/JaKooLit/Fedora-Hyprland/issues/206"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX 3050 Ti 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["inxi","lspci"],"count":18,"urls":["https://github.com/Zagitta/gpu-unlock/issues/246","https://github.com/Zagitta/gpu-unlock/issues/103","https://github.com/omacom/omarchy/issues/10145","https://github.com/omacom/omarchy/issues/8215","https://github.com/OrcaSlicer/OrcaSlicer/issues/13067","https://github.com/JaKooLit/Arch-Hyprland/issues/354"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/Fizmath/Docker-opencv-GPU/issues/1"],"reading":"读数为 2 MB。"}
+ },
+ "RTX 3060 笔记本-laptop-6-GDDR6-GA106":{
+  "codename":{"value":"GA106","tools":["inxi","lspci"],"count":43,"urls":["https://github.com/xapp-project/superlight/issues/34","https://github.com/Harvi654/Autodesk-Inventor-for-Linux/issues/111","https://github.com/nvdriver/nvdriver/issues/1609","https://github.com/Zagitta/gpu-unlock/issues/312","https://github.com/gillemosai/dell-g15-keyboard-backlight-solution/issues/2","https://github.com/Zagitta/gpu-unlock/issues/230"],"reading":"读数对应核心 GA106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":3,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/PaddlePaddle/Paddle/issues/61528"],"reading":"读数为 3 MB。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":5,"urls":["https://github.com/PXDiv/Div-Acer-Manager-Max/issues/70","https://forum.garudalinux.org/t/laptop-not-using-nvidia-gpu-card/35120","https://github.com/hakandundar34coding/system-monitoring-center/issues/192","https://github.com/NVIDIA/open-gpu-kernel-modules/issues/489","https://github.com/RawTherapee/RawTherapee/issues/6668"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 3070 笔记本-laptop-8-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["inxi"],"count":1,"urls":["https://github.com/obsproject/obs-studio/issues/4888"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX 3070 Ti 笔记本-laptop-8-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["inxi","lspci"],"count":26,"urls":["https://github.com/Zagitta/gpu-unlock/issues/182","https://github.com/flathub/md.obsidian.Obsidian/issues/558","https://github.com/JaKooLit/Arch-Hyprland/issues/294","https://github.com/hyprwm/aquamarine/issues/171","https://github.com/hyprwm/hyprlock/issues/767","https://github.com/hyprwm/Hyprland/issues/9324"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/hyprwm/aquamarine/issues/171"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 3080 笔记本-laptop-8-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["GPU-Z","inxi","lspci"],"count":12,"urls":["https://github.com/Zagitta/gpu-unlock/issues/206","https://github.com/Zagitta/gpu-unlock/issues/81","https://github.com/ublue-os/bazzite/issues/5860","https://github.com/hyprwm/hyprlock/issues/745","https://github.com/mpv-player/mpv/issues/15237","https://github.com/ublue-os/bazzite/issues/1631"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["GPU-Z"],"count":2,"urls":["https://techpowerup.com/gpuz/details/kydvq","https://techpowerup.com/gpuz/details/vgu4x"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 3080 笔记本-laptop-16-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["GPU-Z"],"count":1,"urls":["https://techpowerup.com/gpuz/details/zr5xy"],"reading":"读数对应核心 GA104。"},
+  "lanes":{"value":16,"tools":["GPU-Z"],"count":1,"urls":["https://techpowerup.com/gpuz/details/zr5xy"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX 3080 Ti 笔记本-laptop-16-GDDR6-GA103":{
+  "codename":{"value":"GA103","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/Zagitta/gpu-unlock/issues/190","https://github.com/zakk4223/hyprNStack/issues/36","https://github.com/OrcaSlicer/OrcaSlicer/issues/9081","https://github.com/hyprwm/Hyprland/issues/6266"],"reading":"读数对应核心 GA103。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/230"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "MX110 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/JaKooLit/Hyprland-Dots/issues/879","https://github.com/tomaspinho/rtl8821ce/issues/351"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX110 笔记本-laptop-2-GDDR5-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/JaKooLit/Hyprland-Dots/issues/879","https://github.com/tomaspinho/rtl8821ce/issues/351"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1006,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/cap-ntu/ML-Model-CI/issues/234","https://github.com/tensorflow/tensorflow/issues/42576","https://github.com/tensorflow/tensorflow/issues/37198"],"reading":"驱动报告的额定加速频率为 1006 MHz。"}
+ },
+ "MX130 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":11,"urls":["https://github.com/linuxmint/linuxmint/issues/972","https://github.com/lordbasex/LordOS/issues/329","https://github.com/lordbasex/LordOS/issues/330","https://github.com/lordbasex/LordOS/issues/157","https://github.com/HyDE-Project/HyDE/issues/1951","https://github.com/JaKooLit/Hyprland-Dots/issues/740"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/lammps/lammps/issues/2343"],"reading":"读数为 1 MB。"}
+ },
+ "MX130 笔记本-laptop-2-GDDR5-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":11,"urls":["https://github.com/linuxmint/linuxmint/issues/972","https://github.com/lordbasex/LordOS/issues/329","https://github.com/lordbasex/LordOS/issues/330","https://github.com/lordbasex/LordOS/issues/157","https://github.com/HyDE-Project/HyDE/issues/1951","https://github.com/JaKooLit/Hyprland-Dots/issues/740"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":1,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/lammps/lammps/issues/2343"],"reading":"读数为 1 MB。"},
+  "boost_mhz":{"value":1189,"tools":["TensorFlow 日志"],"count":4,"urls":["https://github.com/uzh-rpg/deep_drone_acrobatics/issues/10","https://github.com/tensorflow/tensorflow/issues/47441","https://github.com/arya46/VQA-Flask-App/issues/4","https://github.com/tensorflow/tensorflow/issues/44641"],"reading":"驱动报告的额定加速频率为 1189 MHz。"}
+ },
+ "MX230 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":{"value":"GP108","tools":["inxi"],"count":3,"urls":["https://github.com/ValveSoftware/Dota-2/issues/2420","https://github.com/bisq-network/bisq/issues/5777","https://github.com/flameshot-org/flameshot/issues/1672"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX230 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":{"value":"GP108","tools":["inxi"],"count":3,"urls":["https://github.com/ValveSoftware/Dota-2/issues/2420","https://github.com/bisq-network/bisq/issues/5777","https://github.com/flameshot-org/flameshot/issues/1672"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX330 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":{"value":"GP108","tools":["inxi","lspci"],"count":11,"urls":["https://github.com/LinuxBeginnings/Hyprland-Dots/issues/76","https://github.com/pop-os/cosmic-epoch/issues/3411","https://github.com/HyDE-Project/HyDE/issues/1414","https://github.com/Dr-Noob/gpufetch/issues/64","https://github.com/HyDE-Project/HyDE/issues/1250","https://github.com/getsolus/packages/issues/5524"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":4,"tools":["inxi"],"count":1,"urls":["https://github.com/lbonn/rofi/issues/124"],"reading":"卡本身支持的最大宽度为 x4，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1594,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/rpautrat/SuperPoint/issues/327","https://github.com/tensorflow/tensorflow/issues/46606"],"reading":"驱动报告的额定加速频率为 1594 MHz。"}
+ },
+ "MX330 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":{"value":"GP108","tools":["inxi","lspci"],"count":11,"urls":["https://github.com/LinuxBeginnings/Hyprland-Dots/issues/76","https://github.com/pop-os/cosmic-epoch/issues/3411","https://github.com/HyDE-Project/HyDE/issues/1414","https://github.com/Dr-Noob/gpufetch/issues/64","https://github.com/HyDE-Project/HyDE/issues/1250","https://github.com/getsolus/packages/issues/5524"],"reading":"读数对应核心 GP108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":4,"tools":["inxi"],"count":1,"urls":["https://github.com/lbonn/rofi/issues/124"],"reading":"卡本身支持的最大宽度为 x4，不是当时协商出的宽度。"}
+ },
+ "MX350 笔记本-laptop-2-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":13,"urls":["https://github.com/pop-os/cosmic-comp/issues/2685","https://github.com/JaKooLit/Hyprland-Dots/issues/855","https://github.com/Askannz/optimus-manager/issues/595","https://github.com/Askannz/optimus-manager/issues/588","https://github.com/NixOS/nixpkgs/issues/313352","https://github.com/flathub/org.yuzu_emu.yuzu/issues/1344"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX350 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":13,"urls":["https://github.com/pop-os/cosmic-comp/issues/2685","https://github.com/JaKooLit/Hyprland-Dots/issues/855","https://github.com/Askannz/optimus-manager/issues/595","https://github.com/Askannz/optimus-manager/issues/588","https://github.com/NixOS/nixpkgs/issues/313352","https://github.com/flathub/org.yuzu_emu.yuzu/issues/1344"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX450 笔记本-laptop-2-GDDR5-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/rs0x29a/Linux-on-HONOR-MagicBook-14-Pro-2026-AI_ZQC-P_M1010/issues/14","https://github.com/linuxmint/cinnamon/issues/13569","https://github.com/JaKooLit/Fedora-Hyprland/issues/207","https://github.com/ulissesf/qmassa/issues/19","https://github.com/hyprwm/hyprlock/issues/646","https://github.com/flathub/io.github.lime3ds.Lime3DS/issues/37"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX450 笔记本-laptop-2-GDDR6-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/rs0x29a/Linux-on-HONOR-MagicBook-14-Pro-2026-AI_ZQC-P_M1010/issues/14","https://github.com/linuxmint/cinnamon/issues/13569","https://github.com/JaKooLit/Fedora-Hyprland/issues/207","https://github.com/ulissesf/qmassa/issues/19","https://github.com/hyprwm/hyprlock/issues/646","https://github.com/flathub/io.github.lime3ds.Lime3DS/issues/37"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX550 笔记本-laptop-2-GDDR6-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/omacom/omarchy/issues/6216","https://github.com/DoubleStyx/Renderide/issues/407","https://github.com/linuxmint/mintupdate/issues/1037","https://github.com/flameshot-org/flameshot/issues/4386"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "MX550 笔记本-laptop-4-GDDR6-TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/omacom/omarchy/issues/6216","https://github.com/DoubleStyx/Renderide/issues/407","https://github.com/linuxmint/mintupdate/issues/1037","https://github.com/flameshot-org/flameshot/issues/4386"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro K620-desktop-2-DDR3-GM107":{
+  "codename":{"value":"GM107","tools":["inxi"],"count":2,"urls":["https://github.com/NCAR/VAPOR/issues/3466","https://github.com/linuxmint/cinnamon/issues/5817"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://pastebin.com/HnmatVK2"],"reading":"读数为 2 MB。"},
+  "boost_mhz":{"value":1124,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":12,"urls":["https://pastebin.com/HnmatVK2","https://michaelblogscode.wordpress.com/2017/10/10/reducing-and-profiling-gpu-memory-usage-in-keras-with-tensorflow-backend/","https://github.com/talmolab/sleap/issues/598","https://github.com/google-deepmind/sonnet/issues/156","https://github.com/onnx/tensorflow-onnx/issues/81","https://github.com/rstudio/keras3/issues/461"],"reading":"驱动报告的额定加速频率为 1124 MHz。"}
+ },
+ "Quadro K1200-desktop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/intel/gvt-linux/issues/223","https://github.com/Xilinx/dma_ip_drivers/issues/102"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro K2200-desktop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/flux-framework/flux-core/issues/7332","https://github.com/OrcaSlicer/OrcaSlicer/issues/367","https://github.com/typora/typora-issues/issues/4528"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://forums.developer.nvidia.com/t/cuda-10-upgrade-for-k2200-from-cuda-8-reduging-performance-drastically/70246"],"reading":"读数为 2 MB。"},
+  "boost_mhz":{"value":1124,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":5,"urls":["https://forums.developer.nvidia.com/t/cuda-10-upgrade-for-k2200-from-cuda-8-reduging-performance-drastically/70246","https://github.com/romarcg/traversability_estimation/issues/2","https://github.com/ivalab/grasp_multiObject_multiGrasp/issues/5","https://github.com/keras-team/keras/issues/8374","https://github.com/keras-team/keras/issues/5326"],"reading":"驱动报告的额定加速频率为 1124 MHz。"}
+ },
+ "Quadro M2000-desktop-4-GDDR5-GM206":{
+  "boost_mhz":{"value":1163,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":2,"urls":["https://github.com/ZJULearning/pixel_link/issues/119","https://github.com/apache/mxnet/issues/14002"],"reading":"驱动报告的额定加速频率为 1163 MHz。"}
+ },
+ "Quadro M4000-desktop-8-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["lspci"],"count":3,"urls":["https://github.com/strongtz/i915-sriov-dkms/issues/105","https://github.com/VirtualGL/virtualgl/issues/184","https://github.com/kata-containers/documentation/issues/517"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":773,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/tensorflow/models/issues/9847","https://github.com/tensorflow/agents/issues/275","https://github.com/rstudio/keras3/issues/433","https://github.com/mgharbi/hdrnet_legacy/issues/23","https://github.com/tensorflow/tensorflow/issues/13648","https://github.com/tensorflow/tensorflow/issues/13035"],"reading":"驱动报告的额定加速频率为 773 MHz。"}
+ },
+ "Quadro M5000-desktop-8-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["lspci"],"count":1,"urls":["https://github.com/hyprwm/Hyprland/issues/8186"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro M6000-desktop-24-GDDR5-GM200":{
+  "boost_mhz":{"value":1114,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/Unity-Technologies/ml-agents/issues/978","https://github.com/tensorflow/tensorflow/issues/18205","https://github.com/tensorflow/tensor2tensor/issues/99"],"reading":"驱动报告的额定加速频率为 1114 MHz。"}
+ },
+ "Quadro M600M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi"],"count":1,"urls":["https://github.com/brrd/abricotine/issues/137"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro M1000M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/winfunc/opcode/issues/467","https://github.com/keepassxreboot/keepassxc/issues/11964","https://github.com/gaearon/react-hot-loader/issues/1362","https://github.com/kubernetes/minikube/issues/3330","https://github.com/ros-visualization/rviz/issues/1293","https://github.com/linuxmint/cinnamon/issues/7194"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/688"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1072,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/keras-team/keras/issues/14313","https://github.com/rstudio/tensorflow/issues/418","https://github.com/triton-inference-server/server/issues/53","https://github.com/triton-inference-server/server/issues/49","https://github.com/anatolix/keras_Realtime_Multi-Person_Pose_Estimation/issues/43","https://github.com/MarvinTeichmann/KittiBox/issues/57"],"reading":"驱动报告的额定加速频率为 1072 MHz。"}
+ },
+ "Quadro M2000M 笔记本-laptop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["Xorg 驱动日志","inxi","lspci"],"count":8,"urls":["https://github.com/hyprwm/Hyprland/issues/8627","https://github.com/linuxmint/linuxmint/issues/723","https://github.com/bayasdev/envycontrol/issues/187","https://github.com/hyprwm/Hyprland/issues/7560","https://github.com/rockowitz/ddcutil/issues/188","https://github.com/coderobe/VBiosFinder/issues/35"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1137,"tools":["TensorFlow 日志"],"count":8,"urls":["https://github.com/onnx/tensorflow-onnx/issues/1678","https://github.com/tensorflow/tensorflow/issues/47178","https://github.com/tensorflow/tensorflow/issues/44381","https://github.com/DeepLabCut/DeepLabCut/issues/942","https://github.com/marco-willi/camera-trap-classifier/issues/18","https://github.com/tensorflow/tensorflow/issues/21831"],"reading":"驱动报告的额定加速频率为 1137 MHz。"}
+ },
+ "Quadro M3000M 笔记本-laptop-4-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/abetlen/llama-cpp-python/issues/2026","https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/16070","https://github.com/abetlen/llama-cpp-python/issues/1473","https://github.com/negativo17/nvidia-driver/issues/39"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro M5000M 笔记本-laptop-8-GDDR5-GM204":{
+  "codename":{"value":"GM204","tools":["inxi"],"count":1,"urls":["https://github.com/JaKooLit/Arch-Hyprland/issues/267"],"reading":"读数对应核心 GM204。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1145"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro M1200 笔记本-laptop-4-GDDR5-GM107":{
+  "codename":{"value":"GM107","tools":["inxi","lspci"],"count":10,"urls":["https://github.com/pop-os/cosmic-comp/issues/3179","https://github.com/QubesOS/qubes-issues/issues/9440","https://github.com/netbrain/zwift/issues/40","https://github.com/flathub/org.yuzu_emu.yuzu/issues/856","https://github.com/input-leap/input-leap/issues/127","https://github.com/NVIDIA/VisRTX/issues/10"],"reading":"读数对应核心 GM107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":3,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1456","https://github.com/NVIDIA/nvidia-docker/issues/1090","https://github.com/tensorflow/tensorflow/issues/26072"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1148,"tools":["TensorFlow 日志"],"count":9,"urls":["https://github.com/matterport/Mask_RCNN/issues/2326","https://github.com/tensorflow/tensorflow/issues/40108","https://github.com/tensorflow/tensorflow/issues/26072","https://github.com/tensorflow/tensorflow/issues/25954","https://github.com/IndicoDataSolutions/finetune/issues/151","https://github.com/erickrf/autoencoder/issues/11"],"reading":"驱动报告的额定加速频率为 1148 MHz。"}
+ },
+ "Quadro M2200 笔记本-laptop-4-GDDR5-GM206":{
+  "codename":{"value":"GM206","tools":["Xorg 驱动日志","inxi","lspci"],"count":8,"urls":["https://github.com/mpv-player/mpv/issues/17682","https://github.com/zed-industries/zed/issues/32280","https://github.com/alex1701c/NordVPNKrunner/issues/2","https://github.com/linuxmint/cinnamon/issues/9279","https://github.com/mawie81/whatsdesktop/issues/15","https://github.com/Bumblebee-Project/Bumblebee/issues/1029"],"reading":"读数对应核心 GM206。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["lspci","nvidia-smi -q"],"count":2,"urls":["https://github.com/Bumblebee-Project/Bumblebee/issues/1029","https://github.com/NVIDIA/nvidia-docker/issues/925"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1037,"tools":["TensorFlow 日志"],"count":6,"urls":["https://github.com/jgraving/DeepPoseKit/issues/87","https://github.com/openvinotoolkit/openvino_tensorflow/issues/189","https://github.com/tensorflow/tensorflow/issues/44555","https://github.com/turgut090/BERT-from-R/issues/3","https://github.com/tensorflow/tensorflow/issues/34763","https://github.com/ContinuumIO/anaconda-issues/issues/9747"],"reading":"驱动报告的额定加速频率为 1037 MHz。"}
+ },
+ "Quadro P400-desktop-2-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/elementary/dock/issues/614","https://github.com/canonical/checkbox/issues/1336","https://github.com/f3d-app/f3d/issues/1392","https://github.com/zq1997/deepin-wine/issues/164"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1252,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/SonySemiconductorSolutions/mct-model-optimization/issues/5","https://github.com/SonySemiconductorSolutions/mct-model-optimization/issues/2","https://github.com/tensorflow/tensorflow/issues/51246","https://github.com/csvance/armchair-expert/issues/59","https://github.com/tamuseanmiller/alpaca-stock-trading-bot/issues/5","https://github.com/tensorflow/tensorflow/issues/20414"],"reading":"驱动报告的额定加速频率为 1252 MHz。"}
+ },
+ "Quadro P600-desktop-2-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi"],"count":1,"urls":["https://github.com/linuxmint/cinnamon/issues/9342"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1557,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/snowzach/doods/issues/45","https://github.com/tensorflow/tensorflow/issues/22105"],"reading":"驱动报告的额定加速频率为 1557 MHz。"}
+ },
+ "Quadro P620-desktop-2-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":9,"urls":["https://github.com/JaKooLit/Hyprland-Dots/issues/646","https://github.com/getstation/desktop-app/issues/466","https://github.com/hyprwm/Hyprland/issues/8979","https://github.com/hyprwm/aquamarine/issues/40","https://github.com/hyprwm/Hyprland/issues/5916","https://github.com/hyprwm/Hyprland/issues/5095"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P1000-desktop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/linuxkid473/gbos-x86/issues/15","https://github.com/yquake2/ref_vk/issues/62","https://github.com/getsolus/packages/issues/4167","https://github.com/harvester/harvester/issues/2973","https://github.com/google-coral/edgetpu/issues/531"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P2000-desktop-5-GDDR5-GP106":{
+  "codename":{"value":"GP106","tools":["inxi","lspci"],"count":4,"urls":["https://github.com/mpv-player/mpv/issues/15099","https://github.com/mate-desktop/mate-desktop/issues/624","https://github.com/linuxmint/cinnamon/issues/11560","https://github.com/flameshot-org/flameshot/issues/1232"],"reading":"读数对应核心 GP106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1480,"tools":["TensorFlow 日志"],"count":10,"urls":["https://github.com/devanshkv/fetch/issues/33","https://github.com/tensorflow/tensorflow/issues/51483","https://github.com/tensorflow/tensorflow/issues/46931","https://github.com/keeper121/liteflownet-tf2/issues/3","https://github.com/tensorpack/tensorpack/issues/1333","https://github.com/microsoft/MMdnn/issues/694"],"reading":"驱动报告的额定加速频率为 1480 MHz。"}
+ },
+ "Quadro P2200-desktop-5-GDDR5X-GP106":{
+  "codename":{"value":"GP106","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/strongtz/i915-sriov-dkms/issues/424","https://github.com/linuxmint/cinnamon/issues/12375","https://github.com/gazebosim/gz-rendering/issues/968"],"reading":"读数对应核心 GP106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P4000-desktop-8-GDDR5-GP104":{
+  "codename":{"value":"GP104","tools":["lspci"],"count":6,"urls":["https://github.com/NVIDIA/gpu-operator/issues/2225","https://github.com/strongtz/i915-sriov-dkms/issues/48","https://github.com/Stellarium/stellarium/issues/2806","https://github.com/Stellarium/stellarium/issues/2800","https://github.com/Oblomov/clinfo/issues/73","https://github.com/alpaka-group/alpaka/issues/1097"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "l2":{"value":2,"tools":["CUDA deviceQuery"],"count":2,"urls":["https://github.com/parthenon-hpc-lab/athenapk/issues/55","https://github.com/pjreddie/darknet/issues/372"],"reading":"读数为 2 MB。"},
+  "boost_mhz":{"value":1480,"tools":["CUDA deviceQuery","TensorFlow 日志"],"count":7,"urls":["https://github.com/parthenon-hpc-lab/athenapk/issues/55","https://github.com/tensorflow/tensorflow/issues/42079","https://github.com/DeepLabCut/DeepLabCut/issues/761","https://github.com/kbardool/Keras-frcnn/issues/84","https://github.com/tensorflow/tensorflow/issues/16924","https://github.com/rstudio/keras3/issues/272"],"reading":"驱动报告的额定加速频率为 1480 MHz。"}
+ },
+ "Quadro P600 笔记本-laptop-2-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":2,"urls":["https://github.com/hyprwm/Hyprland/issues/9745","https://github.com/yshui/picom/issues/1414"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P1000 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":6,"urls":["https://github.com/gazebosim/gz-sim/issues/2854","https://github.com/OrcaSlicer/OrcaSlicer/issues/3160","https://github.com/bambulab/BambuStudio/issues/3126","https://github.com/gazebosim/gz-gui/issues/489","https://github.com/gazebosim/gz-gui/issues/488","https://github.com/gazebosim/gz-gui/issues/487"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":2,"urls":["https://github.com/OrcaSlicer/OrcaSlicer/issues/3160","https://github.com/bambulab/BambuStudio/issues/3126"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1519,"tools":["TensorFlow 日志"],"count":2,"urls":["https://github.com/keras-team/keras/issues/13954","https://github.com/tensorlayer/SRGAN/issues/180"],"reading":"驱动报告的额定加速频率为 1519 MHz。"}
+ },
+ "Quadro P2000 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/hyprwm/hyprlock/issues/728","https://github.com/moonlight-stream/moonlight-qt/issues/1314","https://github.com/vectorgraphics/asymptote/issues/369","https://github.com/madhawav/YOLO3-4-Py/issues/90","https://github.com/Bumblebee-Project/Bumblebee/issues/991"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://github.com/vectorgraphics/asymptote/issues/369"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro P5000 笔记本-laptop-16-GDDR5-GP104":{
+  "codename":{"value":"GP104","tools":["lspci"],"count":1,"urls":["https://github.com/stefancrain/folding-at-home/issues/7"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P3200 笔记本-laptop-6-GDDR5-GP104":{
+  "codename":{"value":"GP104","tools":["lspci"],"count":1,"urls":["https://github.com/NicolasGuilloux/blade-shadow-beta/issues/29"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro P5200 笔记本-laptop-16-GDDR5-GP104":{
+  "codename":{"value":"GP104","tools":["inxi"],"count":5,"urls":["https://github.com/linuxdeepin/developer-center/issues/897","https://github.com/linuxdeepin/developer-center/issues/898","https://github.com/linuxdeepin/developer-center/issues/895","https://github.com/linuxdeepin/developer-center/issues/890","https://github.com/linuxdeepin/developer-center/issues/894"],"reading":"读数对应核心 GP104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro GV100-desktop-32-HBM2-GV100":{
+  "l2":{"value":6,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://github.com/NVIDIA/gdrcopy/issues/251"],"reading":"读数为 6 MB。"},
+  "boost_mhz":{"value":1627,"tools":["TensorFlow 日志"],"count":8,"urls":["https://github.com/mc2-project/delphi/issues/23","https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/issues/1218","https://github.com/google-research/text-to-text-transfer-transformer/issues/57","https://github.com/tensorflow/tensorflow/issues/31070","https://github.com/tensorflow/models/issues/6970","https://github.com/tensorpack/tensorpack/issues/1208"],"reading":"驱动报告的额定加速频率为 1627 MHz。"}
+ },
+ "Quadro RTX 4000-desktop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["Xorg 驱动日志","lspci"],"count":4,"urls":["https://github.com/anomixer/proxmox-vgpu-installer/issues/26","https://github.com/NVIDIA/gpu-operator/issues/1328","https://github.com/colinmarc/magic-mirror/issues/42","https://bbs.archlinux.org/viewtopic.php?id=254347"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1545,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/mozilla/DeepSpeech/issues/3710","https://github.com/spoonsso/dannce/issues/62","https://github.com/tensorflow/tensorflow/issues/49977","https://github.com/DeepLabCut/DeepLabCut/issues/964","https://github.com/JihongJu/keras-resnet3d/issues/10","https://github.com/tensorflow/models/issues/9250"],"reading":"驱动报告的额定加速频率为 1545 MHz。"}
+ },
+ "Quadro RTX 8000-desktop-48-GDDR6-TU102":{
+  "boost_mhz":{"value":1770,"tools":["TensorFlow 日志"],"count":7,"urls":["https://github.com/HaojHuang/Equivariant-Transporter-Net/issues/3","https://github.com/frankkramer-lab/MIScnn/issues/95","https://github.com/anishathalye/neural-style/issues/173","https://github.com/hunglc007/tensorflow-yolov4-tflite/issues/319","https://github.com/tensorflow/tensor2tensor/issues/1879","https://github.com/tensorflow/tensorflow/issues/42039"],"reading":"驱动报告的额定加速频率为 1770 MHz。"}
+ },
+ "Quadro T500 笔记本-laptop-2--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/CachyOS/linux-cachyos/issues/818","https://forum.manjaro.org/t/plasma-taskbar-and-background-disappear-when-external-monitor-goes-wakes-up/172845","https://bbs.archlinux.org/viewtopic.php?id=277832"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/plasma-taskbar-and-background-disappear-when-external-monitor-goes-wakes-up/172845"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro T500 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/CachyOS/linux-cachyos/issues/818","https://forum.manjaro.org/t/plasma-taskbar-and-background-disappear-when-external-monitor-goes-wakes-up/172845","https://bbs.archlinux.org/viewtopic.php?id=277832"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/plasma-taskbar-and-background-disappear-when-external-monitor-goes-wakes-up/172845"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro T550 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["Xorg 驱动日志","lspci"],"count":5,"urls":["https://github.com/potatobeanradio/circuitRF/issues/76","https://github.com/Conava/dux-plugins/issues/3","https://github.com/ewagner12/all-ways-egpu/issues/58","https://github.com/ewagner12/all-ways-egpu/issues/56","https://bbs.archlinux.org/viewtopic.php?id=298717"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro T600 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/flathub/cc.arduino.IDE2/issues/102","https://github.com/linuxmint/cinnamon/issues/12504","https://github.com/Bumblebee-Project/Bumblebee/issues/1082"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro T1000 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":12,"urls":["https://github.com/night199uk/resolve-flatpak/issues/95","https://github.com/hyprwm/Hyprland/issues/16315","https://github.com/hyprwm/Hyprland/issues/14690","https://github.com/flightlessmango/MangoHud/issues/1999","https://github.com/fcitx/fcitx5/issues/1491","https://github.com/tenclass/mvisor/issues/86"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro T1200 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["lspci"],"count":5,"urls":["https://github.com/yuezk/GlobalProtect-openconnect/issues/686","https://github.com/ValveSoftware/steam-for-linux/issues/13099","https://github.com/oracle/linux-uek/issues/34","https://github.com/flameshot-org/flameshot/issues/3261","https://github.com/linuxmint/cinnamon-spices-applets/issues/4630"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro T2000 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":8,"urls":["https://github.com/OrcaSlicer/OrcaSlicer/issues/16548","https://github.com/qtile/qtile/issues/6048","https://github.com/l4nos/php-cuda/issues/1","https://github.com/hyprwm/Hyprland/issues/9604","https://github.com/hyprwm/Hyprland/issues/3372","https://github.com/talex5/wayland-proxy-virtwl/issues/51"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1785,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/tensorflow/models/issues/9733","https://github.com/tensorflow/tensorflow/issues/47195","https://github.com/fizyr/keras-retinanet/issues/1473"],"reading":"驱动报告的额定加速频率为 1785 MHz。"}
+ },
+ "Quadro T2000 Max-Q 笔记本-laptop-4--TU117":{
+  "codename":{"value":"TU117","tools":["inxi","lspci"],"count":8,"urls":["https://github.com/OrcaSlicer/OrcaSlicer/issues/16548","https://github.com/qtile/qtile/issues/6048","https://github.com/l4nos/php-cuda/issues/1","https://github.com/hyprwm/Hyprland/issues/9604","https://github.com/hyprwm/Hyprland/issues/3372","https://github.com/talex5/wayland-proxy-virtwl/issues/51"],"reading":"读数对应核心 TU117。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro RTX 3000 笔记本-laptop-6-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/mpv-player/mpv/issues/17106","https://github.com/organicmaps/organicmaps/issues/11279","https://github.com/Stellarium/stellarium/issues/3989","https://forum.manjaro.org/t/get-default-graphics-configuration-from-live-iso-for-running-system-external-usbc-display-not-working-tp-p53/121843","https://github.com/linuxwacom/input-wacom/issues/265"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi","nvidia-smi -q"],"count":2,"urls":["https://forum.manjaro.org/t/get-default-graphics-configuration-from-live-iso-for-running-system-external-usbc-display-not-working-tp-p53/121843","https://github.com/NVIDIA/nvidia-container-toolkit/issues/287"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro RTX 3000 Max-Q 笔记本-laptop-6-GDDR6-TU106":{
+  "codename":{"value":"TU106","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/mpv-player/mpv/issues/17106","https://github.com/organicmaps/organicmaps/issues/11279","https://github.com/Stellarium/stellarium/issues/3989","https://forum.manjaro.org/t/get-default-graphics-configuration-from-live-iso-for-running-system-external-usbc-display-not-working-tp-p53/121843","https://github.com/linuxwacom/input-wacom/issues/265"],"reading":"读数对应核心 TU106。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/get-default-graphics-configuration-from-live-iso-for-running-system-external-usbc-display-not-working-tp-p53/121843"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "Quadro RTX 4000 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["Xorg 驱动日志","inxi","lspci"],"count":3,"urls":["https://forum.manjaro.org/t/dell-precision-nvidia-455xx-prime-external-monitor-unusable-unless-laptop-display-enabled/37031","https://bbs.archlinux.org/viewtopic.php?id=254347","https://github.com/linrunner/TLP/issues/533"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro RTX 4000 Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":{"value":"TU104","tools":["inxi","lspci"],"count":2,"urls":["https://forum.manjaro.org/t/dell-precision-nvidia-455xx-prime-external-monitor-unusable-unless-laptop-display-enabled/37031","https://github.com/linrunner/TLP/issues/533"],"reading":"读数对应核心 TU104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Quadro RTX 5000 Max-Q 笔记本-laptop-16-GDDR6-TU104":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/nvidia-docker/issues/1466"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX A1000 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["inxi","lspci"],"count":7,"urls":["https://github.com/moonlight-stream/moonlight-qt/issues/1751","https://github.com/hyprwm/hyprlock/issues/874","https://github.com/ValveSoftware/gamescope/issues/1699","https://github.com/yshui/picom/issues/1373","https://github.com/hyprwm/Hyprland/issues/7238","https://github.com/ahrm/sioyek/issues/1018"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX A1000 笔记本-laptop-6-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["lspci"],"count":3,"urls":["https://github.com/mpv-player/mpv/issues/16626","https://github.com/slackdaystudio/qemu-gpu-passthrough/issues/1","https://github.com/hyprwm/Hyprland/issues/4073"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX A2000 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["inxi"],"count":2,"urls":["https://github.com/davidgiven/fluxengine/issues/852","https://forum.garudalinux.org/t/garuda-dotfiles-with-existing-home-partition/34463"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX A3000 笔记本-laptop-6-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/NarkAgni/aarambh/issues/6","https://bbs.archlinux.org/viewtopic.php?id=276313","https://github.com/pop-os/pop/issues/2275"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/NVIDIA/open-gpu-kernel-modules/issues/421"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX A3000 笔记本-laptop-12-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["inxi","lspci"],"count":3,"urls":["https://github.com/NarkAgni/aarambh/issues/6","https://bbs.archlinux.org/viewtopic.php?id=276313","https://github.com/pop-os/pop/issues/2275"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX A4500 笔记本-laptop-16-GDDR6-GA104":{
+  "codename":{"value":"GA104","tools":["inxi"],"count":1,"urls":["https://github.com/niri-wm/niri/issues/567"],"reading":"读数对应核心 GA104。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX 5000 Ada 笔记本-laptop-16-GDDR6-AD103":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/thallium-suite/uranium/issues/466"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "RTX PRO 500 笔记本-laptop-6-GDDR7-GB207":{
+  "codename":{"value":"GB207","tools":["lspci"],"count":1,"urls":["https://github.com/hashcat/hashcat/issues/4564"],"reading":"读数对应核心 GB207。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX PRO 1000 笔记本-laptop-8-GDDR7-GB207":{
+  "codename":{"value":"GB207","tools":["inxi"],"count":1,"urls":["https://github.com/omacom/omarchy/issues/5755"],"reading":"读数对应核心 GB207。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "RTX A2000 笔记本-laptop-8-GDDR6-GA107":{
+  "codename":{"value":"GA107","tools":["lspci"],"count":2,"urls":["https://bbs.archlinux.org/viewtopic.php?id=312558","https://github.com/bayasdev/envycontrol/issues/107"],"reading":"读数对应核心 GA107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"}
+ },
+ "Tesla V100-SXM-16-HBM2-GV100":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":4,"urls":["https://github.com/apache/mxnet/issues/15738","https://github.com/NVIDIA/nvidia-docker/issues/914","https://github.com/NVIDIA/nvidia-docker/issues/868","https://github.com/NVIDIA/nvidia-docker/issues/738"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "base_mhz":{"value":1312,"tools":["nvidia-smi -q"],"count":4,"urls":["https://github.com/apache/mxnet/issues/15738","https://github.com/NVIDIA/nvidia-docker/issues/914","https://github.com/NVIDIA/nvidia-docker/issues/868","https://github.com/NVIDIA/nvidia-docker/issues/738"],"reading":"nvidia-smi 的默认应用频率为 1312 MHz，同代专业卡的这项读数与官方基础频率一致。"}
+ },
+ "Tesla V100-SXM-32-HBM2-GV100":{
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/1482","https://github.com/NVIDIA/nvidia-docker/issues/1076"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "base_mhz":{"value":1290,"tools":["nvidia-smi -q"],"count":2,"urls":["https://github.com/NVIDIA/nvidia-container-toolkit/issues/1482","https://github.com/NVIDIA/nvidia-docker/issues/1076"],"reading":"nvidia-smi 的默认应用频率为 1290 MHz，同代专业卡的这项读数与官方基础频率一致。"}
+ },
+ "Tesla V100S-PCIe-32-HBM2-GV100":{
+  "l2":{"value":6,"tools":["CUDA deviceQuery"],"count":1,"urls":["https://hpc.research.uts.edu.au/gpu/devicequery/"],"reading":"读数为 6 MB。"},
+  "lanes":{"value":16,"tools":["nvidia-smi -q"],"count":1,"urls":["https://github.com/Project-HAMi/HAMi/issues/446"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"},
+  "boost_mhz":{"value":1597,"tools":["CUDA deviceQuery","TensorFlow 日志","nvidia-smi -q"],"count":4,"urls":["https://github.com/Project-HAMi/HAMi/issues/446","https://hpc.research.uts.edu.au/gpu/devicequery/","https://github.com/tensorflow/tensorflow/issues/50363","https://github.com/tensorflow/tensorflow/issues/44185"],"reading":"驱动报告的额定加速频率为 1597 MHz。"}
+ },
+ "Quadro P620 笔记本-laptop-4-GDDR5-GP107":{
+  "codename":{"value":"GP107","tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/laptop-nvidia-graphic-card-driver-issues-quadro-p620/106380"],"reading":"读数对应核心 GP107。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "lanes":{"value":16,"tools":["inxi"],"count":1,"urls":["https://forum.manjaro.org/t/laptop-nvidia-graphic-card-driver-issues-quadro-p620/106380"],"reading":"卡本身支持的最大宽度为 x16，不是当时协商出的宽度。"}
+ },
+ "920MX 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi","lspci"],"count":5,"urls":["https://github.com/linuxmint/linuxmint/issues/796","https://github.com/godotengine/godot/issues/103205","https://github.com/JuliaGPU/CUDA.jl/issues/3","https://github.com/Bumblebee-Project/Bumblebee/issues/1012","https://github.com/Antergos/nvidia-installer/issues/18"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":993,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/BangguWu/ECANet/issues/61","https://github.com/BertaBescos/DynaSLAM/issues/49","https://github.com/CharlesShang/FastMaskRCNN/issues/183"],"reading":"驱动报告的额定加速频率为 993 MHz。"}
+ },
+ "930MX 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["inxi"],"count":1,"urls":["https://github.com/elementary/files/issues/2712"],"reading":"读数对应核心 GM108。其中 lspci 和 inxi 按设备 ID 查出核心名称。"},
+  "boost_mhz":{"value":1020,"tools":["TensorFlow 日志"],"count":3,"urls":["https://github.com/tensorflow/tensorflow/issues/40156","https://github.com/nejyeah/DeepPicker-python/issues/5","https://github.com/tensorflow/tensorflow/issues/6235"],"reading":"驱动报告的额定加速频率为 1020 MHz。"}
+ },
+ "Quadro K620M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":{"value":"GM108","tools":["Xorg 驱动日志"],"count":1,"urls":["https://github.com/Bumblebee-Project/bbswitch/issues/108"],"reading":"读数对应核心 GM108。"}
+ }
+},
+"gaps":{
+ "geforce-rtx-5080-desktop-16gb-gddr7":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-5070-desktop-12gb-gddr7":{
+  "codename":"用户实测只见到 GB205，其余变体没有实测佐证。"
+ },
+ "geforce-rtx-5060-ti-desktop-16gb-gddr7":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-5060-ti-desktop-8gb-gddr7":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-5060-desktop-8gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-5050-desktop-8gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-4080-super-desktop-16gb-gddr6x":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。"
+ },
+ "geforce-rtx-4080-desktop-16gb-gddr6x":{
+  "codename":"用户实测只见到 AD103，其余变体没有实测佐证。"
+ },
+ "geforce-rtx-4070-ti-super-desktop-16gb-gddr6x":{
+  "codename":"用户实测只见到 AD103，其余变体没有实测佐证。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。"
+ },
+ "geforce-rtx-4070-ti-desktop-12gb-gddr6x":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-4070-super-desktop-12gb-gddr6x":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-4060-ti-desktop-16gb-gddr6":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-4060-desktop-8gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3080-ti-desktop-12gb-gddr6x":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3080-desktop-12gb-gddr6x":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3070-ti-desktop-8gb-gddr6x":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3060-ti-desktop-8gb-gddr6":{
+  "l2":"只有一处用户实测，CUDA deviceQuery 读数为 3 MB，与现值不同，还需第二处记录确认。"
+ },
+ "geforce-rtx-3060-ti-desktop-8gb-gddr6x":{
+  "l2":"只有一处用户实测，CUDA deviceQuery 读数为 3 MB，与现值不同，还需第二处记录确认。"
+ },
+ "geforce-rtx-3060-desktop-8gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3050-desktop-8gb-gddr6":{
+  "codename":"用户实测只见到 GA106，其余变体没有实测佐证。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-3050-desktop-6gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测的最大宽度读数为 x16，记录不足以确认该型号的通道数。"
+ },
+ "geforce-rtx-2060-super-desktop-8gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-2060-desktop-12gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-2060-desktop-6gb-gddr6":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。"
+ },
+ "geforce-gtx-1660-ti-desktop-6gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。"
+ },
+ "geforce-gtx-1660-super-desktop-6gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-gtx-1650-super-desktop-4gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr5":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。"
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr6":{
+  "codename":"用户实测只见到 TU106、TU117，其余变体没有实测佐证。",
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。"
+ },
+ "geforce-gtx-1630-desktop-4gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "geforce-rtx-5090-laptop-gpu-laptop-24gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5080-laptop-gpu-laptop-16gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5070-laptop-gpu-laptop-8gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5060-laptop-gpu-laptop-8gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-5050-laptop-gpu-laptop-8gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-4070-laptop-gpu-laptop-8gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-4060-laptop-gpu-laptop-8gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-5000-blackwell-desktop-48gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-5000-blackwell-desktop-72gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-4000-blackwell-desktop-24gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-2000-blackwell-desktop-16gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-6000-ada-generation-desktop-48gb-gddr6":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-5000-ada-generation-desktop-32gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-4500-ada-generation-desktop-24gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-4000-ada-generation-desktop-20gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-4000-sff-ada-generation-desktop-20gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-2000-ada-generation-desktop-16gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "a800-40gb-active-desktop-40gb-hbm2":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-a6000-desktop-48gb-gddr6":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-a5500-desktop-24gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1665 MHz，需要两处以上互相吻合才采用。"
+ },
+ "rtx-a5000-desktop-24gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-a4500-desktop-20gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1650 MHz，需要两处以上互相吻合才采用。"
+ },
+ "rtx-a4000-desktop-16gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "rtx-a2000-desktop-6gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-a2000-desktop-12gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1200 MHz，需要两处以上互相吻合才采用。"
+ },
+ "rtx-a1000-desktop-8gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-a400-desktop-4gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "t1000-desktop-4gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "t1000-desktop-8gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "t600-desktop-4gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "t400-desktop-2gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1425 MHz，需要两处以上互相吻合才采用。"
+ },
+ "t400-desktop-4gb-gddr6":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "b300-hgx-288gb-hbm3e":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "b200-hgx-180gb-hbm3e":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "h200-sxm-141gb-hbm3e":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "h200-nvl-pcie-141gb-hbm3e":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "h100-sxm-80gb-hbm3":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "h100-nvl-pcie-94gb-hbm3":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "l40s-pcie-48gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "a100-sxm-80gb-hbm2e":{
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1275 MHz，需要两处以上互相吻合才采用。"
+ },
+ "a30-pcie-24gb-hbm2":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "t4-pcie-16gb-gddr6":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GTX 950":{
+  "lanes":"用户实测只有当时协商出的宽度 x8、x16，不能证明卡本身支持的最大宽度。"
+ },
+ "GTX 960 4GB":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数不一致，有 1202、1241、1253、1304、1342 MHz，可能来自出厂超频或不同功耗档，不能确定默认值。"
+ },
+ "GT 1010 DDR4":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GT 1010 GDDR5":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GT 1030 DDR4":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GT 1030 GDDR5":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1050 2GB":{
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。"
+ },
+ "GTX 1050 3GB":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。"
+ },
+ "GTX 1050 Ti":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。"
+ },
+ "GTX 1060 5GB":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1708 MHz，需要两处以上互相吻合才采用。"
+ },
+ "GTX 1060 6GB 8Gbps":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 1060 6GB 9Gbps":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 1060 6GB GDDR5X":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 1070 Ti":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。"
+ },
+ "GTX 1080 11Gbps":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "TITAN X (Pascal)":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "TITAN Xp":{
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1404 MHz，需要两处以上互相吻合才采用。"
+ },
+ "GTX 745 OEM-desktop-4-DDR3-GM107":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 750-desktop-1-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GTX 750-desktop-2-GDDR5-GM206":{
+  "codename":"同名型号的用户实测显示为 GM107，对应的是另一个版本。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1188 MHz，需要两处以上互相吻合才采用。"
+ },
+ "GTX 950 Low Power-desktop-2-GDDR5-GM206":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 950 OEM-desktop-2-GDDR5-GM206":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 960 OEM-desktop-4-GDDR5-GM206":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 960 OEM-desktop-3-GDDR5-GM204":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "GTX 1070 GDDR5X-desktop-8-GDDR5X-GP104":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "TITAN V (CEO Edition)-desktop-32-HBM2-GV100":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "RTX 3050 OEM-desktop-8-GDDR6-GA106":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "RTX 3060 OEM-desktop-6-GDDR6-GA106":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "RTX 4090 D-desktop-24-GDDR6X-AD102":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "RTX 5090 D-desktop-32-GDDR7-GB202":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "RTX 5090 D V2-desktop-24-GDDR7-GB202":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "830M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "840M 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "840M 笔记本-laptop-4-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1124 MHz，需要两处以上互相吻合才采用。"
+ },
+ "845M 笔记本-laptop-2-GDDR5-GM108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "845M 笔记本-laptop-2-DDR3-GM107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GTX 850M 笔记本-laptop-2-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 862、902 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 850M 笔记本-laptop-4-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 902 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 850M 笔记本-laptop-2-DDR3-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 862、902 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 850M 笔记本-laptop-4-DDR3-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 902 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 860M 笔记本-laptop-2-GDDR5-GM107":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数不一致，有 540、1020 MHz，可能来自出厂超频或不同功耗档，不能确定默认值。"
+ },
+ "930M 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "940M 笔记本-laptop-2-DDR3-GM108":{
+  "lanes":"用户实测的最大宽度读数为 x4，记录不足以确认该型号的通道数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1071 MHz，需要两处以上互相吻合才采用。"
+ },
+ "940MX 笔记本-laptop-2-DDR3-GM108":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 860、993、1189、1242 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "940MX 笔记本-laptop-2-GDDR5-GM107":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 860、993、1189、1242 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 950M 笔记本-laptop-2-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 928、1124 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 950M 笔记本-laptop-4-GDDR5-GM107":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 950M 笔记本-laptop-2-DDR3-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 928、1124 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 950M 笔记本-laptop-4-DDR3-GM107":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 928、1124 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "GTX 960M 笔记本-laptop-2-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1098、1176 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "GTX 960M 笔记本-laptop-4-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 965M 笔记本-laptop-2-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 950、1150 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "GTX 965M 笔记本-laptop-4-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 950、1150 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "GTX 970M 笔记本-laptop-3-GDDR5-GM204":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 970M 笔记本-laptop-6-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 980M 笔记本-laptop-4-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 980M 笔记本-laptop-8-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 980 笔记本-laptop-8-GDDR5-GM204":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1178、1216、1266 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "GTX 1050 笔记本-laptop-4-GDDR5-GP107":{
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1050 Ti 笔记本-laptop-4-GDDR5-GP107":{
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1060 笔记本-laptop-6-GDDR5-GP106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1060 Max-Q 笔记本-laptop-6-GDDR5-GP106":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1070 笔记本-laptop-8-GDDR5-GP104":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1070 Max-Q 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1080 笔记本-laptop-8-GDDR5X-GP104":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1080 Max-Q 笔记本-laptop-8-GDDR5X-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数不一致，有 1366、1468 MHz，可能来自出厂超频或不同功耗档，不能确定默认值。"
+ },
+ "GTX 1650 笔记本-laptop-4-GDDR5-TU117":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1650 Max-Q 笔记本-laptop-4-GDDR5-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1650 Ti Max-Q 笔记本-laptop-4-GDDR6-TU117":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1650 Ti 笔记本-laptop-4-GDDR6-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x8、x16，不能证明卡本身支持的最大宽度。"
+ },
+ "GTX 1660 Ti Max-Q 笔记本-laptop-6-GDDR6-TU116":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "GTX 1660 Ti 笔记本-laptop-6-GDDR6-TU116":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 2050 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"只有一处用户实测，CUDA deviceQuery 读数为 1 MB，与现值不同，还需第二处记录确认。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"只有一处用户实测，读数为 1477 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX 2060 笔记本-laptop-6-GDDR6-TU106":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2060 Max-Q 笔记本-laptop-6-GDDR6-TU106":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2070 笔记本-laptop-8-GDDR6-TU106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2070 Max-Q 笔记本-laptop-8-GDDR6-TU106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2070 Super 笔记本-laptop-8-GDDR6-TU104":{
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1770、1785、1800、1815 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "RTX 2070 Super Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 2080 笔记本-laptop-8-GDDR6-TU104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2080 Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "RTX 2080 Super 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1560、1815、1830、1845、1860 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "RTX 2080 Super Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1080 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX 3050 笔记本-laptop-4-GDDR6-GA107":{
+  "l2":"只有一处用户实测，CUDA deviceQuery 读数为 1.5 MB，与现值不同，还需第二处记录确认。",
+  "lanes":"用户实测里显卡报告的最大宽度为 x16，实际运行宽度却都是 x8，两种读数不一致，不能确定布线的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3050 笔记本-laptop-6-GDDR6-GA107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测里显卡报告的最大宽度为 x16，实际运行宽度却都是 x8，两种读数不一致，不能确定布线的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 3050 Ti 笔记本-laptop-4-GDDR6-GA107":{
+  "lanes":"用户实测里显卡报告的最大宽度为 x16，实际运行宽度却都是 x8，两种读数不一致，不能确定布线的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3060 笔记本-laptop-6-GDDR6-GA106":{
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3070 笔记本-laptop-8-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3070 Ti 笔记本-laptop-8-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3080 笔记本-laptop-8-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"GPU-Z 验证记录显示默认基础频率随整机功耗档变化，读到 780、1110 MHz，没有统一的默认值。"
+ },
+ "RTX 3080 笔记本-laptop-16-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "RTX 3080 Ti 笔记本-laptop-16-GDDR6-GA103":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。"
+ },
+ "MX110 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1006 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "MX110 笔记本-laptop-2-GDDR5-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "MX130 笔记本-laptop-2-DDR3-GM108":{
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1189 MHz，记录没有写明显存类型，无法对应到具体版本。"
+ },
+ "MX130 笔记本-laptop-2-GDDR5-GM108":{
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "MX150 10W 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX150 10W 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX150 25W 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX150 25W 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX230 笔记本-laptop-2-GDDR5-GP108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1531 MHz，需要两处以上互相吻合才采用。"
+ },
+ "MX230 笔记本-laptop-4-GDDR5-GP108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX250 10W 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX250 10W 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX250 25W 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX250 25W 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "MX330 笔记本-laptop-2-GDDR5-GP108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "MX330 笔记本-laptop-4-GDDR5-GP108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX350 笔记本-laptop-2-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX350 笔记本-laptop-4-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX450 笔记本-laptop-2-GDDR5-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX450 笔记本-laptop-2-GDDR6-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x4，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX550 笔记本-laptop-2-GDDR6-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX550 笔记本-laptop-4-GDDR6-TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX570 笔记本-laptop-2-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "MX570 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro K620-desktop-2-DDR3-GM107":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro K1200-desktop-4-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro K2200-desktop-4-GDDR5-GM107":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro K2200M 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M2000-desktop-4-GDDR5-GM206":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"只有一处用户实测，CUDA deviceQuery 读数为 0.75 MB，与现值不同，还需第二处记录确认。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro M4000-desktop-8-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 772 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro M5000-desktop-8-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 861 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"只有一处用户实测，读数为 1038 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro M6000-desktop-12-GDDR5-GM200":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1114 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro M6000-desktop-24-GDDR5-GM200":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro M500M 笔记本-laptop-2-DDR3-GM108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M600M 笔记本-laptop-2-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 876 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro M1000M 笔记本-laptop-2-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro M2000M 笔记本-laptop-4-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro M3000M 笔记本-laptop-4-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M4000M 笔记本-laptop-4-GDDR5-GM204":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M5000M 笔记本-laptop-8-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 962 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M520 笔记本-laptop-1-GDDR5-GM108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M620 笔记本-laptop-2-GDDR5-GM107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro M1200 笔记本-laptop-4-GDDR5-GM107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro M2200 笔记本-laptop-4-GDDR5-GM206":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 694 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro M5500 笔记本-laptop-8-GDDR5-GM204":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P400-desktop-2-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro P600-desktop-2-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1328 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro P620-desktop-2-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1354 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P1000-desktop-4-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1480、1518 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P2000-desktop-5-GDDR5-GP106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1075 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro P2200-desktop-5-GDDR5X-GP106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 999 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P4000-desktop-8-GDDR5-GP104":{
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro GP100-desktop-16-HBM2-GP100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1303 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"只有一处用户实测，读数为 1442 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro P500 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1518 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro P600 笔记本-laptop-2-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1328 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"用户实测读数为 1556 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P1000 笔记本-laptop-4-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro P2000 笔记本-laptop-4-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1556 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"用户实测读数为 1468、1480、1607 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P3000 笔记本-laptop-6-GDDR5-GP106":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数不一致，有 1215、1493 MHz，可能来自出厂超频或不同功耗档，不能确定默认值。"
+ },
+ "Quadro P4000 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1228、1480 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P4000 Max-Q 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P5000 笔记本-laptop-16-GDDR5-GP104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1734 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro P3200 笔记本-laptop-6-GDDR5-GP104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P4200 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P4200 Max-Q 笔记本-laptop-8-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P5200 笔记本-laptop-16-GDDR5-GP104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P5200 Max-Q 笔记本-laptop-16-GDDR5-GP104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro GV100-desktop-32-HBM2-GV100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1132 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro RTX 4000-desktop-8-GDDR6-TU104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1005 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Quadro RTX 8000-desktop-48-GDDR6-TU102":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro T500 笔记本-laptop-2--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro T500 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro T550 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro T600 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro T1000 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测只有当时协商出的宽度 x16，不能证明卡本身支持的最大宽度。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1455、1530 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro T1200 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro T2000 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro T2000 Max-Q 笔记本-laptop-4--TU117":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro RTX 3000 笔记本-laptop-6-GDDR6-TU106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro RTX 3000 Max-Q 笔记本-laptop-6-GDDR6-TU106":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro RTX 4000 笔记本-laptop-8-GDDR6-TU104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1005 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"用户实测读数为 1545 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro RTX 4000 Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro RTX 5000 笔记本-laptop-16-GDDR6-TU104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。",
+  "lanes":"同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1035、1620 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"用户实测读数为 1815 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "Quadro RTX 5000 Max-Q 笔记本-laptop-16-GDDR6-TU104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 600 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro RTX 6000 笔记本-laptop-24-GDDR6-TU102":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1770 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "RTX A500 笔记本-laptop-4-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测的最大宽度读数为 x16，记录不足以确认该型号的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"只有一处用户实测，读数为 1537 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX A1000 笔记本-laptop-4-GDDR6-GA107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A1000 笔记本-laptop-6-GDDR6-GA107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A2000 笔记本-laptop-4-GDDR6-GA107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测里显卡报告的最大宽度为 x16，实际运行宽度却都是 x8，两种读数不一致，不能确定布线的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A3000 笔记本-laptop-6-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"只有一处用户实测，读数为 1560 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX A3000 笔记本-laptop-12-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A4000 笔记本-laptop-8-GDDR6-GA104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A4500 笔记本-laptop-16-GDDR6-GA104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A5000 笔记本-laptop-16-GDDR6-GA104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A5500 笔记本-laptop-16-GDDR6-GA103":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 500 Ada 笔记本-laptop-4-GDDR6-AD107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 1000 Ada 笔记本-laptop-6-GDDR6-AD107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 2000 Ada 笔记本-laptop-8-GDDR6-AD107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测的最大宽度读数为 x8，记录不足以确认该型号的通道数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"只有一处用户实测，读数为 1455、2115 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX 3000 Ada 笔记本-laptop-8-GDDR6-AD106":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 3500 Ada 笔记本-laptop-12-GDDR6-AD104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 4000 Ada 笔记本-laptop-12-GDDR6-AD104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX 5000 Ada 笔记本-laptop-16-GDDR6-AD103":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 500 笔记本-laptop-6-GDDR7-GB207":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 1000 笔记本-laptop-8-GDDR7-GB207":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 2000 笔记本-laptop-8-GDDR7-GB206":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 3000 笔记本-laptop-12-GDDR7-GB205":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 4000 笔记本-laptop-16-GDDR7-GB203":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX PRO 5000 笔记本-laptop-24-GDDR7-GB203":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "RTX A2000 笔记本-laptop-8-GDDR6-GA107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla M4-PCIe-4-GDDR5-GM206":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla M6-MXM-8-GDDR5-GM204":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla M10 ×4-multi-32-GDDR5-GM107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla M60 ×2-multi-16-GDDR5-GM204":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla P6-MXM-16-GDDR5-GP104":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla P100-SXM-16-HBM2-GP100":{
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Tesla V100S-PCIe-32-HBM2-GV100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1245 MHz，需要两处以上互相吻合才采用。"
+ },
+ "Tesla V100 FHHL-PCIe-16-HBM2-GV100":{
+  "codename":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "l2":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "lanes":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "base_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。",
+  "boost_mhz":"公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。"
+ },
+ "A2-PCIe-16-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "A16 ×4-multi-64-GDDR6-GA107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "A800-PCIe-80-HBM2e-GA100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "A800-SXM-80-HBM2e-GA100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "H800-SXM-80-HBM3-GH100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "H800-PCIe-80-HBM2e-GH100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "H800 NVL-PCIe-94-HBM3-GH100":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "H20-HGX-96-HBM3-GH100":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "L20-PCIe-48-GDDR6-AD102":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "L2-PCIe-24-GDDR6-AD104":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GH200-superchip-96-HBM3-GH100":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GH200-superchip-144-HBM3e-GH100":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GB200-superchip-372-HBM3e-GB100":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GB300-superchip-None-HBM3e-GB110":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P520 笔记本-laptop-2-GDDR5-GP108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P520 笔记本-laptop-4-GDDR5-GP108":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测的最大宽度读数为 x4，记录不足以确认该型号的通道数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 1303 MHz，需要两处以上互相吻合才采用。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "Quadro P620 笔记本-laptop-4-GDDR5-GP107":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"用户实测读数为 1442 MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。"
+ },
+ "920MX 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"用户实测的最大宽度读数为 x4，记录不足以确认该型号的通道数。",
+  "base_mhz":"只有一处用户实测，nvidia-smi 的默认应用频率为 965 MHz，需要两处以上互相吻合才采用。"
+ },
+ "930MX 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。"
+ },
+ "Quadro K620M 笔记本-laptop-2-DDR3-GM108":{
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"只有一处用户实测，读数为 1124 MHz，需要两处以上互相吻合才采用。"
+ },
+ "RTX PRO 4500 Server-PCIe-32-GDDR7-GB203":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "GB300 DGX Station-superchip-252-HBM3e-GB110":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "lanes":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ },
+ "NVS 810 ×2-multi-4-DDR3-GM107":{
+  "codename":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "l2":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。",
+  "base_mhz":"公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。",
+  "boost_mhz":"已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。"
+ }
+}
+}

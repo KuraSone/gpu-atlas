@@ -1,6 +1,7 @@
 import type { GPU } from './data'
 import {lacksTensor} from './tensorSpecs'
 import {officialGap} from './officialGaps'
+import {measuredGap,measuredReason} from './measuredSpecs'
 
 const nv = (u:string) => /^https?:\/\/(?:[\w-]+\.)*nvidia\.(?:com|cn)\//i.test(u)
 const partner = (u:string) => /^https?:\/\/(?:lenovopress\.lenovo\.com|psref\.lenovo\.com|www\.pny\.com)\//i.test(u)
@@ -111,7 +112,7 @@ const unofficial=new Set(['未核实','第三方参考','设备厂商','外站�
 // Say which NVIDIA documents were read whenever the value is missing or comes from elsewhere.
 export function inspectField(g:GPU,k:string){
  const result=classifyField(g,k)
- return unofficial.has(result.kind)?{...result,reason:result.reason+officialGap(g,k)}:result
+ return unofficial.has(result.kind)?{...result,reason:result.reason+officialGap(g,k)+measuredGap(g,k)}:result
 }
 function classifyField(g:GPU,k:string){
  const urls=g.evidence[k]??[]
@@ -124,6 +125,7 @@ function classifyField(g:GPU,k:string){
   return result('未核实',requirement(g,k))
  }
  if(g.name==='RTX 3060 OEM'&&['codename','die','transistors'].includes(k))return result('来源冲突',requirement(g,k))
+ if(g.state[k]==='measured')return result('用户实测',measuredReason(g,k))
  if(g.state[k]==='derived')return result('推算',calculation(g,k))
  if(g.state[k]==='reference'){
   const url=urls[0]??''

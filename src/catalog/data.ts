@@ -1,6 +1,7 @@
 import {completeSpecs} from './completeSpecs'
 import {tensorSpecs} from './tensorSpecs'
 import {preferOfficial} from './officialSpecs'
+import {measuredSpecs} from './measuredSpecs'
 import official from '../../data/sources/official-specs.json'
 import mods from '../../data/sources/modded-gpus.json'
 import catalog from '../../data/sources/spec-evidence.json'
@@ -260,7 +261,7 @@ function enrich(g:GPU){
  g.sources=[...new Set(Object.values(g.evidence).flat())]
  return g
 }
-export const gpus:GPU[]=[...standard.map(enrich),...mods.map(modifiedCard).map(enrich)].map(completeSpecs).map(tensorSpecs)
+export const gpus:GPU[]=[...standard.map(enrich),...mods.map(modifiedCard).map(enrich)].map(completeSpecs).map(tensorSpecs).map(measuredSpecs)
 export const architectures=['Blackwell Ultra','Blackwell','Hopper','Ada Lovelace','Ampere','Turing','Volta','Pascal','Maxwell']
 export const notes=['FP32、FP64 为常规浮点峰值。未标稀疏的低精度算力按稠密 Tensor Core 峰值收录。AI TOPS 沿用厂商标称口径，不同架构的精度和稀疏性可能不同。',
 '稀疏指标独立展示。明确使用结构化稀疏加速的部分指标按一半换算为稠密值，并标星。部分数据中心规格表没有单列累加精度，具体以逐项来源为准。',
@@ -270,7 +271,7 @@ export const notes=['FP32、FP64 为常规浮点峰值。未标稀疏的低精�
 '移动版功耗按对应配置或范围上限记录，实际频率与功耗取决于整机。旧款部分 FP32 为参考表列出的标称频率值。没有可靠数据的字段留空。',
 '制程、晶体管数和芯片面积按核心代号匹配芯片资料。多 GPU 配置的这些参数按单颗 GPU 记录。',
 '核心代号指 GPU 芯片系列，不含步进和批次后缀。斜线分隔同型号的已知变体，部分来自 PCI 设备记录，具体版本以实卡为准。',
-'* 表示本站换算或推算。† 表示第三方规格表列值，可能也是理论计算结果。点击型号可逐项核对来源。',
+'* 表示本站换算或推算。† 表示第三方规格表列值，可能也是理论计算结果。‡ 表示用户实测，来自公开的设备读数。点击型号可逐项核对来源。',
 'B200、B300 的稠密 Tensor 峰值按 HGX 八卡总量除以 8，FP4 采用稠密列，其余稀疏指标再除以 2。H200、H100 NVL 和 H800 的稀疏峰值也按一半换算。',
 '† 标记的规格包括第三方汇总的理论值，可能采用不同的频率或功耗版本。早期产品资料没有单列累加精度时，不能据此断言所有工作负载都能达到该峰值。',
 '计算能力优先采用 NVIDIA 名录，部分型号依据第三方芯片对照表匹配。模组及整机功耗只在详情中列出。A16 按四颗 GPU 汇总。',

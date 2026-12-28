@@ -14,7 +14,7 @@ const metrics=Object.fromEntries(visibleKeys.map(k=>[k,catalogMetrics[k]]))
 const notes=[
  ['算力','默认按 FP32 单精度峰值排序。TF32 单独列出 Tensor Core 峰值。FP16 和 BF16 按 FP32 累加口径展示。各项均为稠密理论峰值，实际训练和推理速度取决于模型、精度和算子。'],
  ['显存','容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。'],
- ['来源与标记','* 表示推算或换算，† 表示第三方参考值。天梯只列有值的配置。可在规格库点击型号，查看缺失原因和推算依据。'],
+ ['来源与标记','* 表示推算或换算，† 表示第三方参考值，‡ 表示用户实测值。天梯只列有值的配置。可在规格库点击型号，查看缺失原因和推算依据。'],
  ['完整数据','导出 CSV 可查看所选配置的全部参数、状态和来源。']
 ]
 const fmt=(g:GPU,k:string)=>g.attrs?.[k]??g.values[k]?.toLocaleString('en-US',{maximumFractionDigits:3})??inspectField(g,k).kind
@@ -101,7 +101,7 @@ const subtitle=(g:GPU)=>t(g.detail).replace(/(\d) GB/g,'$1 GB')
 const label=(g:GPU)=><button className="name" onClick={()=>show(g)}><b>{nameOf(g)}</b><small>{subtitle(g)}</small></button>
 const number=(g:GPU,k:string)=>g.values[k]==null
  ?<span title={t(inspectField(g,k).reason)}>{t(fmt(g,k))}{modal&&<small className="block">{t(inspectField(g,k).reason)}</small>}</span>
- :<>{t(fmt(g,k))}{g.state[k]==='derived'&&<sup title={t(g.calculations?.[k]??'按规格推算')}>*</sup>}{g.state[k]==='reference'&&<sup title={t('第三方规格表')}>†</sup>}</>
+ :<>{t(fmt(g,k))}{g.state[k]==='derived'&&<sup title={t(g.calculations?.[k]??'按规格推算')}>*</sup>}{g.state[k]==='reference'&&<sup title={t('第三方规格表')}>†</sup>}{g.state[k]==='measured'&&<sup title={t('用户实测')}>‡</sup>}</>
 const download=()=>downloadCsv(page===2?picked:rows,t,nameOf)
 const chipName=(g:GPU)=>g.codenames.join(' / ')||'—'
 const refs=(g:GPU,k:string)=><>{modal&&g.evidence[k]?.slice().sort((a,b)=>g.sources.indexOf(a)-g.sources.indexOf(b)).map(url=><a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>[{g.sources.indexOf(url)+1}]</a>)}</>
@@ -109,7 +109,7 @@ const specs=Array.from(new Set([key,'memory_gb','bandwidth_GBps',defaultMetric])
 const specTitle=(k:string)=>t(metrics[k])+' ('+unit(k)+')'
 const details=(g:GPU)=><div className="scroll comparison"><table>
  <thead><tr><th>{t('规格指标')}</th><th>{t('参数值')}</th></tr></thead>
- <tbody><tr><td>{t('核心代号')}</td><td><b>{chipName(g)}</b>{refs(g,'codename')}</td></tr>{visibleKeys.map(k=><tr key={k}><td>{t(metrics[k])} <small>{unit(k)}</small></td><td>{number(g,k)}{refs(g,k)}</td></tr>)}</tbody></table></div>
+ <tbody><tr><td>{t('核心代号')}</td><td><b>{chipName(g)}</b>{g.state.codename==='measured'&&<sup title={t('用户实测')}>‡</sup>}{refs(g,'codename')}</td></tr>{visibleKeys.map(k=><tr key={k}><td>{t(metrics[k])} <small>{unit(k)}</small></td><td>{number(g,k)}{refs(g,k)}</td></tr>)}</tbody></table></div>
 const bar=(g:GPU,k:string,top:number)=><button onClick={()=>show(g)} className="chart" aria-label={nameOf(g)+' '+specTitle(k)+' '+t(fmt(g,k))}><svg className="track" aria-hidden="true">
   {g.values[k]!=null&&<rect className={'bar '+g.category} rx="4" style={{width:'max(2px, '+(g.values[k]!/top*100)+'%)'}}/>}
 </svg><strong>{number(g,k)}</strong></button>
@@ -185,7 +185,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
 <td>{add(g)}</td></tr>)}</tbody></table></div>:<>
 <div className="row headings"><span>{t('排名')}</span><span>{t('显卡型号')}</span><button onClick={()=>show('info')}>{t(metrics[key])} ({unit(key)}) <Info/></button><span>{t('对比')}</span></div>
 {rows.map((g,i)=><div key={g.id} className="row item"><div className="rank">{String(i+1).padStart(2,'0')}</div>{label(g)}{bar(g,key,max)}{add(g)}</div>)}</>}
-{(page===2?picked.length>0:rows.length>0)&&<div className="foot">{t('* 本站推算　† 第三方规格表')}　{t(page===0?'仅列出有该指标数据的配置':'— 暂无数据')}</div>}
+{(page===2?picked.length>0:rows.length>0)&&<div className="foot">{t('* 本站推算　† 第三方规格表　‡ 用户实测')}　{t(page===0?'仅列出有该指标数据的配置':'— 暂无数据')}</div>}
 </article></div></main>
 
 {modal&&<dialog ref={dialog} className="shade" aria-labelledby="dialog-title" onCancel={()=>show(null)} onClick={e=>{if(e.target===e.currentTarget)show(null)}}>
@@ -225,7 +225,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
  <p>{t('不适用的字段及原因见导出的 CSV。')}</p>
 </details>
 {modal.notes&&<p>{t(modal.notes)}</p>}
-<p className="legend">{t('* 本站推算　† 第三方参考　未核实表示缺少同口径资料')}</p>
+<p className="legend">{t('* 本站推算　† 第三方参考　‡ 用户实测　未核实表示缺少同口径资料')}</p>
 <h3>{t('参考来源')}</h3>
 <div className="source-list">{modal.sources.map((u,i)=><a key={u} href={u} target="_blank" rel="noreferrer"><span>{i+1}</span>{new URL(u).hostname}<ExternalLink/></a>)}</div></>}</div></section></dialog>}
 </div>}

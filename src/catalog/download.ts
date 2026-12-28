@@ -11,7 +11,7 @@ export function downloadCsv(rows: GPU[], t: (text: string) => string, nameOf: (g
     ...fields.flatMap(([k])=>{
      const {value,kind,reason,urls}=inspectField(g,k)
      const status=value==null?(kind==='不适用'?'not_applicable':'unknown'):g.state[k]??'published'
-     return [typeof value==='string'?t(value):value??'',status,urls.join(' '),value==null||status==='derived'?t(reason):'']
+     return [typeof value==='string'?t(value):value??'',status,urls.join(' '),value==null||status==='derived'||status==='measured'?t(reason):'']
     }),g.sources.join(' ')
    ])
   ]

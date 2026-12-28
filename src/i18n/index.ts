@@ -26,15 +26,15 @@ const english:Record<string,string>={
  '浏览天梯榜':'Browse rankings','所选配置暂无该指标数据，可切换指标或查看规格库':'No data for this metric. Try another metric or open Specs.',
  '没有匹配的显卡':'No matching GPUs','重置筛选':'Reset filters','恢复默认排行':'Reset rankings',
  '规格指标':'Specification','参数值':'Value','关闭':'Close','按规格推算':'Estimated from specifications','第三方规格表':'Third-party specifications',
- '* 本站推算　† 第三方规格表':'* Estimated · † Third-party data','仅列出有该指标数据的配置':'Only GPUs with data for this metric are shown.','— 暂无数据':'— No data',
+ '用户实测':'User measurement','* 本站推算　† 第三方规格表　‡ 用户实测':'* Estimated · † Third-party data · ‡ User measurement','仅列出有该指标数据的配置':'Only GPUs with data for this metric are shown.','— 暂无数据':'— No data',
  '逐项来源核对':'Sources by field','其他规格缺失原因':'Why other specifications are missing',
  '按现有链接和字段记录分类。NVIDIA 来源表示已关联原厂资料，仍可能存在不同版本。未核实表示当前资料不足。':'Labels reflect the linked records. NVIDIA sources may cover different variants. Unverified fields lack sufficient evidence.',
  '不适用的字段及原因见导出的 CSV。':'The CSV explains each inapplicable field.',
- '* 本站推算　† 第三方参考　未核实表示缺少同口径资料':'* Estimated · † Third-party data · Unverified fields lack comparable data.',
+ '* 本站推算　† 第三方参考　‡ 用户实测　未核实表示缺少同口径资料':'* Estimated · † Third-party data · ‡ User measurement · Unverified fields lack comparable data.',
  '参考来源':'References','算力':'Compute',
  '默认按 FP32 单精度峰值排序。TF32 单独列出 Tensor Core 峰值。FP16 和 BF16 按 FP32 累加口径展示。各项均为稠密理论峰值，实际训练和推理速度取决于模型、精度和算子。':'Rankings default to peak FP32 throughput. TF32 shows Tensor Core performance. FP16 and BF16 use FP32 accumulation. All are theoretical dense peaks. Training and inference speeds depend on the model, precision and operators.',
  '容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。':'Capacity and bandwidth refer to the listed configuration. Multi-GPU totals cover the entire board. Each GPU has its own memory.',
- '来源与标记':'Sources and symbols','* 表示推算或换算，† 表示第三方参考值。天梯只列有值的配置。可在规格库点击型号，查看缺失原因和推算依据。':'* marks estimates or conversions. † marks third-party figures. Rankings only include GPUs with data. Select a model in Specs for explanations and calculations.',
+ '来源与标记':'Sources and symbols','* 表示推算或换算，† 表示第三方参考值，‡ 表示用户实测值。天梯只列有值的配置。可在规格库点击型号，查看缺失原因和推算依据。':'* marks estimates or conversions. † marks third-party figures and ‡ marks user measurements. Rankings only include GPUs with data. Select a model in Specs for explanations and calculations.',
  '完整数据':'Full dataset','导出 CSV 可查看所选配置的全部参数、状态和来源。':'Export a CSV for all specifications, statuses and sources for the selected configurations.',
  '型号':'Model','分类':'Category','架构':'Architecture','核心代号':'Chip','核心代号来源':'Chip source','显存':'Memory','形态':'Form factor','魔改说明':'Modification notes',
  '状态':'status','来源':'Source','说明':'notes','显存带宽':'Bandwidth','功耗':'Board power','CUDA 核心':'CUDA cores','显存位宽':'Memory bus width','显存速率':'Memory data rate',
@@ -121,6 +121,38 @@ const calculations:[RegExp,string][]=[
  [/^按专业 RTX 同代稠密 FP16（FP32 累加）× (.+) 推算，非该型号独立列值。$/,'Estimated from dense FP16 with FP32 accumulation × $1 for this professional RTX generation. No separate figure for this model.'],
  [/^按 Ampere 同累加精度下 BF16 与 FP16 等吞吐推算，四颗 GPU 合计。$/,'Four-GPU total assuming equal BF16 and FP16 throughput on Ampere at the same accumulation precision.']
 ]
+// Notes on user readings, one sentence each. They can follow other sentences.
+const readings:[RegExp,string][]=[
+ [/用户实测，由 ([^。]+?) 读出，共 (\d+) 份公开记录。/g,'User measurement, read with $1. Public records: $2. '],
+ [/读数对应核心 ([^。]+)。/g,'The readings identify chip $1. '],
+ [/其中 lspci 和 inxi 按设备 ID 查出核心名称。/g,'lspci and inxi look up the chip name from the device ID. '],
+ [/卡本身支持的最大宽度为 x(\d+)，不是当时协商出的宽度。/g,'The card itself supports up to x$1. This is not the negotiated width. '],
+ [/读数为 ([\d.]+) MB。/g,'The reading is $1 MB. '],
+ [/驱动报告的额定加速频率为 (\d+) MHz。/g,'The driver reports a rated boost clock of $1 MHz. '],
+ [/nvidia-smi 的默认应用频率为 (\d+) MHz，同代专业卡的这项读数与官方基础频率一致。/g,'nvidia-smi shows a default application clock of $1 MHz. On professional cards of this generation it equals the official base clock. '],
+ [/已搜索公开的 GitHub 问题帖和 Linux 论坛，没有找到该型号这项数据的设备读数。/g,'Public GitHub issues and Linux forums were searched. No device reading of this field was found for the model. '],
+ [/公开的用户实测记录通常只显示通用型号名，无法区分这个特殊版本。/g,'Public user readings usually show only the general model name and cannot identify this special version. '],
+ [/用户实测只见到 ([^。]+?)，其余变体没有实测佐证。/g,'User readings show only $1. The other variants have no reading. '],
+ [/同名的桌面版与笔记本版共用一个型号名，记录中的 L2 读数无法确认属于哪一版。/g,'The desktop and laptop versions share one name, so the recorded L2 size cannot be tied to this one. '],
+ [/同名的桌面版与笔记本版共用一个型号名，记录中的通道数读数无法确认属于哪一版。/g,'The desktop and laptop versions share one name, so the recorded lane count cannot be tied to this one. '],
+ [/同名型号的用户实测显示为 ([^。]+?)，对应的是另一个版本。/g,'User readings under the same name show $1, which belongs to another version. '],
+ [/只有一处用户实测，CUDA deviceQuery 读数为 ([\d.、]+) MB，与现值不同，还需第二处记录确认。/g,'One user source only. CUDA deviceQuery reads $1 MB, which differs from the current value and needs a second record. '],
+ [/用户实测的最大宽度读数为 (x[x\d、]+)，记录不足以确认该型号的通道数。/g,'User readings show a maximum width of $1. The records are too few to confirm the lane count. '],
+ [/用户实测里显卡报告的最大宽度为 x16，实际运行宽度却都是 x8，两种读数不一致，不能确定布线的通道数。/g,'User readings show the card reporting a maximum of x16 while always running at x8. The two disagree, so the wired lane count is unsettled. '],
+ [/用户实测只有当时协商出的宽度 (x[x\d、]+)，不能证明卡本身支持的最大宽度。/g,'User readings show only the negotiated width $1, which does not prove the maximum the card supports. '],
+ [/用户实测读数为 ([\d、]+)( 等)? MHz，记录没有写明显存类型，无法对应到具体版本。/g,'User readings give $1 MHz. The records omit the memory type and cannot be matched to one version. '],
+ [/用户实测读数为 ([\d、]+)( 等)? MHz，桌面版与笔记本版或不同容量同名，无法对应到该版本。/g,'User readings give $1 MHz. Several versions share this name, so the readings cannot be matched to this one. '],
+ [/只有一处用户实测，读数为 ([\d、]+)( 等)? MHz，需要两处以上互相吻合才采用。/g,'One user source only, reading $1 MHz. At least two agreeing sources are required. '],
+ [/用户实测读数不一致，有 ([\d、]+)( 等)? MHz，可能来自出厂超频或不同功耗档，不能确定默认值。/g,'User readings disagree, including $1 MHz. Factory overclocks or power levels may explain this, so no default can be set. '],
+ [/只有一处用户实测，nvidia-smi 的默认应用频率为 ([\d、]+) MHz，需要两处以上互相吻合才采用。/g,'One user source only. nvidia-smi shows a default application clock of $1 MHz. At least two agreeing sources are required. '],
+ [/GPU-Z 验证记录显示默认基础频率随整机功耗档变化，读到 ([\d、]+) MHz，没有统一的默认值。/g,'GPU-Z validations show that the default base clock changes with the laptop power level, including $1 MHz. There is no single default. '],
+ [/该代笔记本的默认基础频率由整机厂商按功耗档写入，没有统一值。/g,'Laptop makers set the default base clock of this generation by power level, so there is no single value. '],
+ [/公开记录常用的 nvidia-smi 和 CUDA 工具也不显示这一项。/g,'The nvidia-smi and CUDA tools common in public records do not show it either. '],
+ [/只有一处用户实测，GPU-Z 读数为 (\d+) MHz，需要两处以上互相吻合才采用。/g,'One user source only. GPU-Z reads $1 MHz. At least two agreeing sources are required. '],
+ [/公开记录常用的 nvidia-smi 和 CUDA 工具不显示这款卡的基础频率，也没有找到两份吻合的 GPU-Z 记录。/g,'The nvidia-smi and CUDA tools common in public records do not show the base clock of this card. Two agreeing GPU-Z records were not found. '],
+ [/TensorFlow 日志/g,'TensorFlow logs'],
+ [/Xorg 驱动日志/g,'Xorg driver logs']
+]
 const han=/[一-龥]/
 export function translate(text:string):string {
  if(!han.test(text))return text
@@ -128,6 +160,7 @@ export function translate(text:string):string {
  if(text.startsWith('稀疏 '))return text.replace('稀疏 ','Sparse ')
  if(text.includes(' · '))return text.replace('整板合计','Board total').replace('超级芯片','Superchip')
  for(const [pattern,replacement] of calculations)if(pattern.test(text))return text.replace(pattern,replacement)
+ for(const [pattern,replacement] of readings)text=text.replace(pattern,replacement)
  // Audit reasons can combine a qualifier, a model identifier and a field requirement.
  for(const part of fragments)if(text.includes(part))text=text.replaceAll(part,part.endsWith('。')?english[part].trimEnd()+' ':english[part])
  return text.replaceAll('、',', ').replaceAll('。','.').replace(/\.([A-Z])/g,'. $1').replace(/ {2,}/g,' ').trim()

@@ -1,5 +1,7 @@
 import {completeSpecs} from './completeSpecs'
 import {tensorSpecs} from './tensorSpecs'
+import {preferOfficial} from './officialSpecs'
+import official from '../../data/sources/official-specs.json'
 import mods from '../../data/sources/modded-gpus.json'
 import catalog from '../../data/sources/spec-evidence.json'
 import additionalEvidence from '../../data/sources/spec-evidence-2.json'
@@ -211,7 +213,7 @@ function modifiedCard(m:typeof mods[number]):GPU {
   }
  }
  const conversion=origin==='SXM'?'SXM2 模组转 PCIe 加速卡。':origin==='laptop'?'移动版 GPU 改为桌面卡。':'非官方扩容，'+m.from+' GB → '+m.to+' GB。'
- return {...base,form:origin==='SXM'?'PCIe':'desktop',id:base.id+'-mod-'+m.to,modded:true,name,mem,values,state,evidence,
+ return {...base,calculations:undefined,form:origin==='SXM'?'PCIe':'desktop',id:base.id+'-mod-'+m.to,modded:true,name,mem,values,state,evidence,
   detail:base.arch+' · '+mem, sources:[...new Set([m.source,...Object.values(evidence).flat()])],
   notes:conversion+m.note+' 星号算力为参考峰值，未经改装卡实测。实际频率和功耗随改装方案变化。'}
 }
@@ -219,6 +221,8 @@ const additions:Record<string,Record<string,(string|number)[]>>=catalog
 const updates:typeof additions=additionalEvidence
 const thirdUpdates:typeof additions=thirdEvidence
 const fourthUpdates:typeof additions=fourthEvidence
+// NVIDIA listings checked against the source document. These win over every earlier record.
+const officialUpdates=official as unknown as typeof additions
 function enrich(g:GPU){
  const attrs:Record<string,string>={}
  const type=g.mem.split(' GB ')[1]
@@ -227,7 +231,7 @@ function enrich(g:GPU){
   g.evidence.memory_type=g.evidence.memory_gb
   g.state.memory_type=g.state.memory_gb
  }
- for(const [k,[v,status,url]] of Object.entries({...additions[g.id],...updates[g.id],...thirdUpdates[g.id],...fourthUpdates[g.id]})){
+ for(const [k,[v,status,url,formula]] of Object.entries({...additions[g.id],...updates[g.id],...thirdUpdates[g.id],...fourthUpdates[g.id],...officialUpdates[g.id]})){
   if(k==='codename'){
    if(g.codenames.length!==1||g.codenames[0]!==v)throw Error('核心代号不一致 '+g.id)
   }else if(k in attributes){
@@ -236,14 +240,16 @@ function enrich(g:GPU){
   else throw Error('未知规格 '+k)
   g.state[k]=String(status)
   g.evidence[k]=[String(url)]
+  if(formula)(g.calculations??={})[k]=String(formula)
  }
  if(!type&&attrs.memory_type){
   g.detail=g.detail.replace(g.mem,g.mem+' '+attrs.memory_type)
   g.mem+=' '+attrs.memory_type
  }
  g.attrs=attrs
- const typeSource=fourthUpdates[g.id]?.memory_type??thirdUpdates[g.id]?.memory_type??updates[g.id]?.memory_type??additions[g.id]?.memory_type
+ const typeSource=officialUpdates[g.id]?.memory_type??fourthUpdates[g.id]?.memory_type??thirdUpdates[g.id]?.memory_type??updates[g.id]?.memory_type??additions[g.id]?.memory_type
  if(typeSource)Object.assign(g,{explicitMemoryType:true})
+ preferOfficial(g)
  if(g.name==='Quadro P6000')g.notes='FP32 采用 NVIDIA 桌面工作站规格页的 12 TFLOPS。旧版产品表列为 12.6 TFLOPS。'
  if(g.name==='Quadro P4000')g.notes='带宽采用 NVIDIA 桌面卡对照表的 243 GB/s。旧版产品表列为 256 GB/s。'
  if(g.name==='Tesla M6')g.notes='频率采用 100 W 档。75 W 档的基础频率为 722 MHz，加速频率为 886 MHz。'

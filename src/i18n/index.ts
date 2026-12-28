@@ -88,6 +88,26 @@ const english:Record<string,string>={
 
 // Calculation notes include architecture-specific rates and divisors.
 const calculations:[RegExp,string][]=[
+ [/^TU104 提供一条 x8 NVLink，双向 50 GB\/s。NVIDIA 对照表注明本型号支持 NVLink，未单列带宽。$/,'TU104 has one x8 NVLink with 50 GB/s bidirectional. The NVIDIA comparison confirms NVLink on this model without listing bandwidth.'],
+ [/^取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX (.+) 均为 (.+)）。$/,'Official AI TOPS of this model. The Ada whitepaper gives the same figure for GeForce AI TOPS and sparse INT8 (RTX $1, both $2).'],
+ [/^官方产品简报按每颗 GPU (.+) GB\/s 列出，× (.+) 颗合计。$/,'The NVIDIA product brief lists $1 GB/s per GPU, multiplied by $2 GPUs.'],
+ [/^官方规格书按“4x 单颗值”列出，本条为四颗合计。$/,'The NVIDIA datasheet lists four times the per-GPU figure. This is the four-GPU total.'],
+ [/^官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。$/,'The NVIDIA table lists only the sparse peak. Dense is half of it.'],
+ [/^按 NVIDIA HGX (B[23]00) 八卡平台的官方总量 ÷ 8 换算单卡。$/,'Official NVIDIA HGX $1 eight-GPU total ÷ 8.'],
+ [/^按 NVIDIA HGX (B[23]00) 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。$/,'Official sparse peak of the NVIDIA HGX $1 eight-GPU platform ÷ 8, converted from peta to tera.'],
+ [/^按 NVIDIA 架构白皮书的同代吞吐比例，以 FP32 × (.+) 换算，该型号没有单列此精度。$/,'FP32 × $1 using the ratio in the NVIDIA architecture whitepaper. This precision is not listed for the model.'],
+ [/^按官方 CUDA 核心数 × 官方 Boost 频率 × 2 换算。$/,'Official CUDA core count × official boost clock × 2.'],
+ [/^按官方 CUDA 核心数 ÷ 每个 SM 的 (.+) 个核心换算。$/,'Official CUDA core count ÷ $1 cores per SM.'],
+ [/^按官方每引脚速率（Gbps）× 官方位宽（bit）÷ 8 换算。$/,'Official data rate per pin (Gbps) × official bus width (bits) ÷ 8.'],
+ [/^按官方计算能力 (.+) 对应的架构确定 Tensor Core 代数。$/,'Tensor Core generation based on the architecture of official compute capability $1.'],
+ [/^按架构资料的常规双精度比例，以官方 FP32 ÷ (.+) 换算，不含 Tensor Core。$/,'Official FP32 ÷ $1 using the standard double precision ratio of the architecture, excluding Tensor Cores.'],
+ [/^按每个 SM 配置 (.+) 个 Tensor 核心换算，SM 数由官方资料确定。$/,'$1 Tensor Cores per SM, with the SM count from NVIDIA data.'],
+ [/^由官方 AI TOPS（(.+) 稀疏峰值） ([×÷]) (.+) 换算，比例取自 NVIDIA 架构白皮书。$/,'Official AI TOPS (sparse $1 peak) $2 $3, using the ratio in the NVIDIA architecture whitepaper.'],
+ [/^由官方 AI TOPS（(.+) 稀疏峰值）直接取用同一数值，比例取自 NVIDIA 架构白皮书。$/,'Same figure as official AI TOPS (sparse $1 peak), per the NVIDIA architecture whitepaper.'],
+ [/^由官方列出的 (.+) 个 RT 核心确定 (.+) 个 SM，每个 SM 含 (.+) 个 (CUDA|Tensor) 核心。$/,'$1 official RT cores correspond to $2 SMs, each with $3 $4 cores.'],
+ [/^由官方带宽（GB\/s）× 8 ÷ 官方位宽（bit）换算每引脚有效速率。$/,'Per-pin data rate from official bandwidth (GB/s) × 8 ÷ official bus width (bits).'],
+ [/^该代每个 SM 配置 1 个 RT 核心，SM 数由官方资料确定。$/,'One RT core per SM in this generation, with the SM count from NVIDIA data.'],
+ [/^该代每个 SM 配置 1 个 RT 核心，由官方列出的 (.+) 个 RT 核心确定 SM 数。$/,'One RT core per SM in this generation. The SM count follows from $1 official RT cores.'],
  [/^按 (.+) 架构与计算能力 (.+) 匹配 Tensor Core 代数。$/,'Tensor Core generation based on $1 and compute capability $2.'],
  [/^同版稀疏 TF32 峰值 311.8 ÷ 2。$/,'Sparse TF32 peak for this variant, 311.8 ÷ 2.'],
  [/^同版稠密 FP16 列值为 312，按 GA100 的 FP32 累加吞吐估算，表中未单列累加精度。$/,'Based on dense FP16 of 312 and GA100 FP32 accumulation throughput. The table omits accumulation precision.'],
@@ -109,10 +129,10 @@ export function translate(text:string):string {
  if(text.includes(' · '))return text.replace('整板合计','Board total').replace('超级芯片','Superchip')
  for(const [pattern,replacement] of calculations)if(pattern.test(text))return text.replace(pattern,replacement)
  // Audit reasons can combine a qualifier, a model identifier and a field requirement.
- for(const part of fragments)if(text.includes(part))text=text.replaceAll(part,english[part])
- return text.replaceAll('、',', ').replaceAll('。','.').replace(/\.([A-Z])/g,'. $1').trim()
+ for(const part of fragments)if(text.includes(part))text=text.replaceAll(part,part.endsWith('。')?english[part].trimEnd()+' ':english[part])
+ return text.replaceAll('、',', ').replaceAll('。','.').replace(/\.([A-Z])/g,'. $1').replace(/ {2,}/g,' ').trim()
 }
-const fragments=[...Object.keys(catalog),'450–1000 W（CPU、GPU 和内存）','1600 W（整机）'].sort((a,b)=>b.length-a.length)
+const fragments=[...Object.keys(english).filter(text=>text.endsWith('。')||Object.hasOwn(catalog,text)),'450–1000 W（CPU、GPU 和内存）','1600 W（整机）'].sort((a,b)=>b.length-a.length)
 export function modelName(text:string){
  return text.replace('笔记本','Laptop').replace('移动版改桌面','Laptop to Desktop').replace('改桌面','Desktop Conversion').replace(' 转 ',' to ').replace('魔改版','Modified')
 }

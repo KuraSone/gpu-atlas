@@ -67,8 +67,9 @@ npm run preview
 
 1. 从 [data.ts](./src/catalog/data.ts) 确认字段来源。修改前核对型号、显存版本和板卡形态，保留来源链接。
 2. [completeSpecs.ts](./src/catalog/completeSpecs.ts) 补充常规规格，[referenceSpecs.ts](./src/catalog/referenceSpecs.ts) 按配置 ID 记录第三方资料，[tensorSpecs.ts](./src/catalog/tensorSpecs.ts) 处理 AI TOPS、Tensor 算力和 NVLink。[audit.ts](./src/catalog/audit.ts) 给出来源分类和未核实原因。
-3. 新增说明时同步更新 [英文词条](./src/i18n/catalog.en.json)。页面展示指标由 [App.tsx](./src/App.tsx) 的 `visibleKeys` 控制，[CSV 导出](./src/catalog/download.ts) 保留完整字段。
-4. 在项目根目录运行以下命令，刷新导出文件、检查翻译并验证构建。
+3. NVIDIA 官方列值写入 [official-specs.json](./data/sources/official-specs.json)，格式为 `配置 ID → 字段 → [值, 状态, 来源链接, 换算公式]`，优先级高于其他来源。[officialSpecs.ts](./src/catalog/officialSpecs.ts) 用官方数据换算其余字段，[officialGaps.ts](./src/catalog/officialGaps.ts) 说明仍非官方的字段查过哪些官方资料。
+4. 新增说明时同步更新 [英文词条](./src/i18n/catalog.en.json)。页面展示指标由 [App.tsx](./src/App.tsx) 的 `visibleKeys` 控制，[CSV 导出](./src/catalog/download.ts) 保留完整字段。
+5. 在项目根目录运行以下命令，刷新导出文件、检查翻译并验证构建。
 
 ```sh
 npm run export:data

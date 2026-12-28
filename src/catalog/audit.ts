@@ -1,5 +1,6 @@
 import type { GPU } from './data'
 import {lacksTensor} from './tensorSpecs'
+import {officialGap} from './officialGaps'
 
 const nv = (u:string) => /^https?:\/\/(?:[\w-]+\.)*nvidia\.(?:com|cn)\//i.test(u)
 const partner = (u:string) => /^https?:\/\/(?:lenovopress\.lenovo\.com|psref\.lenovo\.com|www\.pny\.com)\//i.test(u)
@@ -106,7 +107,13 @@ function calculation(g:GPU,k:string){
  if(['RTX A4000','RTX A5000'].includes(g.name))return '由稀疏峰值及同代 Tensor 吞吐比例换算，未取得独立分项列值。'
  return '由厂商峰值换算，未确认同一配置、精度和稠密口径的直接列值。'
 }
+const unofficial=new Set(['未核实','第三方参考','设备厂商','外站资料','来源冲突'])
+// Say which NVIDIA documents were read whenever the value is missing or comes from elsewhere.
 export function inspectField(g:GPU,k:string){
+ const result=classifyField(g,k)
+ return unofficial.has(result.kind)?{...result,reason:result.reason+officialGap(g,k)}:result
+}
+function classifyField(g:GPU,k:string){
  const urls=g.evidence[k]??[]
  const value=k==='codename'?g.codenames.join(' / '):g.attrs?.[k]??g.values[k]
  const result=(kind:string,reason:string)=>({kind,reason,value,urls})

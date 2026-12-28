@@ -1,0 +1,1157 @@
+{
+ "geforce-rtx-5070-ti-desktop-16gb-gddr7":{
+  "release":["2025-02-20","published","https://www.nvidia.com/en-us/geforce/news/rtx-5070-ti-out-now/"]
+ },
+ "geforce-rtx-5060-desktop-8gb-gddr7":{
+  "release":["2025-05-19","published","https://www.nvidia.com/en-us/geforce/news/rtx-5060-out-now.md"],
+  "fp4_sparse":[614,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"]
+ },
+ "geforce-rtx-5050-desktop-8gb-gddr6":{
+  "msrp":[249,"published","https://www.nvidia.com/en-us/geforce/news/rtx-5050-desktop-gpu-and-laptops/"],
+  "fp4_sparse":[421,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"]
+ },
+ "geforce-rtx-5060-ti-desktop-16gb-gddr7":{
+  "fp4_sparse":[759,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"]
+ },
+ "geforce-rtx-5060-ti-desktop-8gb-gddr7":{
+  "fp4_sparse":[759,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"]
+ },
+ "geforce-rtx-4090-desktop-24gb-gddr6x":{
+  "msrp":[1599,"published","https://nvidianews.nvidia.com/news/nvidia-delivers-quantum-leap-in-performance-introduces-new-era-of-neural-rendering-with-geforce-rtx-40-series"],
+  "release":["2022-10-12","published","https://nvidianews.nvidia.com/news/nvidia-delivers-quantum-leap-in-performance-introduces-new-era-of-neural-rendering-with-geforce-rtx-40-series"]
+ },
+ "geforce-rtx-4080-desktop-16gb-gddr6x":{
+  "msrp":[1199,"published","https://nvidianews.nvidia.com/news/nvidia-delivers-quantum-leap-in-performance-introduces-new-era-of-neural-rendering-with-geforce-rtx-40-series"],
+  "release":["2022-11-16","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4080-out-now/"]
+ },
+ "geforce-rtx-4070-ti-desktop-12gb-gddr6x":{
+  "msrp":[799,"published","https://www.nvidia.com/en-gb/geforce/news/geforce-rtx-4070-ti/"],
+  "release":["2023-01-05","published","https://www.nvidia.com/en-gb/geforce/news/geforce-rtx-4070-ti/"]
+ },
+ "geforce-rtx-4070-desktop-12gb-gddr6x":{
+  "msrp":[599,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4070/"],
+  "release":["2023-04-13","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4070/"]
+ },
+ "geforce-rtx-4060-ti-desktop-8gb-gddr6":{
+  "msrp":[399,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4060-4060ti/"],
+  "release":["2023-05-24","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4060-4060ti/"],
+  "l2":[32,"published","https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/"],
+  "int8_sparse":[353,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4060-ti-desktop-16gb-gddr6":{
+  "msrp":[499,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4060-4060ti/"],
+  "l2":[32,"published","https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/"],
+  "int8_sparse":[353,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4060-desktop-8gb-gddr6":{
+  "msrp":[299,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4060-available-june-29/"],
+  "release":["2023-06-29","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4060-available-june-29/"],
+  "int8_sparse":[242,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4080-super-desktop-16gb-gddr6x":{
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"],
+  "int8_sparse":[836,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4070-ti-super-desktop-16gb-gddr6x":{
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"],
+  "int8_sparse":[706,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4070-super-desktop-12gb-gddr6x":{
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"],
+  "int8_sparse":[568,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-4070-desktop-12gb-gddr6":{
+  "int8_sparse":[466,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"]
+ },
+ "geforce-rtx-3090-ti-desktop-24gb-gddr6x":{
+  "codename":["GA102","published","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29"],
+  "nvlink":[112.5,"published","https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=8"],
+  "msrp":[1999,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3090-ti-out-now/"],
+  "release":["2022-03-29","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3090-ti-out-now/"]
+ },
+ "geforce-rtx-3080-ti-desktop-12gb-gddr6x":{
+  "codename":["GA102","published","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=32"]
+ },
+ "geforce-rtx-3090-desktop-24gb-gddr6x":{
+  "int4_sparse":[1136,"published","https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=44"],
+  "release":["2020-09-24","published","https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/"]
+ },
+ "geforce-rtx-3080-desktop-10gb-gddr6x":{
+  "int4_sparse":[952,"published","https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=44"],
+  "base_mhz":[1440,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "release":["2020-09-17","published","https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/"]
+ },
+ "geforce-rtx-3070-desktop-8gb-gddr6":{
+  "int4_sparse":[650.4,"published","https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=46"],
+  "release":["2020-10-29","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3070-available-october-29/"]
+ },
+ "geforce-rtx-3080-desktop-12gb-gddr6x":{
+  "base_mhz":[1260,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"]
+ },
+ "geforce-rtx-3050-desktop-8gb-gddr6":{
+  "base_mhz":[1550,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "msrp":[249,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3050-graphics-cards/"],
+  "release":["2022-01-27","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3050-graphics-cards/"]
+ },
+ "geforce-rtx-3050-desktop-6gb-gddr6":{
+  "release":["2024-02-02","published","https://www.nvidia.com/en-us/geforce/news/rtx-3050-6gb-out-now/"]
+ },
+ "geforce-rtx-2080-ti-desktop-11gb-gddr6":{
+  "codename":["TU102","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "nvlink":[100,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "msrp":[1199,"published","https://nvidianews.nvidia.com/news/10-years-in-the-making-nvidia-brings-real-time-ray-tracing-to-gamers-with-geforce-rtx"],
+  "release":["2018-09-20","published","https://nvidianews.nvidia.com/news/10-years-in-the-making-nvidia-brings-real-time-ray-tracing-to-gamers-with-geforce-rtx"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2080Ti_User_Guide.pdf#page=8"]
+ },
+ "geforce-rtx-2080-desktop-8gb-gddr6":{
+  "codename":["TU104","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=58"],
+  "nvlink":[50,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=58"],
+  "msrp":[799,"published","https://nvidianews.nvidia.com/news/10-years-in-the-making-nvidia-brings-real-time-ray-tracing-to-gamers-with-geforce-rtx"],
+  "release":["2018-09-20","published","https://nvidianews.nvidia.com/news/10-years-in-the-making-nvidia-brings-real-time-ray-tracing-to-gamers-with-geforce-rtx"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2080_User_Guide.pdf#page=8"]
+ },
+ "geforce-rtx-2070-desktop-8gb-gddr6":{
+  "codename":["TU106","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=63"],
+  "l2":[4,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=63"],
+  "msrp":[599,"published","https://nvidianews.nvidia.com/news/10-years-in-the-making-nvidia-brings-real-time-ray-tracing-to-gamers-with-geforce-rtx"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2070_User_Guide.pdf#page=8"]
+ },
+ "geforce-rtx-2080-super-desktop-8gb-gddr6":{
+  "nvlink":[50,"derived","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=58","TU104 提供一条 x8 NVLink，双向 50 GB/s。NVIDIA 对照表注明本型号支持 NVLink，未单列带宽。"],
+  "msrp":[699,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "release":["2019-07-23","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2080_SUPER_User_Guide.pdf#page=9"]
+ },
+ "geforce-rtx-2070-super-desktop-8gb-gddr6":{
+  "nvlink":[50,"derived","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=58","TU104 提供一条 x8 NVLink，双向 50 GB/s。NVIDIA 对照表注明本型号支持 NVLink，未单列带宽。"],
+  "msrp":[499,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "release":["2019-07-09","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2070_SUPER_User_Guide.pdf#page=9"]
+ },
+ "geforce-rtx-2060-super-desktop-8gb-gddr6":{
+  "msrp":[399,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "release":["2019-07-09","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "mem_rate":[14,"published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-20-series-super-gpus/"],
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2060_SUPER_User_Guide.pdf#page=8"]
+ },
+ "geforce-gtx-1660-ti-desktop-6gb-gddr6":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "msrp":[279,"published","https://nvidianews.nvidia.com/news/new-geforce-gtx-1660-ti-delivers-great-performance-leap-for-every-gamer-starting-at-279"],
+  "release":["2019-02-22","published","https://nvidianews.nvidia.com/news/new-geforce-gtx-1660-ti-delivers-great-performance-leap-for-every-gamer-starting-at-279"],
+  "mem_rate":[12,"published","https://nvidianews.nvidia.com/news/new-geforce-gtx-1660-ti-delivers-great-performance-leap-for-every-gamer-starting-at-279"]
+ },
+ "geforce-gtx-1660-super-desktop-6gb-gddr6":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "msrp":[229,"published","https://nvidianews.nvidia.com/news/a-hero-for-every-gamer-nvidia-introduces-new-geforce-gtx-super-series"],
+  "release":["2019-10-29","published","https://nvidianews.nvidia.com/news/a-hero-for-every-gamer-nvidia-introduces-new-geforce-gtx-super-series"],
+  "mem_rate":[14,"published","https://nvidianews.nvidia.com/news/a-hero-for-every-gamer-nvidia-introduces-new-geforce-gtx-super-series"]
+ },
+ "geforce-gtx-1660-desktop-6gb-gddr5":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "msrp":[219,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1660/"],
+  "release":["2019-03-14","published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1660/"]
+ },
+ "geforce-gtx-1650-super-desktop-4gb-gddr6":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "release":["2019-11-22","published","https://nvidianews.nvidia.com/news/a-hero-for-every-gamer-nvidia-introduces-new-geforce-gtx-super-series"],
+  "mem_rate":[12,"published","https://nvidianews.nvidia.com/news/a-hero-for-every-gamer-nvidia-introduces-new-geforce-gtx-super-series"]
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr5":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "msrp":[149,"published","https://nvidianews.nvidia.com/news/nvidia-supercharges-record-80-gaming-laptop-models-with-turing-powered-gtx-16-series-gpus"],
+  "release":["2019-04-23","published","https://nvidianews.nvidia.com/news/nvidia-supercharges-record-80-gaming-laptop-models-with-turing-powered-gtx-16-series-gpus"]
+ },
+ "geforce-gtx-1650-desktop-4gb-gddr6":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"]
+ },
+ "geforce-gtx-1630-desktop-4gb-gddr6":{
+  "cc":["7.5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"]
+ },
+ "geforce-rtx-2060-desktop-6gb-gddr6":{
+  "msrp":[349,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "release":["2019-01-15","published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "mem_rate":[14,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "tensor":[240,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "rt":[30,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "vendor_tensor":["52 TFLOPS","published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-rtx-2060/"],
+  "base_mhz":[1370,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2060_User_Guide.pdf#page=8"]
+ },
+ "GTX 1080 10Gbps":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/GTX_1080_User_Guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GTX_1080_User_Guide.pdf#page=8"],
+  "memory_gb":[8,"published","https://www.nvidia.com/en-us/geforce/news/geforce-gtx-1080-gaming-perfected/"],
+  "codename":["GP104","published","https://www.nvidia.com/en-us/geforce/news/geforce-gtx-1080-gaming-perfected/"],
+  "bus_bits":[256,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5X","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "msrp":[599,"published","https://nvidianews.nvidia.com/news/a-quantum-leap-in-gaming:-nvidia-introduces-geforce-gtx-1080"],
+  "release":["2016-05-27","published","https://nvidianews.nvidia.com/news/a-quantum-leap-in-gaming:-nvidia-introduces-geforce-gtx-1080"]
+ },
+ "GTX 1070":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/GTX_1070_User_Guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GTX_1070_User_Guide.pdf#page=8"],
+  "msrp":[379,"published","https://nvidianews.nvidia.com/news/a-quantum-leap-in-gaming:-nvidia-introduces-geforce-gtx-1080"],
+  "release":["2016-06-10","published","https://nvidianews.nvidia.com/news/a-quantum-leap-in-gaming:-nvidia-introduces-geforce-gtx-1080"],
+  "cuda_cores":[1920,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1506,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1683,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[8,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "mem_rate":[8,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bus_bits":[256,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[256,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[150,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "sm":[15,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=63"],
+  "l2":[2,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=63"],
+  "codename":["GP104","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=63"]
+ },
+ "GTX 1080 Ti":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/gtx_1080_ti_user_guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/gtx_1080_ti_user_guide.pdf#page=8"],
+  "cuda_cores":[3584,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1582,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[11,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[484,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[250,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5X","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1480,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "sm":[28,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "fp32":[11.3,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "codename":["GP102","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "msrp":[699,"published","https://nvidianews.nvidia.com/news/nvidia-introduces-the-beastly-geforce-gtx-1080-ti-fastest-gaming-gpu-ever"],
+  "release":["2017-03-10","published","https://nvidianews.nvidia.com/news/nvidia-introduces-the-beastly-geforce-gtx-1080-ti-fastest-gaming-gpu-ever"]
+ },
+ "GTX 1060 6GB 8Gbps":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/gtx_1060_user_guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/gtx_1060_user_guide.pdf#page=8"],
+  "cuda_cores":[1280,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1506,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1708,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[6,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "mem_rate":[8,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bus_bits":[192,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[192,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[120,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "sm":[10,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"],
+  "l2":[1.5,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"],
+  "transistors":[4.4,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"],
+  "msrp":[249,"published","https://nvidianews.nvidia.com/news/a-quantum-leap-for-every-gamer-nvidia-unveils-the-geforce-gtx-1060"],
+  "release":["2016-07-19","published","https://nvidianews.nvidia.com/news/a-quantum-leap-for-every-gamer-nvidia-unveils-the-geforce-gtx-1060"]
+ },
+ "TITAN X (Pascal)":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/NVIDIA_TITAN_X_User_Guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/NVIDIA_TITAN_X_User_Guide.pdf#page=8"],
+  "cuda_cores":[3584,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "boost_mhz":[1530,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "memory_gb":[12,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "bandwidth_GBps":[480,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "memory_type":["GDDR5X","published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "msrp":[1200,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "release":["2016-08-02","published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "fp32":[11,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"],
+  "int8_dp4a":[44,"published","https://blogs.nvidia.com/blog/2016/07/21/titan-x/"]
+ },
+ "TITAN Xp":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/NVIDIA_TITAN_Xp_User_Guide.pdf#page=8"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/NVIDIA_TITAN_Xp_User_Guide.pdf#page=8"]
+ },
+ "GTX 980":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/gtx_980_user_guide.pdf#page=6"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/gtx_980_user_guide.pdf#page=6"],
+  "codename":["GM204","published","https://developer.nvidia.com/blog/maxwell-most-advanced-cuda-gpu-ever-made/"],
+  "fp32":[4.981,"published","https://international.download.nvidia.com/geforce-com/international/pdfs/GeForce_GTX_1080_Whitepaper_FINAL.pdf#page=9"],
+  "msrp":[549,"published","https://nvidianews.nvidia.com/news/nvidia-unveils-full-power-of-maxwell-gpu-architecture-with-breakthroughs-in-performance-graphics-efficiency-6622534"],
+  "release":["2014-09-18","published","https://nvidianews.nvidia.com/news/nvidia-unveils-full-power-of-maxwell-gpu-architecture-with-breakthroughs-in-performance-graphics-efficiency-6622534"]
+ },
+ "GTX 980 Ti":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/gtx_980_ti_user_guide.pdf#page=6"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/gtx_980_ti_user_guide.pdf#page=6"],
+  "mem_rate":[7,"published","https://www.nvidia.com/en-us/geforce/900-series/"]
+ },
+ "GTX TITAN X (Maxwell)":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/geforce-gtx/GTX_TITAN_X_User_Guide.pdf#page=6"],
+  "lanes":["16","published","https://www.nvidia.com/content/geforce-gtx/GTX_TITAN_X_User_Guide.pdf#page=6"],
+  "cuda_cores":[3072,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "base_mhz":[1000,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "boost_mhz":[1075,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "mem_rate":[7,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "memory_gb":[12,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "bus_bits":[384,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "bandwidth_GBps":[336.5,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "power_w":[250,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications/"],
+  "msrp":[999,"published","https://blogs.nvidia.com/blog/2015/03/17/digits-devbox/"],
+  "release":["2015-03-17","published","https://blogs.nvidia.com/blog/2015/03/17/digits-devbox/"]
+ },
+ "TITAN RTX":{
+  "msrp":[2499,"published","https://nvidianews.nvidia.com/news/nvidia-reveals-the-titan-of-turing-titan-rtx"],
+  "memory_type":["GDDR6","published","https://nvidianews.nvidia.com/news/nvidia-reveals-the-titan-of-turing-titan-rtx"]
+ },
+ "GTX 1650 笔记本-laptop-4-GDDR5-TU117":{
+  "release":["2019-04-23","published","https://nvidianews.nvidia.com/news/nvidia-supercharges-record-80-gaming-laptop-models-with-turing-powered-gtx-16-series-gpus"],
+  "cc":["7.5","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "GTX 1660 Ti 笔记本-laptop-6-GDDR6-TU116":{
+  "release":["2019-04-23","published","https://nvidianews.nvidia.com/news/nvidia-supercharges-record-80-gaming-laptop-models-with-turing-powered-gtx-16-series-gpus"],
+  "bandwidth_GBps":[288,"published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "cc":["7.5","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "TITAN V-desktop-12-HBM2-GV100":{
+  "cuda_cores":[5120,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "tensor":[640,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "sm":[80,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "bandwidth_GBps":[652.8,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "mem_rate":[1.7,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "l2":[4.5,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "power_w":[250,"published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/titan/titan-v.html"],
+  "msrp":[2999,"published","https://nvidianews.nvidia.com/news/nvidia-titan-v-transforms-the-pc-into-ai-supercomputer"],
+  "release":["2017-12-07","published","https://nvidianews.nvidia.com/news/nvidia-titan-v-transforms-the-pc-into-ai-supercomputer"],
+  "memory_gb":[12,"published","https://nvidianews.nvidia.com/news/nvidia-titan-v-transforms-the-pc-into-ai-supercomputer"],
+  "memory_type":["HBM2","published","https://nvidianews.nvidia.com/news/nvidia-titan-v-transforms-the-pc-into-ai-supercomputer"]
+ },
+ "GTX 1070 Ti":{
+  "cuda_cores":[2432,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1607,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1683,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[8,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bus_bits":[256,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[256,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[180,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1070-ti.html"],
+  "msrp":[449,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1070-ti/"],
+  "release":["2017-11-02","published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1070-ti/"]
+ },
+ "GTX 1060 3GB":{
+  "cuda_cores":[1152,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1506,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1708,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[3,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "mem_rate":[8,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bus_bits":[192,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[192,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[120,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1060.html"]
+ },
+ "GTX 1050 3GB":{
+  "cuda_cores":[768,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "base_mhz":[1392,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "boost_mhz":[1518,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_gb":[3,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "mem_rate":[7,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bus_bits":[96,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "bandwidth_GBps":[84,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "power_w":[75,"published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/10-series.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1050.html"]
+ },
+ "GTX 1050 2GB":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1050.html"]
+ },
+ "GTX 1050 Ti":{
+  "pcie":["3.0","published","https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1050.html"],
+  "cc":["6.1","published","https://www.nvidia.com/en-us/geforce/graphics-cards/compare.md"]
+ },
+ "GT 1030 DDR4":{
+  "bandwidth_GBps":[16.8,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "power_w":[20,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "boost_mhz":[1379,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "memory_type":["DDR4","published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"]
+ },
+ "GT 1030 GDDR5":{
+  "bandwidth_GBps":[48,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "power_w":[30,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "boost_mhz":[1468,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/"]
+ },
+ "GTX 970":{
+  "msrp":[329,"published","https://nvidianews.nvidia.com/news/nvidia-unveils-full-power-of-maxwell-gpu-architecture-with-breakthroughs-in-performance-graphics-efficiency-6622534"],
+  "release":["2014-09-18","published","https://nvidianews.nvidia.com/news/nvidia-unveils-full-power-of-maxwell-gpu-architecture-with-breakthroughs-in-performance-graphics-efficiency-6622534"],
+  "mem_rate":[7,"published","https://www.nvidia.com/en-us/geforce/900-series/"]
+ },
+ "GTX 950":{
+  "mem_rate":[6.6,"published","https://www.nvidia.com/en-us/geforce/900-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/zh-tw/geforce/graphics-cards/geforce-gtx-950/specifications/"]
+ },
+ "GTX 960 2GB":{
+  "sm":[8,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"],
+  "l2":[1,"published","https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"]
+ },
+ "GTX 750 Ti-desktop-2-GDDR5-GM107":{
+  "mem_rate":[5.4,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750-ti/specifications/"],
+  "memory_gb":[2,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750-ti/specifications/"],
+  "bus_bits":[128,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750-ti/specifications/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750-ti/specifications/"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750-ti/specifications/"],
+  "sm":[5,"published","https://international.download.nvidia.com/geforce-com/international/pdfs/GeForce-GTX-750-Ti-Whitepaper.pdf#page=6"],
+  "codename":["GM107","published","https://international.download.nvidia.com/geforce-com/international/pdfs/GeForce-GTX-750-Ti-Whitepaper.pdf#page=6"],
+  "msrp":[149,"published","https://nvidianews.nvidia.com/news/nvidia-leads-performance-per-watt-revolution-with-maxwell-graphics-architecture"],
+  "release":["2014-02-18","published","https://nvidianews.nvidia.com/news/nvidia-leads-performance-per-watt-revolution-with-maxwell-graphics-architecture"]
+ },
+ "GTX 750-desktop-1-GDDR5-GM107":{
+  "msrp":[119,"published","https://nvidianews.nvidia.com/news/nvidia-leads-performance-per-watt-revolution-with-maxwell-graphics-architecture"],
+  "release":["2014-02-18","published","https://nvidianews.nvidia.com/news/nvidia-leads-performance-per-watt-revolution-with-maxwell-graphics-architecture"],
+  "cuda_cores":[512,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "base_mhz":[1020,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "boost_mhz":[1085,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "mem_rate":[5,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "memory_gb":[1,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "bus_bits":[128,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "bandwidth_GBps":[80,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "power_w":[55,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-750/specifications/"]
+ },
+ "GTX 745 OEM-desktop-4-DDR3-GM107":{
+  "cuda_cores":[384,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "base_mhz":[1033,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "memory_gb":[4,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "memory_type":["DDR3","published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "mem_rate":[1.8,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "bandwidth_GBps":[28.8,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"],
+  "power_w":[55,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/gtx-745-oem/specifications.md"]
+ },
+ "geforce-rtx-5090-laptop-gpu-laptop-24gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[1824,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"],
+  "release":["2025-03","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"]
+ },
+ "geforce-rtx-5080-laptop-gpu-laptop-16gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[1334,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"],
+  "release":["2025-03","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"]
+ },
+ "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[992,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"],
+  "release":["2025-03","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"]
+ },
+ "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[798,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "geforce-rtx-5070-laptop-gpu-laptop-8gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[798,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"],
+  "release":["2025-04","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"]
+ },
+ "geforce-rtx-5060-laptop-gpu-laptop-8gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[572,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "geforce-rtx-5050-laptop-gpu-laptop-8gb-gddr7":{
+  "pcie":["5.0","published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "fp4_sparse":[440,"published","https://www.nvidia.com/en-us/geforce/laptops/50-series/"],
+  "cc":["12.0","published","https://developer.nvidia.com/cuda/gpus"],
+  "mem_rate":[24,"published","https://www.nvidia.com/en-us/geforce/news/rtx-5050-desktop-gpu-and-laptops/"],
+  "release":["2025-06-24","published","https://www.nvidia.com/en-us/geforce/news/rtx-5050-desktop-gpu-and-laptops/"]
+ },
+ "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "int8_sparse":[686,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"],
+  "release":["2023-02-08","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-40-series-laptops-available-february-8/"]
+ },
+ "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "int8_sparse":[542,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"],
+  "release":["2023-02-08","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-40-series-laptops-available-february-8/"]
+ },
+ "geforce-rtx-4070-laptop-gpu-laptop-8gb-gddr6":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "int8_sparse":[321,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"],
+  "release":["2023-02-22","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-40-series-laptops-available-february-8/"]
+ },
+ "geforce-rtx-4060-laptop-gpu-laptop-8gb-gddr6":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "cc":["8.9","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "int8_sparse":[233,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"],
+  "release":["2023-02-22","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-40-series-laptops-available-february-8/"]
+ },
+ "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/laptops/compare/"],
+  "int8_sparse":[194,"derived","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29","取本型号的官方 AI TOPS。Ada 白皮书中 GeForce 的 AI TOPS 与 INT8 稀疏峰值同值（RTX 4090 均为 1321）。"],
+  "release":["2023-02-22","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-40-series-laptops-available-february-8/"]
+ },
+ "RTX 3080 Ti 笔记本-laptop-16-GDDR6-GA103":{
+  "bus_bits":[256,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "power_w":[150,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2022-02-01","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-laptops-3080-ti-3070-ti.md"]
+ },
+ "RTX 3080 笔记本-laptop-8-GDDR6-GA104":{
+  "power_w":[150,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2021-01-26","published","https://www.nvidia.com/en-us/geforce/news/rtx-30-series-laptops/"]
+ },
+ "RTX 3080 笔记本-laptop-16-GDDR6-GA104":{
+  "power_w":[150,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2021-01-26","published","https://www.nvidia.com/en-us/geforce/news/rtx-30-series-laptops/"]
+ },
+ "RTX 3070 Ti 笔记本-laptop-8-GDDR6-GA104":{
+  "bus_bits":[256,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "power_w":[125,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2022-02-01","published","https://www.nvidia.com/en-us/geforce/news/geforce-rtx-laptops-3080-ti-3070-ti.md"]
+ },
+ "RTX 3070 笔记本-laptop-8-GDDR6-GA104":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2021-01-26","published","https://www.nvidia.com/en-us/geforce/news/rtx-30-series-laptops/"]
+ },
+ "RTX 3060 笔记本-laptop-6-GDDR6-GA106":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "release":["2021-02-02","published","https://www.nvidia.com/en-us/geforce/news/rtx-30-series-laptops/"]
+ },
+ "RTX 3050 Ti 笔记本-laptop-4-GDDR6-GA107":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"]
+ },
+ "RTX 3050 笔记本-laptop-4-GDDR6-GA107":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"]
+ },
+ "RTX 3050 笔记本-laptop-6-GDDR6-GA107":{
+  "pcie":["4.0","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "cc":["8.6","published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"],
+  "power_w":[80,"published","https://www.nvidia.com/en-my/geforce/laptops/compare/30-series/"]
+ },
+ "GTX 1650 Ti 笔记本-laptop-4-GDDR6-TU117":{
+  "bandwidth_GBps":[192,"published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "GTX 1650 Max-Q 笔记本-laptop-4-GDDR5-TU117":{
+  "cc":["7.5","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "GTX 1650 Ti Max-Q 笔记本-laptop-4-GDDR6-TU117":{
+  "cc":["7.5","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "GTX 1660 Ti Max-Q 笔记本-laptop-6-GDDR6-TU116":{
+  "cc":["7.5","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"],
+  "pcie":["3.0","published","https://www.nvidia.com/en-gb/geforce/laptops/30-series/"]
+ },
+ "RTX 2060 笔记本-laptop-6-GDDR6-TU106":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX 2060 Max-Q 笔记本-laptop-6-GDDR6-TU106":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX 2070 笔记本-laptop-8-GDDR6-TU106":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX 2070 Max-Q 笔记本-laptop-8-GDDR6-TU106":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX 2080 笔记本-laptop-8-GDDR6-TU104":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX 2080 Max-Q 笔记本-laptop-8-GDDR6-TU104":{
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "GTX 1050 笔记本-laptop-4-GDDR5-GP107":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "GTX 1060 笔记本-laptop-6-GDDR5-GP106":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "GTX 1070 笔记本-laptop-8-GDDR5-GP104":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "GTX 1080 笔记本-laptop-8-GDDR5X-GP104":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "GTX 965M 笔记本-laptop-2-GDDR5-GM204":{
+  "cc":["5.2","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "GTX 965M 笔记本-laptop-4-GDDR5-GM204":{
+  "cc":["5.2","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7":{
+  "codename":["GB202","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "l2":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "release":["2025-04","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-rtx-pro-workstations-servers-agentic-ai"],
+  "tf32":[251.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp16_acc32":[503.8,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "bf16_acc32":[503.8,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "int8":[1007.6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp8_acc32":[1007.6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp4_acc32":[2015.2,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "tf32_sparse":[503.8,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "bf16_sparse":[1007.6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp16_sparse":[1007.6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp8_sparse":[2015.2,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "int8_sparse":[2015.2,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"]
+ },
+ "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7":{
+  "codename":["GB202","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "l2":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "boost_mhz":[2280,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "release":["2025-04","published","https://nvidianews.nvidia.com/news/nvidia-blackwell-rtx-pro-workstations-servers-agentic-ai"],
+  "tf32":[219.5,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp16_acc32":[438.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "bf16_acc32":[438.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "int8":[877.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp8_acc32":[877.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp4_acc32":[1755.7,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "tf32_sparse":[438.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "bf16_sparse":[877.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp16_sparse":[877.9,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "fp8_sparse":[1755.7,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "int8_sparse":[1755.7,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"],
+  "mem_rate":[28,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"]
+ },
+ "rtx-pro-5000-blackwell-desktop-72gb-gddr7":{
+  "release":["2025-12-18","published","https://blogs.nvidia.com/blog/rtx-pro-5000-72gb-blackwell-gpu/"]
+ },
+ "rtx-6000-ada-generation-desktop-48gb-gddr6":{
+  "codename":["AD102","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29"],
+  "l2":[96,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29"],
+  "boost_mhz":[2505,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29"]
+ },
+ "rtx-a6000-desktop-48gb-gddr6":{
+  "codename":["GA102","published","https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=15"]
+ },
+ "rtx-5000-ada-generation-desktop-32gb-gddr6":{
+  "release":["2023-08-08","published","https://nvidianews.nvidia.com/news/nvidia-global-workstation-manufacturers-to-launch-powerful-systems-for-generative-ai-and-llm-development-content-creation-data-science"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/products/workstations/rtx-5000/"],
+  "lanes":["16","published","https://www.nvidia.com/en-us/products/workstations/rtx-5000/"]
+ },
+ "rtx-4000-sff-ada-generation-desktop-20gb-gddr6":{
+  "msrp":[1250,"published","https://nvidianews.nvidia.com/news/nvidia-redefines-workstations-to-power-new-era-of-ai-design-industrial-metaverse"],
+  "release":["2023-04","published","https://nvidianews.nvidia.com/news/nvidia-redefines-workstations-to-power-new-era-of-ai-design-industrial-metaverse"]
+ },
+ "rtx-2000-ada-generation-desktop-16gb-gddr6":{
+  "release":["2024-02-12","published","https://blogs.nvidia.com/blog/rtx-2000-ada/"]
+ },
+ "rtx-a5000-desktop-24gb-gddr6":{
+  "release":["2021-04","published","https://nvidianews.nvidia.com/news/new-nvidia-rtx-gpus-power-next-generation-of-workstations-and-pcs-for-millions-of-artists-designers-engineers-and-virtual-desktop-users"],
+  "bus_bits":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a5000-datasheet.pdf"]
+ },
+ "rtx-a4000-desktop-16gb-gddr6":{
+  "release":["2021-04","published","https://nvidianews.nvidia.com/news/new-nvidia-rtx-gpus-power-next-generation-of-workstations-and-pcs-for-millions-of-artists-designers-engineers-and-virtual-desktop-users"],
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf"]
+ },
+ "rtx-a2000-desktop-6gb-gddr6":{
+  "release":["2021-10","published","https://blogs.nvidia.com/blog/rtx-a2000/"]
+ },
+ "rtx-a5500-desktop-24gb-gddr6":{
+  "release":["2022-03-22","published","https://blogs.nvidia.com/blog/2022/03/22/rtx-tackle-pro-workflows/"]
+ },
+ "rtx-a1000-desktop-8gb-gddr6":{
+  "release":["2024-04-16","published","https://blogs.nvidia.com/blog/ampere-rtx-a400-a1000-ai/"]
+ },
+ "rtx-a400-desktop-4gb-gddr6":{
+  "release":["2024-05","published","https://blogs.nvidia.com/blog/ampere-rtx-a400-a1000-ai/"]
+ },
+ "Quadro RTX 8000-desktop-48-GDDR6-TU102":{
+  "msrp":[10000,"published","https://nvidianews.nvidia.com/news/nvidia-unveils-quadro-rtx-worlds-first-ray-tracing-gpu"],
+  "power_w":[260,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/quadro-product-literature/DA-07261-001_v15.pdf#page=2"],
+  "bus_bits":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-8000-us-nvidia-946977-r1-web.pdf"]
+ },
+ "Quadro RTX 6000-desktop-24-GDDR6-TU102":{
+  "msrp":[6300,"published","https://nvidianews.nvidia.com/news/nvidia-unveils-quadro-rtx-worlds-first-ray-tracing-gpu"],
+  "power_w":[260,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/quadro-product-literature/DA-07261-001_v15.pdf#page=2"],
+  "codename":["TU102","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "boost_mhz":[1770,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "base_mhz":[1455,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "l2":[6,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"]
+ },
+ "Quadro RTX 5000-desktop-16-GDDR6-TU104":{
+  "msrp":[2300,"published","https://nvidianews.nvidia.com/news/nvidia-unveils-quadro-rtx-worlds-first-ray-tracing-gpu"],
+  "power_w":[230,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/quadro-product-literature/DA-07261-001_v15.pdf#page=2"],
+  "codename":["TU104","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "boost_mhz":[1815,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "base_mhz":[1620,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "l2":[4,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"]
+ },
+ "Quadro RTX 4000-desktop-8-GDDR6-TU104":{
+  "power_w":[125,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/quadro-product-literature/DA-07261-001_v15.pdf#page=2"]
+ },
+ "Quadro P6000-desktop-24-GDDR5X-GP102":{
+  "codename":["GP102","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "base_mhz":[1506,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "boost_mhz":[1645,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "l2":[3,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"],
+  "mem_rate":[9,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=8"]
+ },
+ "Quadro P5000-desktop-16-GDDR5X-GP104":{
+  "codename":["GP104","published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "base_mhz":[1607,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "boost_mhz":[1733,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "l2":[2,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"],
+  "mem_rate":[9,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=59"]
+ },
+ "Quadro GP100-desktop-16-HBM2-GP100":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P4000-desktop-8-GDDR5-GP104":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P2000-desktop-5-GDDR5-GP106":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P1000-desktop-4-GDDR5-GP107":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P600-desktop-2-GDDR5-GP107":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P400-desktop-2-GDDR5-GP107":{
+  "release":["2017-03","published","https://nvidianews.nvidia.com/news/nvidia-powers-new-class-of-supercomputing-workstations-with-breakthrough-capabilities-for-design-and-engineering"]
+ },
+ "Quadro P2200-desktop-5-GDDR5X-GP106":{
+  "bandwidth_GBps":[200,"published","https://www.nvidia.com/en-in/drivers/quadro-desktop-gpu-specs/"],
+  "bus_bits":[160,"published","https://www.nvidia.com/en-in/drivers/quadro-desktop-gpu-specs/"]
+ },
+ "Quadro M2000-desktop-4-GDDR5-GM206":{
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"],
+  "lanes":["16","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"]
+ },
+ "Quadro M4000-desktop-8-GDDR5-GM204":{
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"],
+  "lanes":["16","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"]
+ },
+ "Quadro M5000-desktop-8-GDDR5-GM204":{
+  "pcie":["3.0","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"],
+  "lanes":["16","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"]
+ },
+ "Quadro K1200-desktop-4-GDDR5-GM107":{
+  "pcie":["2.0","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"],
+  "lanes":["16","published","https://www.nvidia.com/en-us/products/workstations/previous-quadro-desktop-gpus/"]
+ },
+ "Quadro K620-desktop-2-DDR3-GM107":{
+  "fp32":[0.77,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"]
+ },
+ "RTX A2000 笔记本-laptop-8-GDDR6-GA107":{
+  "cc":["8.6","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX A500 笔记本-laptop-4-GDDR6-GA107":{
+  "power_w":[60,"published","https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf"],
+  "bandwidth_GBps":[112,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"],
+  "cuda_cores":[2048,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"]
+ },
+ "RTX A5000 笔记本-laptop-16-GDDR6-GA104":{
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[16,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["8.6","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX A4000 笔记本-laptop-8-GDDR6-GA104":{
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[8,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["8.6","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "RTX A3000 笔记本-laptop-6-GDDR6-GA104":{
+  "bus_bits":[192,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"]
+ },
+ "RTX A2000 笔记本-laptop-4-GDDR6-GA107":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["8.6","published","https://developer.nvidia.com/cuda/gpus"],
+  "power_w":[95,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro T1200 笔记本-laptop-4--TU117":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "Quadro T600 笔记本-laptop-4--TU117":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "Quadro T500 笔记本-laptop-2--TU117":{
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "memory_gb":[2,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro T500 笔记本-laptop-4--TU117":{
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro T550 笔记本-laptop-4--TU117":{
+  "cuda_cores":[1024,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "bandwidth_GBps":[112,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "fp32":[3.7,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "power_w":[60,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "pcie":["4.0","published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro T2000 笔记本-laptop-4--TU117":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro T1000 笔记本-laptop-4--TU117":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "memory_gb":[4,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "Quadro RTX 6000 笔记本-laptop-24-GDDR6-TU102":{
+  "bandwidth_GBps":[672,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "bus_bits":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[24,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"]
+ },
+ "Quadro RTX 5000 笔记本-laptop-16-GDDR6-TU104":{
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[16,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "power_w":[110,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"]
+ },
+ "Quadro RTX 4000 笔记本-laptop-8-GDDR6-TU104":{
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[8,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "power_w":[110,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"]
+ },
+ "Quadro RTX 3000 笔记本-laptop-6-GDDR6-TU106":{
+  "bus_bits":[192,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_gb":[6,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"],
+  "cc":["7.5","published","https://developer.nvidia.com/cuda/gpus"],
+  "power_w":[80,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"]
+ },
+ "Quadro M1000M 笔记本-laptop-2-GDDR5-GM107":{
+  "cc":["5.0","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro M2000M 笔记本-laptop-4-GDDR5-GM107":{
+  "cc":["5.0","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro M500M 笔记本-laptop-2-DDR3-GM108":{
+  "cc":["5.0","published","https://developer.nvidia.com/cuda/gpus/legacy"],
+  "cuda_cores":[384,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_gb":[2,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "bandwidth_GBps":[14.4,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "fp32":[0.75,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_type":["DDR3","published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"]
+ },
+ "Quadro M600M 笔记本-laptop-2-GDDR5-GM107":{
+  "cc":["5.0","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro P600 笔记本-laptop-2-GDDR5-GP107":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"],
+  "cuda_cores":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"],
+  "bandwidth_GBps":[80,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"],
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"],
+  "power_w":[25,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"],
+  "fp32":[1.2,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"],
+  "memory_type":["GDDR5","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-rtx-mobile-line-card-us-nvidia-r7-web.pdf"]
+ },
+ "Quadro P3000 笔记本-laptop-6-GDDR5-GP106":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro P4000 笔记本-laptop-8-GDDR5-GP104":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro P5000 笔记本-laptop-16-GDDR5-GP104":{
+  "cc":["6.1","published","https://developer.nvidia.com/cuda/gpus/legacy"]
+ },
+ "Quadro M5500 笔记本-laptop-8-GDDR5-GM204":{
+  "cuda_cores":[2048,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_gb":[8,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "bandwidth_GBps":[211,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "fp32":[4.7,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_type":["GDDR5","published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"]
+ },
+ "Quadro K620M 笔记本-laptop-2-DDR3-GM108":{
+  "cuda_cores":[384,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_gb":[2,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "bandwidth_GBps":[14.4,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "fp32":[0.75,"published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"],
+  "memory_type":["DDR3","published","https://images.nvidia.com/content/quadro/gpu-accelerated/pdf/208584-ME-ProGraphicsLineCard-US-FNL-HR.pdf"]
+ },
+ "a40-pcie-48gb-gddr6":{
+  "base_mhz":[1305,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/nvidia-a40-product-brief.pdf"]
+ },
+ "a10-pcie-24gb-gddr6":{
+  "base_mhz":[885,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf#page=3"],
+  "boost_mhz":[1695,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf#page=3"],
+  "bus_bits":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf#page=4"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf#page=4"],
+  "cuda_cores":[9216,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"],
+  "rt":[72,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"],
+  "tensor":[288,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/rtx-6000-l40-linecard-nvidia-us-2653097-r7-web.pdf"]
+ },
+ "A2-PCIe-16-GDDR6-GA107":{
+  "base_mhz":[1440,"published","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-product-brief.pdf#page=2"],
+  "boost_mhz":[1770,"published","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-product-brief.pdf#page=2"],
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-product-brief.pdf#page=3"],
+  "rt":[10,"published","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-datasheet.pdf"],
+  "sm":[10,"derived","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-datasheet.pdf","该代每个 SM 配置 1 个 RT 核心，由官方列出的 10 个 RT 核心确定 SM 数。"],
+  "cuda_cores":[1280,"derived","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-datasheet.pdf","由官方列出的 10 个 RT 核心确定 10 个 SM，每个 SM 含 128 个 CUDA 核心。"],
+  "tensor":[40,"derived","https://www.nvidia.com/content/dam/en-zz/solutions/data-center/a2/pdf/a2-datasheet.pdf","由官方列出的 10 个 RT 核心确定 10 个 SM，每个 SM 含 4 个 Tensor 核心。"]
+ },
+ "a30-pcie-24gb-hbm2":{
+  "base_mhz":[930,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-product-brief.pdf#page=3"],
+  "boost_mhz":[1440,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-product-brief.pdf#page=3"],
+  "bus_bits":[3072,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-product-brief.pdf#page=4"],
+  "codename":["GA100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "l40-pcie-48gb-gddr6":{
+  "base_mhz":[735,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/datasheets/L-40/product-brief-L40.pdf#page=2"],
+  "boost_mhz":[2490,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/datasheets/L-40/product-brief-L40.pdf#page=2"],
+  "bus_bits":[384,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/datasheets/L-40/product-brief-L40.pdf#page=3"],
+  "codename":["AD102","published","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=36"]
+ },
+ "l4-pcie-24gb-gddr6":{
+  "base_mhz":[795,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/l4/PB-11316-001_v01.pdf#page=2"],
+  "boost_mhz":[2040,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/l4/PB-11316-001_v01.pdf#page=2"],
+  "bus_bits":[192,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/l4/PB-11316-001_v01.pdf#page=3"],
+  "cuda_cores":[7424,"published","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=39"],
+  "int4_sparse":[969,"published","https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=39"],
+  "release":["2023-03-21","published","https://nvidianews.nvidia.com/_gallery/download_pdf/6419d9a0a13835737b0645f0/"]
+ },
+ "h100-pcie-80gb-hbm2e":{
+  "base_mhz":[1125,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/data-center/h100/PB-11133-001_v01.pdf#page=3"],
+  "bus_bits":[5120,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/data-center/h100/PB-11133-001_v01.pdf#page=4"],
+  "nvlink":[600,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/data-center/h100/PB-11133-001_v01.pdf#page=9"],
+  "cuda_cores":[14592,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"]
+ },
+ "h100-sxm-80gb-hbm3":{
+  "cuda_cores":[16896,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "bus_bits":[5120,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "fp32":[67,"published","https://www.nvidia.com/en-us/data-center/h100/"],
+  "tf32":[494.5,"derived","https://www.nvidia.com/en-us/data-center/h100/","官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。"],
+  "fp16_acc32":[989.5,"derived","https://www.nvidia.com/en-us/data-center/h100/","官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。"],
+  "bf16_acc32":[989.5,"derived","https://www.nvidia.com/en-us/data-center/h100/","官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。"],
+  "fp8_acc32":[1979,"derived","https://www.nvidia.com/en-us/data-center/h100/","官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。"],
+  "int8":[1979,"derived","https://www.nvidia.com/en-us/data-center/h100/","官方规格表只列稀疏峰值，稠密值按官方稀疏峰值 ÷ 2 换算。"]
+ },
+ "a100-pcie-80gb-hbm2e":{
+  "base_mhz":[1065,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/PB-10577-001_v02.pdf#page=3"],
+  "boost_mhz":[1410,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/PB-10577-001_v02.pdf#page=3"],
+  "bus_bits":[5120,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/PB-10577-001_v02.pdf#page=4"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/PB-10577-001_v02.pdf#page=4"],
+  "cuda_cores":[6912,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "codename":["GA100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "fp16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "bf16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4":[1248,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4_sparse":[2496,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "a100-pcie-40gb-hbm2":{
+  "base_mhz":[765,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/A100-PCIE-Prduct-Brief.pdf"],
+  "boost_mhz":[1410,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/A100-PCIE-Prduct-Brief.pdf"],
+  "bus_bits":[5120,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/A100-PCIE-Prduct-Brief.pdf"],
+  "cuda_cores":[6912,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "codename":["GA100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "fp16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "bf16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4":[1248,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4_sparse":[2496,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "a100-sxm-80gb-hbm2e":{
+  "cuda_cores":[6912,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "codename":["GA100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "fp16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "bf16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4_sparse":[2496,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "a100-sxm-40gb-hbm2":{
+  "cuda_cores":[6912,"published","https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"],
+  "codename":["GA100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "fp16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "bf16_acc32":[312,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "int4_sparse":[2496,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "t4-pcie-16gb-gddr6":{
+  "base_mhz":[585,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf#page=3"],
+  "boost_mhz":[1590,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf#page=3"],
+  "bus_bits":[256,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf#page=4"]
+ },
+ "Tesla V100-PCIe-16-HBM2-GV100":{
+  "base_mhz":[1245,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=3"],
+  "boost_mhz":[1380,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=3"],
+  "bus_bits":[4096,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=4"],
+  "codename":["GV100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "sm":[80,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "Tesla V100-PCIe-32-HBM2-GV100":{
+  "base_mhz":[1230,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=3"],
+  "boost_mhz":[1380,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=3"],
+  "bus_bits":[4096,"published","https://images.nvidia.com/content/tesla/pdf/Tesla-V100-PCIe-Product-Brief.pdf#page=4"],
+  "codename":["GV100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"],
+  "sm":[80,"published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "Tesla M60 ×2-multi-16-GDDR5-GM204":{
+  "power_w":[300,"published","https://images.nvidia.com/content/pdf/tesla/tesla-m60-product-brief.pdf#page=5"],
+  "bus_bits":[256,"published","https://images.nvidia.com/content/pdf/tesla/tesla-m60-product-brief.pdf#page=6"],
+  "bandwidth_GBps":[320,"derived","https://images.nvidia.com/content/pdf/tesla/tesla-m60-product-brief.pdf#page=6","官方产品简报按每颗 GPU 160 GB/s 列出，× 2 颗合计。"]
+ },
+ "Tesla M10 ×4-multi-32-GDDR5-GM107":{
+  "power_w":[225,"published","https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=4"],
+  "bus_bits":[128,"published","https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=5"],
+  "bandwidth_GBps":[332,"derived","https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=5","官方产品简报按每颗 GPU 83 GB/s 列出，× 4 颗合计。"]
+ },
+ "A16 ×4-multi-64-GDDR6-GA107":{
+  "bus_bits":[128,"published","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=4"],
+  "power_w":[250,"published","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=4"],
+  "bandwidth_GBps":[800,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=4","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "cuda_cores":[5120,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "tensor":[160,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "rt":[40,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "fp32":[18,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "tf32":[36,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "tf32_sparse":[72,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "fp16_acc32":[71.6,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "fp16_sparse":[143.6,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "int8":[143.6,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"],
+  "int8_sparse":[287.2,"derived","https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-datasheet.pdf","官方规格书按“4x 单颗值”列出，本条为四颗合计。"]
+ },
+ "Tesla P40-PCIe-24-GDDR5-GP102":{
+  "release":["2016-10","published","https://nvidianews.nvidia.com/news/new-nvidia-pascal-gpus-accelerate-deep-learning-inference"]
+ },
+ "Tesla P4-PCIe-8-GDDR5-GP104":{
+  "release":["2016-11","published","https://nvidianews.nvidia.com/news/new-nvidia-pascal-gpus-accelerate-deep-learning-inference"]
+ },
+ "h200-nvl-pcie-141gb-hbm3e":{
+  "release":["2024-12","published","https://blogs.nvidia.com/blog/hopper-h200-nvl/"],
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "RTX PRO 4500 Server-PCIe-32-GDDR7-GB203":{
+  "lanes":["16","published","https://www.nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition/"]
+ },
+ "RTX 4090 D-desktop-24-GDDR6X-AD102":{
+  "cuda_cores":[14592,"published","https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"],
+  "memory_gb":[24,"published","https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"],
+  "memory_type":["GDDR6X","published","https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"],
+  "power_w":[425,"published","https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"],
+  "pcie":["4.0","published","https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"]
+ },
+ "RTX 5090 D V2-desktop-24-GDDR7-GB202":{
+  "cuda_cores":[21760,"published","https://www.nvidia.cn/geforce/graphics-cards/compare/"],
+  "memory_gb":[24,"published","https://www.nvidia.cn/geforce/graphics-cards/compare/"],
+  "memory_type":["GDDR7","published","https://www.nvidia.cn/geforce/graphics-cards/compare/"],
+  "bandwidth_GBps":[1344,"published","https://www.nvidia.cn/geforce/graphics-cards/compare/"],
+  "power_w":[575,"published","https://www.nvidia.cn/geforce/graphics-cards/compare/"],
+  "pcie":["5.0","published","https://www.nvidia.cn/geforce/graphics-cards/compare/"]
+ },
+ "RTX 3050 OEM-desktop-8-GDDR6-GA106":{
+  "bus_bits":[128,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"],
+  "memory_gb":[8,"published","https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"],
+  "memory_type":["GDDR6","published","https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"],
+  "pcie":["4.0","published","https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"]
+ },
+ "t600-desktop-4gb-gddr6":{
+  "bus_bits":[128,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf"]
+ },
+ "t400-desktop-2gb-gddr6":{
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"]
+ },
+ "t400-desktop-4gb-gddr6":{
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"],
+  "lanes":["16","published","https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"]
+ },
+ "Tesla V100-SXM-16-HBM2-GV100":{
+  "codename":["GV100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "Tesla V100-SXM-32-HBM2-GV100":{
+  "codename":["GV100","published","https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"]
+ },
+ "b200-hgx-180gb-hbm3e":{
+  "fp32":[75,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方总量 ÷ 8 换算单卡。"],
+  "bf16_sparse":[4500,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。"],
+  "fp16_sparse":[4500,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。"],
+  "fp8_sparse":[9000,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。"],
+  "fp4_sparse":[18000,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。"],
+  "int8_sparse":[9000,"derived","https://www.nvidia.com/en-us/data-center/hgx/","按 NVIDIA HGX B200 八卡平台的官方稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。"],
+  "codename":["GB100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "Quadro P520 笔记本-laptop-4-GDDR5-GP108":{
+  "bus_bits":[64,"published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"],
+  "pcie":["3.0","published","https://www.nvidia.com/content/dam/en-zz/ja/Solutions/design-visualization/documents/nvidia-rtx-line-card-for-mobile-workstation-jp.pdf"]
+ },
+ "h200-sxm-141gb-hbm3e":{
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "h100-nvl-pcie-94gb-hbm3":{
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "H20-HGX-96-HBM3-GH100":{
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"],
+  "memory_gb":[96,"published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "GH200-superchip-96-HBM3-GH100":{
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "GH200-superchip-144-HBM3e-GH100":{
+  "codename":["GH100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "GB200-superchip-372-HBM3e-GB100":{
+  "codename":["GB100","published","https://docs.nvidia.com/datacenter/tesla/pdf/MIG_User_Guide.pdf#page=6"]
+ },
+ "H800-SXM-80-HBM3-GH100":{
+  "memory_gb":[80,"published","https://docs.nvidia.com/ai-enterprise/release-8/latest/infra-software/vgpu/reference/hopper-h800.html"]
+ },
+ "H800-PCIe-80-HBM2e-GH100":{
+  "memory_gb":[80,"published","https://docs.nvidia.com/ai-enterprise/release-8/latest/infra-software/vgpu/reference/hopper-h800.html"]
+ },
+ "H800 NVL-PCIe-94-HBM3-GH100":{
+  "memory_gb":[94,"published","https://docs.nvidia.com/ai-enterprise/release-8/latest/infra-software/vgpu/reference/hopper-h800.html"]
+ }
+}

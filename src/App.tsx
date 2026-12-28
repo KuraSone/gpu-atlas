@@ -1,5 +1,5 @@
 import {useState,useLayoutEffect,useRef} from 'react'
-import {Moon,Sun,Info,Search,SlidersHorizontal,RotateCcw,Plus,Check,Download,ArrowDownWideNarrow,ArrowUpNarrowWide,X,ExternalLink,ChevronLeft,ChevronRight,ChevronDown} from 'lucide-react'
+import {Moon,Sun,Info,Search,SlidersHorizontal,RotateCcw,Plus,Check,Download,ArrowDownWideNarrow,ArrowUpNarrowWide,X,ExternalLink,ChevronDown} from 'lucide-react'
 import {Button} from './components/ui/button'
 import {metrics as catalogMetrics,attributes as catalogAttributes,unit,gpus,type GPU} from './catalog/data'
 import {initialLanguage,modelName,preference,translate} from './i18n'
@@ -107,38 +107,31 @@ const chipName=(g:GPU)=>g.codenames.join(' / ')||'—'
 const refs=(g:GPU,k:string)=><>{modal&&g.evidence[k]?.slice().sort((a,b)=>g.sources.indexOf(a)-g.sources.indexOf(b)).map(url=><a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>[{g.sources.indexOf(url)+1}]</a>)}</>
 const specs=Array.from(new Set([key,'memory_gb','bandwidth_GBps',defaultMetric])).slice(0,3)
 const specTitle=(k:string)=>t(metrics[k])+' ('+unit(k)+')'
-const comparePane=useRef<HTMLDivElement>(null)
-const [arrows,edges]=useState({prev:false,next:false})
-useLayoutEffect(()=>{
- const pane=comparePane.current
- if(!pane){edges(old=>old.prev||old.next?{prev:false,next:false}:old);return}
- const sync=()=>{
-  const prev=pane.scrollLeft>1,next=pane.scrollLeft+pane.clientWidth<pane.scrollWidth-1
-  edges(old=>old.prev===prev&&old.next===next?old:{prev,next})
- }
- const observer=new ResizeObserver(sync)
- observer.observe(pane)
- pane.addEventListener('scroll',sync)
- sync()
- return ()=>{observer.disconnect();pane.removeEventListener('scroll',sync)}
-},[page,picked,language])
-const slide=(direction:number)=>{
- const pane=comparePane.current
- const cell=pane?.querySelector('thead th:nth-child(2)')
- if(pane&&cell)pane.scrollBy({left:direction*cell.getBoundingClientRect().width,behavior:'instant'})
-}
-const details=(list:GPU[])=>{
- const comparing=list===picked
- return <div ref={comparing?comparePane:null} className="scroll comparison"><table style={{'--cards':list.length} as React.CSSProperties}>
- <thead>{comparing?<><tr><th rowSpan={2}>{t('规格指标')}</th>{list.map(g=>
-  <th key={g.id}><div className="compare-name">
-   <button className="name" onClick={()=>show(g)}><b>{nameOf(g).replaceAll('Max-Q','Max‑Q')}</b></button>
-   <button aria-label={t('移除')+' '+nameOf(g)} onClick={()=>toggle(g)}><X/></button>
-  </div></th>)}</tr>
-  <tr className="subtitles">{list.map(g=><th key={g.id}><small>{subtitle(g)}</small></th>)}</tr></>:
-  <tr><th>{t('规格指标')}</th><th>{t('参数值')}</th></tr>}
- </thead><tbody><tr><td>{t('核心代号')}</td>{list.map(g=><td key={g.id}><b>{chipName(g)}</b>{!comparing&&refs(g,'codename')}</td>)}</tr>{visibleKeys.map(k=><tr key={k}><td>{t(metrics[k])} <small>{unit(k)}</small></td>{list.map(g=><td key={g.id}>{number(g,k)}{!comparing&&refs(g,k)}</td>)}</tr>)}</tbody></table></div>
-}
+const details=(g:GPU)=><div className="scroll comparison"><table>
+ <thead><tr><th>{t('规格指标')}</th><th>{t('参数值')}</th></tr></thead>
+ <tbody><tr><td>{t('核心代号')}</td><td><b>{chipName(g)}</b>{refs(g,'codename')}</td></tr>{visibleKeys.map(k=><tr key={k}><td>{t(metrics[k])} <small>{unit(k)}</small></td><td>{number(g,k)}{refs(g,k)}</td></tr>)}</tbody></table></div>
+const bar=(g:GPU,k:string,top:number)=><button onClick={()=>show(g)} className="chart" aria-label={nameOf(g)+' '+specTitle(k)+' '+t(fmt(g,k))}><svg className="track" aria-hidden="true">
+  {g.values[k]!=null&&<rect className={'bar '+g.category} rx="4" style={{width:'max(2px, '+(g.values[k]!/top*100)+'%)'}}/>}
+</svg><strong>{number(g,k)}</strong></button>
+// One ranking per metric. Equal values share a rank, and cards without data go last.
+const comparison=()=><>
+<div className="picked">{picked.map(g=><div className="picked-card" key={g.id}>
+ <button className="name" onClick={()=>show(g)}><b>{nameOf(g)}</b><small>{subtitle(g)}</small><small>{chipName(g)}</small></button>
+ <button className="remove" title={t('移出对比')} aria-label={t('移除')+' '+nameOf(g)} onClick={()=>toggle(g)}><X/></button>
+</div>)}</div>
+{visibleKeys.map(k=>{
+ const value=(g:GPU)=>g.values[k]??-1
+ const list=picked.slice().sort((a,b)=>value(b)-value(a))
+ const top=value(list[0])
+ return <section className="ladder" key={k} aria-label={specTitle(k)}>
+ <h3>{t(metrics[k])} <small>{unit(k)}</small></h3>
+ {list.map(g=><div className="row item" key={g.id}>
+  <div className="rank">{g.values[k]==null?'—':String(list.findIndex(x=>value(x)===value(g))+1).padStart(2,'0')}</div>
+  <button className="name" onClick={()=>show(g)}><b>{nameOf(g)}</b>{picked.some(x=>x!==g&&x.name===g.name)&&<small>{subtitle(g)}</small>}</button>
+  {bar(g,k,top)}
+ </div>)}
+ </section>
+})}</>
 return <div ref={app} className={'app '+(dark?'dark':'')}>
 <header><div className="wrap flex items-center"><button className="brand flex items-center" onClick={()=>{window.scrollTo(0,0);go(0);metric(defaultMetric);sort(false);reset();setRankScope(['single'])}}>
   <svg className="brand-mark" viewBox="0 0 39 31" aria-hidden="true">
@@ -180,24 +173,18 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
 </aside>}
 <article className="panel">
 <div className="toolbar flex items-center justify-between"><h2>{t(page===0?'性能排行':page===1?'硬件规格':'对比清单')}<em>{page===2?picked.length:rows.length}</em></h2><div className="flex gap-2">
-{page===2&&(arrows.prev||arrows.next)&&<div className="stepper">
- <button aria-label={t('上一列')} disabled={!arrows.prev} onClick={()=>slide(-1)}><ChevronLeft/></button>
- <button aria-label={t('下一列')} disabled={!arrows.next} onClick={()=>slide(1)}><ChevronRight/></button>
-</div>}
 {page!==2&&<Button variant="outline" className="tool" onClick={()=>sort(!asc)}>{asc?<ArrowUpNarrowWide/>:<ArrowDownWideNarrow/>}{t(asc?'从低到高':'从高到低')}</Button>}
 <Button variant="outline" className="tool" disabled={!(page===2?picked:rows).length} onClick={download}><Download/>{t('导出')}</Button></div></div>
 
 {page!==2&&<div className="metrics">{Object.entries(metrics).map(([k,v])=><button key={k} aria-pressed={key===k} className={key===k?'active':''} onClick={()=>metric(k)}>{t(v)}</button>)}</div>}
-{page===2?picked.length?details(picked):<div className="empty">{t('还没有选择显卡')}<p>{t('点击排行右侧的 ＋ 添加显卡')}</p><Button className="primary" onClick={()=>go(0)}>{t('浏览天梯榜')}</Button></div>:!rows.length?<div className="empty">{t(filtered.length?'所选配置暂无该指标数据，可切换指标或查看规格库':'没有匹配的显卡')}<br/><Button className="primary" onClick={()=>{reset();if(page===0){metric(defaultMetric);sort(false)}}}>{t(page===1?'重置筛选':'恢复默认排行')}</Button></div>:page===1?<div className="specs">
+{page===2?picked.length?comparison():<div className="empty">{t('还没有选择显卡')}<p>{t('点击排行右侧的 ＋ 添加显卡')}</p><Button className="primary" onClick={()=>go(0)}>{t('浏览天梯榜')}</Button></div>:!rows.length?<div className="empty">{t(filtered.length?'所选配置暂无该指标数据，可切换指标或查看规格库':'没有匹配的显卡')}<br/><Button className="primary" onClick={()=>{reset();if(page===0){metric(defaultMetric);sort(false)}}}>{t(page===1?'重置筛选':'恢复默认排行')}</Button></div>:page===1?<div className="specs">
 <table><thead><tr><th>{t('显卡型号')}</th><th>{t('核心代号')}</th>{specs.map(k=><th key={k}>{specTitle(k)}</th>)}<th>{t('对比')}</th></tr></thead>
 <tbody>{rows.map(g=><tr key={g.id}>
 <td>{label(g)}</td><td data-label={t('核心代号')}>{chipName(g)}</td>
 {specs.map(k=><td key={k} data-label={specTitle(k)}>{number(g,k)}</td>)}
 <td>{add(g)}</td></tr>)}</tbody></table></div>:<>
 <div className="row headings"><span>{t('排名')}</span><span>{t('显卡型号')}</span><button onClick={()=>show('info')}>{t(metrics[key])} ({unit(key)}) <Info/></button><span>{t('对比')}</span></div>
-{rows.map((g,i)=><div key={g.id} className="row item"><div className="rank">{String(i+1).padStart(2,'0')}</div>{label(g)}<button onClick={()=>show(g)} className="chart" aria-label={nameOf(g)+' '+specTitle(key)+' '+fmt(g,key)}><svg className="track" aria-hidden="true">
-  <rect className={'bar '+g.category} rx="4" style={{width:'max(2px, '+(g.values[key]!/max*100)+'%)'}}/>
-</svg><strong>{number(g,key)}</strong></button>{add(g)}</div>)}</>}
+{rows.map((g,i)=><div key={g.id} className="row item"><div className="rank">{String(i+1).padStart(2,'0')}</div>{label(g)}{bar(g,key,max)}{add(g)}</div>)}</>}
 {(page===2?picked.length>0:rows.length>0)&&<div className="foot">{t('* 本站推算　† 第三方规格表')}　{t(page===0?'仅列出有该指标数据的配置':'— 暂无数据')}</div>}
 </article></div></main>
 
@@ -209,7 +196,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
  <button aria-label={t('关闭')} onClick={()=>show(null)}><X/></button>
 </div>
 <div className="dialog-body">
-{modal==='info'?<>{notes.map(([title,text])=><section className="note" key={t(title)}><h3>{t(title)}</h3><p>{t(text)}</p></section>)}</>:<>{details([modal])}
+{modal==='info'?<>{notes.map(([title,text])=><section className="note" key={t(title)}><h3>{t(title)}</h3><p>{t(text)}</p></section>)}</>:<>{details(modal)}
 <details className="source-audit" key={'tensor-'+modal.id}>
 <summary>{t('AI、Tensor 算力与 NVLink')}<ChevronDown aria-hidden="true"/></summary>
 <p>{t('AI TOPS 的精度和稀疏性因型号而异。2:4 表示结构化稀疏。不同口径不能直接比较。')}</p>

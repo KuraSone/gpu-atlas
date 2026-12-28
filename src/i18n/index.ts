@@ -19,7 +19,7 @@ const english:Record<string,string>={
  'SXM 模块':'SXM module','HGX 平台':'HGX platform','MXM 模块':'MXM module','魔改版':'Modified',
  '多 GPU 显卡':'Multi-GPU cards','超级芯片':'Superchip','消费级':'Consumer','工作站':'Workstation','数据中心':'Data center',
  '未收录容量':'Unknown capacity','6 GB 及以下':'Up to 6 GB',
- '性能排行':'Rankings','硬件规格':'Specs','对比清单':'Comparison','上一列':'Previous column','下一列':'Next column',
+ '性能排行':'Rankings','硬件规格':'Specs','对比清单':'Comparison',
  '从低到高':'Low to high','从高到低':'High to low','导出':'Export','排名':'Rank','显卡型号':'GPU model','对比':'Compare',
  '移出对比':'Remove from comparison','最多对比四款':'Compare up to 4 GPUs','加入对比':'Add to comparison','移除':'Remove',
  '还没有选择显卡':'No GPUs selected','点击排行右侧的 ＋ 添加显卡':'Select + beside a GPU in the rankings to add it here.',

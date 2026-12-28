@@ -140,7 +140,13 @@ const details=(list:GPU[])=>{
  </thead><tbody><tr><td>{t('核心代号')}</td>{list.map(g=><td key={g.id}><b>{chipName(g)}</b>{!comparing&&refs(g,'codename')}</td>)}</tr>{visibleKeys.map(k=><tr key={k}><td>{t(metrics[k])} <small>{unit(k)}</small></td>{list.map(g=><td key={g.id}>{number(g,k)}{!comparing&&refs(g,k)}</td>)}</tr>)}</tbody></table></div>
 }
 return <div ref={app} className={'app '+(dark?'dark':'')}>
-<header><div className="wrap flex items-center"><button className="brand flex items-center" onClick={()=>{window.scrollTo(0,0);go(0);metric(defaultMetric);sort(false);reset();setRankScope(['single'])}}><i/><strong>GPU<span>Atlas</span></strong></button>
+<header><div className="wrap flex items-center"><button className="brand flex items-center" onClick={()=>{window.scrollTo(0,0);go(0);metric(defaultMetric);sort(false);reset();setRankScope(['single'])}}>
+  <svg className="brand-mark" viewBox="0 0 39 31" aria-hidden="true">
+    <path fill="#12b988" d="M4.25 14H13L8.75 31H0Z"/>
+    <path fill="#089b74" d="M18.25 7H26L20 31H12.25Z"/>
+    <path fill="#087c61" d="M31.25 0H39L31.25 31H23.5Z"/>
+  </svg>
+  <strong>GPU<span>Atlas</span></strong></button>
 <nav>{names.map((name,i)=><button key={i} aria-current={page===i?'page':undefined} className={page===i?'on':''} onClick={()=>{go(i);show(null);window.scrollTo(0,0)}}><span>{t(name)}</span>{i===2&&picked.length>0&&<em className="filled" aria-label={english?picked.length+' of 4 selected':'已选 '+picked.length+' 款，最多 4 款'}>{picked.length}</em>}</button>)}</nav>
 <div className="ml-auto flex items-center gap-4">{picked.length>0&&<button className="clear-picked" onClick={()=>set([])}>{t('清空对比')}</button>}<button className="info" aria-label={t('数据说明')} onClick={()=>show('info')}><Info/><span>{t('数据说明')}</span></button><button className="language" lang={english?'zh-CN':'en'} aria-label={english?'切换到中文':'Switch to English'} onClick={switchLanguage}>{english?'中文':'EN'}</button><button className="theme" aria-pressed={dark} aria-label={t('切换主题')} onClick={()=>theme(!dark)}>{dark?<Sun/>:<Moon/>}</button></div></div></header>
 <main className="wrap">
@@ -157,14 +163,14 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
   id,title:t(title),count:pool.filter(g=>matchesOption(g,group,id)).length
  }))
  return <details className="facet" key={group} open>
-  <summary>{t(headings[group])}{selected.length>0&&<em>{selected.length}</em>}<ChevronDown/></summary>
+  <summary>{t(headings[group])}{selected.length>0&&<em>{selected.length}</em>}<ChevronDown aria-hidden="true"/></summary>
   <div className={group==='memory'?'capacity-list':group==='scope'?'scope-list':undefined}>
   {items.map(({id,title,count})=>{
    const checked=selected.includes(id)
 
    return <label key={id} className={'option '+(checked?'active ':'')+(group==='scope'&&isSingle(id)?'single-form':'')}>
     <input type="checkbox" aria-label={title} checked={checked} onChange={()=>select(group,id)}/>
-    {group==='category'&&<i className={'dot '+id}/>}{title}<small>{count}</small>
+    {group==='category'&&<svg aria-hidden="true" className={'dot '+id} viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>}{title}<small>{count}</small>
    </label>
   })}
   </div>
@@ -189,7 +195,9 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
 {specs.map(k=><td key={k} data-label={specTitle(k)}>{number(g,k)}</td>)}
 <td>{add(g)}</td></tr>)}</tbody></table></div>:<>
 <div className="row headings"><span>{t('排名')}</span><span>{t('显卡型号')}</span><button onClick={()=>show('info')}>{t(metrics[key])} ({unit(key)}) <Info/></button><span>{t('对比')}</span></div>
-{rows.map((g,i)=><div key={g.id} className="row item"><div className="rank">{String(i+1).padStart(2,'0')}</div>{label(g)}<button onClick={()=>show(g)} className="chart" aria-label={nameOf(g)+' '+specTitle(key)+' '+fmt(g,key)}><div className="track"><div className={'bar '+g.category} style={{width:(g.values[key]!/max*100)+'%'}}/></div><strong>{number(g,key)}</strong></button>{add(g)}</div>)}</>}
+{rows.map((g,i)=><div key={g.id} className="row item"><div className="rank">{String(i+1).padStart(2,'0')}</div>{label(g)}<button onClick={()=>show(g)} className="chart" aria-label={nameOf(g)+' '+specTitle(key)+' '+fmt(g,key)}><svg className="track" aria-hidden="true">
+  <rect className={'bar '+g.category} rx="4" style={{width:'max(2px, '+(g.values[key]!/max*100)+'%)'}}/>
+</svg><strong>{number(g,key)}</strong></button>{add(g)}</div>)}</>}
 {(page===2?picked.length>0:rows.length>0)&&<div className="foot">{t('* 本站推算　† 第三方规格表')}　{t(page===0?'仅列出有该指标数据的配置':'— 暂无数据')}</div>}
 </article></div></main>
 
@@ -203,7 +211,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
 <div className="dialog-body">
 {modal==='info'?<>{notes.map(([title,text])=><section className="note" key={t(title)}><h3>{t(title)}</h3><p>{t(text)}</p></section>)}</>:<>{details([modal])}
 <details className="source-audit" key={'tensor-'+modal.id}>
-<summary>{t('AI、Tensor 算力与 NVLink')}</summary>
+<summary>{t('AI、Tensor 算力与 NVLink')}<ChevronDown aria-hidden="true"/></summary>
 <p>{t('AI TOPS 的精度和稀疏性因型号而异。2:4 表示结构化稀疏。不同口径不能直接比较。')}</p>
 {['ai_tops','vendor_tensor','tensor','nvlink'].map(k=>{
  const {value,kind,reason}=inspectField(modal,k)
@@ -212,7 +220,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
  {kind!=='NVIDIA 来源'&&<div>{t(reason)}</div>}</div>
 })}</details>
 <details className="source-audit" key={modal.id}>
-<summary>{t('逐项来源核对')}</summary>
+<summary>{t('逐项来源核对')}<ChevronDown aria-hidden="true"/></summary>
 <p>{t('按现有链接和字段记录分类。NVIDIA 来源表示已关联原厂资料，仍可能存在不同版本。未核实表示当前资料不足。')}</p>
 {Object.entries({codename:'核心代号',...metrics}).map(([k,title])=>{
  const {kind,reason,urls}=inspectField(modal,k)
@@ -220,7 +228,7 @@ return <div ref={app} className={'app '+(dark?'dark':'')}>
  {kind!=='NVIDIA 来源'&&<div>{t(reason)}</div>}</div>
 })}</details>
 <details className="source-audit" key={'gaps-'+modal.id}>
- <summary>{t('其他规格缺失原因')}</summary>
+ <summary>{t('其他规格缺失原因')}<ChevronDown aria-hidden="true"/></summary>
  {Object.entries({...catalogAttributes,...catalogMetrics}).map(([k,title])=>{
   if(visibleKeys.includes(k)||['ai_tops','vendor_tensor','tensor','nvlink'].includes(k))return null
   const {value,kind,reason}=inspectField(modal,k)

@@ -1,0 +1,1103 @@
+{
+  "geforce-rtx-5090-desktop-32gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=46"
+    ]
+  },
+  "geforce-rtx-5080-desktop-16gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5070-ti-desktop-16gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5070-desktop-12gb-gddr7": {
+    "codes": [
+      "GB205",
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-5060-ti-desktop-16gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5060-ti-desktop-8gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5060-desktop-8gb-gddr7": {
+    "codes": [
+      "GB206",
+      "GB205"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-5050-desktop-8gb-gddr6": {
+    "codes": [
+      "GB207"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-4090-desktop-24gb-gddr6x": {
+    "codes": [
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4080-super-desktop-16gb-gddr6x": {
+    "codes": [
+      "AD103"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4080-desktop-16gb-gddr6x": {
+    "codes": [
+      "AD103",
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-4070-ti-super-desktop-16gb-gddr6x": {
+    "codes": [
+      "AD103",
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-4070-ti-desktop-12gb-gddr6x": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4070-super-desktop-12gb-gddr6x": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4070-desktop-12gb-gddr6": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4070-desktop-12gb-gddr6x": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4060-ti-desktop-16gb-gddr6": {
+    "codes": [
+      "AD106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4060-ti-desktop-8gb-gddr6": {
+    "codes": [
+      "AD106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4060-desktop-8gb-gddr6": {
+    "codes": [
+      "AD107",
+      "AD106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-3090-ti-desktop-24gb-gddr6x": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3090-desktop-24gb-gddr6x": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3080-ti-desktop-12gb-gddr6x": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3080-desktop-12gb-gddr6x": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3080-desktop-10gb-gddr6x": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3070-ti-desktop-8gb-gddr6x": {
+    "codes": [
+      "GA104",
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3070-desktop-8gb-gddr6": {
+    "codes": [
+      "GA104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3060-ti-desktop-8gb-gddr6": {
+    "codes": [
+      "GA104",
+      "GA103"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3060-ti-desktop-8gb-gddr6x": {
+    "codes": [
+      "GA104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3060-desktop-12gb-gddr6": {
+    "codes": [
+      "GA106",
+      "GA104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3060-desktop-8gb-gddr6": {
+    "codes": [
+      "GA106",
+      "GA104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "geforce-rtx-3050-desktop-8gb-gddr6": {
+    "codes": [
+      "GA106",
+      "GA107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-3050-desktop-6gb-gddr6": {
+    "codes": [
+      "GA107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_30_series"
+    ]
+  },
+  "geforce-rtx-2080-ti-desktop-11gb-gddr6": {
+    "codes": [
+      "TU102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2080-super-desktop-8gb-gddr6": {
+    "codes": [
+      "TU104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2080-desktop-8gb-gddr6": {
+    "codes": [
+      "TU104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2070-super-desktop-8gb-gddr6": {
+    "codes": [
+      "TU104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2070-desktop-8gb-gddr6": {
+    "codes": [
+      "TU106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2060-super-desktop-8gb-gddr6": {
+    "codes": [
+      "TU106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2060-desktop-12gb-gddr6": {
+    "codes": [
+      "TU106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-rtx-2060-desktop-6gb-gddr6": {
+    "codes": [
+      "TU106",
+      "TU104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "geforce-gtx-1660-ti-desktop-6gb-gddr6": {
+    "codes": [
+      "TU116"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1660-super-desktop-6gb-gddr6": {
+    "codes": [
+      "TU116"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1660-desktop-6gb-gddr5": {
+    "codes": [
+      "TU116"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1650-super-desktop-4gb-gddr6": {
+    "codes": [
+      "TU116"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1650-desktop-4gb-gddr5": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1650-desktop-4gb-gddr6": {
+    "codes": [
+      "TU117",
+      "TU116",
+      "TU106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-gtx-1630-desktop-4gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_16_series"
+    ]
+  },
+  "geforce-rtx-5090-laptop-gpu-laptop-24gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5080-laptop-gpu-laptop-16gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7": {
+    "codes": [
+      "GB205"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5070-laptop-gpu-laptop-8gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5060-laptop-gpu-laptop-8gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-5050-laptop-gpu-laptop-8gb-gddr7": {
+    "codes": [
+      "GB207"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_50_series"
+    ]
+  },
+  "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6": {
+    "codes": [
+      "AD103"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4070-laptop-gpu-laptop-8gb-gddr6": {
+    "codes": [
+      "AD106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4060-laptop-gpu-laptop-8gb-gddr6": {
+    "codes": [
+      "AD107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6": {
+    "codes": [
+      "AD107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_40_series"
+    ]
+  },
+  "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://www.tomshardware.com/pc-components/gpus/gaming-takes-a-backseat-as-nvidia-overhauls-the-rtx-5090-for-maximum-ai-margins-rtx-pro-5500-delivers-2-6x-vram-at-matching-specs"
+    ]
+  },
+  "rtx-pro-5000-blackwell-desktop-48gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-5000-blackwell-desktop-72gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-4000-blackwell-desktop-24gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7": {
+    "codes": [
+      "GB203"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-2000-blackwell-desktop-16gb-gddr7": {
+    "codes": [
+      "GB206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-6000-ada-generation-desktop-48gb-gddr6": {
+    "codes": [
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-5000-ada-generation-desktop-32gb-gddr6": {
+    "codes": [
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-4500-ada-generation-desktop-24gb-gddr6": {
+    "codes": [
+      "AD103"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-4000-ada-generation-desktop-20gb-gddr6": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-4000-sff-ada-generation-desktop-20gb-gddr6": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-2000-ada-generation-desktop-16gb-gddr6": {
+    "codes": [
+      "AD107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a800-40gb-active-desktop-40gb-hbm2": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "rtx-a6000-desktop-48gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a5500-desktop-24gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a5000-desktop-24gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a4500-desktop-20gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a4000-desktop-16gb-gddr6": {
+    "codes": [
+      "GA104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a2000-desktop-6gb-gddr6": {
+    "codes": [
+      "GA106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a2000-desktop-12gb-gddr6": {
+    "codes": [
+      "GA106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a1000-desktop-8gb-gddr6": {
+    "codes": [
+      "GA107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-a400-desktop-4gb-gddr6": {
+    "codes": [
+      "GA107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t1000-desktop-4gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t1000-desktop-8gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t600-desktop-4gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t400-desktop-2gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t400-desktop-4gb-gddr6": {
+    "codes": [
+      "TU117"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "b300-hgx-288gb-hbm3e": {
+    "codes": [
+      "GB110"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "b200-hgx-180gb-hbm3e": {
+    "codes": [
+      "GB100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": {
+    "codes": [
+      "GB202"
+    ],
+    "sources": [
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "h200-sxm-141gb-hbm3e": {
+    "codes": [
+      "GH100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "h200-nvl-pcie-141gb-hbm3e": {
+    "codes": [
+      "GH100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids"
+    ]
+  },
+  "h100-sxm-80gb-hbm3": {
+    "codes": [
+      "GH100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "h100-nvl-pcie-94gb-hbm3": {
+    "codes": [
+      "GH100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "h100-pcie-80gb-hbm2e": {
+    "codes": [
+      "GH100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "l40s-pcie-48gb-gddr6": {
+    "codes": [
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "l40-pcie-48gb-gddr6": {
+    "codes": [
+      "AD102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "l4-pcie-24gb-gddr6": {
+    "codes": [
+      "AD104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a100-pcie-80gb-hbm2e": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a100-sxm-80gb-hbm2e": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a100-pcie-40gb-hbm2": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a100-sxm-40gb-hbm2": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a40-pcie-48gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a30-pcie-24gb-hbm2": {
+    "codes": [
+      "GA100"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "a10-pcie-24gb-gddr6": {
+    "codes": [
+      "GA102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "t4-pcie-16gb-gddr6": {
+    "codes": [
+      "TU104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    ]
+  },
+  "TITAN RTX": {
+    "codes": [
+      "TU102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_20_series"
+    ]
+  },
+  "GTX 950": {
+    "codes": [
+      "GM206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX 960 2GB": {
+    "codes": [
+      "GM206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX 960 4GB": {
+    "codes": [
+      "GM206"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX 970": {
+    "codes": [
+      "GM204"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX 980": {
+    "codes": [
+      "GM204"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX 980 Ti": {
+    "codes": [
+      "GM200"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GTX TITAN X (Maxwell)": {
+    "codes": [
+      "GM200"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_900_series"
+    ]
+  },
+  "GT 1010 DDR4": {
+    "codes": [
+      "GP108"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GT 1010 GDDR5": {
+    "codes": [
+      "GP108"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GT 1030 DDR4": {
+    "codes": [
+      "GP108"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GT 1030 GDDR5": {
+    "codes": [
+      "GP108"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1050 2GB": {
+    "codes": [
+      "GP107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1050 3GB": {
+    "codes": [
+      "GP107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1050 Ti": {
+    "codes": [
+      "GP107"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1060 3GB": {
+    "codes": [
+      "GP106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1060 5GB": {
+    "codes": [
+      "GP106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1060 6GB 8Gbps": {
+    "codes": [
+      "GP106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1060 6GB 9Gbps": {
+    "codes": [
+      "GP106"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1060 6GB GDDR5X": {
+    "codes": [
+      "GP104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1070": {
+    "codes": [
+      "GP104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1070 Ti": {
+    "codes": [
+      "GP104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1080 10Gbps": {
+    "codes": [
+      "GP104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1080 11Gbps": {
+    "codes": [
+      "GP104"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "GTX 1080 Ti": {
+    "codes": [
+      "GP102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "TITAN X (Pascal)": {
+    "codes": [
+      "GP102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  },
+  "TITAN Xp": {
+    "codes": [
+      "GP102"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/GeForce_10_series"
+    ]
+  }
+}

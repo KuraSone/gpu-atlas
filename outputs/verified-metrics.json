@@ -1,0 +1,2547 @@
+{
+  "geforce-rtx-5060-ti-desktop-16gb-gddr7": {
+    "fp32": {
+      "value": 23.7,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5060-ti-desktop-8gb-gddr7": {
+    "fp32": {
+      "value": 23.7,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5060-desktop-8gb-gddr7": {
+    "fp32": {
+      "value": 19.2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5050-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 13.2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4080-super-desktop-16gb-gddr6x": {
+    "bandwidth_GBps": {
+      "value": 736,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 52,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4070-ti-super-desktop-16gb-gddr6x": {
+    "bandwidth_GBps": {
+      "value": 672,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 44,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4070-super-desktop-12gb-gddr6x": {
+    "bandwidth_GBps": {
+      "value": 504,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 36,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4060-ti-desktop-16gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 22,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4060-ti-desktop-8gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 22,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4060-desktop-8gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 272,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 15,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3080-desktop-12gb-gddr6x": {
+    "fp32": {
+      "value": 30.64,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 912,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3060-ti-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 16.2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3060-ti-desktop-8gb-gddr6x": {
+    "fp32": {
+      "value": 16.2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 608,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3060-desktop-12gb-gddr6": {
+    "fp32": {
+      "value": 12.74,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 360,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3060-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 12.74,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 224,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3050-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 9.098,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 224,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-3050-desktop-6gb-gddr6": {
+    "fp32": {
+      "value": 6.774,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 168,
+      "source": "https://en.wikipedia.org/wiki/GeForce_30_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-2060-super-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 7.181,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-2060-desktop-12gb-gddr6": {
+    "fp32": {
+      "value": 7.181,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 336,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-2060-desktop-6gb-gddr6": {
+    "fp32": {
+      "value": 6.451,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 336,
+      "source": "https://en.wikipedia.org/wiki/GeForce_20_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1660-ti-desktop-6gb-gddr6": {
+    "fp32": {
+      "value": 5.437,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1660-super-desktop-6gb-gddr6": {
+    "fp32": {
+      "value": 5.027,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 336,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1660-desktop-6gb-gddr5": {
+    "fp32": {
+      "value": 5.027,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 192,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1650-super-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 4.416,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 192,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1650-desktop-4gb-gddr5": {
+    "fp32": {
+      "value": 2.984,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 128,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1650-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 2.849,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 192,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-gtx-1630-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 1.828,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    },
+    "bandwidth_GBps": {
+      "value": 96,
+      "source": "https://en.wikipedia.org/wiki/GeForce_16_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5090-laptop-gpu-laptop-24gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 896,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5080-laptop-gpu-laptop-16gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 896,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 672,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5070-laptop-gpu-laptop-8gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5060-laptop-gpu-laptop-8gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5050-laptop-gpu-laptop-8gb-gddr7": {
+    "bandwidth_GBps": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_50_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 576,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 432,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 33.8,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4070-laptop-gpu-laptop-8gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 256,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 20,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4060-laptop-gpu-laptop-8gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 256,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6": {
+    "bandwidth_GBps": {
+      "value": 192,
+      "source": "https://en.wikipedia.org/wiki/GeForce_40_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 12.1,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-4070-desktop-12gb-gddr6": {
+    "fp32": {
+      "value": 29,
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 480,
+      "source": "https://www.tomshardware.com/pc-components/gpus/rtx-4070-infused-with-slower-gddr6-pictured",
+      "status": "reference"
+    }
+  },
+  "geforce-rtx-5080-desktop-16gb-gddr7": {
+    "fp32": {
+      "value": 56.3,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 56.3,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 112.6,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 112.6,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "int8": {
+      "value": 450.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 225.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "fp4_acc32": {
+      "value": 900.4,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 960,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=49",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-5070-ti-desktop-16gb-gddr7": {
+    "fp32": {
+      "value": 43.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 43.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 87.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 87.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "int8": {
+      "value": 351.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 175.8,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp4_acc32": {
+      "value": 703,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 896,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-5070-desktop-12gb-gddr7": {
+    "fp32": {
+      "value": 30.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 30.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 61.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 61.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "int8": {
+      "value": 246.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 123.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "fp4_acc32": {
+      "value": 493.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 672,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4080-desktop-16gb-gddr6x": {
+    "fp32": {
+      "value": 48.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 48.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 97.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 97.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int8": {
+      "value": 389.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int4": {
+      "value": 779.8,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 194.9,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 716.8,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4070-ti-desktop-12gb-gddr6x": {
+    "fp32": {
+      "value": 40.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 40.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 80.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 80.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "int8": {
+      "value": 320.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 160.4,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 504,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-4070-desktop-12gb-gddr6x": {
+    "fp32": {
+      "value": 29.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 29.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 58.3,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 58.3,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "int8": {
+      "value": 233.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 116.6,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 504,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3090-ti-desktop-24gb-gddr6x": {
+    "fp32": {
+      "value": 40,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 40,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 80,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 80,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "int8": {
+      "value": 320,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "int4": {
+      "value": 640,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1008,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3080-ti-desktop-12gb-gddr6x": {
+    "fp32": {
+      "value": 34.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 34.1,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 68.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 68.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int8": {
+      "value": 272.8,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int4": {
+      "value": 545.6,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 912,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3080-desktop-10gb-gddr6x": {
+    "fp32": {
+      "value": 29.8,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 29.8,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 59.5,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 59.5,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "int8": {
+      "value": 238,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "int4": {
+      "value": 476,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 760,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3070-ti-desktop-8gb-gddr6x": {
+    "fp32": {
+      "value": 21.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 21.7,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 43.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 43.5,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "int8": {
+      "value": 174,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 608,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-3070-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 20.3,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 20.3,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 40.6,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 40.6,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "int8": {
+      "value": 162.6,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "int4": {
+      "value": 325.2,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-2080-super-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 11.2,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 44.6,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int8": {
+      "value": 178.4,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "int4": {
+      "value": 356.8,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 496,
+      "source": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=33",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-2080-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 10.6,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 42.4,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "int8": {
+      "value": 169.6,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "int4": {
+      "value": 339.1,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=14",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-2070-super-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 9.1,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 36.3,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "int8": {
+      "value": 145,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "int4": {
+      "value": 290,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=47",
+      "status": "published"
+    }
+  },
+  "geforce-rtx-2070-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 7.9,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 31.5,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    },
+    "int8": {
+      "value": 126,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    },
+    "int4": {
+      "value": 252.1,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    }
+  },
+  "t4-pcie-16gb-gddr6": {
+    "fp32": {
+      "value": 8.1,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=66",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 65,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=66",
+      "status": "published"
+    },
+    "int8": {
+      "value": 130,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=66",
+      "status": "published"
+    },
+    "int4": {
+      "value": 260,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=66",
+      "status": "published"
+    }
+  },
+  "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": {
+    "fp32": {
+      "value": 125,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf#page=3",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1792,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf#page=3",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 24064,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf#page=3",
+      "status": "published"
+    }
+  },
+  "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": {
+    "fp32": {
+      "value": 110,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1792,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 24064,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7": {
+    "fp32": {
+      "value": 105,
+      "source": "https://www.nvidia.com/content/dam/en-zz/nvidiaweb/products/workstations/professional-desktop-gpus/rtx-pro-5500/workstation-datasheet-rtx-pro-5500-we-nvidia-us-6044073-web.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1398,
+      "source": "https://www.nvidia.com/content/dam/en-zz/nvidiaweb/products/workstations/professional-desktop-gpus/rtx-pro-5500/workstation-datasheet-rtx-pro-5500-we-nvidia-us-6044073-web.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 21760,
+      "source": "https://www.nvidia.com/content/dam/en-zz/nvidiaweb/products/workstations/professional-desktop-gpus/rtx-pro-5500/workstation-datasheet-rtx-pro-5500-we-nvidia-us-6044073-web.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-5000-blackwell-desktop-48gb-gddr7": {
+    "fp32": {
+      "value": 65,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1344,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 14080,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-5000-blackwell-desktop-72gb-gddr7": {
+    "fp32": {
+      "value": 65,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1344,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 14080,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7": {
+    "fp32": {
+      "value": 51,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 896,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 10496,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-4000-blackwell-desktop-24gb-gddr7": {
+    "fp32": {
+      "value": 37,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 672,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 8960,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7": {
+    "fp32": {
+      "value": 24,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 432,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 8960,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-pro-2000-blackwell-desktop-16gb-gddr7": {
+    "fp32": {
+      "value": 17,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 4352,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-6000-ada-generation-desktop-48gb-gddr6": {
+    "fp32": {
+      "value": 91.1,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf#page=2",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 960,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf#page=2",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 18176,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf#page=2",
+      "status": "published"
+    }
+  },
+  "rtx-5000-ada-generation-desktop-32gb-gddr6": {
+    "fp32": {
+      "value": 65.3,
+      "source": "https://resources.nvidia.com/en-us-briefcase-for-datasheets/rtx-5000-ada-datashe?ncid=no-ncid",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 576,
+      "source": "https://resources.nvidia.com/en-us-briefcase-for-datasheets/rtx-5000-ada-datashe?ncid=no-ncid",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 12800,
+      "source": "https://resources.nvidia.com/en-us-briefcase-for-datasheets/rtx-5000-ada-datashe?ncid=no-ncid",
+      "status": "published"
+    }
+  },
+  "rtx-4500-ada-generation-desktop-24gb-gddr6": {
+    "fp32": {
+      "value": 39.6,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 432,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 7680,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-4000-ada-generation-desktop-20gb-gddr6": {
+    "fp32": {
+      "value": 26.7,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 360,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 6144,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-4000-sff-ada-generation-desktop-20gb-gddr6": {
+    "fp32": {
+      "value": 19.2,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 280,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 6144,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-2000-ada-generation-desktop-16gb-gddr6": {
+    "fp32": {
+      "value": 12,
+      "source": "https://www.nvidia.com/en-us/products/workstations/rtx-2000/",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 224,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2816,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "a800-40gb-active-desktop-40gb-hbm2": {
+    "fp32": {
+      "value": 19.5,
+      "source": "https://www.nvidia.com/en-us/products/workstations/a800/",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 1555.2,
+      "source": "https://www.nvidia.com/en-us/products/workstations/a800/",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 6912,
+      "source": "https://www.nvidia.com/en-us/products/workstations/a800/",
+      "status": "published"
+    }
+  },
+  "rtx-a6000-desktop-48gb-gddr6": {
+    "fp32": {
+      "value": 38.7,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 768,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 10752,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 77.4,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 154.8,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 154.8,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "int8": {
+      "value": 309.7,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "int4": {
+      "value": 619.3,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    }
+  },
+  "rtx-a5500-desktop-24gb-gddr6": {
+    "fp32": {
+      "value": 34.1,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 768,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 10240,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-a5000-desktop-24gb-gddr6": {
+    "fp32": {
+      "value": 27.8,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/v2/NVIDIA%20Professional%20Graphics%20Line%20Card.pdf#page=2",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 768,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/v2/NVIDIA%20Professional%20Graphics%20Line%20Card.pdf#page=2",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 8192,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/v2/NVIDIA%20Professional%20Graphics%20Line%20Card.pdf#page=2",
+      "status": "published"
+    }
+  },
+  "rtx-a4500-desktop-20gb-gddr6": {
+    "fp32": {
+      "value": 23.7,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 640,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 7168,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-a4000-desktop-16gb-gddr6": {
+    "fp32": {
+      "value": 19.2,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 448,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 6144,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a4000-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-a2000-desktop-6gb-gddr6": {
+    "fp32": {
+      "value": 8,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 3328,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-a2000-desktop-12gb-gddr6": {
+    "fp32": {
+      "value": 8,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 288,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 3328,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf",
+      "status": "published"
+    }
+  },
+  "rtx-a1000-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 6.7,
+      "source": "https://www.nvidia.com/en-us/products/workstations/rtx-a1000/",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 192,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2304,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "rtx-a400-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 2.7,
+      "source": "https://www.nvidia.com/en-us/products/workstations/rtx-a400/",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 96,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 768,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "t1000-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 2.5,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 160,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 896,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    }
+  },
+  "t1000-desktop-8gb-gddr6": {
+    "fp32": {
+      "value": 2.5,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 160,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 896,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+      "status": "published"
+    }
+  },
+  "t600-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 1.7,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 160,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 640,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/proviz-print-nvidia-T600-datasheet-us-nvidia-1670029-r5-web.pdf",
+      "status": "published"
+    }
+  },
+  "t400-desktop-2gb-gddr6": {
+    "fp32": {
+      "value": 1.09,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 80,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 384,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    }
+  },
+  "t400-desktop-4gb-gddr6": {
+    "fp32": {
+      "value": 1.09,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    },
+    "bandwidth_GBps": {
+      "value": 80,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 384,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+      "status": "published"
+    }
+  },
+  "h100-pcie-80gb-hbm2e": {
+    "cuda_cores": {
+      "value": 14592,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp32": {
+      "value": 51.2,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 378,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 756,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 756,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 1513,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 1513,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "h100-sxm-80gb-hbm3": {
+    "cuda_cores": {
+      "value": 16896,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp32": {
+      "value": 66.9,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 494.7,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 989.4,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 989.4,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 1978.9,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "fp8_acc32": {
+      "value": 1978.9,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "l40-pcie-48gb-gddr6": {
+    "cuda_cores": {
+      "value": 18176,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    },
+    "fp32": {
+      "value": 90.5,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 90.5,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 181.05,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    },
+    "int8": {
+      "value": 362,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    },
+    "int4": {
+      "value": 724,
+      "source": "https://images.nvidia.com/content/Solutions/data-center/vgpu-L40-datasheet.pdf#page=2",
+      "status": "published"
+    }
+  },
+  "l4-pcie-24gb-gddr6": {
+    "cuda_cores": {
+      "value": 7424,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "tf32": {
+      "value": 60,
+      "source": "https://www.nvidia.com/en-us/data-center/l4/",
+      "status": "derived"
+    },
+    "int8": {
+      "value": 242.5,
+      "source": "https://www.nvidia.com/en-us/data-center/l4/",
+      "status": "derived"
+    },
+    "bf16_acc32": {
+      "value": 121,
+      "source": "https://www.nvidia.com/en-us/data-center/l4/",
+      "status": "derived"
+    }
+  },
+  "a100-pcie-80gb-hbm2e": {
+    "cuda_cores": {
+      "value": 6912,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 156,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 624,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "a100-sxm-80gb-hbm2e": {
+    "cuda_cores": {
+      "value": 6912,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 156,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 624,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "a100-pcie-40gb-hbm2": {
+    "cuda_cores": {
+      "value": 6912,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 156,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 624,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "a100-sxm-40gb-hbm2": {
+    "cuda_cores": {
+      "value": 6912,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 156,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    },
+    "int8": {
+      "value": 624,
+      "source": "https://www.nvidia.com/en-us/data-center/a100/",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 312,
+      "source": "https://catalogone.com/wp-content/uploads/2024/06/nvidia-h100-tensor-core-hopper-whitepaper-1.pdf#page=39",
+      "status": "published"
+    }
+  },
+  "a40-pcie-48gb-gddr6": {
+    "cuda_cores": {
+      "value": 10752,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "fp32": {
+      "value": 37.4,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "tf32": {
+      "value": 74.8,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "fp16_acc32": {
+      "value": 149.7,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 149.7,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "int8": {
+      "value": 299.3,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    },
+    "int4": {
+      "value": 598.7,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15",
+      "status": "published"
+    }
+  },
+  "a30-pcie-24gb-hbm2": {
+    "cuda_cores": {
+      "value": 3584,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "tf32": {
+      "value": 82,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a30-gpu/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 165,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a30-gpu/",
+      "status": "published"
+    },
+    "int8": {
+      "value": 330,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a30-gpu/",
+      "status": "published"
+    },
+    "int4": {
+      "value": 661,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a30-gpu/",
+      "status": "published"
+    }
+  },
+  "a10-pcie-24gb-gddr6": {
+    "cuda_cores": {
+      "value": 9216,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "tf32": {
+      "value": 62.5,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a10-gpu/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 125,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a10-gpu/",
+      "status": "published"
+    },
+    "int8": {
+      "value": 250,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a10-gpu/",
+      "status": "published"
+    },
+    "int4": {
+      "value": 500,
+      "source": "https://www.nvidia.com/en-us/data-center/products/a10-gpu/",
+      "status": "published"
+    }
+  },
+  "l40s-pcie-48gb-gddr6": {
+    "tf32": {
+      "value": 183,
+      "source": "https://www.nvidia.com/en-us/data-center/l40s/",
+      "status": "published"
+    },
+    "int8": {
+      "value": 733,
+      "source": "https://www.nvidia.com/en-us/data-center/l40s/",
+      "status": "published"
+    },
+    "bf16_acc32": {
+      "value": 362.05,
+      "source": "https://www.nvidia.com/en-us/data-center/l40s/",
+      "status": "published"
+    },
+    "int4": {
+      "value": 733,
+      "source": "https://www.nvidia.com/en-us/data-center/l40s/",
+      "status": "published"
+    }
+  },
+  "b300-hgx-288gb-hbm3e": {
+    "fp32": {
+      "value": 75,
+      "source": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "status": "derived"
+    },
+    "tf32": {
+      "value": 1125,
+      "source": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "status": "derived"
+    },
+    "power_w": {
+      "value": 1400,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 18944,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    }
+  },
+  "b200-hgx-180gb-hbm3e": {
+    "fp32": {
+      "value": 75,
+      "source": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "status": "derived"
+    },
+    "tf32": {
+      "value": 1125,
+      "source": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "status": "derived"
+    },
+    "cuda_cores": {
+      "value": 18944,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "power_w": {
+      "value": 1000,
+      "source": "https://lenovopress.lenovo.com/lp2226.pdf",
+      "status": "reference"
+    }
+  },
+  "h200-sxm-141gb-hbm3e": {
+    "tf32": {
+      "value": 494.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    },
+    "int8": {
+      "value": 1979,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    },
+    "cuda_cores": {
+      "value": 16896,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "bf16_acc32": {
+      "value": 989.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    }
+  },
+  "h200-nvl-pcie-141gb-hbm3e": {
+    "tf32": {
+      "value": 417.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    },
+    "int8": {
+      "value": 1670.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    },
+    "cuda_cores": {
+      "value": 16896,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "status": "reference"
+    },
+    "bf16_acc32": {
+      "value": 835.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "status": "derived"
+    }
+  },
+  "h100-nvl-pcie-94gb-hbm3": {
+    "tf32": {
+      "value": 417.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h100/",
+      "status": "derived"
+    },
+    "int8": {
+      "value": 1670.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h100/",
+      "status": "derived"
+    },
+    "bf16_acc32": {
+      "value": 835.5,
+      "source": "https://www.nvidia.com/en-us/data-center/h100/",
+      "status": "derived"
+    }
+  },
+  "TITAN RTX": {
+    "power_w": {
+      "value": 280,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=44",
+      "status": "published"
+    },
+    "memory_gb": {
+      "value": 24,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=44",
+      "status": "published"
+    },
+    "cuda_cores": {
+      "value": 4608,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=44",
+      "status": "published"
+    }
+  },
+  "GTX 950": {
+    "power_w": {
+      "value": 90,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 768,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 1.8247,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX 960 2GB": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1024,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 2.4125,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX 960 4GB": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 4,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1024,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 2.4125,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX 970": {
+    "power_w": {
+      "value": 145,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 4,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1664,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 3.9203,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX 980": {
+    "power_w": {
+      "value": 165,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 4,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2048,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 4.9807,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX 980 Ti": {
+    "power_w": {
+      "value": 250,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 6,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2816,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 6.054399999999999,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GTX TITAN X (Maxwell)": {
+    "power_w": {
+      "value": 250,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 12,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 3072,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 6.6048,
+      "source": "https://en.wikipedia.org/wiki/GeForce_900_series",
+      "status": "reference"
+    }
+  },
+  "GT 1010 DDR4": {
+    "power_w": {
+      "value": 20,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 256,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 0.7061000000000001,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GT 1010 GDDR5": {
+    "power_w": {
+      "value": 30,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 256,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 0.752,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GT 1030 DDR4": {
+    "power_w": {
+      "value": 20,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 1.059,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GT 1030 GDDR5": {
+    "power_w": {
+      "value": 30,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 384,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 1.127,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1050 2GB": {
+    "power_w": {
+      "value": 75,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 2,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 640,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 1.862,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1050 3GB": {
+    "power_w": {
+      "value": 75,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 3,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 768,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 2.332,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1050 Ti": {
+    "power_w": {
+      "value": 75,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 4,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 768,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 2.138,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1060 3GB": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 3,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1152,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 3.935,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1060 5GB": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 5,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1280,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 4.372,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1060 6GB 8Gbps": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 6,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1280,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 4.372,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1060 6GB 9Gbps": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 6,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1280,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 4.372,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1060 6GB GDDR5X": {
+    "power_w": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 6,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1280,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 4.372,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1070": {
+    "power_w": {
+      "value": 150,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 8,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 1920,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 6.5,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=69",
+      "status": "published"
+    }
+  },
+  "GTX 1070 Ti": {
+    "power_w": {
+      "value": 180,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 8,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2432,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 8.186,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1080 10Gbps": {
+    "power_w": {
+      "value": 180,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 8,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2560,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 8.9,
+      "source": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=65",
+      "status": "published"
+    }
+  },
+  "GTX 1080 11Gbps": {
+    "power_w": {
+      "value": 180,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 8,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 2560,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 8.873,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "GTX 1080 Ti": {
+    "power_w": {
+      "value": 250,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 11,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 3584,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 11.34,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "TITAN X (Pascal)": {
+    "power_w": {
+      "value": 250,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 12,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 3584,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 10.974,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  },
+  "TITAN Xp": {
+    "power_w": {
+      "value": 250,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "memory_gb": {
+      "value": 12,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "cuda_cores": {
+      "value": 3840,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    },
+    "fp32": {
+      "value": 12.15,
+      "source": "https://en.wikipedia.org/wiki/GeForce_10_series",
+      "status": "reference"
+    }
+  }
+}

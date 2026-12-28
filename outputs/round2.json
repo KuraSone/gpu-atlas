@@ -1,0 +1,1427 @@
+{
+  "geforce-rtx-3090-desktop-24gb-gddr6x": {
+    "tf32_sparse": [
+      71.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp16_sparse": [
+      142.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "bf16_sparse": [
+      142.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "int8_sparse": [
+      569.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "die": [
+      628.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ]
+  },
+  "geforce-rtx-4090-desktop-24gb-gddr6x": {
+    "tf32_sparse": [
+      165.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp16_sparse": [
+      330.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "bf16_sparse": [
+      330.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp8_sparse": [
+      660.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "int8_sparse": [
+      1321.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "die": [
+      608.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ],
+    "int4_sparse": [
+      2642.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ]
+  },
+  "geforce-rtx-5090-desktop-32gb-gddr7": {
+    "tf32_sparse": [
+      209.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp16_sparse": [
+      419,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "bf16_sparse": [
+      419,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp8_sparse": [
+      838,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "int8_sparse": [
+      1676,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "fp4_sparse": [
+      3352,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    "die": [
+      750,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48"
+    ]
+  },
+  "geforce-rtx-3080-desktop-10gb-gddr6x": {
+    "tf32_sparse": [
+      59.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp16_sparse": [
+      119,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "bf16_sparse": [
+      119,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "int8_sparse": [
+      476.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "die": [
+      628.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ]
+  },
+  "geforce-rtx-4080-desktop-16gb-gddr6x": {
+    "tf32_sparse": [
+      97.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp16_sparse": [
+      195,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "bf16_sparse": [
+      195,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp8_sparse": [
+      389.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "int8_sparse": [
+      779.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "die": [
+      378.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ],
+    "int4_sparse": [
+      1559.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=34"
+    ]
+  },
+  "geforce-rtx-5080-desktop-16gb-gddr7": {
+    "tf32_sparse": [
+      112.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp16_sparse": [
+      225.1,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "bf16_sparse": [
+      225.1,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp8_sparse": [
+      450.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "int8_sparse": [
+      900.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "fp4_sparse": [
+      1801,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=50"
+    ],
+    "die": [
+      378,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=51"
+    ]
+  },
+  "geforce-rtx-3070-ti-desktop-8gb-gddr6x": {
+    "tf32_sparse": [
+      43.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp16_sparse": [
+      87,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "bf16_sparse": [
+      87,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "int8_sparse": [
+      348,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "die": [
+      392.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ]
+  },
+  "geforce-rtx-4070-ti-desktop-12gb-gddr6x": {
+    "tf32_sparse": [
+      80.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp16_sparse": [
+      160.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "bf16_sparse": [
+      160.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp8_sparse": [
+      320.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "int8_sparse": [
+      641.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "die": [
+      294.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ]
+  },
+  "geforce-rtx-5070-ti-desktop-16gb-gddr7": {
+    "tf32_sparse": [
+      87.9,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp16_sparse": [
+      175.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "bf16_sparse": [
+      175.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp8_sparse": [
+      351.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "int8_sparse": [
+      703,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "fp4_sparse": [
+      1406,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=52"
+    ],
+    "die": [
+      378,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=53"
+    ]
+  },
+  "geforce-rtx-3070-desktop-8gb-gddr6": {
+    "tf32_sparse": [
+      40.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp16_sparse": [
+      81.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "bf16_sparse": [
+      81.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "int8_sparse": [
+      325,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "die": [
+      392.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ]
+  },
+  "geforce-rtx-4070-desktop-12gb-gddr6x": {
+    "tf32_sparse": [
+      58.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp16_sparse": [
+      116.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "bf16_sparse": [
+      116.6,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp8_sparse": [
+      233.2,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "int8_sparse": [
+      466.4,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "die": [
+      294.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ]
+  },
+  "geforce-rtx-5070-desktop-12gb-gddr7": {
+    "tf32_sparse": [
+      61.7,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp16_sparse": [
+      123.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "bf16_sparse": [
+      123.5,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp8_sparse": [
+      246.9,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "int8_sparse": [
+      493.9,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "fp4_sparse": [
+      987.8,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=55"
+    ],
+    "die": [
+      263,
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ],
+    "process": [
+      "TSMC 4N",
+      "published",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=56"
+    ]
+  },
+  "geforce-rtx-3090-ti-desktop-24gb-gddr6x": {
+    "tf32_sparse": [
+      80,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ],
+    "bf16_sparse": [
+      160,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ],
+    "fp16_sparse": [
+      160,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ],
+    "int8_sparse": [
+      640,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=31"
+    ],
+    "die": [
+      628.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=31"
+    ],
+    "int4_sparse": [
+      1280,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ]
+  },
+  "geforce-rtx-3080-ti-desktop-12gb-gddr6x": {
+    "fp16_sparse": [
+      136.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=33"
+    ],
+    "int8_sparse": [
+      545.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=34"
+    ],
+    "tf32_sparse": [
+      68.2,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=34"
+    ],
+    "bf16_sparse": [
+      136.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=34"
+    ],
+    "process": [
+      "Samsung 8N",
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=35"
+    ],
+    "die": [
+      628.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=35"
+    ],
+    "int4_sparse": [
+      1091.2,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=34"
+    ]
+  },
+  "a40-pcie-48gb-gddr6": {
+    "tf32_sparse": [
+      149.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "bf16_sparse": [
+      299.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "fp16_sparse": [
+      299.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "int8_sparse": [
+      598.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/a40/nvidia-a40-datasheet.pdf?ncid=no-ncid#page=1"
+    ],
+    "nvlink": [
+      112.5,
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/a40/nvidia-a40-datasheet.pdf?ncid=no-ncid#page=1"
+    ],
+    "int4_sparse": [
+      1197.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ]
+  },
+  "rtx-a6000-desktop-48gb-gddr6": {
+    "tf32_sparse": [
+      154.8,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "bf16_sparse": [
+      309.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "int8_sparse": [
+      619.4,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/proviz-print-nvidia-rtx-a6000-datasheet-us-nvidia-1454980-r9-web%20%281%29.pdf#page=1"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/proviz-print-nvidia-rtx-a6000-datasheet-us-nvidia-1454980-r9-web%20%281%29.pdf#page=1"
+    ],
+    "nvlink": [
+      112.5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/proviz-print-nvidia-rtx-a6000-datasheet-us-nvidia-1454980-r9-web%20%281%29.pdf#page=1"
+    ],
+    "int4_sparse": [
+      1238.6,
+      "published",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=15"
+    ]
+  },
+  "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf#page=3"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf#page=3"
+    ]
+  },
+  "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf"
+    ]
+  },
+  "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/nvidiaweb/products/workstations/professional-desktop-gpus/rtx-pro-5500/workstation-datasheet-rtx-pro-5500-we-nvidia-us-6044073-web.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/nvidiaweb/products/workstations/professional-desktop-gpus/rtx-pro-5500/workstation-datasheet-rtx-pro-5500-we-nvidia-us-6044073-web.pdf"
+    ]
+  },
+  "rtx-pro-5000-blackwell-desktop-48gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf"
+    ]
+  },
+  "rtx-pro-5000-blackwell-desktop-72gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-5488550-nvidia.pdf"
+    ]
+  },
+  "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf"
+    ]
+  },
+  "rtx-pro-4000-blackwell-desktop-24gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf"
+    ]
+  },
+  "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf"
+    ]
+  },
+  "rtx-pro-2000-blackwell-desktop-16gb-gddr7": {
+    "pcie": [
+      5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf"
+    ]
+  },
+  "rtx-6000-ada-generation-desktop-48gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf#page=2"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf#page=2"
+    ]
+  },
+  "rtx-4500-ada-generation-desktop-24gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf"
+    ]
+  },
+  "rtx-4000-ada-generation-desktop-20gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-datasheet.pdf"
+    ]
+  },
+  "rtx-4000-sff-ada-generation-desktop-20gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf"
+    ]
+  },
+  "rtx-a5500-desktop-24gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf"
+    ],
+    "nvlink": [
+      112.5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/rtx-a5500/nvidia-rtx-a5500-datasheet.pdf"
+    ]
+  },
+  "rtx-a4500-desktop-20gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf"
+    ],
+    "nvlink": [
+      112.5,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/nvidia-rtx-a4500-datasheet.pdf"
+    ]
+  },
+  "rtx-a2000-desktop-6gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf"
+    ]
+  },
+  "rtx-a2000-desktop-12gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-a2000/nvidia-rtx-a2000-datasheet.pdf"
+    ]
+  },
+  "rtx-a5000-desktop-24gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a5000/"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a5000/"
+    ],
+    "nvlink": [
+      112,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a5000/"
+    ]
+  },
+  "Quadro RTX 6000-desktop-24-GDDR6-TU102": {
+    "pcie": [
+      3,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "nvlink": [
+      100,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "bus_bits": [
+      384,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "cuda_cores": [
+      4608,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "tensor": [
+      576,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ],
+    "rt": [
+      72,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-6000-us-nvidia-704093-r4-web.pdf#page=2"
+    ]
+  },
+  "Quadro RTX 5000-desktop-16-GDDR6-TU104": {
+    "pcie": [
+      3,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "nvlink": [
+      50,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "bus_bits": [
+      256,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "cuda_cores": [
+      3072,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "tensor": [
+      384,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ],
+    "rt": [
+      48,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf#page=1"
+    ]
+  },
+  "Quadro P2000-desktop-5-GDDR5-GP106": {
+    "pcie": [
+      3,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/Quadro-P2000-US-03Feb17.pdf#page=1"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/Quadro-P2000-US-03Feb17.pdf#page=1"
+    ],
+    "bus_bits": [
+      160,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/Quadro-P2000-US-03Feb17.pdf#page=1"
+    ]
+  },
+  "Quadro P1000-desktop-4-GDDR5-GP107": {
+    "pcie": [
+      3,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/301968-DS-NV-Quadro-Pascal-P1000-US-03Feb17-NV-fnl-WEB.pdf#page=1"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/301968-DS-NV-Quadro-Pascal-P1000-US-03Feb17-NV-fnl-WEB.pdf#page=1"
+    ],
+    "bus_bits": [
+      128,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/301968-DS-NV-Quadro-Pascal-P1000-US-03Feb17-NV-fnl-WEB.pdf#page=1"
+    ]
+  },
+  "Tesla P40-PCIe-24-GDDR5-GP102": {
+    "pcie": [
+      3,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-P40-Product-Brief.pdf#page=9"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-P40-Product-Brief.pdf#page=9"
+    ],
+    "cuda_cores": [
+      3840,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-P40-Product-Brief.pdf#page=9"
+    ],
+    "base_mhz": [
+      1303,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-P40-Product-Brief.pdf#page=9"
+    ],
+    "boost_mhz": [
+      1531,
+      "published",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-P40-Product-Brief.pdf#page=9"
+    ]
+  },
+  "H800-PCIe-80-HBM2e-GH100": {
+    "lanes": [
+      16,
+      "published",
+      "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu"
+    ]
+  },
+  "H800 NVL-PCIe-94-HBM3-GH100": {
+    "pcie": [
+      5,
+      "published",
+      "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu"
+    ],
+    "nvlink": [
+      400,
+      "published",
+      "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu"
+    ]
+  },
+  "h200-nvl-pcie-141gb-hbm3e": {
+    "sm": [
+      132,
+      "reference",
+      "https://deac-wiki.readthedocs.io/en/latest/cluster-gpu.html"
+    ],
+    "bus_bits": [
+      6144,
+      "reference",
+      "https://deac-wiki.readthedocs.io/en/latest/cluster-gpu.html"
+    ],
+    "l2": [
+      60,
+      "reference",
+      "https://deac-wiki.readthedocs.io/en/latest/cluster-gpu.html"
+    ],
+    "boost_mhz": [
+      1785,
+      "reference",
+      "https://deac-wiki.readthedocs.io/en/latest/cluster-gpu.html"
+    ],
+    "tf32_sparse": [
+      835,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h200/"
+    ],
+    "bf16_sparse": [
+      1671,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h200/"
+    ]
+  },
+  "Tesla M10 ×4-multi-32-GDDR5-GM107": {
+    "cuda_cores": [
+      2560,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "pcie": [
+      3,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "base_mhz": [
+      1033,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "boost_mhz": [
+      1306,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "memory_gb": [
+      32,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ],
+    "memory_type": [
+      "GDDR5",
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-08118-001_v03_TeslaM10-Product-Brief_12-16.pdf#page=8"
+    ]
+  },
+  "Tesla M60 ×2-multi-16-GDDR5-GM204": {
+    "cuda_cores": [
+      4096,
+      "published",
+      "https://images.nvidia.com/content/pdf/grid/data-sheet/nvidia-m60-datasheet.pdf"
+    ],
+    "memory_gb": [
+      16,
+      "published",
+      "https://images.nvidia.com/content/pdf/grid/data-sheet/nvidia-m60-datasheet.pdf"
+    ],
+    "memory_type": [
+      "GDDR5",
+      "published",
+      "https://images.nvidia.com/content/pdf/grid/data-sheet/nvidia-m60-datasheet.pdf"
+    ],
+    "pcie": [
+      3,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-07864-001_v02_TeslaM60-Product-Brief_12-16.pdf#page=9"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-07864-001_v02_TeslaM60-Product-Brief_12-16.pdf#page=9"
+    ],
+    "base_mhz": [
+      899,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-07864-001_v02_TeslaM60-Product-Brief_12-16.pdf#page=9"
+    ],
+    "boost_mhz": [
+      1178,
+      "published",
+      "https://images.nvidia.com/content/pdf/tesla/PB-07864-001_v02_TeslaM60-Product-Brief_12-16.pdf#page=9"
+    ]
+  },
+  "A16 ×4-multi-64-GDDR6-GA107": {
+    "memory_gb": [
+      64,
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=8"
+    ],
+    "memory_type": [
+      "GDDR6",
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=8"
+    ],
+    "base_mhz": [
+      1312,
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=8"
+    ],
+    "boost_mhz": [
+      1755,
+      "published",
+      "https://images.nvidia.com/content/Solutions/data-center/vgpu-a16-product-brief.pdf#page=8"
+    ]
+  },
+  "rtx-2000-ada-generation-desktop-16gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-2000/"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-2000/"
+    ]
+  },
+  "rtx-a1000-desktop-8gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a1000/"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a1000/"
+    ]
+  },
+  "rtx-a400-desktop-4gb-gddr6": {
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a400/"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/en-us/products/workstations/rtx-a400/"
+    ]
+  },
+  "h200-sxm-141gb-hbm3e": {
+    "tf32_sparse": [
+      989,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h200/"
+    ],
+    "bf16_sparse": [
+      1979,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h200/"
+    ]
+  },
+  "h100-sxm-80gb-hbm3": {
+    "tf32_sparse": [
+      989,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h100/"
+    ],
+    "bf16_sparse": [
+      1979,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h100/"
+    ]
+  },
+  "h100-nvl-pcie-94gb-hbm3": {
+    "tf32_sparse": [
+      835,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h100/"
+    ],
+    "bf16_sparse": [
+      1671,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/h100/"
+    ]
+  },
+  "a100-pcie-80gb-hbm2e": {
+    "tf32_sparse": [
+      312,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ],
+    "bf16_sparse": [
+      624,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ]
+  },
+  "a100-pcie-40gb-hbm2": {
+    "tf32_sparse": [
+      312,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ],
+    "bf16_sparse": [
+      624,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ]
+  },
+  "a100-sxm-80gb-hbm2e": {
+    "tf32_sparse": [
+      312,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ],
+    "bf16_sparse": [
+      624,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ]
+  },
+  "a100-sxm-40gb-hbm2": {
+    "tf32_sparse": [
+      312,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ],
+    "bf16_sparse": [
+      624,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+    ]
+  },
+  "a30-pcie-24gb-hbm2": {
+    "tf32_sparse": [
+      165,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a30-gpu/"
+    ],
+    "bf16_sparse": [
+      330,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a30-gpu/"
+    ],
+    "int4_sparse": [
+      1321,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a30-gpu/"
+    ]
+  },
+  "a10-pcie-24gb-gddr6": {
+    "tf32_sparse": [
+      125,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a10-gpu/"
+    ],
+    "bf16_sparse": [
+      250,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a10-gpu/"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a10-gpu/"
+    ],
+    "int4_sparse": [
+      1000,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a10-gpu/"
+    ]
+  },
+  "A2-PCIe-16-GDDR6-GA107": {
+    "tf32_sparse": [
+      18,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a2/"
+    ],
+    "bf16_sparse": [
+      36,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a2/"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a2/"
+    ],
+    "lanes": [
+      8,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a2/"
+    ],
+    "int4_sparse": [
+      144,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/products/a2/"
+    ]
+  },
+  "l4-pcie-24gb-gddr6": {
+    "tf32_sparse": [
+      120,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l4/"
+    ],
+    "bf16_sparse": [
+      242,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l4/"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l4/"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l4/"
+    ]
+  },
+  "l40s-pcie-48gb-gddr6": {
+    "tf32_sparse": [
+      366,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l40s/"
+    ],
+    "bf16_sparse": [
+      733,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l40s/"
+    ],
+    "pcie": [
+      4,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l40s/"
+    ],
+    "lanes": [
+      16,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l40s/"
+    ],
+    "int4_sparse": [
+      1466,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/l40s/"
+    ]
+  },
+  "l40-pcie-48gb-gddr6": {
+    "tf32_sparse": [
+      181,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=37"
+    ],
+    "bf16_sparse": [
+      362,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=37"
+    ],
+    "int4_sparse": [
+      1448,
+      "published",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=37"
+    ]
+  },
+  "GH200-superchip-96-HBM3-GH100": {
+    "tf32_sparse": [
+      989,
+      "published",
+      "https://catalogone.com/wp-content/uploads/2024/06/grace-hopper-superchip-datasheet-2705455.pdf#page=4"
+    ],
+    "bf16_sparse": [
+      1979,
+      "published",
+      "https://catalogone.com/wp-content/uploads/2024/06/grace-hopper-superchip-datasheet-2705455.pdf#page=4"
+    ]
+  },
+  "GH200-superchip-144-HBM3e-GH100": {
+    "tf32_sparse": [
+      989,
+      "published",
+      "https://catalogone.com/wp-content/uploads/2024/06/grace-hopper-superchip-datasheet-2705455.pdf#page=4"
+    ],
+    "bf16_sparse": [
+      1979,
+      "published",
+      "https://catalogone.com/wp-content/uploads/2024/06/grace-hopper-superchip-datasheet-2705455.pdf#page=4"
+    ]
+  },
+  "GB200-superchip-372-HBM3e-GB100": {
+    "tf32_sparse": [
+      5000,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ],
+    "bf16_sparse": [
+      10000,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ],
+    "nvlink": [
+      3600,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ],
+    "fp64": [
+      80,
+      "published",
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ]
+  },
+  "b200-hgx-180gb-hbm3e": {
+    "bf16_sparse": [
+      4500,
+      "published",
+      "https://ocf.co.uk/media/nvldqqds/blackwell-datasheet-4204213.pdf#page=8"
+    ]
+  }
+}

@@ -1,0 +1,945 @@
+{
+  "notes": [
+    "显存带宽用 GB/s，浮点用 TFLOPS，整数用 TOPS。FP32 为 CUDA 核心峰值，其余算力均指稠密 Tensor Core 峰值。",
+    "— 表示该架构无对应原生 Tensor Core 路径。Pascal 的 DP4A 不计入 INT8 列。FE 指 Founders Edition。",
+    "浅黄色为推算。FP32 按 CUDA 核心数 × Boost MHz × 2 ÷ 1,000,000 计算。GTX 970 的标称带宽分为 196.3 和 28.0 GB/s 两段。",
+    "RTX 3080 Ti 采用 GA102 稠密吞吐比。带宽按 19 Gbps × 384 bit ÷ 8 计算。RTX 3090 的 INT4 沿用 GA102 白皮书的 568 TOPS。",
+    "RTX 5090 的 FP6 按 CUTLASS SM120 的 FP32 累加指令吞吐比估算，取块缩放 FP4 峰值的一半。NVIDIA 未在该卡规格表单列 FP6 或 INT4 峰值。"
+  ],
+  "refs": [
+    [
+      "Turing 第 15 页",
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=15"
+    ],
+    [
+      "MSI 规格",
+      "https://us.msi.com/Graphics-Card/GeForce-RTX-3080-Ti-VENTUS-3X-12G/Specification"
+    ],
+    [
+      "GA102 附录 A",
+      "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=45"
+    ],
+    [
+      "Blackwell 附录 A",
+      "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47"
+    ],
+    [
+      "Ada 附录 A",
+      "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+    ],
+    [
+      "CUTLASS SM120",
+      "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_functionality.html"
+    ],
+    [
+      "900 系规格表",
+      "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+    ],
+    [
+      "10 系规格表",
+      "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+    ]
+  ],
+  "rows": [
+    {
+      "name": "RTX 2080 Ti FE",
+      "bandwidth_GBps": 616,
+      "fp32": 14.2,
+      "tf32": null,
+      "fp16_acc32": 56.9,
+      "bf16_acc32": null,
+      "int8": 227.7,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": 455.4,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "published",
+        "tf32": "not_applicable",
+        "fp16_acc32": "published",
+        "bf16_acc32": "not_applicable",
+        "int8": "published",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "published",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=15"
+      ]
+    },
+    {
+      "name": "TITAN RTX",
+      "bandwidth_GBps": 672,
+      "fp32": 16.3,
+      "tf32": null,
+      "fp16_acc32": 130.5,
+      "bf16_acc32": null,
+      "int8": 261,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": 522,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "published",
+        "tf32": "not_applicable",
+        "fp16_acc32": "published",
+        "bf16_acc32": "not_applicable",
+        "int8": "published",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "published",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf#page=15"
+      ]
+    },
+    {
+      "name": "RTX 3080 Ti",
+      "bandwidth_GBps": 912,
+      "fp32": 34.1,
+      "tf32": 34.1,
+      "fp16_acc32": 68.2,
+      "bf16_acc32": 68.2,
+      "int8": 272.8,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": 545.6,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "derived",
+        "fp32": "derived",
+        "tf32": "derived",
+        "fp16_acc32": "derived",
+        "bf16_acc32": "derived",
+        "int8": "derived",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "derived",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://us.msi.com/Graphics-Card/GeForce-RTX-3080-Ti-VENTUS-3X-12G/Specification",
+        "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=45"
+      ]
+    },
+    {
+      "name": "RTX 3090",
+      "bandwidth_GBps": 936,
+      "fp32": 35.6,
+      "tf32": 35.6,
+      "fp16_acc32": 71.2,
+      "bf16_acc32": 71.2,
+      "int8": 284.7,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": 568,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "published",
+        "tf32": "published",
+        "fp16_acc32": "published",
+        "bf16_acc32": "published",
+        "int8": "published",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "published",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47",
+        "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf#page=45"
+      ]
+    },
+    {
+      "name": "RTX 4090",
+      "bandwidth_GBps": 1008,
+      "fp32": 82.6,
+      "tf32": 82.6,
+      "fp16_acc32": 165.2,
+      "bf16_acc32": 165.2,
+      "int8": 660.6,
+      "fp8_acc32": 330.3,
+      "fp6_acc32": null,
+      "int4": 1321.2,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "published",
+        "tf32": "published",
+        "fp16_acc32": "published",
+        "bf16_acc32": "published",
+        "int8": "published",
+        "fp8_acc32": "published",
+        "fp6_acc32": "not_applicable",
+        "int4": "published",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47",
+        "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf?ncid=no-ncid#page=30"
+      ]
+    },
+    {
+      "name": "RTX 5090",
+      "bandwidth_GBps": 1792,
+      "fp32": 104.8,
+      "tf32": 104.8,
+      "fp16_acc32": 209.5,
+      "bf16_acc32": 209.5,
+      "int8": 838,
+      "fp8_acc32": 419,
+      "fp6_acc32": 838,
+      "int4": null,
+      "fp4_acc32": 1676,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "published",
+        "tf32": "published",
+        "fp16_acc32": "published",
+        "bf16_acc32": "published",
+        "int8": "published",
+        "fp8_acc32": "published",
+        "fp6_acc32": "derived",
+        "int4": "unpublished",
+        "fp4_acc32": "published"
+      },
+      "sources": [
+        "https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=47",
+        "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_functionality.html"
+      ]
+    },
+    {
+      "name": "GTX 950",
+      "bandwidth_GBps": 105.7,
+      "fp32": 1.825,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 960 2GB",
+      "bandwidth_GBps": 112.1,
+      "fp32": 2.413,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 960 4GB",
+      "bandwidth_GBps": 112.1,
+      "fp32": 2.413,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 970",
+      "bandwidth_GBps": 224.3,
+      "fp32": 3.92,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 980",
+      "bandwidth_GBps": 224.3,
+      "fp32": 4.981,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 980 Ti",
+      "bandwidth_GBps": 336.5,
+      "fp32": 6.054,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX TITAN X (Maxwell)",
+      "bandwidth_GBps": 336.5,
+      "fp32": 6.605,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_900_series#Desktop"
+      ]
+    },
+    {
+      "name": "GT 1010 DDR4",
+      "bandwidth_GBps": 16.8,
+      "fp32": 0.706,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GT 1010 GDDR5",
+      "bandwidth_GBps": 40.1,
+      "fp32": 0.752,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GT 1030 DDR4",
+      "bandwidth_GBps": 16.8,
+      "fp32": 1.059,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GT 1030 GDDR5",
+      "bandwidth_GBps": 48,
+      "fp32": 1.127,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1050 2GB",
+      "bandwidth_GBps": 112,
+      "fp32": 1.862,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1050 3GB",
+      "bandwidth_GBps": 84,
+      "fp32": 2.332,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1050 Ti",
+      "bandwidth_GBps": 112,
+      "fp32": 2.138,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1060 3GB",
+      "bandwidth_GBps": 192,
+      "fp32": 3.935,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1060 5GB",
+      "bandwidth_GBps": 160,
+      "fp32": 4.372,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1060 6GB 8Gbps",
+      "bandwidth_GBps": 192,
+      "fp32": 4.372,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1060 6GB 9Gbps",
+      "bandwidth_GBps": 216,
+      "fp32": 4.372,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1060 6GB GDDR5X",
+      "bandwidth_GBps": 192,
+      "fp32": 4.372,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1070",
+      "bandwidth_GBps": 256,
+      "fp32": 6.463,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1070 Ti",
+      "bandwidth_GBps": 256,
+      "fp32": 8.186,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1080 10Gbps",
+      "bandwidth_GBps": 320,
+      "fp32": 8.873,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1080 11Gbps",
+      "bandwidth_GBps": 352,
+      "fp32": 8.873,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "GTX 1080 Ti",
+      "bandwidth_GBps": 484,
+      "fp32": 11.34,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "TITAN X (Pascal)",
+      "bandwidth_GBps": 480,
+      "fp32": 10.974,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    },
+    {
+      "name": "TITAN Xp",
+      "bandwidth_GBps": 547.7,
+      "fp32": 12.15,
+      "tf32": null,
+      "fp16_acc32": null,
+      "bf16_acc32": null,
+      "int8": null,
+      "fp8_acc32": null,
+      "fp6_acc32": null,
+      "int4": null,
+      "fp4_acc32": null,
+      "status": {
+        "bandwidth_GBps": "published",
+        "fp32": "derived",
+        "tf32": "not_applicable",
+        "fp16_acc32": "not_applicable",
+        "bf16_acc32": "not_applicable",
+        "int8": "not_applicable",
+        "fp8_acc32": "not_applicable",
+        "fp6_acc32": "not_applicable",
+        "int4": "not_applicable",
+        "fp4_acc32": "not_applicable"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_10_series#Desktop"
+      ]
+    }
+  ]
+}

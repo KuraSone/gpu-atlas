@@ -1,0 +1,4650 @@
+[
+  {
+    "id": "GTX 745 OEM-desktop-4-DDR3-GM107",
+    "name": "GTX 745 OEM",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 28.8,
+      "cuda_cores": 384,
+      "power_w": 55.0,
+      "fp32": 0.7933
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 750-desktop-1-GDDR5-GM107",
+    "name": "GTX 750",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 1,
+      "bandwidth_GBps": 80.19,
+      "cuda_cores": 512,
+      "power_w": 55.0,
+      "fp32": 1.111
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 750-desktop-2-GDDR5-GM206",
+    "name": "GTX 750",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.19,
+      "cuda_cores": 512,
+      "power_w": 60.0,
+      "fp32": 1.2687
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 750 Ti-desktop-2-GDDR5-GM107",
+    "name": "GTX 750 Ti",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 86.4,
+      "cuda_cores": 640,
+      "power_w": 60.0,
+      "fp32": 1.3888
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 950 Low Power-desktop-2-GDDR5-GM206",
+    "name": "GTX 950 Low Power",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 105.8,
+      "cuda_cores": 768,
+      "power_w": 75.0,
+      "fp32": 1.82784
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 950 OEM-desktop-2-GDDR5-GM206",
+    "name": "GTX 950 OEM",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.19,
+      "cuda_cores": 1024,
+      "fp32": 2.46374
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 960 OEM-desktop-4-GDDR5-GM206",
+    "name": "GTX 960 OEM",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.2,
+      "cuda_cores": 1024,
+      "fp32": 2.45965
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 960 OEM-desktop-3-GDDR5-GM204",
+    "name": "GTX 960 OEM",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 3,
+      "bandwidth_GBps": 120.3,
+      "cuda_cores": 1280,
+      "fp32": 2.65728
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1070 GDDR5X-desktop-8-GDDR5X-GP104",
+    "name": "GTX 1070 GDDR5X",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 256.3,
+      "cuda_cores": 1920,
+      "power_w": 150.0,
+      "fp32": 6.46272
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "TITAN V-desktop-12-HBM2-GV100",
+    "name": "TITAN V",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 651.3,
+      "cuda_cores": 5120,
+      "power_w": 250.0,
+      "fp32": 14.9
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "TITAN V (CEO Edition)-desktop-32-HBM2-GV100",
+    "name": "TITAN V (CEO Edition)",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 868.4,
+      "cuda_cores": 5120,
+      "power_w": 250.0,
+      "fp32": 14.9
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 3050 OEM-desktop-8-GDDR6-GA106",
+    "name": "RTX 3050 OEM",
+    "arch": "Ampere",
+    "code": "GA106",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 224.0,
+      "cuda_cores": 2304,
+      "power_w": 130.0,
+      "fp32": 8.087
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 3060 OEM-desktop-6-GDDR6-GA106",
+    "name": "RTX 3060 OEM",
+    "arch": "Ampere",
+    "code": "GA106",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 336.0,
+      "cuda_cores": 3840,
+      "power_w": 185.0,
+      "fp32": 14.223
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 4090 D-desktop-24-GDDR6X-AD102",
+    "name": "RTX 4090 D",
+    "arch": "Ada Lovelace",
+    "code": "AD102",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR6X",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 1008.0,
+      "cuda_cores": 14592,
+      "power_w": 425,
+      "fp32": 73.544
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 5090 D-desktop-32-GDDR7-GB202",
+    "name": "RTX 5090 D",
+    "arch": "Blackwell",
+    "code": "GB202",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 1792.0,
+      "cuda_cores": 21760,
+      "power_w": 575,
+      "fp32": 104.753
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 5090 D V2-desktop-24-GDDR7-GB202",
+    "name": "RTX 5090 D V2",
+    "arch": "Blackwell",
+    "code": "GB202",
+    "category": "consumer",
+    "form": "desktop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 1344.0,
+      "cuda_cores": 21760,
+      "power_w": 575,
+      "fp32": 104.753
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "830M 笔记本-laptop-2-DDR3-GM108",
+    "name": "830M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 256,
+      "power_w": 25.0,
+      "fp32": 0.5268
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "840M 笔记本-laptop-2-DDR3-GM108",
+    "name": "840M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16.0,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 0.7903
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "840M 笔记本-laptop-4-DDR3-GM108",
+    "name": "840M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 16.0,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 0.7903
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "845M 笔记本-laptop-2-GDDR5-GM108",
+    "name": "845M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 384,
+      "power_w": 33.0,
+      "fp32": 0.9032
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "845M 笔记本-laptop-2-DDR3-GM107",
+    "name": "845M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16.0,
+      "cuda_cores": 512,
+      "power_w": 45.0,
+      "fp32": 0.8837
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 850M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "GTX 850M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 40.0,
+      "fp32": 1.1213
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 850M 笔记本-laptop-4-GDDR5-GM107",
+    "name": "GTX 850M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 40.0,
+      "fp32": 1.1213
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 850M 笔记本-laptop-2-DDR3-GM107",
+    "name": "GTX 850M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 32.0,
+      "cuda_cores": 640,
+      "power_w": 40.0,
+      "fp32": 1.1981
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 850M 笔记本-laptop-4-DDR3-GM107",
+    "name": "GTX 850M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 32.0,
+      "cuda_cores": 640,
+      "power_w": 40.0,
+      "fp32": 1.1981
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 860M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "GTX 860M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 640,
+      "power_w": 45.0,
+      "fp32": 1.389
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "930M 笔记本-laptop-2-DDR3-GM108",
+    "name": "930M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 384,
+      "power_w": 29.0,
+      "fp32": 0.713
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "940M 笔记本-laptop-2-DDR3-GM108",
+    "name": "940M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16.0,
+      "cuda_cores": 384,
+      "power_w": 36.0,
+      "fp32": 0.823
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "940MX 笔记本-laptop-2-DDR3-GM108",
+    "name": "940MX 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16.0,
+      "cuda_cores": 384,
+      "power_w": 23.0,
+      "fp32": 0.954
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "940MX 笔记本-laptop-2-GDDR5-GM107",
+    "name": "940MX 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 512,
+      "power_w": 23.0,
+      "fp32": 0.882
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 950M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "GTX 950M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 640,
+      "fp32": 1.17
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 950M 笔记本-laptop-4-GDDR5-GM107",
+    "name": "GTX 950M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 640,
+      "fp32": 1.17
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 950M 笔记本-laptop-2-DDR3-GM107",
+    "name": "GTX 950M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 32.0,
+      "cuda_cores": 640,
+      "power_w": 55.0,
+      "fp32": 1.16992
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "GTX 950M 笔记本-laptop-4-DDR3-GM107",
+    "name": "GTX 950M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 32.0,
+      "cuda_cores": 640,
+      "power_w": 55.0,
+      "fp32": 1.16992
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "GTX 960M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "GTX 960M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 640,
+      "power_w": 65.0,
+      "fp32": 1.403
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 960M 笔记本-laptop-4-GDDR5-GM107",
+    "name": "GTX 960M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 640,
+      "power_w": 65.0,
+      "fp32": 1.403
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 965M 笔记本-laptop-2-GDDR5-GM204",
+    "name": "GTX 965M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 1024,
+      "power_w": 60.0,
+      "fp32": 1.933
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 965M 笔记本-laptop-4-GDDR5-GM204",
+    "name": "GTX 965M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 1024,
+      "power_w": 60.0,
+      "fp32": 1.933
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 970M 笔记本-laptop-3-GDDR5-GM204",
+    "name": "GTX 970M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 3,
+      "bandwidth_GBps": 120.0,
+      "cuda_cores": 1280,
+      "power_w": 75.0,
+      "fp32": 2.5421
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "GTX 970M 笔记本-laptop-6-GDDR5-GM204",
+    "name": "GTX 970M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 120.0,
+      "cuda_cores": 1280,
+      "power_w": 75.0,
+      "fp32": 2.5421
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "GTX 980M 笔记本-laptop-4-GDDR5-GM204",
+    "name": "GTX 980M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 160.0,
+      "cuda_cores": 1536,
+      "power_w": 100.0,
+      "fp32": 3.189
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 980M 笔记本-laptop-8-GDDR5-GM204",
+    "name": "GTX 980M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 160.0,
+      "cuda_cores": 1536,
+      "power_w": 100.0,
+      "fp32": 3.189
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 980 笔记本-laptop-8-GDDR5-GM204",
+    "name": "GTX 980 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 224.0,
+      "cuda_cores": 2048,
+      "power_w": 165.0,
+      "fp32": 4.358
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1050 笔记本-laptop-4-GDDR5-GP107",
+    "name": "GTX 1050 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 640,
+      "power_w": 53.0,
+      "fp32": 1.911
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1050 Ti 笔记本-laptop-4-GDDR5-GP107",
+    "name": "GTX 1050 Ti 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 768,
+      "power_w": 64.0,
+      "fp32": 2.488
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1060 笔记本-laptop-6-GDDR5-GP106",
+    "name": "GTX 1060 笔记本",
+    "arch": "Pascal",
+    "code": "GP106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1280,
+      "power_w": 80.0,
+      "fp32": 4.275
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1060 Max-Q 笔记本-laptop-6-GDDR5-GP106",
+    "name": "GTX 1060 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1280,
+      "power_w": 80.0,
+      "fp32": 3.789
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1070 笔记本-laptop-8-GDDR5-GP104",
+    "name": "GTX 1070 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 256.0,
+      "cuda_cores": 2048,
+      "power_w": 115.0,
+      "fp32": 6.738
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1070 Max-Q 笔记本-laptop-8-GDDR5-GP104",
+    "name": "GTX 1070 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 256.0,
+      "cuda_cores": 2048,
+      "fp32": 5.648,
+      "power_w": 90
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+GTX+1070+with+Max-Q+Design&id=3779"
+    }
+  },
+  {
+    "id": "GTX 1080 笔记本-laptop-8-GDDR5X-GP104",
+    "name": "GTX 1080 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 320.0,
+      "cuda_cores": 2560,
+      "power_w": 150.0,
+      "fp32": 8.873
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1080 Max-Q 笔记本-laptop-8-GDDR5X-GP104",
+    "name": "GTX 1080 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 320.0,
+      "cuda_cores": 2560,
+      "fp32": 7.516,
+      "power_w": 110
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1080-Max-Q-GPU-Benchmarks-and-Specs.224730.0.html"
+    }
+  },
+  {
+    "id": "GTX 1650 笔记本-laptop-4-GDDR5-TU117",
+    "name": "GTX 1650 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 128.0,
+      "cuda_cores": 1024,
+      "power_w": 50.0,
+      "fp32": 3.195
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1650 Max-Q 笔记本-laptop-4-GDDR5-TU117",
+    "name": "GTX 1650 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 1024,
+      "power_w": 30.0,
+      "fp32": 2.55
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1650 Ti Max-Q 笔记本-laptop-4-GDDR6-TU117",
+    "name": "GTX 1650 Ti Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1024,
+      "power_w": 35.0,
+      "fp32": 2.458
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1650 Ti 笔记本-laptop-4-GDDR6-TU117",
+    "name": "GTX 1650 Ti 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1024,
+      "power_w": 55.0,
+      "fp32": 3.041
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1660 Ti Max-Q 笔记本-laptop-6-GDDR6-TU116",
+    "name": "GTX 1660 Ti Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU116",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 288.0,
+      "cuda_cores": 1536,
+      "power_w": 60.0,
+      "fp32": 4.101
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "GTX 1660 Ti 笔记本-laptop-6-GDDR6-TU116",
+    "name": "GTX 1660 Ti 笔记本",
+    "arch": "Turing",
+    "code": "TU116",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 288.0,
+      "cuda_cores": 1536,
+      "power_w": 80.0,
+      "fp32": 4.884
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2050 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX 2050 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 2048,
+      "power_w": 45.0,
+      "fp32": 6.04979
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "RTX 2060 笔记本-laptop-6-GDDR6-TU106",
+    "name": "RTX 2060 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 336.0,
+      "cuda_cores": 1920,
+      "power_w": 80.0,
+      "fp32": 4.608
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2060 Max-Q 笔记本-laptop-6-GDDR6-TU106",
+    "name": "RTX 2060 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 264.0,
+      "cuda_cores": 1920,
+      "power_w": 65.0,
+      "fp32": 4.55
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2070 笔记本-laptop-8-GDDR6-TU106",
+    "name": "RTX 2070 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448.0,
+      "cuda_cores": 2304,
+      "power_w": 115.0,
+      "fp32": 6.636
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2070 Max-Q 笔记本-laptop-8-GDDR6-TU106",
+    "name": "RTX 2070 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "cuda_cores": 2304,
+      "power_w": 80.0,
+      "fp32": 5.46,
+      "bandwidth_GBps": 384
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "bandwidth_GBps"
+    ]
+  },
+  {
+    "id": "RTX 2070 Super 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2070 Super 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448.0,
+      "cuda_cores": 2560,
+      "power_w": 115.0,
+      "fp32": 7.066
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2070 Super Max-Q 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2070 Super Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448.0,
+      "cuda_cores": 2560,
+      "power_w": 80.0,
+      "fp32": 5.53
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2080 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2080 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "cuda_cores": 2944,
+      "power_w": 150.0,
+      "fp32": 9.362,
+      "bandwidth_GBps": 448
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "bandwidth_GBps"
+    ]
+  },
+  {
+    "id": "RTX 2080 Max-Q 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2080 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 384.0,
+      "cuda_cores": 2944,
+      "power_w": 80.0,
+      "fp32": 6.447
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2080 Super 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2080 Super 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448.0,
+      "cuda_cores": 3072,
+      "power_w": 150.0,
+      "fp32": 9.585
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2080 Super Max-Q 笔记本-laptop-8-GDDR6-TU104",
+    "name": "RTX 2080 Super Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 352.0,
+      "cuda_cores": 3072,
+      "power_w": 80.0,
+      "fp32": 6.636
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 3050 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX 3050 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192,
+      "cuda_cores": 2048,
+      "power_w": 80.0,
+      "fp32": 7.127
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3050 笔记本-laptop-6-GDDR6-GA107",
+    "name": "RTX 3050 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 168,
+      "cuda_cores": 2560,
+      "power_w": 80.0,
+      "fp32": 7.639
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "RTX 3050 Ti 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX 3050 Ti 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192,
+      "cuda_cores": 2560,
+      "power_w": 80.0,
+      "fp32": 8.6784
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3060 笔记本-laptop-6-GDDR6-GA106",
+    "name": "RTX 3060 笔记本",
+    "arch": "Ampere",
+    "code": "GA106",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 336,
+      "cuda_cores": 3840,
+      "power_w": 115.0,
+      "fp32": 13.079
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3070 笔记本-laptop-8-GDDR6-GA104",
+    "name": "RTX 3070 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 5120,
+      "power_w": 125.0,
+      "fp32": 16.5888
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3070 Ti 笔记本-laptop-8-GDDR6-GA104",
+    "name": "RTX 3070 Ti 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 5888,
+      "power_w": 125.0,
+      "fp32": 17.4874
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3080 笔记本-laptop-8-GDDR6-GA104",
+    "name": "RTX 3080 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 6144,
+      "power_w": 150.0,
+      "fp32": 21.0125
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3080 笔记本-laptop-16-GDDR6-GA104",
+    "name": "RTX 3080 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 6144,
+      "power_w": 150.0,
+      "fp32": 21.0125
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "RTX 3080 Ti 笔记本-laptop-16-GDDR6-GA103",
+    "name": "RTX 3080 Ti 笔记本",
+    "arch": "Ampere",
+    "code": "GA103",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 512,
+      "cuda_cores": 7424,
+      "power_w": 150.0,
+      "fp32": 23.6083
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "fp32": "https://www.nvidia.com/en-us/geforce/laptops/30-series/"
+    }
+  },
+  {
+    "id": "MX110 笔记本-laptop-2-DDR3-GM108",
+    "name": "MX110 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 256,
+      "power_w": 30.0,
+      "fp32": 0.5084
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX110 笔记本-laptop-2-GDDR5-GM108",
+    "name": "MX110 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.1,
+      "cuda_cores": 256,
+      "power_w": 30.0,
+      "fp32": 0.5084
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX130 笔记本-laptop-2-DDR3-GM108",
+    "name": "MX130 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 0.9539
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX130 笔记本-laptop-2-GDDR5-GM108",
+    "name": "MX130 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.1,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 0.9539
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX150 10W 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX150 10W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 384,
+      "power_w": 10.0,
+      "fp32": 0.7972
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX150 10W 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX150 10W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 384,
+      "power_w": 10.0,
+      "fp32": 0.7972
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX150 25W 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX150 25W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 48.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 1.177
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX150 25W 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX150 25W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 48.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 1.177
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX230 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX230 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 256,
+      "power_w": 10.0,
+      "fp32": 0.81
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX230 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX230 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 256,
+      "power_w": 10.0,
+      "fp32": 0.81
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX250 10W 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX250 10W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 48.0,
+      "cuda_cores": 384,
+      "power_w": 10.0,
+      "fp32": 0.7972
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX250 10W 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX250 10W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 48.0,
+      "cuda_cores": 384,
+      "power_w": 10.0,
+      "fp32": 0.7972
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX250 25W 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX250 25W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 1.166
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX250 25W 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX250 25W 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 1.166
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX330 笔记本-laptop-2-GDDR5-GP108",
+    "name": "MX330 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 1.224
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX330 笔记本-laptop-4-GDDR5-GP108",
+    "name": "MX330 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 1.224
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX350 笔记本-laptop-2-GDDR5-GP107",
+    "name": "MX350 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 640,
+      "power_w": 25.0,
+      "fp32": 1.879
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX350 笔记本-laptop-4-GDDR5-GP107",
+    "name": "MX350 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 640,
+      "power_w": 25.0,
+      "fp32": 1.879
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX450 笔记本-laptop-2-GDDR5-TU117",
+    "name": "MX450 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 56.0,
+      "cuda_cores": 896,
+      "power_w": 30.0,
+      "fp32": 2.822
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX450 笔记本-laptop-2-GDDR6-TU117",
+    "name": "MX450 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 896,
+      "power_w": 30.0,
+      "fp32": 2.822
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX550 笔记本-laptop-2-GDDR6-TU117",
+    "name": "MX550 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 1024,
+      "power_w": 30.0,
+      "fp32": 2.703
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX550 笔记本-laptop-4-GDDR6-TU117",
+    "name": "MX550 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 1024,
+      "power_w": 30.0,
+      "fp32": 2.703
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX570 笔记本-laptop-2-GDDR6-GA107",
+    "name": "MX570 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 2048,
+      "power_w": 45.0,
+      "fp32": 4.731
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "MX570 笔记本-laptop-4-GDDR6-GA107",
+    "name": "MX570 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 2048,
+      "power_w": 45.0,
+      "fp32": 4.731
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro K620-desktop-2-DDR3-GM107",
+    "name": "Quadro K620",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 28.8,
+      "cuda_cores": 384,
+      "power_w": 45.0,
+      "fp32": 0.768
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro K1200-desktop-4-GDDR5-GM107",
+    "name": "Quadro K1200",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 512,
+      "power_w": 45.0,
+      "fp32": 1.083
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro K2200-desktop-4-GDDR5-GM107",
+    "name": "Quadro K2200",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 68.0,
+      "fp32": 1.3389
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro K2200M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "Quadro K2200M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 65.0,
+      "fp32": 1.472
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M2000-desktop-4-GDDR5-GM206",
+    "name": "Quadro M2000",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 105.8,
+      "cuda_cores": 768,
+      "power_w": 75.0,
+      "fp32": 1.8125
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M4000-desktop-8-GDDR5-GM204",
+    "name": "Quadro M4000",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 192.4,
+      "cuda_cores": 1664,
+      "power_w": 120.0,
+      "fp32": 2.6624
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M5000-desktop-8-GDDR5-GM204",
+    "name": "Quadro M5000",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 211.6,
+      "cuda_cores": 2048,
+      "power_w": 150.0,
+      "fp32": 4.3008
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M6000-desktop-12-GDDR5-GM200",
+    "name": "Quadro M6000",
+    "arch": "Maxwell",
+    "code": "GM200",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 317.0,
+      "cuda_cores": 3072,
+      "power_w": 250.0,
+      "fp32": 6.07
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M6000-desktop-24-GDDR5-GM200",
+    "name": "Quadro M6000",
+    "arch": "Maxwell",
+    "code": "GM200",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 317.0,
+      "cuda_cores": 3072,
+      "power_w": 250.0,
+      "fp32": 6.07
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M500M 笔记本-laptop-2-DDR3-GM108",
+    "name": "Quadro M500M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 0.8632
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M600M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "Quadro M600M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 384,
+      "power_w": 30.0,
+      "fp32": 0.6728
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M1000M 笔记本-laptop-2-GDDR5-GM107",
+    "name": "Quadro M1000M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 512,
+      "power_w": 40.0,
+      "fp32": 1.017
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M2000M 笔记本-laptop-4-GDDR5-GM107",
+    "name": "Quadro M2000M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 55.0,
+      "fp32": 1.405
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M3000M 笔记本-laptop-4-GDDR5-GM204",
+    "name": "Quadro M3000M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 160.4,
+      "cuda_cores": 1024,
+      "power_w": 75.0,
+      "fp32": 2.15
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M4000M 笔记本-laptop-4-GDDR5-GM204",
+    "name": "Quadro M4000M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 160.4,
+      "cuda_cores": 1280,
+      "power_w": 100.0,
+      "fp32": 2.496
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M5000M 笔记本-laptop-8-GDDR5-GM204",
+    "name": "Quadro M5000M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 160.4,
+      "cuda_cores": 1536,
+      "power_w": 100.0,
+      "fp32": 2.9553
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M520 笔记本-laptop-1-GDDR5-GM108",
+    "name": "Quadro M520 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 1,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 0.84
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M620 笔记本-laptop-2-GDDR5-GM107",
+    "name": "Quadro M620 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 512,
+      "power_w": 30.0,
+      "fp32": 1.0
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M1200 笔记本-laptop-4-GDDR5-GM107",
+    "name": "Quadro M1200 笔记本",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80.2,
+      "cuda_cores": 640,
+      "power_w": 45.0,
+      "fp32": 1.4
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M2200 笔记本-laptop-4-GDDR5-GM206",
+    "name": "Quadro M2200 笔记本",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 88.1,
+      "cuda_cores": 1024,
+      "power_w": 55.0,
+      "fp32": 2.1
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro M5500 笔记本-laptop-8-GDDR5-GM204",
+    "name": "Quadro M5500 笔记本",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 211.4,
+      "cuda_cores": 2048,
+      "power_w": 150.0,
+      "fp32": 4.669
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P400-desktop-2-GDDR5-GP107",
+    "name": "Quadro P400",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 32,
+      "cuda_cores": 256,
+      "power_w": 30.0,
+      "fp32": 0.6
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro P600-desktop-2-GDDR5-GP107",
+    "name": "Quadro P600",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 64.0,
+      "cuda_cores": 384,
+      "power_w": 40.0,
+      "fp32": 1.195
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P620-desktop-2-GDDR5-GP107",
+    "name": "Quadro P620",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80,
+      "cuda_cores": 512,
+      "power_w": 40.0,
+      "fp32": 1.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro P1000-desktop-4-GDDR5-GP107",
+    "name": "Quadro P1000",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80,
+      "cuda_cores": 640,
+      "power_w": 47.0,
+      "fp32": 1.8
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro P2000-desktop-5-GDDR5-GP106",
+    "name": "Quadro P2000",
+    "arch": "Pascal",
+    "code": "GP106",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 5,
+      "bandwidth_GBps": 140.0,
+      "cuda_cores": 1024,
+      "power_w": 75.0,
+      "fp32": 3.01
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P2200-desktop-5-GDDR5X-GP106",
+    "name": "Quadro P2200",
+    "arch": "Pascal",
+    "code": "GP106",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 5,
+      "bandwidth_GBps": 200.0,
+      "cuda_cores": 1280,
+      "power_w": 75.0,
+      "fp32": 3.822
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P4000-desktop-8-GDDR5-GP104",
+    "name": "Quadro P4000",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 243.0,
+      "cuda_cores": 1792,
+      "power_w": 105.0,
+      "fp32": 5.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P5000-desktop-16-GDDR5X-GP104",
+    "name": "Quadro P5000",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 288.0,
+      "cuda_cores": 2560,
+      "power_w": 180.0,
+      "fp32": 8.873
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P6000-desktop-24-GDDR5X-GP102",
+    "name": "Quadro P6000",
+    "arch": "Pascal",
+    "code": "GP102",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR5X",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 432.0,
+      "cuda_cores": 3840,
+      "power_w": 250.0,
+      "fp32": 11.758
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro GP100-desktop-16-HBM2-GP100",
+    "name": "Quadro GP100",
+    "arch": "Pascal",
+    "code": "GP100",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 720.0,
+      "cuda_cores": 3584,
+      "power_w": 235.0,
+      "fp32": 10.336
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P500 笔记本-laptop-2-GDDR5-GP108",
+    "name": "Quadro P500 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 40.0,
+      "cuda_cores": 256,
+      "power_w": 18.0,
+      "fp32": 0.75
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P600 笔记本-laptop-2-GDDR5-GP107",
+    "name": "Quadro P600 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80.0,
+      "cuda_cores": 384,
+      "power_w": 25.0,
+      "fp32": 1.2
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P1000 笔记本-laptop-4-GDDR5-GP107",
+    "name": "Quadro P1000 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 512,
+      "power_w": 40.0,
+      "fp32": 1.6
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P2000 笔记本-laptop-4-GDDR5-GP107",
+    "name": "Quadro P2000 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 96.0,
+      "cuda_cores": 768,
+      "power_w": 50.0,
+      "fp32": 2.4
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P3000 笔记本-laptop-6-GDDR5-GP106",
+    "name": "Quadro P3000 笔记本",
+    "arch": "Pascal",
+    "code": "GP106",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 168.0,
+      "cuda_cores": 1280,
+      "power_w": 75.0,
+      "fp32": 3.098
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P4000 笔记本-laptop-8-GDDR5-GP104",
+    "name": "Quadro P4000 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1792,
+      "power_w": 100.0,
+      "fp32": 4.398
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P4000 Max-Q 笔记本-laptop-8-GDDR5-GP104",
+    "name": "Quadro P4000 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 1792,
+      "power_w": 80.0,
+      "fp32": 4.40115
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32"
+    ]
+  },
+  {
+    "id": "Quadro P5000 笔记本-laptop-16-GDDR5-GP104",
+    "name": "Quadro P5000 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 2048,
+      "power_w": 100.0,
+      "fp32": 6.197
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P3200 笔记本-laptop-6-GDDR5-GP104",
+    "name": "Quadro P3200 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 168.2,
+      "cuda_cores": 1792,
+      "power_w": 75.0,
+      "fp32": 5.53
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P4200 笔记本-laptop-8-GDDR5-GP104",
+    "name": "Quadro P4200 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 224.4,
+      "cuda_cores": 2304,
+      "power_w": 100.0,
+      "fp32": 7.345
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P4200 Max-Q 笔记本-laptop-8-GDDR5-GP104",
+    "name": "Quadro P4200 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 224.4,
+      "cuda_cores": 2304,
+      "power_w": 100.0,
+      "fp32": 6.82
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P5200 笔记本-laptop-16-GDDR5-GP104",
+    "name": "Quadro P5200 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 230.9,
+      "cuda_cores": 2560,
+      "power_w": 100.0,
+      "fp32": 9.006
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro P5200 Max-Q 笔记本-laptop-16-GDDR5-GP104",
+    "name": "Quadro P5200 Max-Q 笔记本",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 230.9,
+      "cuda_cores": 2560,
+      "power_w": 100.0,
+      "fp32": 7.578
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro GV100-desktop-32-HBM2-GV100",
+    "name": "Quadro GV100",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 870.0,
+      "cuda_cores": 5120,
+      "power_w": 250.0,
+      "fp32": 14.8
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro RTX 4000-desktop-8-GDDR6-TU104",
+    "name": "Quadro RTX 4000",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 416,
+      "cuda_cores": 2304,
+      "power_w": 125.0,
+      "fp32": 7.1
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 5000-desktop-16-GDDR6-TU104",
+    "name": "Quadro RTX 5000",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 3072,
+      "power_w": 230.0,
+      "fp32": 11.2
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 6000-desktop-24-GDDR6-TU102",
+    "name": "Quadro RTX 6000",
+    "arch": "Turing",
+    "code": "TU102",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 672,
+      "cuda_cores": 4608,
+      "power_w": 260.0,
+      "fp32": 16.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 8000-desktop-48-GDDR6-TU102",
+    "name": "Quadro RTX 8000",
+    "arch": "Turing",
+    "code": "TU102",
+    "category": "workstation",
+    "form": "desktop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 48,
+      "bandwidth_GBps": 672,
+      "cuda_cores": 4608,
+      "power_w": 260.0,
+      "fp32": 16.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro T500 笔记本-laptop-2--TU117",
+    "name": "Quadro T500 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 80,
+      "cuda_cores": 896,
+      "power_w": 25,
+      "fp32": 3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T500 笔记本-laptop-4--TU117",
+    "name": "Quadro T500 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 80,
+      "cuda_cores": 896,
+      "power_w": 25,
+      "fp32": 3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T550 笔记本-laptop-4--TU117",
+    "name": "Quadro T550 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 1024,
+      "power_w": 23.0,
+      "fp32": 3.41
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro T600 笔记本-laptop-4--TU117",
+    "name": "Quadro T600 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 160,
+      "cuda_cores": 896,
+      "power_w": 25,
+      "fp32": 2.5
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T1000 笔记本-laptop-4--TU117",
+    "name": "Quadro T1000 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 128,
+      "cuda_cores": 896,
+      "power_w": 50,
+      "fp32": 2.6
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T1200 笔记本-laptop-4--TU117",
+    "name": "Quadro T1200 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192,
+      "cuda_cores": 1024,
+      "power_w": 95,
+      "fp32": 3.7
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T2000 笔记本-laptop-4--TU117",
+    "name": "Quadro T2000 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 128,
+      "cuda_cores": 1024,
+      "power_w": 60,
+      "fp32": 3.5
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro T2000 Max-Q 笔记本-laptop-4--TU117",
+    "name": "Quadro T2000 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU117",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 128.0,
+      "cuda_cores": 1024,
+      "power_w": 40.0,
+      "fp32": 2.857
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro RTX 3000 笔记本-laptop-6-GDDR6-TU106",
+    "name": "Quadro RTX 3000 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "cuda_cores": 1920,
+      "power_w": 80.0,
+      "fp32": 5.4,
+      "bandwidth_GBps": 336
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 3000 Max-Q 笔记本-laptop-6-GDDR6-TU106",
+    "name": "Quadro RTX 3000 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU106",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "cuda_cores": 2304,
+      "power_w": 60.0,
+      "fp32": 5.6
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro RTX 4000 笔记本-laptop-8-GDDR6-TU104",
+    "name": "Quadro RTX 4000 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 2560,
+      "power_w": 110.0,
+      "fp32": 8
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 4000 Max-Q 笔记本-laptop-8-GDDR6-TU104",
+    "name": "Quadro RTX 4000 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 416.0,
+      "cuda_cores": 2560,
+      "power_w": 80.0,
+      "fp32": 7.066
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro RTX 5000 笔记本-laptop-16-GDDR6-TU104",
+    "name": "Quadro RTX 5000 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 3072,
+      "power_w": 110.0,
+      "fp32": 9.4
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "Quadro RTX 5000 Max-Q 笔记本-laptop-16-GDDR6-TU104",
+    "name": "Quadro RTX 5000 Max-Q 笔记本",
+    "arch": "Turing",
+    "code": "TU104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 384.0,
+      "cuda_cores": 3072,
+      "power_w": 80.0,
+      "fp32": 8.294
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Quadro RTX 6000 笔记本-laptop-24-GDDR6-TU102",
+    "name": "Quadro RTX 6000 笔记本",
+    "arch": "Turing",
+    "code": "TU102",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 672.0,
+      "cuda_cores": 4608,
+      "power_w": 250,
+      "fp32": 14.9
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "RTX A500 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX A500 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 112.0,
+      "cuda_cores": 2048,
+      "power_w": 60.0,
+      "fp32": 6.296
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX A1000 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX A1000 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 224.0,
+      "cuda_cores": 2048,
+      "power_w": 95,
+      "fp32": 7.5
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX A1000 笔记本-laptop-6-GDDR6-GA107",
+    "name": "RTX A1000 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 168.0,
+      "cuda_cores": 2560,
+      "power_w": 95,
+      "fp32": 9.3
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX A2000 笔记本-laptop-4-GDDR6-GA107",
+    "name": "RTX A2000 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 192,
+      "cuda_cores": 2560,
+      "power_w": 95.0,
+      "fp32": 9.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf"
+    }
+  },
+  {
+    "id": "RTX A3000 笔记本-laptop-6-GDDR6-GA104",
+    "name": "RTX A3000 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 264,
+      "cuda_cores": 4096,
+      "power_w": 130,
+      "fp32": 12.8
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "RTX A3000 笔记本-laptop-12-GDDR6-GA104",
+    "name": "RTX A3000 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 336.0,
+      "cuda_cores": 4096,
+      "power_w": 130,
+      "fp32": 14.1
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "RTX A4000 笔记本-laptop-8-GDDR6-GA104",
+    "name": "RTX A4000 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 384,
+      "cuda_cores": 5120,
+      "power_w": 140,
+      "fp32": 17.8
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "RTX A4500 笔记本-laptop-16-GDDR6-GA104",
+    "name": "RTX A4500 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 512.0,
+      "cuda_cores": 5888,
+      "power_w": 140,
+      "fp32": 18.5
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX A5000 笔记本-laptop-16-GDDR6-GA104",
+    "name": "RTX A5000 笔记本",
+    "arch": "Ampere",
+    "code": "GA104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 448,
+      "cuda_cores": 6144,
+      "power_w": 165,
+      "fp32": 21.7
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [],
+    "refs": {
+      "fp32": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "bandwidth_GBps": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "cuda_cores": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "RTX A5500 笔记本-laptop-16-GDDR6-GA103",
+    "name": "RTX A5500 笔记本",
+    "arch": "Ampere",
+    "code": "GA103",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 512.0,
+      "cuda_cores": 7424,
+      "power_w": 165,
+      "fp32": 24.7
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 500 Ada 笔记本-laptop-4-GDDR6-AD107",
+    "name": "RTX 500 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 128.0,
+      "cuda_cores": 2048,
+      "power_w": 60.0,
+      "fp32": 9.2
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 1000 Ada 笔记本-laptop-6-GDDR6-AD107",
+    "name": "RTX 1000 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 192.0,
+      "cuda_cores": 2560,
+      "power_w": 140.0,
+      "fp32": 12.1
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 2000 Ada 笔记本-laptop-8-GDDR6-AD107",
+    "name": "RTX 2000 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 256.0,
+      "cuda_cores": 3072,
+      "power_w": 140.0,
+      "fp32": 14.5
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 3000 Ada 笔记本-laptop-8-GDDR6-AD106",
+    "name": "RTX 3000 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD106",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 256.0,
+      "cuda_cores": 4608,
+      "power_w": 140.0,
+      "fp32": 19.9
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 3500 Ada 笔记本-laptop-12-GDDR6-AD104",
+    "name": "RTX 3500 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 432.0,
+      "cuda_cores": 5120,
+      "power_w": 140.0,
+      "fp32": 23
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 4000 Ada 笔记本-laptop-12-GDDR6-AD104",
+    "name": "RTX 4000 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD104",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 432.0,
+      "cuda_cores": 7424,
+      "power_w": 175.0,
+      "fp32": 33.6
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX 5000 Ada 笔记本-laptop-16-GDDR6-AD103",
+    "name": "RTX 5000 Ada 笔记本",
+    "arch": "Ada Lovelace",
+    "code": "AD103",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 576.0,
+      "cuda_cores": 9728,
+      "power_w": 175.0,
+      "fp32": 42.6
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 500 笔记本-laptop-6-GDDR7-GB207",
+    "name": "RTX PRO 500 笔记本",
+    "arch": "Blackwell",
+    "code": "GB207",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 6,
+      "bandwidth_GBps": 288,
+      "cuda_cores": 1792,
+      "power_w": 75,
+      "fp32": 9.2
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 1000 笔记本-laptop-8-GDDR7-GB207",
+    "name": "RTX PRO 1000 笔记本",
+    "arch": "Blackwell",
+    "code": "GB207",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 384,
+      "cuda_cores": 2560,
+      "power_w": 115,
+      "fp32": 13.6
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 2000 笔记本-laptop-8-GDDR7-GB206",
+    "name": "RTX PRO 2000 笔记本",
+    "arch": "Blackwell",
+    "code": "GB206",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 384,
+      "cuda_cores": 3328,
+      "power_w": 115,
+      "fp32": 17.7
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 3000 笔记本-laptop-12-GDDR7-GB205",
+    "name": "RTX PRO 3000 笔记本",
+    "arch": "Blackwell",
+    "code": "GB205",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 672,
+      "cuda_cores": 5888,
+      "power_w": 140,
+      "fp32": 29.1
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 4000 笔记本-laptop-16-GDDR7-GB203",
+    "name": "RTX PRO 4000 笔记本",
+    "arch": "Blackwell",
+    "code": "GB203",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 896,
+      "cuda_cores": 7680,
+      "power_w": 175,
+      "fp32": 38.7
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX PRO 5000 笔记本-laptop-24-GDDR7-GB203",
+    "name": "RTX PRO 5000 笔记本",
+    "arch": "Blackwell",
+    "code": "GB203",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 896,
+      "cuda_cores": 10496,
+      "power_w": 175,
+      "fp32": 49.8
+    },
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "RTX A2000 笔记本-laptop-8-GDDR6-GA107",
+    "name": "RTX A2000 笔记本",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 224,
+      "cuda_cores": 2560,
+      "power_w": 95,
+      "fp32": 9.3
+    },
+    "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/documents/proviz-rtx-mobile-line-card.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "Tesla M4-PCIe-4-GDDR5-GM206",
+    "name": "Tesla M4",
+    "arch": "Maxwell",
+    "code": "GM206",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 88,
+      "cuda_cores": 1024,
+      "power_w": 75,
+      "fp32": 2.195
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla M6-MXM-8-GDDR5-GM204",
+    "name": "Tesla M6",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "datacenter",
+    "form": "MXM",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 147.2,
+      "cuda_cores": 1536,
+      "power_w": 100,
+      "fp32": 3.229
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla M10 ×4-multi-32-GDDR5-GM107",
+    "name": "Tesla M10 ×4",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "datacenter",
+    "form": "multi",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 332,
+      "cuda_cores": 2560,
+      "power_w": 225,
+      "fp32": 5.289
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "memory_gb",
+      "bandwidth_GBps",
+      "cuda_cores"
+    ]
+  },
+  {
+    "id": "Tesla M40-PCIe-12-GDDR5-GM200",
+    "name": "Tesla M40",
+    "arch": "Maxwell",
+    "code": "GM200",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 288,
+      "cuda_cores": 3072,
+      "power_w": 250,
+      "fp32": 6.844
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla M40-PCIe-24-GDDR5-GM200",
+    "name": "Tesla M40",
+    "arch": "Maxwell",
+    "code": "GM200",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 288,
+      "cuda_cores": 3072,
+      "power_w": 250,
+      "fp32": 6.844
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla M60 ×2-multi-16-GDDR5-GM204",
+    "name": "Tesla M60 ×2",
+    "arch": "Maxwell",
+    "code": "GM204",
+    "category": "datacenter",
+    "form": "multi",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 320,
+      "cuda_cores": 4096,
+      "power_w": 300,
+      "fp32": 9.65
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "memory_gb",
+      "bandwidth_GBps",
+      "cuda_cores"
+    ]
+  },
+  {
+    "id": "Tesla P4-PCIe-8-GDDR5-GP104",
+    "name": "Tesla P4",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 8,
+      "bandwidth_GBps": 192,
+      "cuda_cores": 2560,
+      "power_w": 75,
+      "fp32": 5.443
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla P6-MXM-16-GDDR5-GP104",
+    "name": "Tesla P6",
+    "arch": "Pascal",
+    "code": "GP104",
+    "category": "datacenter",
+    "form": "MXM",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 192.2,
+      "cuda_cores": 2048,
+      "power_w": 90,
+      "fp32": 6.169
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla P40-PCIe-24-GDDR5-GP102",
+    "name": "Tesla P40",
+    "arch": "Pascal",
+    "code": "GP102",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 345.6,
+      "cuda_cores": 3840,
+      "power_w": 250,
+      "fp32": 11.76
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla P100-SXM-16-HBM2-GP100",
+    "name": "Tesla P100",
+    "arch": "Pascal",
+    "code": "GP100",
+    "category": "datacenter",
+    "form": "SXM",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 732,
+      "cuda_cores": 3584,
+      "power_w": 300,
+      "fp32": 10.61
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla P100-PCIe-12-HBM2-GP100",
+    "name": "Tesla P100",
+    "arch": "Pascal",
+    "code": "GP100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 12,
+      "bandwidth_GBps": 549,
+      "cuda_cores": 3584,
+      "power_w": 250,
+      "fp32": 9.34
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla P100-PCIe-16-HBM2-GP100",
+    "name": "Tesla P100",
+    "arch": "Pascal",
+    "code": "GP100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 732,
+      "cuda_cores": 3584,
+      "power_w": 250,
+      "fp32": 9.34
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "Tesla V100-PCIe-16-HBM2-GV100",
+    "name": "Tesla V100",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 900,
+      "cuda_cores": 5120,
+      "power_w": 250,
+      "fp32": 14,
+      "fp16_acc32": 112
+    },
+    "url": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "fp16_acc32": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf"
+    }
+  },
+  {
+    "id": "Tesla V100-SXM-16-HBM2-GV100",
+    "name": "Tesla V100",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "SXM",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 900,
+      "cuda_cores": 5120,
+      "power_w": 300,
+      "fp32": 15.7,
+      "fp16_acc32": 125
+    },
+    "url": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "fp16_acc32": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf"
+    }
+  },
+  {
+    "id": "Tesla V100-PCIe-32-HBM2-GV100",
+    "name": "Tesla V100",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 900,
+      "cuda_cores": 5120,
+      "power_w": 250,
+      "fp32": 14,
+      "fp16_acc32": 112
+    },
+    "url": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "fp16_acc32": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf"
+    }
+  },
+  {
+    "id": "Tesla V100-SXM-32-HBM2-GV100",
+    "name": "Tesla V100",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "SXM",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 900,
+      "cuda_cores": 5120,
+      "power_w": 300,
+      "fp32": 15.7,
+      "fp16_acc32": 125
+    },
+    "url": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "fp16_acc32": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf"
+    }
+  },
+  {
+    "id": "Tesla V100S-PCIe-32-HBM2-GV100",
+    "name": "Tesla V100S",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 1134,
+      "cuda_cores": 5120,
+      "power_w": 250,
+      "fp32": 16.4,
+      "fp16_acc32": 130
+    },
+    "url": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "fp16_acc32": "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf"
+    }
+  },
+  {
+    "id": "Tesla V100 FHHL-PCIe-16-HBM2-GV100",
+    "name": "Tesla V100 FHHL",
+    "arch": "Volta",
+    "code": "GV100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 829.4,
+      "cuda_cores": 5120,
+      "power_w": 250,
+      "fp32": 13.21
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": []
+  },
+  {
+    "id": "A2-PCIe-16-GDDR6-GA107",
+    "name": "A2",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 16,
+      "bandwidth_GBps": 200,
+      "cuda_cores": 1280,
+      "power_w": 60,
+      "fp32": 4.5,
+      "tf32": 9,
+      "int8": 36,
+      "int4": 72,
+      "bf16_acc32": 18
+    },
+    "url": "https://www.nvidia.com/en-us/data-center/products/a2/",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    }
+  },
+  {
+    "id": "A16 ×4-multi-64-GDDR6-GA107",
+    "name": "A16 ×4",
+    "arch": "Ampere",
+    "code": "GA107",
+    "category": "datacenter",
+    "form": "multi",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 64,
+      "bandwidth_GBps": 800,
+      "cuda_cores": 5120,
+      "power_w": 250,
+      "fp32": 18.432
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "derived": [
+      "fp32",
+      "memory_gb",
+      "cuda_cores",
+      "bandwidth_GBps"
+    ]
+  },
+  {
+    "id": "A800-PCIe-80-HBM2e-GA100",
+    "name": "A800",
+    "arch": "Ampere",
+    "code": "GA100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2e",
+    "values": {
+      "memory_gb": 80,
+      "bandwidth_GBps": 1935,
+      "power_w": 300,
+      "fp32": 19.5,
+      "tf32": 156,
+      "int8": 624,
+      "int4": 1248,
+      "fp16_acc32": 312,
+      "bf16_acc32": 312,
+      "cuda_cores": 6912
+    },
+    "url": "https://lenovopress.lenovo.com/lp1813.pdf#page=4",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://www.mouser.com/datasheet/3/47/1/SKY-TESL-A100-80P_A800-80P_A30-24P_DS%28062123%2920230914181423.pdf"
+    }
+  },
+  {
+    "id": "A800-SXM-80-HBM2e-GA100",
+    "name": "A800",
+    "arch": "Ampere",
+    "code": "GA100",
+    "category": "datacenter",
+    "form": "SXM",
+    "typ": "HBM2e",
+    "values": {
+      "memory_gb": 80,
+      "bandwidth_GBps": 2039,
+      "power_w": 400,
+      "fp32": 19.5,
+      "tf32": 156,
+      "int8": 624,
+      "int4": 1248,
+      "fp16_acc32": 312,
+      "bf16_acc32": 312,
+      "cuda_cores": 6912
+    },
+    "url": "https://lenovopress.lenovo.com/lp1813.pdf#page=4",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "power_w": "https://gpus.axiomgaming.net/gpu/a800-sxm4-80-gb",
+      "cuda_cores": "https://gpus.axiomgaming.net/gpu/a800-sxm4-80-gb"
+    }
+  },
+  {
+    "id": "H800-SXM-80-HBM3-GH100",
+    "name": "H800",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "SXM",
+    "typ": "HBM3",
+    "values": {
+      "memory_gb": 80,
+      "bandwidth_GBps": 3360,
+      "cuda_cores": 16896,
+      "power_w": 700,
+      "fp32": 59.3
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "H800-PCIe-80-HBM2e-GH100",
+    "name": "H800",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM2e",
+    "values": {
+      "memory_gb": 80,
+      "bandwidth_GBps": 2000,
+      "power_w": 350,
+      "fp32": 51,
+      "tf32": 378,
+      "int8": 1513,
+      "bf16_acc32": 756.5,
+      "cuda_cores": 14592
+    },
+    "url": "https://lenovopress.lenovo.com/lp1814",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "tf32",
+      "int8",
+      "bf16_acc32"
+    ],
+    "refs": {
+      "cuda_cores": "https://www.advantech.com/en-us/products/8d6a8886-b57e-493f-87c8-6f1e02d0608a/sky-tesl-h800-80p/mod_3889d557-92ba-4565-ad3b-ffe59674143e"
+    }
+  },
+  {
+    "id": "H800 NVL-PCIe-94-HBM3-GH100",
+    "name": "H800 NVL",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "HBM3",
+    "values": {
+      "memory_gb": 94,
+      "bandwidth_GBps": 3900,
+      "power_w": 400
+    },
+    "url": "https://lenovopress.lenovo.com/lp1814",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "H20-HGX-96-HBM3-GH100",
+    "name": "H20",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "HGX",
+    "typ": "HBM3",
+    "values": {
+      "memory_gb": 96,
+      "bandwidth_GBps": 4000,
+      "power_w": 400,
+      "fp32": 44,
+      "cuda_cores": 9984
+    },
+    "url": "https://www.tomshardware.com/pc-components/gpus/new-nvidia-ai-gpus-designed-to-get-around-us-export-bans-come-to-china-h20-l20-and-l2-to-fill-void-left-by-restricted-models",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://us.topcpu.net/en/cpu/nvidia-h20"
+    }
+  },
+  {
+    "id": "L20-PCIe-48-GDDR6-AD102",
+    "name": "L20",
+    "arch": "Ada Lovelace",
+    "code": "AD102",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 48,
+      "bandwidth_GBps": 864,
+      "cuda_cores": 11776,
+      "power_w": 275,
+      "fp32": 59.8
+    },
+    "url": "https://www.tomshardware.com/pc-components/gpus/new-nvidia-ai-gpus-designed-to-get-around-us-export-bans-come-to-china-h20-l20-and-l2-to-fill-void-left-by-restricted-models",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "cuda_cores": "https://technical.city/en/gpu/L20"
+    }
+  },
+  {
+    "id": "L2-PCIe-24-GDDR6-AD104",
+    "name": "L2",
+    "arch": "Ada Lovelace",
+    "code": "AD104",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR6",
+    "values": {
+      "memory_gb": 24,
+      "bandwidth_GBps": 300,
+      "fp32": 24.1,
+      "power_w": 60,
+      "cuda_cores": 3584
+    },
+    "url": "https://www.tomshardware.com/pc-components/gpus/new-nvidia-ai-gpus-designed-to-get-around-us-export-bans-come-to-china-h20-l20-and-l2-to-fill-void-left-by-restricted-models",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.star-networking.com/products/nvidia-gpu-nvidia-l2.html",
+      "cuda_cores": "https://www.star-networking.com/products/nvidia-gpu-nvidia-l2.html"
+    }
+  },
+  {
+    "id": "GH200-superchip-96-HBM3-GH100",
+    "name": "GH200",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "superchip",
+    "typ": "HBM3",
+    "values": {
+      "memory_gb": 96,
+      "bandwidth_GBps": 4000,
+      "fp32": 67
+    },
+    "url": "https://www.icc-usa.com/content/files/datasheets/grace-hopper-superchip-datasheet-2705455%20%281%29.pdf#page=4",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "GH200-superchip-144-HBM3e-GH100",
+    "name": "GH200",
+    "arch": "Hopper",
+    "code": "GH100",
+    "category": "datacenter",
+    "form": "superchip",
+    "typ": "HBM3e",
+    "values": {
+      "memory_gb": 144,
+      "bandwidth_GBps": 4900,
+      "fp32": 67
+    },
+    "url": "https://www.icc-usa.com/content/files/datasheets/grace-hopper-superchip-datasheet-2705455%20%281%29.pdf#page=4",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "GB200-superchip-372-HBM3e-GB100",
+    "name": "GB200",
+    "arch": "Blackwell",
+    "code": "GB100",
+    "category": "datacenter",
+    "form": "superchip",
+    "typ": "HBM3e",
+    "values": {
+      "memory_gb": 372,
+      "bandwidth_GBps": 16000,
+      "fp32": 160,
+      "tf32": 2500,
+      "int8": 10000,
+      "bf16_acc32": 5000
+    },
+    "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "tf32",
+      "int8",
+      "bf16_acc32"
+    ]
+  },
+  {
+    "id": "GB300-superchip-None-HBM3e-GB110",
+    "name": "GB300",
+    "arch": "Blackwell Ultra",
+    "code": "GB110",
+    "category": "datacenter",
+    "form": "superchip",
+    "typ": "HBM3e",
+    "values": {
+      "bandwidth_GBps": 16000,
+      "fp32": 166.667,
+      "tf32": 2500,
+      "bf16_acc32": 5000,
+      "memory_gb": 558
+    },
+    "url": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "fp32",
+      "bandwidth_GBps",
+      "tf32",
+      "bf16_acc32"
+    ],
+    "refs": {
+      "memory_gb": "https://computeprices.com/blog/renting-blackwell-gpus-b200-gb200-gb300"
+    }
+  },
+  {
+    "id": "Quadro P520 笔记本-laptop-2-GDDR5-GP108",
+    "name": "Quadro P520 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 48,
+      "cuda_cores": 384,
+      "fp32": 1.1,
+      "power_w": 25
+    },
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro P520 笔记本-laptop-4-GDDR5-GP108",
+    "name": "Quadro P520 笔记本",
+    "arch": "Pascal",
+    "code": "GP108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 48,
+      "cuda_cores": 384,
+      "fp32": 1.1,
+      "power_w": 25
+    },
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "Quadro P620 笔记本-laptop-4-GDDR5-GP107",
+    "name": "Quadro P620 笔记本",
+    "arch": "Pascal",
+    "code": "GP107",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "GDDR5",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 96,
+      "cuda_cores": 512,
+      "fp32": 1.5,
+      "power_w": 25
+    },
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf",
+    "chipurl": "https://gpus.axiomgaming.net/gpu/quadro-p620-mobile",
+    "derived": [],
+    "refs": {
+      "power_w": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/quadro-line-card-for-mobile-workstation.pdf"
+    }
+  },
+  {
+    "id": "920MX 笔记本-laptop-2-DDR3-GM108",
+    "name": "920MX 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 14.4,
+      "cuda_cores": 256,
+      "fp32": 0.5084,
+      "power_w": 16
+    },
+    "url": "https://www.notebookcheck.net/NVIDIA-GeForce-920MX.156034.0.html",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "fp32",
+      "bandwidth_GBps"
+    ],
+    "refs": {
+      "power_w": "https://videocardz.com/58449/nvidia-quietly-launches-geforce-940mx-930mx-and-920mx"
+    }
+  },
+  {
+    "id": "930MX 笔记本-laptop-2-DDR3-GM108",
+    "name": "930MX 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "consumer",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16,
+      "cuda_cores": 384,
+      "fp32": 0.7834,
+      "power_w": 17
+    },
+    "url": "https://www.notebookcheck.net/NVIDIA-GeForce-930MX.156035.0.html",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "fp32",
+      "bandwidth_GBps"
+    ],
+    "refs": {
+      "power_w": "https://videocardz.com/58449/nvidia-quietly-launches-geforce-940mx-930mx-and-920mx"
+    }
+  },
+  {
+    "id": "Quadro K620M 笔记本-laptop-2-DDR3-GM108",
+    "name": "Quadro K620M 笔记本",
+    "arch": "Maxwell",
+    "code": "GM108",
+    "category": "workstation",
+    "form": "laptop",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 2,
+      "bandwidth_GBps": 16,
+      "cuda_cores": 384,
+      "fp32": 0.8632,
+      "power_w": 30
+    },
+    "url": "https://www.notebookcheck.net/NVIDIA-Quadro-K620M.137424.0.html",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": [
+      "fp32"
+    ],
+    "refs": {
+      "power_w": "https://gpus.axiomgaming.net/gpu/quadro-k620m"
+    }
+  },
+  {
+    "id": "RTX PRO 4500 Server-PCIe-32-GDDR7-GB203",
+    "name": "RTX PRO 4500 Server",
+    "arch": "Blackwell",
+    "code": "GB203",
+    "category": "datacenter",
+    "form": "PCIe",
+    "typ": "GDDR7",
+    "values": {
+      "memory_gb": 32,
+      "bandwidth_GBps": 800,
+      "cuda_cores": 10496,
+      "power_w": 165,
+      "fp32": 51
+    },
+    "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition/",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "GB300 DGX Station-superchip-252-HBM3e-GB110",
+    "name": "GB300 DGX Station",
+    "arch": "Blackwell Ultra",
+    "code": "GB110",
+    "category": "workstation",
+    "form": "superchip",
+    "typ": "HBM3e",
+    "values": {
+      "memory_gb": 252,
+      "bandwidth_GBps": 7100
+    },
+    "url": "https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/overview.html",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  },
+  {
+    "id": "NVS 810 ×2-multi-4-DDR3-GM107",
+    "name": "NVS 810 ×2",
+    "arch": "Maxwell",
+    "code": "GM107",
+    "category": "workstation",
+    "form": "multi",
+    "typ": "DDR3",
+    "values": {
+      "memory_gb": 4,
+      "bandwidth_GBps": 28.8,
+      "cuda_cores": 1024,
+      "power_w": 68
+    },
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/nvs-810-datasheet.pdf",
+    "chipurl": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+    "derived": []
+  }
+]

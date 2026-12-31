@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { inGroup } from './modelPatterns'
 import rules from '../../data/catalog/legacy.json'
@@ -73,8 +74,8 @@ export function legacySpecs(g: GPU) {
       sources: [...new Set([...cache.sources, ...inputSources(g, ['bus_bits'])])],
       formula: partition.formula,
     })
-  if (peaks[arch].noL2) na('l2', rules.noL2Source)
-  const peak = peaks[arch]
+  const peak = at(peaks, arch)
+  if (peak.noL2) na('l2', rules.noL2Source)
   const clock = v[peak.clock] ? peak.clock : (peak.fallbackClock ?? '')
   if (v.cuda_cores && clock && v[clock])
     writeSpec(g, 'fp32', {
@@ -126,7 +127,7 @@ export function legacyFinding(g: GPU, k: string) {
   if (k === 'l2') {
     if (!g.values.bus_bits) return rules.gaps.l2NoBus
     if (g.codenames.length > 1) return rules.gaps.l2Multiple
-    return chips[g.codenames[0]]?.cache ? rules.gaps.l2 : rules.gaps.l2Chip
+    return chips[g.codenames[0] ?? '']?.cache ? rules.gaps.l2 : rules.gaps.l2Chip
   }
   return ''
 }

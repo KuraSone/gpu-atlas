@@ -18,7 +18,7 @@ export async function withBrowser(task: (browser: Browser, url: string) => Promi
   const server = await preview({ preview: { port: 5290 }, logLevel: 'error' })
   const browser = await playwright.chromium.launch()
   try {
-    await task(browser, server.resolvedUrls!.local[0])
+    await task(browser, server.resolvedUrls!.local[0]!)
   } finally {
     await browser.close()
     await server.close()

@@ -73,10 +73,9 @@ export function applyChipSpecs(g: GPU) {
     if (rows.some((row) => row.fullPackage?.fields.includes(key) && !row.fullPackage.cards.includes(g.id)))
       continue
     if (key === 'tensor_gen' && !canInheritTensor(g)) continue
-    const entries = rows.map((row) => row[key])
-    if (entries.some((entry) => !entry)) continue
-    const defined = entries as ChipField<string | number>[]
-    const first = defined[0]
+    const defined = rows.flatMap((row): ChipField<string | number>[] => (row[key] ? [row[key]] : []))
+    const [first] = defined
+    if (!first || defined.length < rows.length) continue
     if (!defined.every((entry) => entry.value === first.value)) continue
     const status = defined.every((entry) => entry.status === first.status) ? first.status : 'reference'
     const sourceCategory = defined.every((entry) => entry.sourceCategory === first.sourceCategory)

@@ -1,3 +1,4 @@
+import { at } from './at'
 import display from '../../data/catalog/display.json'
 type ImageRow = {
   id: string
@@ -8,13 +9,16 @@ type ImageRow = {
   ratio?: number
   color?: string
 }
+// The first label names the cards, the others name the columns.
+type Section = { labels: string[]; rows: ImageRow[] }
 export type ShareData = {
   title: string
   // Names of the bar colours, already translated.
   groups?: Record<string, string>
-  sections: { labels: string[]; rows: ImageRow[] }[]
+  sections: Section[]
 }
 
+export const firstSection = (data: ShareData) => at(data.sections, 0)
 const colors: Record<string, string> = display.share.colors
 const width = 1200
 const pad = 56
@@ -54,12 +58,12 @@ export async function renderImage(
   const site = new URL('./', window.location.href)
   const canvas = document.createElement('canvas')
   const paged = data.sections.length === 1
-  const total = data.sections[0].rows.length
+  const total = firstSection(data).rows.length
   const sections = data.sections.map((s) => ({
     ...s,
     rows: paged ? s.rows.slice(start, start + size) : s.rows,
   }))
-  const isTable = sections[0].labels.length > 2
+  const isTable = firstSection(data).labels.length > 2
   const present = new Set(sections.flatMap((s) => s.rows.map((row) => row.color ?? '')))
   const legend = Object.entries(data.groups ?? {}).filter(([id]) => present.has(id))
   const showLegend = legend.length > 1
@@ -120,7 +124,9 @@ export async function renderImage(
     ctx.translate(x, y)
     ctx.scale(scale, scale)
     ctx.transform(1, 0, -0.25, 1, 9, 0)
-    ;[19, 28, 37].forEach((h, i) => rect(i * 14, 37 - h, 10, h, ['#12b988', '#089b74', '#087c61'][i]))
+    rect(0, 18, 10, 19, '#12b988')
+    rect(14, 9, 10, 28, '#089b74')
+    rect(28, 0, 10, 37, '#087c61')
     ctx.restore()
   }
   function bar(x: number, y: number, w: number, tone: string) {
@@ -133,9 +139,9 @@ export async function renderImage(
   rect(0, 0, width, canvas.height, page)
   text(data.title, pad, 74, 760, 46, ink, true)
   const range =
-    paged && total > size ? start + 1 + '–' + (start + sections[0].rows.length) + ' / ' + total : ''
+    paged && total > size ? start + 1 + '–' + (start + at(sections, 0).rows.length) + ' / ' + total : ''
   if (range) text(range, right, 76, 260, 24, muted, false, true)
-  if (paged && !isTable) text(sections[0].labels[1], pad, 126, 900, 26, muted)
+  if (paged && !isTable) text(at(firstSection(data).labels, 1), pad, 126, 900, 26, muted)
   let y = headerHeight
   if (showLegend) {
     let x = pad
@@ -151,9 +157,9 @@ export async function renderImage(
     const end = (i: number) => right - (columns - 1 - i) * colWidth
     if (headingHeight) {
       if (isTable) {
-        text(labels[0], pad, y + 24, 400, 22, muted)
+        text(at(labels, 0), pad, y + 24, 400, 22, muted)
         labels.slice(1).forEach((v, i) => text(v, end(i), y + 24, colWidth - 16, 22, muted, false, true))
-      } else text(labels[1], pad, y + 24, 900, 28, ink, true)
+      } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
       y += headingHeight
     }
     for (const row of rows) {
@@ -168,7 +174,7 @@ export async function renderImage(
       else {
         const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - 130) * row.ratio)
         if (length) bar(barLeft, middle, length, colors[row.color ?? ''] ?? '#12b28b')
-        text(row.cells[0], barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
+        text(at(row.cells, 0), barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
       }
       y += rowHeight
     }

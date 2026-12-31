@@ -1,6 +1,7 @@
 import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { at } from '../src/lib/at.ts'
 import { read, specFiles } from './data.mts'
 import { readMessages } from './messages.mts'
 
@@ -21,7 +22,7 @@ function source(url: string) {
 }
 function linkId(id: string) {
   assert(Object.hasOwn(links, id), 'Unknown link ' + id)
-  source(links[id])
+  source(at(links, id))
 }
 function numbers(values: Record<string, number | undefined>) {
   for (const [field, value] of Object.entries(values)) {
@@ -114,7 +115,7 @@ for (const row of Object.values(computeCapabilities)) {
 }
 assert(Object.hasOwn(tests, read('gaming/benchmarks').crossPlatform))
 assert.equal(powerBands.length, powerLimits.length + 2)
-assert(powerLimits.every((x, i) => x > 0 && (!i || x > powerLimits[i - 1])))
+assert(powerLimits.every((x, i) => x > 0 && (!i || x > at(powerLimits, i - 1))))
 for (const groups of Object.values(read('gaming/memory'))) {
   const seen = new Set<string>()
   for (const group of groups) {
@@ -161,11 +162,14 @@ for (const [id, { zh, en, ...rest }] of Object.entries(messages)) {
 const textFiles = (folder: string, pattern: RegExp) =>
   readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => pattern.test(file))
-    .map((file) => [folder + '/' + file.replaceAll('\\', '/'), readFileSync(folder + '/' + file, 'utf8')])
+    .map((file): [string, string] => [
+      folder + '/' + file.replaceAll('\\', '/'),
+      readFileSync(folder + '/' + file, 'utf8'),
+    ])
 const used = new Set<string>()
 function useMessage(id: string, count: number, where: string) {
   assert(Object.hasOwn(messages, id), where + ' unknown message ' + id)
-  const { zh } = messages[id]
+  const { zh } = at(messages, id)
   assert.equal(count, slots(zh) ? slots(zh).split(',').length : 0, where + ' arguments of ' + id)
   used.add(id)
 }
@@ -184,13 +188,13 @@ for (const [file, text] of textFiles('data', /\.json$/)) {
 }
 for (const [, text] of textFiles('src', /\.tsx?$/))
   for (const [, id] of text.matchAll(/'([a-z]+\.[A-Za-z0-9.-]+)'/g))
-    if (Object.hasOwn(messages, id)) used.add(id)
+    if (id && Object.hasOwn(messages, id)) used.add(id)
 for (const id of Object.keys(messages)) assert(used.has(id), 'Unused message ' + id)
 await prepareCatalog()
 // Documents point to files that still exist.
 for (const file of ['README.md', 'AGENTS.md', 'data/NOTES.md']) {
   const url = new URL('../' + file, import.meta.url)
   for (const [, link] of readFileSync(url, 'utf8').matchAll(/\]\((\.[^)#]*)/g))
-    assert(existsSync(new URL(link, url)), file + ' links to a missing file: ' + link)
+    assert(link && existsSync(new URL(link, url)), file + ' links to a missing file: ' + link)
 }
 console.log('Catalog data checks passed.')

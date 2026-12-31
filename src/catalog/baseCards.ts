@@ -1,6 +1,7 @@
-import peaks from '../../data/sources/compute-peaks.json'
+import supplements from '../../data/sources/compute-peaks.json'
 import products from '../../data/sources/products.json'
 import rates from '../../data/catalog/throughput.json'
+import { at } from '../lib/at'
 import { architecture } from './architectures'
 import { chips } from './chipSpecs'
 import { chipMapping } from './codenames'
@@ -19,7 +20,6 @@ export type Supplement = {
   derived?: boolean
   inputs?: string[]
 }
-const supplements = peaks as unknown as Record<string, Supplement>
 const models = modelPatterns(rates.models)
 const { adaPaper, paper: consumerPaper } = rates
 
@@ -31,8 +31,8 @@ function hydrate(p: (typeof products)[number]) {
   if (spec.memoryType) memoryTypes.set(id, spec.memoryType)
   const state: Record<string, string> = spec.state
   const chip = chipMapping(id)
-  const arch = chip.arch ?? chips[chip.codes[0]].arch
-  if (chip.codes.some((code) => chips[code].arch !== arch)) throw Error('候选核心架构不一致 ' + id)
+  const arch = chip.arch ?? at(chips, chip.codes[0]).arch
+  if (chip.codes.some((code) => at(chips, code).arch !== arch)) throw Error('候选核心架构不一致 ' + id)
   const codenames = [...chip.codes]
   const evidence: Record<string, string[]> = codenames.length ? { codename: [...chip.sources] } : {}
   const sourceCategories: Record<string, SourceCategory> = {}
@@ -46,9 +46,9 @@ function hydrate(p: (typeof products)[number]) {
     values[k] = row?.[0] ?? null
     if (row && row[0] != null) {
       state[k] = row[1]
-      evidence[k] = resolveSources(row[2] ?? spec.sources)
-      const cat =
-        spec.sourceCategories?.[k] ?? classifySource({ status: row[1], urls: evidence[k], value: row[0] })
+      const urls = resolveSources(row[2] ?? spec.sources)
+      evidence[k] = urls
+      const cat = spec.sourceCategories?.[k] ?? classifySource({ status: row[1], urls, value: row[0] })
       if (cat) sourceCategories[k] = cat
     }
   }

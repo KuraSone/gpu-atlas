@@ -147,7 +147,7 @@ export default function FullscreenLadder({
             {present.map((id) => (
               <li key={id}>
                 <i className={id} />
-                {t(groups[id])}
+                {t(groups[id] ?? id)}
               </li>
             ))}
           </ul>

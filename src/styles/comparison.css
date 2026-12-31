@@ -74,18 +74,18 @@
   padding-block: 6px;
   border-bottom: 0;
 }
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .comparison :is(th, td) {
     padding: 10px;
     font-size: 13px;
   }
 }
-@container (max-width: 760px) {
+@container (width <= 760px) {
   .picked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .picked {
     gap: 8px;
     padding-bottom: 14px;

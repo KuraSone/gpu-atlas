@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { chineseText, modelName, translate } from '../i18n'
 import { metrics as catalogMetrics, unit, type ListedGPU } from '../catalog/data'
@@ -6,7 +7,7 @@ import { metrics as catalogMetrics, unit, type ListedGPU } from '../catalog/data
 // The catalog retains the full schema. Only the UI uses this list.
 export const defaultMetric = display.defaultMetric
 export const visibleKeys = display.visibleKeys
-export const metrics = Object.fromEntries(visibleKeys.map((k) => [k, catalogMetrics[k]]))
+export const metrics = Object.fromEntries(visibleKeys.map((k) => [k, at(catalogMetrics, k)]))
 const numbers = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
 export const formatCount = (n: number) => numbers.format(n)
 export const fmt = (g: ListedGPU, k: string) => {
@@ -15,7 +16,7 @@ export const fmt = (g: ListedGPU, k: string) => {
 }
 export const chipName = (g: ListedGPU) => g.codenames.join(' / ') || '—'
 type Translate = (text: string) => string
-export const metricTitle = (t: Translate, k: string) => t(metrics[k]) + ' (' + unit(k) + ')'
+export const metricTitle = (t: Translate, k: string) => t(at(metrics, k)) + ' (' + unit(k) + ')'
 function texts(t: Translate, nameOf: (g: ListedGPU) => string) {
   return { t, nameOf, subtitle: (g: ListedGPU) => t(g.detail).replace(/(\d) GB/g, '$1 GB') }
 }

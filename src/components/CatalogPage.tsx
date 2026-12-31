@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, unit, type ListedGPU } from '../catalog/data'
@@ -119,7 +120,7 @@ export default function CatalogPage({
     return (
       <FullscreenLadder
         {...fullscreen}
-        title={t(metrics[metric])}
+        title={t(at(metrics, metric))}
         unit={unit(metric)}
         explain={() => show('info')}
         items={ranked.map(({ g, rank }) => ({
@@ -188,7 +189,7 @@ export default function CatalogPage({
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
         <button onClick={() => show('info')}>
-          {t(metrics[metric])} ({unit(metric)}) <Info />
+          {t(at(metrics, metric))} ({unit(metric)}) <Info />
         </button>
         <span>{t('操作')}</span>
       </div>

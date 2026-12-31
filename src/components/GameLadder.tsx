@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
@@ -69,7 +70,7 @@ export default function GameLadder({
   ranked.forEach((s, i) => {
     if (!rankOf.has(s.score)) rankOf.set(s.score, i + 1)
   })
-  const rows = view.asc ? ranked.slice().reverse() : ranked
+  const rows = view.asc ? ranked.toReversed() : ranked
   // Memory and architecture. A power limit is added, because one laptop chip is ranked once per limit.
   const summary = (s: Score) =>
     [t(gameValues.memory(s)), t(gameValues.arch(s)), s.detail].filter(Boolean).join(' · ')
@@ -109,7 +110,7 @@ export default function GameLadder({
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const shareData = () => ({
-    title: t(display.titles[sections.games]),
+    title: t(at(display.titles, sections.games)),
     groups: Object.fromEntries(Object.entries(brands).map(([id, label]) => [id, t(label)])),
     sections: [
       {
@@ -178,7 +179,7 @@ export default function GameLadder({
           className="metrics tests"
           options={testFamilies.map(({ name }) => ({ id: name, label: name }))}
           value={openFamily.name}
-          pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0].id)}
+          pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
         />
 
         <ShownBar

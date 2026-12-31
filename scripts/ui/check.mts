@@ -1,3 +1,4 @@
+import { at } from '../../src/lib/at.ts'
 import assert from 'node:assert/strict'
 import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright-core'
 import { openPage, pages, withBrowser, type PageName } from './browser.mts'
@@ -84,7 +85,7 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
     assert.equal((await cards(page)).length, 2)
     await page.locator('.hidden-restore').click()
     await settle(page)
-    const [first] = await cards(page)
+    const first = at(await cards(page), 0)
     await choose(page, [first], 'tool')
     assert.notEqual((await cards(page))[0], first)
   },
@@ -103,9 +104,8 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
           const before = await place()
           await tests.last().click()
           await page.waitForFunction(() => {
-            const [bar, active] = ['.tests', '.tests [aria-pressed=true]'].map((s) =>
-              document.querySelector(s)!.getBoundingClientRect(),
-            )
+            const place = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+            const [bar, active] = [place('.tests'), place('.tests [aria-pressed=true]')]
             return active.left >= bar.left && active.right <= bar.right
           })
           for (const api of ['Vulkan', 'DX12']) {
@@ -126,10 +126,11 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
       await openPage(page, name)
       for (const width of [320, 390, 768, 1000, 1300]) {
         await page.setViewportSize({ width, height: 800 })
-        const [left, right] = await page.locator('.metrics').evaluate((bar) => {
+        const { left, right } = await page.locator('.metrics').evaluate((bar) => {
           const box = bar.getBoundingClientRect()
-          const cells = [bar.firstElementChild, bar.lastElementChild].map((e) => e!.getBoundingClientRect())
-          return [cells[0].left - box.left, box.right - cells[1].right]
+          const first = bar.firstElementChild!.getBoundingClientRect()
+          const last = bar.lastElementChild!.getBoundingClientRect()
+          return { left: first.left - box.left, right: box.right - last.right }
         })
         assert(Math.abs(left - right) < 2, [name, width, left, right].join(' '))
       }
@@ -156,16 +157,20 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
     const rowWidth = async () => (await boxOf(page.locator('.fs-entry').first())).width
     await page.locator('.tool.expand').click()
     const choices = page.locator('.fs-widths button')
-    const seen = []
+    assert.equal(await choices.count(), 3)
+    await choices.first().click()
+    const narrowest = await rowWidth()
+    let narrower = 0
     for (const choice of await choices.all()) {
       await choice.click()
-      seen.push(await rowWidth())
+      const width = await rowWidth()
+      assert(width - narrower > 100, narrower + ' ' + width)
+      narrower = width
     }
-    assert(seen[1] - seen[0] > 100 && seen[2] - seen[1] > 100, seen.join(' '))
     await choices.first().click()
     await page.reload()
     await page.locator('.tool.expand').click()
-    assert.equal(await rowWidth(), seen[0])
+    assert.equal(await rowWidth(), narrowest)
     await page.locator('.fs-switch button').last().click()
     assert.equal(await choices.count(), 0)
   },

@@ -6,7 +6,12 @@ const homes = new Map<string, string>()
 const problems: string[] = []
 const dir = 'src/styles/'
 for (const file of readdirSync(dir)) {
-  postcss.parse(readFileSync(dir + file, 'utf8')).walkRules((rule) => {
+  const sheet = postcss.parse(readFileSync(dir + file, 'utf8'))
+  sheet.walkAtRules(/^(media|container)$/, ({ name, params }) => {
+    if (/(min|max)-width/.test(params))
+      problems.push(file + ': write @' + name + ' ' + params + ' with <= or >=')
+  })
+  sheet.walkRules((rule) => {
     const media: string[] = []
     for (let p: Node | undefined = rule.parent; p; p = p.parent)
       if (p.type === 'atrule') media.push('@' + (p as AtRule).name + ' ' + (p as AtRule).params)

@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { modelName } from '../i18n'
 import { load } from '../lib/stored'
 import { extraGroups, gameFilterValues, gameValues, seriesOf, type ExtraGroup } from './gameFilters'
@@ -44,7 +45,7 @@ export const openTest = (test: Test): GameView => ({
 // Open with the saved choice, and with the device types it needs.
 function restoreView(): GameView {
   const saved = load('tab', 'test')
-  const view = openTest(testIds.find((id) => id === saved) ?? testIds[0])
+  const view = openTest(testIds.find((id) => id === saved) ?? at(testIds, 0))
   const shown = restoreShown(load('visits', 'games'), (id) => scores.some((s) => s.card === id))
   const chosen = scores.filter((s) => shown.only && shown.ids.includes(s.card))
   // No device filter already means every device.

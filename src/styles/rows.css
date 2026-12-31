@@ -188,13 +188,13 @@ sup {
     height: 32px;
   }
 }
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .row {
     grid-template-columns: 32px 31% 1fr 64px;
     gap: 8px;
   }
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .row {
     grid-template-columns: 26px 1fr 64px;
     gap: 4px 7px;
@@ -248,7 +248,7 @@ sup {
     margin-top: 2px;
   }
 }
-@media (hover: none), (any-pointer: coarse), (max-width: 760px) {
+@media (hover: none), (any-pointer: coarse), (width <= 760px) {
   .hide-btn {
     opacity: 0.85;
   }

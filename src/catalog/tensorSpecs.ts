@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { lacksTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
 import { chips } from './chipSpecs'
@@ -23,7 +24,7 @@ function noBridge(g: GPU): string | undefined {
     if (rule.category && rule.category !== g.category) continue
     if (rule.form && rule.form !== g.form) continue
     if (rule.chipSource) {
-      const source = chips[chip]?.noLinkSource
+      const source = chip && chips[chip]?.noLinkSource
       if (source) return source
       continue
     }
@@ -35,7 +36,7 @@ function noBridge(g: GPU): string | undefined {
 export function tensorSpecs(g: GPU) {
   if (g.modded || g.form === 'console' || !isNvidia(g)) return g
   const { values: v, state, evidence, arch, form, category } = g
-  function rate(k: string, n: number, url: string, why?: string, refs: string[] = []) {
+  function rate(k: string, n: number, url: string | undefined, why?: string, refs: string[] = []) {
     if (n > 0 && url)
       writeSpec(g, k, {
         value: n,
@@ -53,7 +54,7 @@ export function tensorSpecs(g: GPU) {
     for (const entry of overrides.ratings) {
       if (entry.field !== field || (entry.source === 'vendor_tensor') !== fromEvidence) continue
       if (!entry.productIds.includes(g.id)) continue
-      const url = entry.source === 'vendor_tensor' ? evidence.vendor_tensor[0] : resolveSource(entry.source)
+      const url = entry.source === 'vendor_tensor' ? evidence.vendor_tensor?.[0] : resolveSource(entry.source)
       rate(entry.field, entry.value, url, entry.reason, entry.refs ? resolveSources(entry.refs) : undefined)
     }
   }
@@ -76,7 +77,7 @@ export function tensorSpecs(g: GPU) {
   applyRatings('ai_tops')
   const skipHeadline = data.excludedHeadlineIds.includes(g.id)
   if (skipHeadline)
-    evidence.vendor_tensor = evidence.ai_tops = [data.sources.adaException, ...evidence.fp8_sparse]
+    evidence.vendor_tensor = evidence.ai_tops = [data.sources.adaException, ...at(evidence, 'fp8_sparse')]
   for (const rule of data.derivedTops) {
     if (!rule.architectures.includes(arch) || (rule.excludeHeadline && skipHeadline)) continue
     if (rule.form && form !== rule.form) continue
@@ -84,11 +85,11 @@ export function tensorSpecs(g: GPU) {
     if (rule.requireTensor && (!v.tensor || data.excludedTensorPeakIds.includes(g.id))) continue
     const value = v[rule.input]
     if (!value) continue
-    const refs = evidence[rule.input]
+    const refs = at(evidence, rule.input)
     rate('ai_tops', value, rule.source ? sources[rule.source] : refs[0], rule.formula, refs)
   }
   applyRatings('ai_tops', true)
-  function headline(value: string, urls: string[]) {
+  function headline(value: string, urls?: string[]) {
     if (urls?.length) writeSpec(g, 'vendor_tensor', { value, status: 'published', sources: urls })
   }
 
@@ -97,7 +98,7 @@ export function tensorSpecs(g: GPU) {
   }
   // Retain only directly published, sourced Tensor ratings. Never promote a derived peak.
   if (!skipHeadline) {
-    for (const [k, label] of data.formats) {
+    for (const [k, label] of data.formats as [string, string][]) {
       if (v[k] && state[k] === 'published' && evidence[k]?.some((u) => /\.nvidia\.(com|cn)\//.test(u))) {
         const detail = category === 'consumer' && k !== 'fp4_sparse' ? ' (FP32 accumulate)' : ''
         headline(label + detail + ' ' + v[k] + ' TFLOPS', evidence[k])

@@ -14,16 +14,18 @@
     <meta name="theme-color" content="#f5f7f9" />
     <script>
       // Set the theme before the first paint, so a dark page does not flash white. See src/lib/theme.ts.
-      ;(function () {
-        var choice = null
+      {
+        let choice = null
         try {
           choice = localStorage.getItem('gpu-atlas.theme')
-        } catch (e) {}
+        } catch {
+          // Storage may be disabled.
+        }
         if (choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.classList.add('dark')
           document.querySelector('meta[name="theme-color"]').content = '#10151a'
         }
-      })()
+      }
     </script>
     <title>GPU Atlas · 显卡算力天梯</title>
   </head>

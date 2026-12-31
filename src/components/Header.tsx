@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { Info, Moon, Sun } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { sections } from '../catalog/sections'
@@ -53,7 +54,7 @@ export default function Header({
               className={page === i ? 'on' : ''}
               onClick={() => go(i)}
             >
-              <span>{t(names[i])}</span>
+              <span>{t(at(names, i))}</span>
               {i === sections.compare && pickedCount > 0 && (
                 <Badge
                   variant="default"

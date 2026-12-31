@@ -8,6 +8,20 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx,mts}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'TSAsExpression > TSAsExpression',
+          message: 'Type the source instead. A JSON file takes a .d.json.ts next to it.',
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name=/^(sort|reverse)$/][callee.object.callee.property.name='slice']",
+          message: 'Use toSorted() or toReversed().',
+        },
+      ],
+    },
   },
   {
     files: ['src/**/*.{ts,tsx}'],

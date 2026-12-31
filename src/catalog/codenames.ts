@@ -12,7 +12,7 @@ export type CodenameEntry = {
 }
 
 const codenameMap: Record<string, CodenameEntry> = Object.fromEntries(
-  Object.entries(rawCodenames as unknown as Record<string, CodenameEntry>).map(([id, entry]) => [
+  Object.entries(rawCodenames).map(([id, entry]) => [
     id,
     { ...entry, sources: resolveSources(entry.sources) },
   ]),

@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { inGroup } from './modelPatterns'
 import { canInheritTensor } from './tensorSupport'
@@ -64,7 +65,7 @@ export function preferOfficial(g: GPU) {
         {
           value: +(v.fp32! * ratio).toFixed(1),
           status: 'derived',
-          sources: [...evidence[k].filter((u) => !stale.has(u)), ...evidence.fp32],
+          sources: [...at(evidence, k).filter((u) => !stale.has(u)), ...at(evidence, 'fp32')],
           formula: say('formula.whitepaperRatio', ratio),
         },
         'override',
@@ -130,7 +131,13 @@ export function preferOfficial(g: GPU) {
   if (tensor && state.tensor !== 'not_applicable' && canInheritTensor(g)) {
     derive('tensor', v.sm! * tensor, say('formula.officialTensor', tensor), ['sm'], paper)
     if (generation && g.attrs && !known('tensor_gen') && known('cc')) {
-      derive('tensor_gen', generation, say('formula.officialTensorGeneration', g.attrs.cc), ['cc'], paper)
+      derive(
+        'tensor_gen',
+        generation,
+        say('formula.officialTensorGeneration', at(g.attrs, 'cc')),
+        ['cc'],
+        paper,
+      )
     }
     if (family.rt) derive('rt', v.sm!, say('formula.officialRt'), ['sm'], paper)
   }

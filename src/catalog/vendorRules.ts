@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import amd from '../../data/catalog/amd.json'
 import huawei from '../../data/catalog/huawei.json'
 import intel from '../../data/catalog/intel.json'
@@ -73,7 +74,7 @@ export function vendorGap(g: GPU, k: string) {
     (row) =>
       row.field === k && (!row.form || row.form === g.form) && (!row.category || row.category === g.category),
   )
-  return group?.reason ?? gaps[k] ?? gaps.default
+  return group?.reason ?? gaps[k] ?? at(gaps, 'default')
 }
 
 export function vendorSource(g: GPU, k: string) {

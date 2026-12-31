@@ -191,14 +191,14 @@ a:focus-visible {
     overflow-y: scroll;
   }
 }
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .wrap {
     --sidebar: 198px;
     --gutter: 12px;
     --inset: 14px;
   }
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .layout {
     display: block;
   }
@@ -212,7 +212,7 @@ a:focus-visible {
     scroll-padding-top: 102px;
   }
 }
-@media (max-width: 380px) {
+@media (width <= 380px) {
   article.panel {
     --inset: 10px;
   }

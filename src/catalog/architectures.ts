@@ -14,6 +14,7 @@ export type Architecture = {
 const registry = data as Record<string, Architecture>
 export const architectures = Object.keys(registry)
 export function architecture(name: string) {
-  if (!Object.hasOwn(registry, name)) throw Error('未登记架构 ' + name)
-  return registry[name]
+  const entry = Object.hasOwn(registry, name) ? registry[name] : undefined
+  if (!entry) throw Error('未登记架构 ' + name)
+  return entry
 }

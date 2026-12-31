@@ -10,7 +10,7 @@ function findFirstInView() {
   let to = rows.length
   while (from < to) {
     const middle = (from + to) >> 1
-    if (rows[middle].getBoundingClientRect().bottom > 0) to = middle
+    if (rows[middle]!.getBoundingClientRect().bottom > 0) to = middle
     else from = middle + 1
   }
   return from

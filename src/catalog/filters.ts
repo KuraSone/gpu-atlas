@@ -62,8 +62,8 @@ export function videoStatus(g: ListedGPU) {
 }
 export const isSingle = (id: string) => Object.hasOwn(singleForms, id)
 // 常用容量独立筛选，其余相邻容量按区间统计。
-const memoryRanges = config.memoryRanges
-const memoryLabel = (n: number | null) => {
+const memoryRanges = config.memoryRanges as [number, number][]
+const memoryLabel = (n?: number | null) => {
   if (n == null) return '未收录容量'
   if (n <= config.minimumMemoryGroup.max) return config.minimumMemoryGroup.label
   const range = memoryRanges.find(([lo, hi]) => n >= lo && n <= hi)

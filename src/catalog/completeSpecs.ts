@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { inGroup, modelRules, names } from './modelPatterns'
 import { writeSpec, inputSources } from './specWriter'
@@ -124,7 +125,7 @@ export function completeSpecs(g: GPU) {
   boardSpecs.priority[g.id]?.forEach(apply)
   boardSpecs.reference[g.id]?.forEach(apply)
   if (!v.l2 && g.codenames.length === 1 && v.bus_bits) {
-    const entry = chipCatalog[g.codenames[0]]?.cache
+    const entry = chipCatalog[g.codenames[0] ?? '']?.cache
     if (entry && v.bus_bits === entry.busBits)
       put('l2', entry.l2, entry.source, say('formula.fullBusCache'), ['codename', 'bus_bits'])
   }
@@ -165,7 +166,7 @@ export function completeSpecs(g: GPU) {
       put(
         'tensor',
         v.sm * count,
-        tensorSources[profile.tensorSource ?? 'cuda'],
+        at(tensorSources, profile.tensorSource ?? 'cuda'),
         say('formula.tensor', count),
         ['sm', 'cc'],
       )

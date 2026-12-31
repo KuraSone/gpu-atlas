@@ -18,11 +18,11 @@ function Shell({ title, t, close, children }: Props) {
 
 // The dialog and its sources load on demand. A failed download must not take the page down.
 export default class DialogLoader extends Component<Props, { failed: boolean }> {
-  state = { failed: false }
+  override state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
   }
-  render() {
+  override render() {
     const { title, t, close, children } = this.props
     const shell = (text: string) => (
       <Shell title={title} t={t} close={close}>

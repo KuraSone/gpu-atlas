@@ -1,3 +1,4 @@
+import { at } from '../src/lib/at.ts'
 import { read } from './data.mts'
 import type { Load } from './server.mts'
 
@@ -41,16 +42,16 @@ export async function catalogRows(load: Load) {
     ...gpus.map((g) => [
       g.name,
       vendorLabels[vendorOf(g)],
-      categories[g.category],
+      at(categories, g.category),
       g.arch,
       g.codenames.join(' / '),
       g.evidence.codename?.join(' ') ?? '',
       g.mem,
       options.scope[hardwareForm(g)] ?? g.form,
-      options.rendering[g.gameRendering ?? 'unknown'],
+      at(options.rendering, g.gameRendering ?? 'unknown'),
       g.gameRenderingReason ?? '',
       g.gameRenderingSource ?? '',
-      options.video[g.videoOutput === '有' ? 'supported' : videoStatus(g)],
+      at(options.video, g.videoOutput === '有' ? 'supported' : videoStatus(g)),
       g.videoOutput === '有' ? (g.videoDefault ?? '默认状态未核实') : '',
       g.videoOutputSource ?? '',
       g.modded ? (g.notes ?? '') : '',

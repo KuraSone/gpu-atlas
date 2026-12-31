@@ -1,5 +1,5 @@
 import packages from '../../data/sources/chip-packages.json'
-import configs from '../../data/sources/chip-configs.json'
+import chipConfigs from '../../data/sources/chip-configs.json'
 import type { SourceCategory } from './sourceCategories'
 
 type Reading<T> = [value: T, status: string, sourceIds: string[], formula?: string]
@@ -18,8 +18,6 @@ const files = import.meta.glob<Record<string, Specs>>('../../data/sources/specs/
 const specs: Record<string, Specs> = Object.assign({}, ...Object.values(files))
 
 // The same silicon can be sold in several package sizes. Only explicit matches inherit a total.
-type ChipConfig = { fields: { transistors?: { value: number; status: string } } }
-const chipConfigs = configs as unknown as Record<string, ChipConfig>
 const transistorCounts = new Map<string, Base>()
 for (const { chip, cards, transistors } of packages) {
   const ref = transistors.useFullChip ? chipConfigs[chip]?.fields.transistors : transistors

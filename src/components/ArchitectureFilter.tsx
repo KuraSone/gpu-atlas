@@ -25,7 +25,7 @@ export function ArchitectureOption({
 }) {
   const [open, setOpen] = useState(false)
   // Beside the button the tip clears the list; narrow screens only have room above.
-  const above = window.matchMedia('(max-width: 760px)').matches
+  const above = window.matchMedia('(width <= 760px)').matches
   const name = t(arch)
   const caption = t('产品系列')
   const series = seriesOfArchitecture(arch)

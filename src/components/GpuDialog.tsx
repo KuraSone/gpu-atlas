@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, ExternalLink } from 'lucide-react'
@@ -21,7 +22,7 @@ import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
 import { visibleKeys, chipName, fmt as listedValue } from './gpuDisplay'
 
-const notes = display.notes
+const notes = display.notes as [title: string, text: string][]
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
 const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
 function metricValue(g: GPU, k: string, t: (text: string) => string) {
@@ -83,8 +84,7 @@ export default function GpuDialog({
   const refs = (g: GPU, k: string) => (
     <>
       {g.evidence[k]
-        ?.slice()
-        .sort((a, b) => g.sources.indexOf(a) - g.sources.indexOf(b))
+        ?.toSorted((a, b) => g.sources.indexOf(a) - g.sources.indexOf(b))
         .map((url) => (
           <a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>
             [{g.sources.indexOf(url) + 1}]
@@ -129,7 +129,7 @@ export default function GpuDialog({
           <TableRow>
             <TableCell>{t(headings.rendering)}</TableCell>
             <TableCell>
-              {t(options.rendering[g.gameRendering ?? 'unknown'])}
+              {t(at(options.rendering, g.gameRendering ?? 'unknown'))}
               {g.gameRenderingSource && (
                 <a className="ref" href={g.gameRenderingSource} target="_blank" rel="noreferrer">
                   {t('来源')}
@@ -146,8 +146,8 @@ export default function GpuDialog({
           <TableRow>
             <TableCell>{t(headings.video)}</TableCell>
             <TableCell>
-              {g.videoOutput === '有' && t(options.video.supported) + ' · '}
-              {t(options.video[videoStatus(g)])}
+              {g.videoOutput === '有' && t(at(options.video, 'supported')) + ' · '}
+              {t(at(options.video, videoStatus(g)))}
               {g.videoOutputSource?.startsWith('https://') ? (
                 <a className="ref" href={g.videoOutputSource} target="_blank" rel="noreferrer">
                   {t('来源')}
@@ -160,7 +160,7 @@ export default function GpuDialog({
           {rowKeys(g).map((k) => (
             <TableRow key={k}>
               <TableCell>
-                {t(titles[k])} {k in catalogMetrics && <small>{t(unit(k))}</small>}
+                {t(at(titles, k))} {k in catalogMetrics && <small>{t(unit(k))}</small>}
               </TableCell>
               <TableCell>
                 {k in catalogMetrics ? metricValue(g, k, t) : t(fmt(g, k))}
@@ -204,7 +204,7 @@ export default function GpuDialog({
                         return (
                           <div className="audit-row" key={k}>
                             <div>
-                              <strong>{t(catalogAttributes[k] ?? catalogMetrics[k])}</strong>{' '}
+                              <strong>{t(catalogAttributes[k] ?? at(catalogMetrics, k))}</strong>{' '}
                               {value != null && (
                                 <b>
                                   {t(fmt(modal, k))} {typeof value === 'number' ? t(unit(k)) : ''}

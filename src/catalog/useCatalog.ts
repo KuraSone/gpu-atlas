@@ -32,7 +32,11 @@ function searchText(g: ListedGPU) {
       modelName(g.name),
       translate(g.detail),
       g.modded
-        ? g.name.replace(options.version.mod, modifiedSearch.legacy) + ' ' + modifiedSearch.alias + ' ' + mod
+        ? g.name.replace(options.version.mod ?? '', modifiedSearch.legacy) +
+          ' ' +
+          modifiedSearch.alias +
+          ' ' +
+          mod
         : '',
     ].join(' '),
   )
@@ -57,13 +61,13 @@ export function filterCatalog(filters: Filters, key: string, ranking: boolean) {
   for (const g of gpus) {
     if (!matchesQuery(g, query)) continue
     // A facet counts matches under every other filter. Two misses exclude all facets.
-    const misses = active.filter((k) => !filters[k].some((id) => matchesOption(g, k, id)))
-    if (!misses.length) hasMatches = true
+    const [miss, another] = active.filter((k) => !filters[k].some((id) => matchesOption(g, k, id)))
+    if (!miss) hasMatches = true
     if (ranking && (!inComputeLadder(g) || g.values[key] == null)) continue
-    if (!misses.length) {
+    if (!miss) {
       rows.push(g)
       for (const pool of pools.values()) pool.push(g)
-    } else if (misses.length === 1) pools.get(misses[0])!.push(g)
+    } else if (!another) pools.get(miss)!.push(g)
   }
   const counts = new Map(
     groups.map((group) => [
@@ -99,7 +103,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   // The ladder and the library each keep their own choice of cards.
   const [shownBy, setShownBy] = useState(savedChoices)
   useEffect(() => save('visits', 'shown', shownBy), [shownBy])
-  const [first] = useState(() => firstFilters(shownBy[0]))
+  const [first] = useState(() => firstFilters(shownBy[0] ?? everything))
   const [rankScope, setRankScope] = useState<string[]>(first.scope)
   const [specScope, setSpecScope] = useState<string[]>(libraryScope)
   const [rankVersion, setRankVersion] = useState(first.version)
@@ -153,7 +157,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   const allRows = useMemo(
     () =>
       result
-        ? result.rows.slice().sort((a, b) => {
+        ? result.rows.toSorted((a, b) => {
             const x = a.values[key],
               y = b.values[key]
             return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
@@ -185,7 +189,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     hasMatches: result?.hasMatches,
     resetHome: () => {
       resetFilters()
-      const needed = firstFilters(shownBy[0])
+      const needed = firstFilters(shownBy[0] ?? everything)
       setRankScope(needed.scope)
       setRankVersion(needed.version)
     },

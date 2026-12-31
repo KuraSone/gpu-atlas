@@ -67,8 +67,10 @@ function irrelevant(g: GPU, k: string) {
     return say('audit.superchipPower', g.attrs?.system_power ?? '整模组功耗')
   if (k === 'int8_dp4a' && g.arch !== 'Pascal') return say('audit.dp4a')
   if (k === 'msrp' && g.form === 'laptop') return say('audit.laptopPrice')
-  if (g.arch === 'Pascal' && chips[g.codenames[0]]?.noDP4A && k === 'int8_dp4a') return say('audit.gp100')
-  if (k === 'rt' && (noTC || g.arch === 'Volta' || chips[g.codenames[0]]?.noRT)) return say('audit.noRT')
+  if (g.arch === 'Pascal' && chips[g.codenames[0] ?? '']?.noDP4A && k === 'int8_dp4a')
+    return say('audit.gp100')
+  if (k === 'rt' && (noTC || g.arch === 'Volta' || chips[g.codenames[0] ?? '']?.noRT))
+    return say('audit.noRT')
   if (noTC && /^(tf32|fp\d+_|int[48]$|int[48]_sparse|bf16|tensor|vendor_tensor)/.test(k))
     return say('audit.noTensor', g.arch)
   if (early && (k.endsWith('_sparse') || k === 'tf32' || k === 'bf16_acc32'))
@@ -88,7 +90,7 @@ function dieList(g: GPU, k: string) {
   const rows = g.codenames.map(row).filter(Boolean)
   return rows.length ? say('audit.dieList', rows.join(' / ')) : ''
 }
-function requirement(g: GPU, k: string) {
+function requirement(g: GPU, k: string): string {
   if (isHandheld(g)) return handheldGap(g, k)
   if (!isNvidia(g))
     return g.form === 'console'
@@ -101,8 +103,9 @@ function requirement(g: GPU, k: string) {
   const exception = text.exceptions.find((row) => row.productIds.includes(g.id) && row.fields.includes(k))
   if (exception) return exception.reason
   if (inGroup(g, 'mx570') && g.evidence[k]?.[0]?.includes(text.mx570Source)) return say('audit.mx570')
-  if (chips[g.codenames[0]]?.conflictingDie && ['die', 'transistors'].includes(k)) return say('audit.gm108')
-  if (k === 'die' && chips[g.codenames[0]]?.multiDie) return say('audit.multiDie')
+  if (chips[g.codenames[0] ?? '']?.conflictingDie && ['die', 'transistors'].includes(k))
+    return say('audit.gm108')
+  if (k === 'die' && chips[g.codenames[0] ?? '']?.multiDie) return say('audit.multiDie')
   if (text.conflictingIds.includes(g.id) && k === 'process') return say('audit.rtx3060Process')
   if (inGroup(g, 'h800') && /^(cuda_cores|sm$|tensor$|fp|tf|bf|int)/.test(k)) return say('audit.h800')
   if (/^(tf32|bf16|fp\d+_|int[48])/.test(k)) {

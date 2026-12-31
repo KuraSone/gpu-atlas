@@ -3,6 +3,7 @@ import fields from '../../data/catalog/fields.json'
 import filters from '../../data/catalog/filters.json'
 import rates from '../../data/catalog/throughput.json'
 import mods from '../../data/sources/modded-gpus.json'
+import { at } from '../lib/at'
 import { architecture } from './architectures'
 import { memoryTypes, originals, type GPU } from './baseCards'
 import { sharedFp32Ids } from './derivedPeaks'
@@ -33,7 +34,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     sourceCategories: GPU['sourceCategories'] = base.sourceCategories.codename
       ? { codename: base.sourceCategories.codename }
       : {},
-    evidence: GPU['evidence'] = { codename: base.evidence.codename }
+    evidence: GPU['evidence'] = { codename: at(base.evidence, 'codename') }
   const id = base.id + '-mod-' + m.to
   originalByMod.set(id, base)
   if (m.type) memoryTypes.set(id, m.type)
@@ -67,14 +68,14 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
           modSource,
           ...(modReferenceSource ? [modReferenceSource] : []),
           ...(modClockSource ? [modClockSource] : []),
-          ...base.evidence[k],
+          ...at(base.evidence, k),
         ],
       })
     } else if (k === 'cuda_cores' && base.values[k] != null) {
       writeSpec(card, k, {
         value: base.values[k],
         status: 'reference',
-        sources: [modSource, ...base.evidence[k]],
+        sources: [modSource, ...at(base.evidence, k)],
       })
     }
   }
@@ -103,7 +104,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       estimate(
         k,
         base.values[k],
-        k === 'bandwidth_GBps' && modReferenceSource ? [modReferenceSource] : base.evidence[k],
+        k === 'bandwidth_GBps' && modReferenceSource ? [modReferenceSource] : at(base.evidence, k),
       )
     }
   }
@@ -114,23 +115,23 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
   const mod = modded[m.baseId]
   if (mod) {
     let peak = values.fp32!
-    let refs = evidence.fp32
+    let refs = at(evidence, 'fp32')
     if (mod.source) {
       peak = (values.cuda_cores! * values.boost_mhz! * 2) / 1e6
-      refs = [...evidence.cuda_cores, ...evidence.boost_mhz, mod.source]
+      refs = [...at(evidence, 'cuda_cores'), ...at(evidence, 'boost_mhz'), mod.source]
       estimate('fp32', peak, refs)
     }
     for (const [k, r] of Object.entries(mod.ratios)) estimate(k, peak * r, [paper, ...refs])
-    if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, evidence.fp16_acc32)
+    if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, at(evidence, 'fp16_acc32'))
   }
   const divisor = architecture(base.arch).modifiedFP64
   if (values.fp64 == null && values.fp32 != null && divisor) {
-    estimate('fp64', values.fp32 / divisor, [rates.cuda, ...evidence.fp32])
+    estimate('fp64', values.fp32 / divisor, [rates.cuda, ...at(evidence, 'fp32')])
   }
   if (architecture(base.arch).modifiedSparse) {
     for (const [k, dense] of Object.entries(rates.sparse)) {
       if (values[k] == null && values[dense] != null)
-        estimate(k, 2 * values[dense], [paper, ...evidence[dense]])
+        estimate(k, 2 * values[dense], [paper, ...at(evidence, dense)])
     }
   }
   if (
@@ -144,7 +145,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     writeSpec(
       card,
       'fp32',
-      { value: base.values.fp32, status: 'derived', sources: [modSource, ...base.evidence.fp32] },
+      { value: base.values.fp32, status: 'derived', sources: [modSource, ...at(base.evidence, 'fp32')] },
       'replaceEstimate',
     )
     sharedFp32Ids.add(id)

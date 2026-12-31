@@ -124,11 +124,14 @@ await withModules(async (load) => {
     assert.equal(gameValues.memory(find((s) => s.test === 'speedway' && s.name === name)), expected)
   }
   assert.equal(gameValues.memory(find((s) => s.name === 'RX 6750 GRE 12G')), '12 GB')
-  const { chipList, configFields, sortKeys, fieldLabel, chipUnit } = await load('/src/catalog/chipCatalog.ts')
+  const { chipList, cellKeys, configFields, sortKeys, fieldLabel, chipUnit } = await load(
+    '/src/catalog/chipCatalog.ts',
+  )
   for (const label of [...Object.values(configFields), ...Object.values(sortKeys)]) check(translate(label))
   for (const chip of chipList) {
     for (const text of [chip.arch, chip.basis, chip.note]) check(translate(text ?? ''))
-    for (const [key, cell] of Object.entries(chip.cells)) {
+    for (const key of cellKeys) {
+      const cell = chip.cells[key]
       check(translate(fieldLabel(chip, key)))
       check(translate(chipUnit(key)))
       check(translate(cell.reason ?? ''))

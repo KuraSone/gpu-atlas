@@ -215,13 +215,13 @@ html:has(body[data-scroll-locked]) {
   background: var(--bg);
   padding: 12px;
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .dialog th,
   .dialog td {
     white-space: normal;
   }
 }
-@media (max-width: 560px) {
+@media (width <= 560px) {
   .dialog-body {
     font-size: 13px;
   }

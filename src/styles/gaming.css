@@ -38,7 +38,7 @@ div.name:hover b {
   height: 13px;
   margin-left: 3px;
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .game-panel .game-row {
     grid-template-columns: 26px 1fr 30px;
   }

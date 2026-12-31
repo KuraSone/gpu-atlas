@@ -35,7 +35,7 @@ await withModules(async (load) => {
       summary[kind] = (summary[kind] ?? 0) + 1
       rows.push([
         g.name,
-        options.scope[hardwareForm(g)],
+        options.scope[hardwareForm(g)] ?? g.form,
         g.mem,
         g.arch,
         g.codenames.join('/'),

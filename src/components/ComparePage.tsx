@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { categories, unit, type ListedGPU } from '../catalog/data'
 import type { ShareData } from '../lib/shareImage'
+import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
 import { chipName, fmt, metrics, metricTitle, textsFor, visibleKeys } from './gpuDisplay'
 import Toolbar from './Toolbar'
@@ -8,7 +9,7 @@ import { Button } from './ui/button'
 
 // One ranking per metric. Equal values share a rank, and cards without data go last.
 const byMetric = (cards: ListedGPU[], k: string) =>
-  cards.slice().sort((a, b) => (b.values[k] ?? -1) - (a.values[k] ?? -1))
+  cards.toSorted((a, b) => (b.values[k] ?? -1) - (a.values[k] ?? -1))
 const rankIn = (list: ListedGPU[], g: ListedGPU, k: string) =>
   g.values[k] == null ? '—' : String(list.findIndex((x) => x.values[k] === g.values[k]) + 1).padStart(2, '0')
 
@@ -33,7 +34,7 @@ export default function ComparePage({
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
     sections: visibleKeys.map((k) => {
       const list = byMetric(picked, k)
-      const top = list[0].values[k] ?? 0
+      const top = list[0]?.values[k] ?? 0
       return {
         labels: [t('显卡型号'), metricTitle(t, k)],
         rows: list.map((g) => ({
@@ -75,11 +76,11 @@ export default function ComparePage({
             </div>
             {visibleKeys.map((k) => {
               const list = byMetric(picked, k)
-              const top = list[0].values[k] ?? 0
+              const top = list[0]?.values[k] ?? 0
               return (
                 <section className="ladder" key={k} aria-label={metricTitle(t, k)}>
                   <h3>
-                    {t(metrics[k])} <small>{unit(k)}</small>
+                    {t(at(metrics, k))} <small>{unit(k)}</small>
                   </h3>
                   {list.map((g) => (
                     <div className="row item" key={g.id}>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { catalogRows } from './catalogCsv.mts'
+import { at } from '../src/lib/at.ts'
 import { read } from './data.mts'
 import { withModules } from './server.mts'
 import type { GPU } from '../src/catalog/assemble'
@@ -85,7 +86,7 @@ await withModules(async (load) => {
   assert(isOfficial('https://download.intel.com/newsroom/example.pdf'))
   assert(!isOfficial('https://community.intel.com/t5/example'))
   const sample: GPU = {
-    ...gpus[0],
+    ...at(gpus, 0),
     id: 'fixture',
     values: {},
     state: {},
@@ -175,6 +176,7 @@ await withModules(async (load) => {
   }
   // Cards without a published chip still export.
   const [head, ...rows] = await catalogRows(load)
+  assert(head)
   assert.equal(rows.length, gpus.length)
   for (const row of rows) assert.equal(row.length, head.length, String(row[0]))
   console.log('Specification priorities and evidence verified for', gpus.length, 'configurations.')

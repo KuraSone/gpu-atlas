@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import type { GPU } from './data'
 
 // The lists and filters only need these fields. Sources and explanations travel in a second file,
@@ -29,7 +30,7 @@ export function packListed(gpus: GPU[], columns: string[]) {
 export function restoreListed({ columns, rows }: ReturnType<typeof packListed>): ListedGPU[] {
   return rows.map(({ values, ...card }) => ({
     ...card,
-    values: Object.fromEntries(columns.map((key, i) => [key, values[i]])),
+    values: Object.fromEntries(columns.map((key, i) => [key, values[i] ?? null])),
   }))
 }
 
@@ -43,7 +44,7 @@ export function packDetails(gpus: GPU[], omit: string[]) {
   }
   const pairs = (fields: Record<string, string>) =>
     Object.entries(fields).map(([k, v]) => [id(k), id(v)] as const)
-  const columns = Object.keys(gpus[0].values).filter((key) => !omit.includes(key))
+  const columns = Object.keys(gpus[0]?.values ?? {}).filter((key) => !omit.includes(key))
   const rows = gpus.map(({ values, sources, evidence, state, sourceCategories, calculations, ...card }) => ({
     ...(Object.fromEntries(
       Object.entries(card).filter(([key]) => !(listed as readonly string[]).includes(key)),
@@ -63,12 +64,13 @@ export function attachDetails(
   gpus: ListedGPU[],
   { columns, strings, rows }: ReturnType<typeof packDetails>,
 ): asserts gpus is GPU[] {
-  const text = (id: number) => strings[id]
+  const text = (id: number) => at(strings, id)
   const fields = (pairs: readonly (readonly [number, number])[]) =>
     Object.fromEntries(pairs.map(([k, v]) => [text(k), text(v)]))
   rows.forEach(({ values, sources, evidence, state, sourceCategories, calculations, ...card }, i) => {
-    Object.assign(gpus[i], card, {
-      values: { ...gpus[i].values, ...Object.fromEntries(columns.map((key, n) => [key, values[n]])) },
+    const listedCard = at(gpus, i)
+    Object.assign(listedCard, card, {
+      values: { ...listedCard.values, ...Object.fromEntries(columns.map((key, n) => [key, values[n]])) },
       state: fields(state),
       sourceCategories: fields(sourceCategories),
       ...(calculations && { calculations: fields(calculations) }),

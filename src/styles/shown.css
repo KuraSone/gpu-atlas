@@ -72,7 +72,7 @@
 .hidden-restore:hover {
   color: var(--green);
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   /* The label and the reset button share a line, and the cards get the full width below. */
   .hidden-chips {
     order: 1;

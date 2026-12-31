@@ -43,8 +43,8 @@
     "export:data": "node scripts/export-data.mts",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\" \"data/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\" \"data/**/*.ts\""
   },
   "type": "module",
   "engines": {

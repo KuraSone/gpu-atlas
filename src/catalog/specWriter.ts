@@ -13,7 +13,7 @@ export function valueIsOfficial(g: GPU, k: string) {
   const urls = g.evidence[k] ?? []
   return (
     value != null &&
-    ['published', 'derived'].includes(g.state[k]) &&
+    ['published', 'derived'].includes(g.state[k] ?? '') &&
     urls.length > 0 &&
     urls.every(isOfficial)
   )

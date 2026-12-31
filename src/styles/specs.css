@@ -81,7 +81,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@container (max-width: 690px) {
+@container (width <= 690px) {
   .specs table thead,
   .specs thead {
     display: none;
@@ -130,7 +130,7 @@
     padding-right: 0;
   }
 }
-@container (max-width: 470px) {
+@container (width <= 470px) {
   .specs tr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

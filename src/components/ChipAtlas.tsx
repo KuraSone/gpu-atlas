@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { Button } from './ui/button'
@@ -9,11 +10,12 @@ import Choices from './Choices'
 import ChipDialog from './ChipDialog'
 import GradualRows from './GradualRows'
 import { ChipValue, chipFieldTitle, chipText } from './chipDisplay'
-import { chipList, chipUnit, sortKeys, type Chip, type SortKey } from '../catalog/chipCatalog'
+import { chipList, chipUnit, sortIds, sortKeys, type Chip, type SortKey } from '../catalog/chipCatalog'
 import { vendorLabels } from '../catalog/vendors'
 import { brandedNames, compactText } from '../catalog/search'
 import { consoleBrandOf, headings, vendorOptions } from '../catalog/filters'
 import { architectures, attributes, categories, type ListedGPU } from '../catalog/data'
+import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
 import { flip } from '../lib/utils'
 
@@ -96,12 +98,12 @@ export default function ChipAtlas({
       return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
     })
   const count = groups.reduce((n, k) => n + view[k].length, Number(!!query))
-  const title = (k: string) => chipFieldTitle(t, sortKeys[k], k)
+  const title = (k: SortKey) => chipFieldTitle(t, sortKeys[k], k)
   const detail = (c: Chip) =>
     vendorLabels[c.vendor] + ' · ' + t(c.arch) + ' · ' + t('显卡配置数') + ' ' + c.cards.length
-  const shareKeys = [...new Set<string>([key, 'transistors', 'die', 'shaders'])].slice(0, 3)
+  const shareKeys = [...new Set<SortKey>([key, 'transistors', 'die', 'shaders'])].slice(0, 3)
   const shareData = () => ({
-    title: t(display.titles[4]),
+    title: t(at(display.titles, sections.dies)),
     sections: [
       {
         labels: [t('图形核心'), ...shareKeys.map(title)],
@@ -137,7 +139,7 @@ export default function ChipAtlas({
           const option = (id: string) => (
             <FilterOption
               key={id}
-              label={t(labels[group][id])}
+              label={t(labels[group][id] ?? id)}
               count={total(id)}
               checked={selected.includes(id)}
               pick={() => change({ [group]: flip(selected, id) })}
@@ -171,7 +173,7 @@ export default function ChipAtlas({
         />
         <Choices
           className="metrics chip-metrics"
-          options={(Object.keys(sortKeys) as SortKey[]).map((id) => ({ id, label: t(sortKeys[id]) }))}
+          options={sortIds.map((id) => ({ id, label: t(sortKeys[id]) }))}
           value={key}
           pick={(next) => change({ key: next })}
         />
@@ -182,7 +184,7 @@ export default function ChipAtlas({
                 <TableRow>
                   <TableHead>{t('图形核心')}</TableHead>
                   <TableHead>{t(attributes.process)}</TableHead>
-                  {Object.keys(sortKeys).map((k) => (
+                  {sortIds.map((k) => (
                     <TableHead key={k} aria-sort={key === k ? (asc ? 'ascending' : 'descending') : undefined}>
                       {t(sortKeys[k])}
                       <small>{t(chipUnit(k))}</small>
@@ -204,7 +206,7 @@ export default function ChipAtlas({
                         </button>
                       </TableCell>
                       <TableCell data-label={t(attributes.process)}>{c.spec.process?.value ?? '—'}</TableCell>
-                      {Object.keys(sortKeys).map((k) => (
+                      {sortIds.map((k) => (
                         <TableCell key={k} data-label={title(k)} className={key === k ? 'sorted' : undefined}>
                           <ChipValue cell={c.cells[k]} t={t} />
                         </TableCell>

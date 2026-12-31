@@ -16,7 +16,10 @@ type Profile = {
 }
 export const vendors: Record<Vendor, Profile> = config
 const entries = Object.entries(vendors) as [Vendor, Profile][]
-export const vendorLabels: Record<string, string> = Object.fromEntries(entries.map(([k, v]) => [k, v.label]))
+export const vendorLabels = Object.fromEntries(entries.map(([k, v]) => [k, v.label])) as Record<
+  Vendor,
+  string
+>
 
 const byField = new Map(entries.flatMap(([id, v]) => v.fields.map((field) => [field, id] as const)))
 

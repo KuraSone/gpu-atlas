@@ -1,3 +1,4 @@
+import { at } from '../src/lib/at.ts'
 import assert from 'node:assert/strict'
 import { withModules } from './server.mts'
 import type { ListedGPU } from '../src/catalog/data'
@@ -34,14 +35,15 @@ await withModules(async (load) => {
       !outsideComputeLadder('vendor', 'nvidia'),
   )
   const { scores, devicesIn, charts } = await load('/src/catalog/games.ts')
-  assert(inGameLadder(scores[0]) && !inGameLadder({ ...scores[0], test: 'unknown_test' as Test }))
+  const [score] = scores
+  assert(score && inGameLadder(score) && !inGameLadder({ ...score, test: 'unknown_test' as Test }))
   const { memoryOf } = await load('/src/catalog/gameMemory.ts')
   for (const score of scores) {
     const renamed = { ...score, name: 'renamed', gpu: score.gpu && { ...score.gpu, name: 'renamed' } }
     assert.equal(memoryOf(renamed), memoryOf(score), score.id)
     if (score.gpu) assert.equal(score.model.productId, score.gpu.id)
   }
-  const [latest] = charts
+  const latest = at(charts, 0)
   for (const [test, devices] of Object.entries(latest.scores)) {
     for (const [device, rows] of Object.entries(devices)) {
       const current = scores.filter(

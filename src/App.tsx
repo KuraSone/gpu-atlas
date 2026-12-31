@@ -14,6 +14,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
+import { at } from './lib/at'
 import { openChipAtlas, openGameLadder, openGpuDialog, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useTheme } from './lib/theme'
@@ -51,7 +52,7 @@ export default function App({ language }: { language: Language }) {
   const [dark, chooseTheme] = useTheme()
   const { english, englishRow, switchLanguage } = useLanguage(language)
   const { t, nameOf, subtitle } = textsFor(english)
-  const title = t(display.titles[page])
+  const title = t(at(display.titles, page))
   useLayoutEffect(() => {
     document.title = 'GPU Atlas · ' + title
   }, [title])

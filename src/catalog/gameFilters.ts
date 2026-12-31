@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { memoryOf, memoryOptionsOf } from './gameMemory'
 import { architectureOf } from './gameArchitecture'
@@ -18,7 +19,7 @@ export function seriesOf({ name, chip, device, brand }: Score): string {
   }
   for (const { pattern, label } of families) {
     const match = name.match(pattern)
-    if (match) return label.replace('{1}', match[1])
+    if (match) return label.replace('{1}', match[1] ?? '')
   }
   return '其他'
 }
@@ -29,7 +30,7 @@ function powerOf(s: Score) {
   const w = s.watts
   if (!w) return powerBands.at(-1)!
   const band = benchmarks.powerLimits.findIndex((limit) => w <= limit)
-  return powerBands[band < 0 ? benchmarks.powerLimits.length : band]
+  return at(powerBands, band < 0 ? benchmarks.powerLimits.length : band)
 }
 
 export const gameValues = { arch: architectureOf, power: powerOf, series: seriesOf, memory: memoryOf }

@@ -3,9 +3,9 @@ import table from 'virtual:messages/en'
 import { render } from './messages'
 
 const labels: Record<string, string> = ui
-const label = (text: string) => (Object.hasOwn(labels, text) ? labels[text] : text)
-const list = (text: string) =>
-  Object.hasOwn(labels, text) ? labels[text] : text.split('、').map(label).join(', ')
+const known = (text: string) => (Object.hasOwn(labels, text) ? labels[text] : undefined)
+const label = (text: string) => known(text) ?? text
+const list = (text: string) => known(text) ?? text.split('、').map(label).join(', ')
 
 export function toEnglish(text: string) {
   // Sentences need a space between them in English.

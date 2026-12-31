@@ -1,4 +1,5 @@
 import { say } from '../i18n/messages'
+import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import rates from '../../data/catalog/throughput.json'
 import { amdSpecs } from './amdSpecs'
@@ -39,7 +40,7 @@ function enrich(g: GPU) {
   if (type)
     writeSpec(g, 'memory_type', {
       value: type,
-      status: g.state.memory_gb,
+      status: at(g.state, 'memory_gb'),
       sourceCategory: g.sourceCategories.memory_gb,
       sources: g.evidence.memory_gb ?? [],
     })
@@ -89,8 +90,9 @@ function addOutputs(g: GPU) {
 }
 function addLimitedTf32(g: GPU) {
   const base = g.modded ? originalByMod.get(g.id) : g
-  if (!base || !limited[base.id]) return
-  const { baseId, divisor } = limited[base.id]
+  const limit = base && limited[base.id]
+  if (!limit) return
+  const { baseId, divisor } = limit
   const standardCard = originals.get(baseId)!
   if (base.values.ai_tops == null) return
   const written = writeSpec(
@@ -100,10 +102,10 @@ function addLimitedTf32(g: GPU) {
       value: +(base.values.ai_tops / divisor).toFixed(1),
       status: 'derived',
       sources: [
-        ...base.evidence.ai_tops,
-        ...standardCard.evidence.ai_tops,
-        ...standardCard.evidence.tf32,
-        ...(g.modded ? g.evidence.memory_gb : []),
+        ...at(base.evidence, 'ai_tops'),
+        ...at(standardCard.evidence, 'ai_tops'),
+        ...at(standardCard.evidence, 'tf32'),
+        ...(g.modded ? at(g.evidence, 'memory_gb') : []),
       ],
       formula: say('formula.geforceRatio', base.name, base.values.ai_tops!, divisor),
     },
@@ -129,7 +131,7 @@ function matchSameClock(g: GPU) {
         value: g.values.fp32,
         status: 'same_clock',
         sourceCategory: category,
-        sources: [...g.evidence.fp32, rates.paper],
+        sources: [...at(g.evidence, 'fp32'), rates.paper],
       },
       'replaceEstimate',
     )
@@ -145,7 +147,7 @@ function matchSameClock(g: GPU) {
         value: g.values.tf32,
         status: 'same_clock',
         sourceCategory: g.sourceCategories.tf32,
-        sources: [...g.evidence.tf32, rates.paper],
+        sources: [...at(g.evidence, 'tf32'), rates.paper],
       },
       'replaceEstimate',
     )
@@ -160,16 +162,17 @@ function shareOfficialCategory(g: GPU) {
     sourceCategories.fp16_acc32 = sourceCategories.bf16_acc32 = 'official'
 }
 function inheritFp32(g: GPU) {
-  if (!limited[g.id]?.inherit) return
-  const standard = originals.get(limited[g.id].baseId)!
+  const limit = limited[g.id]
+  if (!limit?.inherit) return
+  const standard = originals.get(limit.baseId)!
   sharedFp32Ids.add(g.id)
   writeSpec(
     g,
     'fp32',
     {
-      value: standard.values.fp32,
+      value: at(standard.values, 'fp32'),
       status: 'derived',
-      sources: standard.evidence.fp32,
+      sources: at(standard.evidence, 'fp32'),
       formula: say('formula.sharedFp32', standard.name),
     },
     'override',

@@ -3,7 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import { Badge } from './ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
-import { configFields, enabledShaders, fieldLabel, type Chip } from '../catalog/chipCatalog'
+import { configKeys, enabledShaders, fieldLabel, type Chip } from '../catalog/chipCatalog'
 import {
   classifySource,
   classifyUrl,
@@ -11,7 +11,7 @@ import {
   type SourceCategory,
 } from '../catalog/sourceCategories'
 import { vendorLabels } from '../catalog/vendors'
-import { attributes, metrics, type ListedGPU } from '../catalog/data'
+import { attributes, type ListedGPU } from '../catalog/data'
 import { ChipValue, chipFieldTitle } from './chipDisplay'
 
 export default function ChipDialog({
@@ -30,7 +30,7 @@ export default function ChipDialog({
   show: (g: ListedGPU) => void
 }) {
   const { spec, cells, cards } = chip
-  const keys = ['die', 'transistors', 'density', ...Object.keys(configFields)].filter(
+  const keys = (['die', 'transistors', 'density', ...configKeys] as const).filter(
     (k) => k !== 'l3' || cells[k].status !== 'not_applicable',
   )
   const sources = [
@@ -88,7 +88,7 @@ export default function ChipDialog({
                 {text(attributes.process, spec.process)}
                 {keys.map((k) => (
                   <TableRow key={k}>
-                    <TableCell>{chipFieldTitle(t, fieldLabel(chip, k) ?? metrics[k], k)}</TableCell>
+                    <TableCell>{chipFieldTitle(t, fieldLabel(chip, k), k)}</TableCell>
                     <TableCell>
                       <ChipValue cell={cells[k]} t={t} withReason>
                         {cells[k].sourceCategory && (

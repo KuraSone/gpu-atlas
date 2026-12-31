@@ -273,7 +273,7 @@ button.fs-entry:hover b {
   font-size: 11px;
 }
 /* No room for a choice of widths, nor much to choose between. */
-@media (max-width: 1000px) {
+@media (width <= 1000px) {
   .fs-widths {
     display: none;
   }
@@ -296,7 +296,7 @@ button.fs-entry:hover b {
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .fs-head {
     flex-wrap: wrap;
     padding-block: calc(12px + env(safe-area-inset-top)) 10px;

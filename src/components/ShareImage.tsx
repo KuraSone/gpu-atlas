@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Copy, Download, ListChecks, Share2 } from 'l
 import CardPicker from './CardPicker'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
-import { renderImage, type ShareData } from '../lib/shareImage'
+import { firstSection, renderImage, type ShareData } from '../lib/shareImage'
 
 const { defaultSize, pageSizes } = display.share
 
@@ -57,7 +57,7 @@ function selectedData(source: ShareData, ids: Set<string>): ShareData {
   const sections = source.sections.map((section) => {
     const rows = section.rows.filter((row) => ids.has(row.id))
     if (source.sections.length === 1) return { ...section, rows }
-    const top = rows[0].ratio
+    const top = rows[0]?.ratio
     return {
       ...section,
       rows: rows.map((row) => ({
@@ -81,7 +81,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
   const [image, setImage] = useState<{ url: string; file: File }>()
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
-  const total = data.sections[0].rows.length
+  const total = firstSection(data).rows.length
   useEffect(() => {
     let cancelled = false
     let url = ''
@@ -152,14 +152,14 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
         </DialogHeader>
         {choosing ? (
           <CardPicker
-            rows={source.sections[0].rows.map(({ id, name, detail, cells }) => ({
+            rows={firstSection(source).rows.map(({ id, name, detail, cells }) => ({
               id,
               name,
               detail,
               value: source.sections.length === 1 && cells.length === 1 ? cells[0] : undefined,
             }))}
             t={t}
-            initial={data === source ? [] : data.sections[0].rows.map((row) => row.id)}
+            initial={data === source ? [] : firstSection(data).rows.map((row) => row.id)}
             cancel={() => setChoosing(false)}
             actions={[
               {

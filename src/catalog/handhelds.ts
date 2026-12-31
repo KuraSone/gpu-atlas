@@ -1,3 +1,4 @@
+import { at } from '../lib/at'
 import rules from '../../data/catalog/handheld.json'
 import notes from '../../data/sources/product-notes.json'
 import type { GPU } from './data'
@@ -15,7 +16,7 @@ export const handheldUnsupported = (k: string) =>
 export const handheldGap = (g: GPU, k: string) =>
   notes.handheldFindings.find((row) => row.field === k && row.productIds.includes(g.id))?.reason ??
   gaps[k] ??
-  gaps.default
+  at(gaps, 'default')
 
 const madeBy = (url: string) => {
   const { hostname } = new URL(url)

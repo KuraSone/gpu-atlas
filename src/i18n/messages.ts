@@ -15,9 +15,10 @@ export type Table = Record<string, string>
 export function render(text: string, table: Table, argument = (value: string) => value) {
   while (text.includes('{'))
     text = text.replace(/\{([^{}]+)\}/g, (_, reference: string) => {
-      const [id, ...args] = reference.split('|')
-      if (!Object.hasOwn(table, id)) throw Error('Unknown message ' + id)
-      return table[id].replace(/<(\d)>/g, (_, n) => argument(args[n - 1]))
+      const [id = '', ...args] = reference.split('|')
+      const text = Object.hasOwn(table, id) ? table[id] : undefined
+      if (text === undefined) throw Error('Unknown message ' + id)
+      return text.replace(/<(\d)>/g, (_, n) => argument(args[n - 1] ?? ''))
     })
   return text
 }

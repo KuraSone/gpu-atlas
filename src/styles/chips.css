@@ -89,7 +89,7 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-@container (max-width: 690px) {
+@container (width <= 690px) {
   .chips table,
   .chips tbody {
     display: block;
@@ -129,7 +129,7 @@
     font-weight: 400;
   }
 }
-@container (max-width: 470px) {
+@container (width <= 470px) {
   .chips tr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

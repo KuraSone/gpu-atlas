@@ -2,13 +2,14 @@ import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { Ajv } from 'ajv'
 import { normalizePath, type Plugin } from 'vite'
+import { at } from '../src/lib/at.ts'
 import { read, readSchema, scoreFiles, specFiles } from './data.mts'
 import { withModules } from './server.mts'
 import type { GPU } from '../src/catalog/assemble'
 import type { Chart, Device } from '../src/catalog/games'
 
 function specFile(arch: string) {
-  return `sources/specs/${read('catalog/architectures')[arch].vendor}/${arch.replaceAll(' ', '-')}`
+  return `sources/specs/${at(read('catalog/architectures'), arch).vendor}/${arch.replaceAll(' ', '-')}`
 }
 function validator(ajv: Ajv, name: string) {
   const validate = ajv.compile(readSchema(name))
@@ -141,7 +142,7 @@ export async function prepareCatalog() {
     const own = Object.keys(row.fields).filter((key) => !['die', 'transistors'].includes(key))
     for (const key of ['die', 'transistors'] as const)
       assert.equal(
-        [chips[code][key], row.fields[key], row.gaps[key]].filter(Boolean).length,
+        [at(chips, code)[key], row.fields[key], row.gaps[key]].filter(Boolean).length,
         1,
         code + ' needs one value or missing reason for ' + key,
       )
@@ -243,8 +244,7 @@ export async function prepareCatalog() {
       ids.add(g.id)
       if (!g.modded) baseIds.add(g.id)
       for (const code of g.codenames) {
-        assert(Object.hasOwn(chips, code), g.id + ' unknown chip ' + code)
-        assert.equal(chips[code].arch, g.arch, g.id + ' arch mismatch with ' + code)
+        assert.equal(at(chips, code).arch, g.arch, g.id + ' arch mismatch with ' + code)
       }
       assert.deepEqual(Object.keys(g.values).sort(), Object.keys(metrics).sort(), g.id)
       for (const map of [g.attrs, g.state, g.sourceCategories, g.evidence, g.calculations]) {
@@ -289,15 +289,15 @@ export async function prepareCatalog() {
     const { cardFields } = read('catalog/chipFields')
     for (const g of gpus) {
       if (g.codenames.length !== 1 || ['multi', 'superchip'].includes(g.form)) continue
-      const row = chipConfigs[g.codenames[0]]
+      const row = chipConfigs[at(g.codenames, 0)]
       for (const [key, metricKeys] of Object.entries(cardFields)) {
         const full = row?.fields[key]?.value
-        if (full == null || row.disputed?.includes(key)) continue
+        if (full == null || row?.disputed?.includes(key)) continue
         for (const metric of metricKeys)
           assert((g.values[metric] ?? 0) <= full, g.id + ' exceeds ' + g.codenames[0] + ' ' + key)
       }
     }
-    const columns = [...new Set([...read('catalog/display').visibleKeys, ...cardFields.shaders])]
+    const columns = [...new Set([...read('catalog/display').visibleKeys, ...at(cardFields, 'shaders')])]
     const listed = JSON.stringify(snapshot.packListed(gpus, columns))
     const details = JSON.stringify(snapshot.packDetails(gpus, columns))
     const restored = snapshot.restoreListed(JSON.parse(listed))

@@ -3,7 +3,7 @@ import rawConfigs from '../../data/sources/chip-configs.json'
 import { resolveSources } from './links'
 import { chips, type ChipField, type ChipSpec } from './chipSpecs'
 import { gpus, categories, unit as cardUnit, type ListedGPU } from './data'
-import { vendorOf } from './vendors'
+import { vendorOf, type Vendor } from './vendors'
 import { classifySource, type SourceCategory } from './sourceCategories'
 
 type Gap = { kind: string; reason: string }
@@ -23,12 +23,13 @@ export type ChipCell = {
   // Shown in place of a missing number.
   label?: string
 }
+type CellKey = 'die' | 'transistors' | 'density' | keyof typeof config.fields
 export type Chip = {
   code: string
   arch: string
-  vendor: string
+  vendor: Vendor
   spec: ChipSpec
-  cells: Record<string, ChipCell>
+  cells: Record<CellKey, ChipCell>
   basis?: string
   note?: string
   cards: ListedGPU[]
@@ -36,7 +37,7 @@ export type Chip = {
 }
 
 const chipConfigs: Record<string, ChipConfig> = Object.fromEntries(
-  Object.entries(rawConfigs as unknown as Record<string, ChipConfig>).map(([code, row]) => [
+  Object.entries(rawConfigs).map(([code, row]) => [
     code,
     {
       ...row,
@@ -49,22 +50,24 @@ const chipConfigs: Record<string, ChipConfig> = Object.fromEntries(
     },
   ]),
 )
-export const configFields: Record<string, string> = config.fields
-export const sortKeys: Record<string, string> = config.sortKeys
-export type SortKey = keyof typeof config.sortKeys
+export const configFields = config.fields
+export const configKeys = Object.keys(configFields) as (keyof typeof configFields)[]
+export const sortKeys = config.sortKeys
+export type SortKey = keyof typeof sortKeys
+export const sortIds = Object.keys(sortKeys) as SortKey[]
 const units: Record<string, string> = config.units
 export const chipUnit = (key: string) =>
   key === 'die' || key === 'transistors' ? cardUnit(key) : (units[key] ?? '')
 
 const labels: Record<string, Record<string, string>> = config.vendorLabels
-export const fieldLabel = (chip: Chip, key: string) =>
-  labels[chip.vendor]?.[key] ?? configFields[key] ?? sortKeys[key]
+const fieldNames: Record<CellKey, string> = { ...sortKeys, ...configFields }
+export const cellKeys = Object.keys(fieldNames) as CellKey[]
+export const fieldLabel = (chip: Chip, key: CellKey) => labels[chip.vendor]?.[key] ?? fieldNames[key]
 
-const cardFields: Record<string, string[]> = config.cardFields
 // Share of the full die that a card enables. Boards with several GPUs report totals, so they are skipped.
 export function enabledShaders(chip: Chip, card: ListedGPU) {
   const full = chip.cells.shaders.value
-  const value = cardFields.shaders.map((key) => card.values[key]).find((n) => n != null)
+  const value = config.cardFields.shaders.map((key) => card.values[key]).find((n) => n != null)
   if (full == null || value == null || card.codenames.length > 1) return null
   return ['multi', 'superchip'].includes(card.form) ? null : { value, full }
 }
@@ -128,7 +131,10 @@ export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {
       die,
       transistors,
       density: densityCell(row, die, transistors),
-      ...Object.fromEntries(Object.keys(configFields).map((key) => [key, configCell(row, key)])),
+      ...(Object.fromEntries(configKeys.map((key) => [key, configCell(row, key)])) as Record<
+        keyof typeof configFields,
+        ChipCell
+      >),
     },
   }
 })

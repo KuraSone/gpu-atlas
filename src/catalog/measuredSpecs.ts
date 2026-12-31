@@ -1,4 +1,5 @@
 import { say } from '../i18n/messages'
+import { at } from '../lib/at'
 import type { GPU } from './data'
 import source from '../../data/sources/measured-specs.json'
 import { writeSpec } from './specWriter'
@@ -13,10 +14,7 @@ export type Entry = {
   urls: string[]
   sourceCategory?: SourceCategory
 }
-const { specs: measured, gaps } = source as unknown as {
-  specs: Record<string, Record<string, Entry>>
-  gaps: Record<string, Record<string, string>>
-}
+const { specs: measured, gaps } = source
 
 // Runs last. NVIDIA listings always win, and modified cards need readings of their own.
 export function measuredSpecs(g: GPU) {
@@ -43,7 +41,7 @@ export function measuredSpecs(g: GPU) {
         {
           value: Number(((g.values[m]! * Number(value)) / old).toPrecision(5)),
           status: 'derived',
-          sources: [...g.evidence[m], ...entry.urls],
+          sources: [...at(g.evidence, m), ...entry.urls],
           formula: g.calculations?.[m],
         },
         'override',

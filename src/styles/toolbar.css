@@ -124,7 +124,7 @@
 .app .variants [aria-pressed='true'] {
   color: var(--green);
 }
-@container ladder (max-width: 720px) {
+@container ladder (width <= 720px) {
   .metrics:not(.tests) {
     grid-template-columns: repeat(3, 1fr);
     justify-content: stretch;
@@ -134,7 +134,7 @@
     padding: 0 4px;
   }
 }
-@container ladder (max-width: 860px) {
+@container ladder (width <= 860px) {
   .metrics.tests {
     display: grid;
     justify-content: stretch;
@@ -145,7 +145,7 @@
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */
-@container ladder (max-width: 700px) {
+@container ladder (width <= 700px) {
   .toolbar .toolbar-actions {
     flex-basis: 100%;
   }
@@ -160,7 +160,7 @@
     height: 26px;
   }
 }
-@container ladder (max-width: 320px) {
+@container ladder (width <= 320px) {
   .toolbar .variants {
     margin-left: 0;
   }
@@ -171,7 +171,7 @@
     column-gap: 4px;
   }
 }
-@container ladder (max-width: 480px) {
+@container ladder (width <= 480px) {
   .metrics.tests {
     display: flex;
     flex-wrap: nowrap;
@@ -208,7 +208,7 @@
 .toolbar svg {
   flex: none;
 }
-@media (max-width: 1040px) {
+@media (width <= 1040px) {
   .toolbar .tool {
     --chrome: 35px;
     padding-inline: 5px;
@@ -221,13 +221,13 @@
     display: none;
   }
 }
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .toolbar h2 {
     font-size: 16px;
     gap: 4px;
   }
 }
-@media (min-width: 761px) and (max-width: 800px) {
+@media (761px <= width <= 800px) {
   .toolbar .tool {
     --chrome: 31px;
     gap: 4px;
@@ -237,7 +237,7 @@
     gap: 4px;
   }
 }
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .toolbar {
     padding-block: 14px;
   }
@@ -254,7 +254,7 @@
     font-size: 12px;
   }
 }
-@media (max-width: 380px) {
+@media (width <= 380px) {
   .toolbar .tool {
     --chrome: 28px;
     padding: 0 5px;
@@ -267,7 +267,7 @@
     gap: 5px;
   }
 }
-@media (max-width: 360px) {
+@media (width <= 360px) {
   .toolbar .tool svg {
     width: 14px;
     height: 14px;
@@ -276,7 +276,7 @@
     font-size: 15px;
   }
 }
-@media (max-width: 340px) {
+@media (width <= 340px) {
   .toolbar .tool {
     --chrome: 10px;
   }

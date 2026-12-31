@@ -122,7 +122,7 @@
 }
 @container ladder (width <= 480px) {
   .toolbar .units button {
-    padding: 0 8px;
+    padding: 0 7px;
   }
 }
 @container ladder (width <= 340px) {

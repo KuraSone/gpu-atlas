@@ -10,6 +10,7 @@ type Translate = (text: string) => string
 export default function Toolbar({
   title,
   count,
+  digits = 3,
   t,
   asc,
   sort,
@@ -20,6 +21,8 @@ export default function Toolbar({
 }: {
   title: string
   count: number
+  /** The longest count, so that a shorter one does not move the controls beside it. */
+  digits?: number
   t: Translate
   asc?: boolean
   sort?: (asc: boolean) => void
@@ -32,7 +35,9 @@ export default function Toolbar({
     <div className="toolbar flex items-center justify-between">
       <h2>
         <span className="toolbar-title">{title}</span>
-        <Badge variant="secondary">{count}</Badge>
+        <Badge variant="secondary" style={{ minWidth: `calc(${digits}ch + 14px)` }}>
+          {count}
+        </Badge>
       </h2>
       {children}
       <div className="toolbar-actions flex gap-2">

@@ -26,8 +26,6 @@ html {
   --ring: #007e62;
   /* Filled buttons keep one green in both themes, dark enough for white text. */
   --solid: #007d60;
-  /* Corners follow Apple's three shapes. Controls are capsules. Panels and dialogs have a fixed radius, which
-     grows with their size. What they hold is concentric: the outer radius less the gap. See controls.css. */
   /* Six sizes of text. */
   --t-note: 12px;
   --t-text: 13px;
@@ -35,6 +33,8 @@ html {
   --t-title: 18px;
   --t-large: 24px;
   --t-huge: 32px;
+  /* Corners follow Apple's three shapes. Controls are capsules. Panels and dialogs have a fixed radius, which
+     grows with their size. What they hold is concentric: the outer radius less the gap. See controls.css. */
   --r-control: 999px;
   --r-panel: 22px;
   --r-dialog: 30px;
@@ -46,6 +46,11 @@ html {
   /* Legacy aliases mapped to shadcn tokens */
   --bg: var(--background);
   --card: var(--card-surface);
+  /* What lies above the page lets some of it through. */
+  --glass: color-mix(in srgb, var(--card) 72%, transparent);
+  --shade: 28%;
+  --blur: blur(20px) saturate(180%);
+  --blur-shade: blur(4px);
   --line: var(--border);
   --ink: var(--foreground);
   --muted: var(--muted-foreground);
@@ -55,8 +60,7 @@ html {
   background: var(--background);
   color: var(--foreground);
   font:
-    var(--t-text) / 1.5 Inter,
-    Arial,
+    var(--t-text) / 1.5 Arial,
     'Microsoft YaHei',
     sans-serif;
   min-height: 100vh;
@@ -86,7 +90,39 @@ html.dark,
   --border: #303a44;
   --input: #36424e;
   --ring: #5ce4ba;
+  --shade: 50%;
   color-scheme: dark;
+}
+/* Wishes of the reader, set in their system. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .app {
+    --glass: var(--card);
+    --shade: 55%;
+    --blur: none;
+    --blur-shade: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root,
+  .app {
+    --foreground: #000000;
+    --muted-foreground: #3b4756;
+    --primary: #005541;
+    --accent-foreground: #005541;
+    --border: #7d8996;
+    --input: #5f6b78;
+    --glass: var(--card);
+  }
+  html.dark,
+  .app.dark {
+    --foreground: #ffffff;
+    --muted-foreground: #d5e0e8;
+    --primary: #8ff5d5;
+    --accent-foreground: #8ff5d5;
+    --border: #8494a2;
+    --input: #a2b1bd;
+  }
 }
 .wrap {
   width: min(1200px, 93%);

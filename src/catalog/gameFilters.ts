@@ -33,7 +33,8 @@ function powerOf(s: Score) {
   return at(powerBands, band < 0 ? benchmarks.powerLimits.length : band)
 }
 
-export const gameValues = { arch: architectureOf, power: powerOf, series: seriesOf, memory: memoryOf }
+// Power comes and goes with the laptops, so it is last, where it moves nothing.
+export const gameValues = { arch: architectureOf, series: seriesOf, memory: memoryOf, power: powerOf }
 export type ExtraGroup = keyof typeof gameValues
 export const extraGroups = Object.keys(gameValues) as ExtraGroup[]
 export function gameFilterValues(s: Score, group: ExtraGroup): string[] {

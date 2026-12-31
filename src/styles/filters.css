@@ -53,6 +53,8 @@ input {
   cursor: pointer;
   font-weight: 650;
   padding: 3px 5px 6px;
+  /* As high as the count, which comes and goes. */
+  min-height: 33px;
 }
 .facet summary svg {
   margin-left: auto;
@@ -191,6 +193,11 @@ input {
   min-width: 4em;
   text-align: left;
 }
+.reset.reset {
+  flex: none;
+  /* Leaves room for a count of two digits. */
+  padding-left: 2px;
+}
 .reset span {
   min-width: 36px;
 }
@@ -245,6 +252,14 @@ input {
   .filter {
     font-size: var(--t-title);
     gap: 4px;
+  }
+}
+@media (761px <= width <= 960px) {
+  aside .filter {
+    font-size: var(--t-strong);
+  }
+  .reset span {
+    min-width: 32px;
   }
 }
 @media (width <= 760px) {

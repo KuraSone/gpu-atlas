@@ -226,6 +226,7 @@ export default function CatalogPage({
           t={t}
           title={t(ranking ? '算力排名' : '硬件规格')}
           count={rows.length}
+          digits={ranking ? 3 : 4}
           asc={asc}
           sort={sort}
           choice={choice}

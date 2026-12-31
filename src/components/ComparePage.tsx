@@ -56,7 +56,7 @@ export default function ComparePage({
   return (
     <div>
       <article className="panel">
-        <Toolbar t={t} title={t('对比清单')} count={picked.length} build={shareData}>
+        <Toolbar t={t} title={t('对比清单')} count={picked.length} digits={1} build={shareData}>
           {picked.length > 0 && <UnitChoice shown={visibleKeys} t={t} pick={pickUnit} />}
         </Toolbar>
         {picked.length ? (

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { at } from '../lib/at'
 import { useSlidingMark } from '../lib/motion'
 import type { Theme } from '../lib/theme'
-import { Info, Moon, Sun, SunMoon } from 'lucide-react'
+import { Info, ListX, Moon, Sun, SunMoon } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { sections } from '../catalog/sections'
 import { maxPicked } from '../catalog/usePicked'
@@ -85,11 +85,17 @@ export default function Header({
           ))}
         </nav>
         <div className="header-tools ml-auto flex items-center gap-2">
-          {pickedCount > 0 && (
-            <Button variant="ghost" size="sm" className="clear-picked" onClick={clearPicked}>
-              {t('清空对比')}
-            </Button>
-          )}
+          {/* Keeps its place while there is nothing to clear, so the first card picked moves nothing. */}
+          <Button
+            variant="ghost"
+            size="sm"
+            className={'clear-picked' + (pickedCount ? '' : ' invisible')}
+            aria-label={t('清空对比')}
+            onClick={clearPicked}
+          >
+            <ListX />
+            <span>{t('清空对比')}</span>
+          </Button>
           <Button variant="ghost" size="sm" className="info" aria-label={t('数据说明')} onClick={showInfo}>
             <Info />
             <span>{t('数据说明')}</span>

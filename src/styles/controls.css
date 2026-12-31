@@ -87,6 +87,21 @@
   }
 }
 
+/* Colour alone is too faint for some, so the shapes get an edge. */
+@media (prefers-contrast: more) {
+  .choices [aria-pressed='true']::before,
+  .option.active {
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+  :is(.app, .dialog) .tool {
+    border-color: var(--line);
+  }
+  .app .hide-btn {
+    opacity: 1;
+  }
+}
+
 /* Text to type. */
 [data-slot='input'] {
   border-color: transparent;

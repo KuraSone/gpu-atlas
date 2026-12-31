@@ -29,16 +29,37 @@ test('the notice to AI crawlers is served but not shown', async ({ page, request
 
 test.describe('nothing moves', () => {
   const controls =
-    'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter, .panel'
+    'nav button, header .ml-auto > :not(.clear-picked), .hero, .tool, .metrics button, aside .filter, .panel'
+  const filters = 'aside :is(.reset, input, summary, .option, .choices button), .toolbar .choices button'
   // Moving things are measured where they come to rest, without the wait.
-  const positions = (page: Page) =>
+  const positions = (page: Page, selector: string) =>
     page.evaluate((selector) => {
+      scrollTo(0, 0)
       for (const animation of document.getAnimations()) animation.finish()
-      return [...document.querySelectorAll(selector)]
-        .map((e) => [e, e.getBoundingClientRect()] as const)
-        .filter(([, r]) => r.width && r.top < innerHeight)
-        .map(([e, r]) => [e.classList[0] ?? e.tagName, Math.round(r.x / 2), Math.round(r.y / 2)].join(' '))
-    }, controls)
+      return [...document.querySelectorAll<HTMLElement>(selector)]
+        .filter((e) => e.checkVisibility({ visibilityProperty: true }))
+        .map((e) => {
+          const { x, y } = e.getBoundingClientRect()
+          return { name: e.innerText.split('\n')[0] || e.className, x, y }
+        })
+    }, selector)
+  /** Does something, and expects every control to stay within a pixel of its place. */
+  async function stays(page: Page, selector: string, what: string, act: () => Promise<void>) {
+    const before = await positions(page, selector)
+    expect(before.length).toBeGreaterThan(5)
+    await act()
+    const moved = async () => {
+      const after = await positions(page, selector)
+      if (after.length !== before.length) return [before.length + ' controls became ' + after.length]
+      return before.flatMap(({ name, x, y }, i) => {
+        const [dx, dy] = [after[i]!.x - x, after[i]!.y - y]
+        return Math.max(Math.abs(dx), Math.abs(dy)) > 1
+          ? [`${name} by ${dx.toFixed(1)}, ${dy.toFixed(1)}`]
+          : []
+      })
+    }
+    await expect.poll(moved, what).toEqual([])
+  }
   // Folded filters are laid out in one way with motion and in another without, so both are measured.
   for (const reducedMotion of ['no-preference', 'reduce'] as const)
     for (const width of [320, 360, 390, 486, 768, 800, 1000, 1300]) {
@@ -47,9 +68,7 @@ test.describe('nothing moves', () => {
         await page.setViewportSize({ width, height: 800 })
         for (const name of pageNames) {
           await openPage(page, name)
-          const before = await positions(page)
-          await switchLanguage(page, 'en')
-          await expect.poll(() => positions(page), name).toEqual(before)
+          await stays(page, controls, name, () => switchLanguage(page, 'en'))
           await switchLanguage(page, 'zh-CN')
         }
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -60,15 +79,50 @@ test.describe('nothing moves', () => {
         await page.setViewportSize({ width, height: 800 })
         for (const name of ['compute', 'games'] as const) {
           await openPage(page, name)
-          const before = await positions(page)
-          for (const button of await page.locator('.metrics button').all()) {
-            await button.click()
-            await expect(button).toHaveAttribute('aria-pressed', 'true')
-            await expect.poll(() => positions(page), await button.innerText()).toEqual(before)
-          }
+          for (const button of await page.locator('.metrics button').all())
+            await stays(page, controls, await button.innerText(), async () => {
+              await button.click()
+              await expect(button).toHaveAttribute('aria-pressed', 'true')
+            })
         }
       })
     }
+  for (const width of [320, 390, 800, 1000, 1300])
+    test(`when a button is pressed, at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      for (const name of ['compute', 'games', 'library'] as const) {
+        await openPage(page, name)
+        if (name === 'games') await page.locator('.metrics button', { hasText: 'Steel Nomad' }).click()
+        for (const selector of [
+          '.sort',
+          '.toolbar .choices button',
+          '.version-switch button',
+          '.theme',
+          '.add:not(.hide-btn)',
+        ])
+          for (const button of (await page.locator(selector).all()).slice(0, 6))
+            if ((await button.isVisible()) && (await button.isEnabled()))
+              await stays(page, controls + ', .toolbar .choices button', name + ' ' + selector, () =>
+                button.click(),
+              )
+      }
+    })
+  for (const width of [320, 390, 800, 1000, 1300])
+    for (const name of ['compute', 'games', 'library', 'dies'] as const)
+      test(`when filters are ticked, ${name} at ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await openPage(page, name)
+        if (width <= 760) await page.locator('aside .filter').click()
+        await page.locator('aside .option').first().waitFor()
+        for (const facet of await page.locator('aside .facet').all()) {
+          const option = facet.locator('.option').first()
+          // Ticked, and back.
+          for (const step of ['first', 'second'])
+            await stays(page, controls + ', ' + filters, `${step} click on ${await option.innerText()}`, () =>
+              option.click(),
+            )
+        }
+      })
 })
 
 test('the compute ladder opens on NVIDIA cards, the library on all', async ({ page }) => {
@@ -369,6 +423,54 @@ test.describe('with a finger', () => {
       expect(hits, name).not.toContain(false)
     }
   })
+})
+
+test('the wishes set in the system are followed', async ({ page }) => {
+  const header = page.locator('header')
+  const styles = () =>
+    header.evaluate((e) => {
+      const canvas = document.createElement('canvas').getContext('2d')!
+      const rgba = (color: string) => {
+        canvas.clearRect(0, 0, 1, 1)
+        canvas.fillStyle = color
+        canvas.fillRect(0, 0, 1, 1)
+        return [...canvas.getImageData(0, 0, 1, 1).data]
+      }
+      const light = (color: string) => {
+        const [r, g, b] = rgba(color)
+          .slice(0, 3)
+          .map((c) => (c / 255 <= 0.04045 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4)) as [
+          number,
+          number,
+          number,
+        ]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      const [text, back] = ['.headings', '.panel'].map((s) => getComputedStyle(document.querySelector(s)!))
+      const [a, b] = [light(text!.color), light(back!.backgroundColor)]
+      const { backgroundColor, backdropFilter } = getComputedStyle(e)
+      return {
+        solid: rgba(backgroundColor)[3] === 255,
+        blurred: backdropFilter !== 'none',
+        contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+      }
+    })
+  const system = await page.context().newCDPSession(page)
+  const wish = (name: string, value: string) =>
+    system.send('Emulation.setEmulatedMedia', { features: [{ name, value }] })
+  expect(await styles()).toMatchObject({ solid: false, blurred: true })
+  await wish('prefers-reduced-transparency', 'reduce')
+  await expect.poll(styles).toMatchObject({ solid: true, blurred: false })
+  for (const scheme of ['light', 'dark']) {
+    await system.send('Emulation.setEmulatedMedia', {
+      features: [
+        { name: 'prefers-contrast', value: 'more' },
+        { name: 'prefers-color-scheme', value: scheme },
+      ],
+    })
+    // The level that WCAG calls enhanced.
+    await expect.poll(async () => (await styles()).contrast, scheme).toBeGreaterThan(7)
+  }
 })
 
 test('a closed dialog leaves nothing behind', async ({ page }) => {

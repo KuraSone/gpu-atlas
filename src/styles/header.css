@@ -19,7 +19,9 @@ nav button {
   justify-content: center;
 }
 header {
-  background: var(--card);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -55,6 +57,9 @@ nav .on {
 .theme svg {
   width: 19px;
   height: 19px;
+}
+.clear-picked span {
+  min-width: 58px;
 }
 .clear-picked {
   font-size: var(--t-text);
@@ -197,5 +202,17 @@ header nav [data-slot='badge'] {
     min-width: 15px;
     height: 15px;
     font-size: var(--t-note);
+  }
+}
+/* The words would push the header onto a second row. */
+.clear-picked svg {
+  display: none;
+}
+@media (width <= 400px) {
+  .clear-picked span {
+    display: none;
+  }
+  .clear-picked svg {
+    display: block;
   }
 }

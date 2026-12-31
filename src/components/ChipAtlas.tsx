@@ -48,6 +48,13 @@ const valuesOf = (chip: Chip, group: Group): string[] => {
   // A console chip is listed under its chip vendor and under the console brand.
   return [chip.vendor, ...chip.cards.flatMap((g) => consoleBrandOf(g) ?? [])]
 }
+// Options without a match stay in their place, faded.
+const optionsOf = Object.fromEntries(
+  groups.map((group) => {
+    const used = new Set(chipList.flatMap((chip) => valuesOf(chip, group)))
+    return [group, Object.keys(labels[group]).filter((id) => used.has(id))]
+  }),
+) as Record<Group, string[]>
 const index = chipList.map((chip) => ({
   chip,
   text: compactText(
@@ -138,8 +145,7 @@ export default function ChipAtlas({
           const selected = view[group]
           const total = (id: string) =>
             found.filter((c) => matches(c, group) && valuesOf(c, group).includes(id)).length
-          const ids = Object.keys(labels[group]).filter((id) => selected.includes(id) || total(id))
-          if (!ids.length) return null
+          const ids = optionsOf[group]
           const option = (id: string) => (
             <FilterOption
               key={id}

@@ -26,7 +26,7 @@ const footerHeight = 188
 const dense = display.share.dense
 
 const font = (size: number, bold = false) =>
-  (bold ? '600 ' : '') + size + 'px Inter, Arial, "Microsoft YaHei", sans-serif'
+  (bold ? '600 ' : '') + size + 'px Arial, "Microsoft YaHei", sans-serif'
 
 /**
  * One column from top to bottom. A long list gets compact rows, then smaller ones, as phones refuse to draw

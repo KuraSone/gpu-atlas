@@ -110,7 +110,7 @@ export default function GameFilters({
             totals.set(id, (totals.get(id) ?? 0) + 1)
           }
         }
-        const ids = gameOptions(pool, k).filter((id) => view[k].includes(id) || totals.has(id))
+        const ids = gameOptions(pool, k)
         if (!ids.length) return null
         if (k === 'arch')
           return (

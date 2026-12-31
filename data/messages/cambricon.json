@@ -1,0 +1,30 @@
+{
+  "dotProduct": {
+    "zh": "寒武纪没有单列着色器的 INT8 点积算力。",
+    "en": "Cambricon does not list a shader INT8 dot-product rate."
+  },
+  "gaps.default": {
+    "zh": "寒武纪公开规格没有列出这一项。",
+    "en": "Not listed in the public Cambricon specifications."
+  },
+  "gaps.msrp": {
+    "zh": "寒武纪没有公布美元建议价。",
+    "en": "Cambricon publishes no US dollar price."
+  },
+  "published": {
+    "zh": "现有字段引用寒武纪资料，可按链接核对具体规格。",
+    "en": "Taken from Cambricon documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "寒武纪官网没有列出，采用第三方资料记录。",
+    "en": "Not listed by Cambricon; taken from a third-party source."
+  },
+  "rendering": {
+    "zh": "寒武纪的这类产品是 AI 计算加速卡，没有列出图形渲染能力。",
+    "en": "These Cambricon products are AI compute accelerators, and no graphics rendering is listed."
+  },
+  "binary-tops": {
+    "zh": "寒武纪按 1 TOPS = 1024 GOPS 标注为 <1> TOPS，这里换算为每秒万亿次运算。",
+    "en": "Cambricon lists <1> TOPS with 1 TOPS = 1024 GOPS. Converted here to trillions of operations per second."
+  }
+}

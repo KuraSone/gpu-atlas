@@ -26,5 +26,13 @@
   "mtMatrix": {
     "zh": "摩尔线程只公布峰值，没有写明累加类型。",
     "en": "Moore Threads publishes only peaks, without the accumulator type."
+  },
+  "gaudi2": {
+    "zh": "Intel 写明 Gaudi 3 的 MME 都用 FP32 累加，但没有说明 Gaudi 2 的累加类型。",
+    "en": "Intel states that the Gaudi 3 MME accumulates in FP32, but gives no accumulator for Gaudi 2."
+  },
+  "chinaMatrix": {
+    "zh": "厂商只公布峰值，没有写明累加类型和计算单元。",
+    "en": "The vendor publishes only peaks, without the accumulator or the compute unit."
   }
 }

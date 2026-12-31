@@ -171,5 +171,95 @@
       "release"
     ],
     "aiKeys": []
+  },
+  "cambricon": {
+    "label": "Cambricon",
+    "hosts": [
+      "cambricon.com"
+    ],
+    "userHosts": [],
+    "fields": [],
+    "detailKeys": [
+      "fp8_acc32",
+      "int8",
+      "int4",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "kunlunxin": {
+    "label": "Kunlunxin",
+    "hosts": [
+      "kunlunxin.com"
+    ],
+    "userHosts": [],
+    "fields": [],
+    "detailKeys": [
+      "fp8_acc32",
+      "int8",
+      "int4",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "hygon": {
+    "label": "Hygon",
+    "hosts": [
+      "hygon.cn"
+    ],
+    "userHosts": [],
+    "fields": [],
+    "detailKeys": [
+      "fp8_acc32",
+      "int8",
+      "int4",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "biren": {
+    "label": "Biren",
+    "hosts": [
+      "birentech.com"
+    ],
+    "userHosts": [],
+    "fields": [],
+    "detailKeys": [
+      "fp8_acc32",
+      "int8",
+      "int4",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "metax": {
+    "label": "MetaX",
+    "hosts": [
+      "metax-tech.com"
+    ],
+    "userHosts": [],
+    "fields": [],
+    "detailKeys": [
+      "fp8_acc32",
+      "int8",
+      "int4",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "release"
+    ],
+    "aiKeys": []
   }
 }

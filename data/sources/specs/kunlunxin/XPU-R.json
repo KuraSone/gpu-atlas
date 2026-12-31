@@ -1,0 +1,80 @@
+{
+  "kunlunxin-r200-pcie-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["kunlunxin-r200"],
+    "base": {
+      "memory_gb": [16, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "power_w": [150, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [128, "published"],
+      "fp32": [32, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["kunlunxin-r200"]],
+      "lanes": ["16", "published", ["kunlunxin-r200"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "kunlunxin-r200-8f-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["kunlunxin-r200"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "power_w": [160, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [128, "published"],
+      "fp32": [32, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["kunlunxin-r200"]],
+      "lanes": ["16", "published", ["kunlunxin-r200"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "kunlunxin-rg800-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["kunlunxin-rg800"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "power_w": [130, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [128, "published"],
+      "fp32": [32, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["kunlunxin-rg800"]],
+      "lanes": ["16", "published", ["kunlunxin-rg800"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

@@ -13,6 +13,8 @@ type Rule = {
 }
 const metrics: Record<string, { input: string; sparsity: string }> = config.metrics
 const units: Record<string, Record<Unit, string>> = config.units
+// Some architectures name their units apart from the rest of the vendor.
+const architectureUnits: Record<string, Record<Unit, string>> = config.architectureUnits
 export const accumulation = config.accumulation as Rule[]
 export const formatMetrics = Object.keys(metrics)
 
@@ -32,7 +34,7 @@ export function formatOf(g: { arch: string }, k: string) {
   return {
     ...metric,
     accumulator,
-    unit: unit && units[vendor]![unit],
+    unit: unit && (architectureUnits[g.arch] ?? units[vendor]!)[unit],
     sources,
     reason,
   }

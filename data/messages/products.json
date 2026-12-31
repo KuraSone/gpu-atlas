@@ -642,5 +642,21 @@
   "announced-december-29-2026-not-sale-yet": {
     "zh": "2026 年 12 月 29 日发布，尚未上市。目前只公布了显存容量和多屏输出，没有算力、带宽、功耗和架构代次。",
     "en": "Announced on December 29, 2026, not on sale yet. Only the memory capacity and multi-display output are published so far."
+  },
+  "hygon-prospectus": {
+    "zh": "规格取自券商研报转引的海光招股说明书。研报给出的 FP32 和 FP64 峰值与核心数和频率对不上，暂不收录。",
+    "en": "Figures from the Hygon prospectus as quoted in a broker report. The FP32 and FP64 peaks given there do not match the core count and clocks, so they are left out."
+  },
+  "biren-peaks": {
+    "zh": "壁仞没有在官网列出规格，数值取自媒体转载的发布会资料。壁仞的 FP32 峰值没有说明由哪种单元计算，TF32+ 是壁仞自己的格式，都不收录。",
+    "en": "Biren lists no specifications on its site. The figures come from its launch slides as reported by the press. Its FP32 peak names no compute unit, and TF32+ is a format of its own, so neither is recorded."
+  },
+  "metax-no-peaks": {
+    "zh": "沐曦官网只列出显存容量、功耗和形态。第三方给出的算力互相矛盾，暂不收录。",
+    "en": "MetaX lists only memory, power and form factor. Third-party compute figures disagree, so they are left out."
+  },
+  "gaudi3-pcie": {
+    "zh": "Intel 只列出 OAM 模组的算力，PCIe 卡的功耗上限较低，没有单列算力。",
+    "en": "Intel lists compute figures only for the OAM module. The PCIe card has a lower power limit and no figures of its own."
   }
 }

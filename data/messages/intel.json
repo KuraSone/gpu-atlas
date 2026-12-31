@@ -290,5 +290,13 @@
   "mirrored": {
     "zh": "Intel 数据手册的转载件，由经销商网站提供，内容和版本号为 Intel 原件。",
     "en": "A copy of Intel's data sheet hosted by a reseller. The content and version number are Intel's."
+  },
+  "gaudi-no-graphics": {
+    "zh": "Gaudi 是 AI 训练和推理加速器，由矩阵引擎（MME）和张量处理核心（TPC）组成，没有图形渲染管线。",
+    "en": "Gaudi is an AI training and inference accelerator built from Matrix Multiplication Engines (MME) and Tensor Processor Cores (TPC), with no graphics pipeline."
+  },
+  "gaudi-units": {
+    "zh": "Gaudi 不是 Xe 架构，计算单元是 MME 和 TPC，没有这一项。",
+    "en": "Gaudi is not an Xe design. Its compute units are MMEs and TPCs, so this item does not apply."
   }
 }

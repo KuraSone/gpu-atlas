@@ -3,6 +3,11 @@ import amd from '../../data/catalog/amd.json'
 import huawei from '../../data/catalog/huawei.json'
 import intel from '../../data/catalog/intel.json'
 import moorethreads from '../../data/catalog/moorethreads.json'
+import cambricon from '../../data/catalog/cambricon.json'
+import kunlunxin from '../../data/catalog/kunlunxin.json'
+import hygon from '../../data/catalog/hygon.json'
+import biren from '../../data/catalog/biren.json'
+import metax from '../../data/catalog/metax.json'
 import { isOfficial } from './specWriter'
 import { vendorOf, type Vendor } from './vendors'
 import type { GPU } from './data'
@@ -39,7 +44,17 @@ type Rules = {
   rendering: Rendering[]
 }
 // NVIDIA keeps its own audit rules in audit.ts and officialGaps.ts.
-const byVendor: Partial<Record<Vendor, Rules>> = { amd, intel, huawei, moorethreads }
+const byVendor: Partial<Record<Vendor, Rules>> = {
+  amd,
+  intel,
+  huawei,
+  moorethreads,
+  cambricon,
+  kunlunxin,
+  hygon,
+  biren,
+  metax,
+}
 function rulesFor(g: GPU) {
   const rules = byVendor[vendorOf(g)]
   if (!rules) throw Error('缺少厂商规则 ' + g.arch)

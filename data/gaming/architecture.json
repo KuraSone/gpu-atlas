@@ -377,6 +377,37 @@
       "MTT S6000",
       "MTT T1000",
       "MTT X500"
+    ],
+    "MLUarch03": [
+      "MLU370"
+    ],
+    "MLUv02": [
+      "MLU270"
+    ],
+    "XPU-R": [
+      "R200",
+      "RG800"
+    ],
+    "XPU-K": [
+      "K100",
+      "K200"
+    ],
+    "深算一号": [
+      "DCU"
+    ],
+    "壁立仞": [
+      "BR100",
+      "BR104"
+    ],
+    "MetaX（代次未公布）": [
+      "N100 / N260",
+      "C500 / C500X / C550 / C588"
+    ],
+    "Gaudi 3": [
+      "Gaudi 3"
+    ],
+    "Gaudi 2": [
+      "Gaudi 2"
     ]
   },
   "groups": {
@@ -396,6 +427,11 @@
       "Gen 8"
     ],
     "moorethreads": [],
+    "cambricon": [],
+    "kunlunxin": [],
+    "hygon": [],
+    "biren": [],
+    "metax": [],
     "qualcomm": [
       "Adreno A7xx",
       "Adreno A6xx",

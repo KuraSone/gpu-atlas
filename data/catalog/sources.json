@@ -19,6 +19,7 @@
     "android.googlesource.com"
   ],
   "mediaHosts": [
+    "pdf.dfcfw.com",
     "anandtech.com",
     "beyond3d.com",
     "cdrinfo.com",

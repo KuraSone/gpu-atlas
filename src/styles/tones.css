@@ -33,6 +33,26 @@
   --tone: #f0922b;
   fill: var(--tone);
 }
+.cambricon {
+  --tone: #c2417a;
+  fill: var(--tone);
+}
+.kunlunxin {
+  --tone: #2f6fde;
+  fill: var(--tone);
+}
+.hygon {
+  --tone: #b7472a;
+  fill: var(--tone);
+}
+.biren {
+  --tone: #6c5ce7;
+  fill: var(--tone);
+}
+.metax {
+  --tone: #0f9d8a;
+  fill: var(--tone);
+}
 .qualcomm {
   --tone: #d1588f;
   fill: var(--tone);

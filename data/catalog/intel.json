@@ -435,6 +435,14 @@
       ],
       "fields": "^(tf32|bf16_|fp16_acc32|fp16_sparse|fp8_|fp6_|fp4_|int[48]$|int[48]_sparse|bf16_sparse|xmx$)",
       "reason": "{intel.xe-lpg-no-xmx-engines}"
+    },
+    {
+      "architectures": [
+        "Gaudi 2",
+        "Gaudi 3"
+      ],
+      "fields": "^(xe_cores|xve|xmx|render_slices|rt_units|xe_link|graphics_mhz|int8_dp4a)$",
+      "reason": "{intel.gaudi-units}"
     }
   ],
   "dotProduct": "{intel.dotProduct}",
@@ -662,6 +670,12 @@
   "published": "{intel.published}",
   "reference": "{intel.reference}",
   "rendering": [
+    {
+      "architecturePrefix": "Gaudi",
+      "status": "unsupported",
+      "reason": "{intel.gaudi-no-graphics}",
+      "source": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+    },
     {
       "architecturePrefix": "Xe HPC",
       "status": "unknown",

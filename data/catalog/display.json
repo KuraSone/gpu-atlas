@@ -63,7 +63,16 @@
         "平湖",
         "曲院",
         "春晓",
-        "苏堤"
+        "苏堤",
+        "MLUarch03",
+        "MLUv02",
+        "XPU-R",
+        "XPU-K",
+        "深算一号",
+        "壁立仞",
+        "MetaX（代次未公布）",
+        "Gaudi 3",
+        "Gaudi 2"
       ],
       "categories": ["consumer", "workstation", "datacenter"],
       "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "NPU"],
@@ -98,7 +107,12 @@
       "mediatek": "#ee9a35",
       "samsung": "#2fa3c4",
       "google": "#d3b42c",
-      "moorethreads": "#f0922b"
+      "moorethreads": "#f0922b",
+      "cambricon": "#c2417a",
+      "kunlunxin": "#2f6fde",
+      "hygon": "#b7472a",
+      "biren": "#6c5ce7",
+      "metax": "#0f9d8a"
     }
   }
 }

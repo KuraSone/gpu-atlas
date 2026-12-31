@@ -10926,5 +10926,212 @@
       "mthreads-wiki"
     ],
     "sourceCategory": "community"
+  },
+  "mlu370-s4-pcie-24gb-lpddr5": {
+    "codes": [],
+    "arch": "MLUarch03",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu370-s4"
+    ],
+    "sourceCategory": "official"
+  },
+  "mlu370-s8-pcie-48gb-lpddr5": {
+    "codes": [],
+    "arch": "MLUarch03",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu370-s4"
+    ],
+    "sourceCategory": "official"
+  },
+  "mlu370-x4-pcie-24gb-lpddr5": {
+    "codes": [],
+    "arch": "MLUarch03",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu370-x4"
+    ],
+    "sourceCategory": "official"
+  },
+  "mlu370-x8-pcie-48gb-lpddr5": {
+    "codes": [],
+    "arch": "MLUarch03",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu370-x8"
+    ],
+    "sourceCategory": "official"
+  },
+  "mlu270-s4-pcie-16gb-ddr4": {
+    "codes": [],
+    "arch": "MLUv02",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu270-s4"
+    ],
+    "sourceCategory": "official"
+  },
+  "mlu270-f4-pcie-16gb-ddr4": {
+    "codes": [],
+    "arch": "MLUv02",
+    "status": "published",
+    "sources": [
+      "cambricon-mlu270-f4"
+    ],
+    "sourceCategory": "official"
+  },
+  "kunlunxin-k100-pcie-8gb-hbm": {
+    "codes": [],
+    "arch": "XPU-K",
+    "status": "published",
+    "sources": [
+      "kunlunxin-k100"
+    ],
+    "sourceCategory": "official"
+  },
+  "kunlunxin-k200-pcie-16gb-hbm": {
+    "codes": [],
+    "arch": "XPU-K",
+    "status": "published",
+    "sources": [
+      "kunlunxin-k200"
+    ],
+    "sourceCategory": "official"
+  },
+  "kunlunxin-r200-pcie-16gb-gddr6": {
+    "codes": [],
+    "arch": "XPU-R",
+    "status": "published",
+    "sources": [
+      "kunlunxin-r200"
+    ],
+    "sourceCategory": "official"
+  },
+  "kunlunxin-r200-8f-pcie-32gb-gddr6": {
+    "codes": [],
+    "arch": "XPU-R",
+    "status": "published",
+    "sources": [
+      "kunlunxin-r200"
+    ],
+    "sourceCategory": "official"
+  },
+  "kunlunxin-rg800-pcie-32gb-gddr6": {
+    "codes": [],
+    "arch": "XPU-R",
+    "status": "published",
+    "sources": [
+      "kunlunxin-rg800"
+    ],
+    "sourceCategory": "official"
+  },
+  "hygon-dcu-shensuan-1-pcie-32gb-hbm2": {
+    "codes": [],
+    "arch": "深算一号",
+    "status": "reference",
+    "sources": [
+      "dfcfw-hygon-2025-05"
+    ],
+    "sourceCategory": "media"
+  },
+  "biren-br100-oam-64gb-hbm2e": {
+    "codes": [],
+    "arch": "壁立仞",
+    "status": "reference",
+    "sources": [
+      "tomshardware-biren"
+    ],
+    "sourceCategory": "media"
+  },
+  "biren-br104-pcie-32gb-hbm2e": {
+    "codes": [],
+    "arch": "壁立仞",
+    "status": "reference",
+    "sources": [
+      "tomshardware-biren"
+    ],
+    "sourceCategory": "media"
+  },
+  "metax-n100-pcie-16gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-n100"
+    ],
+    "sourceCategory": "official"
+  },
+  "metax-n260-pcie-64gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-n260"
+    ],
+    "sourceCategory": "official"
+  },
+  "metax-c500-pcie-64gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-c500"
+    ],
+    "sourceCategory": "official"
+  },
+  "metax-c500x-pcie-64gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-c500x"
+    ],
+    "sourceCategory": "official"
+  },
+  "metax-c550-oam-64gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-c550"
+    ],
+    "sourceCategory": "official"
+  },
+  "metax-c588-oam-128gb": {
+    "codes": [],
+    "arch": "MetaX（代次未公布）",
+    "status": "published",
+    "sources": [
+      "metax-c588"
+    ],
+    "sourceCategory": "official"
+  },
+  "gaudi-2-oam-96gb-hbm2e": {
+    "codes": [],
+    "arch": "Gaudi 2",
+    "status": "published",
+    "sources": [
+      "intel-gaudi3-paper"
+    ],
+    "sourceCategory": "official"
+  },
+  "gaudi-3-oam-128gb-hbm2e": {
+    "codes": [],
+    "arch": "Gaudi 3",
+    "status": "published",
+    "sources": [
+      "intel-gaudi3-paper"
+    ],
+    "sourceCategory": "official"
+  },
+  "gaudi-3-pcie-128gb-hbm2e": {
+    "codes": [],
+    "arch": "Gaudi 3",
+    "status": "published",
+    "sources": [
+      "intel-gaudi3-paper"
+    ],
+    "sourceCategory": "official"
   }
 }

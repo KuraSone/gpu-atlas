@@ -7257,5 +7257,153 @@
     "category": "workstation",
     "form": "desktop",
     "notes": "{products.announced-december-29-2026-not-sale-yet}"
+  },
+  {
+    "id": "mlu370-s4-pcie-24gb-lpddr5",
+    "name": "MLU370-S4",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "mlu370-s8-pcie-48gb-lpddr5",
+    "name": "MLU370-S8",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "mlu370-x4-pcie-24gb-lpddr5",
+    "name": "MLU370-X4",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "mlu370-x8-pcie-48gb-lpddr5",
+    "name": "MLU370-X8",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "mlu270-s4-pcie-16gb-ddr4",
+    "name": "MLU270-S4",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "mlu270-f4-pcie-16gb-ddr4",
+    "name": "MLU270-F4",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "kunlunxin-k100-pcie-8gb-hbm",
+    "name": "K100",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "kunlunxin-k200-pcie-16gb-hbm",
+    "name": "K200",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "kunlunxin-r200-pcie-16gb-gddr6",
+    "name": "R200",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "kunlunxin-r200-8f-pcie-32gb-gddr6",
+    "name": "R200-8F",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "kunlunxin-rg800-pcie-32gb-gddr6",
+    "name": "RG800",
+    "category": "datacenter",
+    "form": "PCIe"
+  },
+  {
+    "id": "hygon-dcu-shensuan-1-pcie-32gb-hbm2",
+    "name": "深算一号",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.hygon-prospectus}"
+  },
+  {
+    "id": "biren-br100-oam-64gb-hbm2e",
+    "name": "BR100",
+    "category": "datacenter",
+    "form": "OAM",
+    "notes": "{products.biren-peaks}"
+  },
+  {
+    "id": "biren-br104-pcie-32gb-hbm2e",
+    "name": "BR104",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.biren-peaks}"
+  },
+  {
+    "id": "metax-n100-pcie-16gb",
+    "name": "曦思 N100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "metax-n260-pcie-64gb",
+    "name": "曦思 N260",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "metax-c500-pcie-64gb",
+    "name": "曦云 C500",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "metax-c500x-pcie-64gb",
+    "name": "曦云 C500X",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "metax-c550-oam-64gb",
+    "name": "曦云 C550",
+    "category": "datacenter",
+    "form": "OAM",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "metax-c588-oam-128gb",
+    "name": "曦云 C588",
+    "category": "datacenter",
+    "form": "OAM",
+    "notes": "{products.metax-no-peaks}"
+  },
+  {
+    "id": "gaudi-2-oam-96gb-hbm2e",
+    "name": "Gaudi 2",
+    "category": "datacenter",
+    "form": "OAM"
+  },
+  {
+    "id": "gaudi-3-oam-128gb-hbm2e",
+    "name": "Gaudi 3",
+    "category": "datacenter",
+    "form": "OAM"
+  },
+  {
+    "id": "gaudi-3-pcie-128gb-hbm2e",
+    "name": "Gaudi 3",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.gaudi3-pcie}"
   }
 ]

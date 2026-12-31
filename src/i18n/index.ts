@@ -25,6 +25,7 @@ export const chineseText = (text: string) => (explain && text.includes('{') ? ex
 
 const detailTerms = {
   'MUSA（代次未公布）': 'MUSA (gen. undisclosed)',
+  'MetaX（代次未公布）': 'MetaX (gen. undisclosed)',
   整板合计: 'Board total',
   超级芯片: 'Superchip',
   游戏主机: 'Game console',
@@ -34,6 +35,8 @@ const detailTerms = {
   曲院: 'Quyuan',
   平湖: 'Pinghu',
   花港: 'Huagang',
+  深算一号: 'Shensuan 1',
+  壁立仞: 'Biliren',
 }
 const han = /[一-龥]/
 export function translate(text: string): string {

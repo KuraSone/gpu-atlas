@@ -1,0 +1,26 @@
+{
+  "gaudi-2-oam-96gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-gaudi3-paper"],
+    "base": {
+      "memory_gb": [96, "published"],
+      "bandwidth_GBps": [2460, "published"],
+      "power_w": [600, "published"],
+      "bf16_acc32": [432, "published"],
+      "fp8_acc32": [865, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["intel-gaudi3-paper"]],
+      "lanes": ["16", "published", ["intel-gaudi3-paper"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "bf16_acc32": "official",
+      "fp8_acc32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

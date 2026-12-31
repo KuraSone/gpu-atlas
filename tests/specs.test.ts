@@ -23,13 +23,13 @@ const card = (id: string) => {
 }
 
 test('every figure of computing power says what it counts', () => {
-  const missing = new Set<string>()
   for (const g of gpus)
     for (const k of formatMetrics) {
       if (g.values[k] == null) continue
       const format = formatOf(g, k)
       assert(format, g.id + ' ' + k)
-      if (!format.unit || !format.accumulator) missing.add(g.arch + ' ' + k)
+      // A blank is allowed only with the reason the vendor leaves it open.
+      if (!format.unit || !format.accumulator) assert(format.reason, g.arch + ' ' + k)
     }
   // The dense TF32 peak of every NVIDIA card is a Tensor Core figure with FP32 accumulation.
   assert.deepEqual(formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32'), {
@@ -40,7 +40,6 @@ test('every figure of computing power says what it counts', () => {
     sources: formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32')!.sources,
     reason: undefined,
   })
-  assert(missing.size < 40, [...missing].join('\n'))
 })
 
 test('every field has a source or a reason', () => {

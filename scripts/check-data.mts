@@ -141,6 +141,7 @@ for (const [k, { input, sparsity }] of Object.entries(formats.metrics)) {
   assert.equal(sparsity === '2:4', k.endsWith('_sparse'), k)
 }
 assert.deepEqual(Object.keys(formats.units).toSorted(), Object.keys(vendors).toSorted())
+for (const arch of Object.keys(formats.architectureUnits)) assert(Object.hasOwn(architectures, arch), arch)
 for (const rule of formats.accumulation) {
   const where = rule.vendor + ' ' + rule.fields.join(',')
   assert(Object.hasOwn(vendors, rule.vendor), where)

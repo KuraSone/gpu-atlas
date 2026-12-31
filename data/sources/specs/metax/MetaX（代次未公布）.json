@@ -1,0 +1,68 @@
+{
+  "metax-n100-pcie-16gb": {
+    "sources": ["metax-n100"],
+    "base": {
+      "memory_gb": [16, "published"],
+      "power_w": [70, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  },
+  "metax-n260-pcie-64gb": {
+    "sources": ["metax-n260"],
+    "base": {
+      "memory_gb": [64, "published"],
+      "power_w": [225, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  },
+  "metax-c500-pcie-64gb": {
+    "sources": ["metax-c500"],
+    "base": {
+      "memory_gb": [64, "published"],
+      "power_w": [350, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  },
+  "metax-c500x-pcie-64gb": {
+    "sources": ["metax-c500x"],
+    "base": {
+      "memory_gb": [64, "published"],
+      "power_w": [350, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  },
+  "metax-c550-oam-64gb": {
+    "sources": ["metax-c550"],
+    "base": {
+      "memory_gb": [64, "published"],
+      "power_w": [450, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  },
+  "metax-c588-oam-128gb": {
+    "sources": ["metax-c588"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "power_w": [850, "published"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official"
+    }
+  }
+}

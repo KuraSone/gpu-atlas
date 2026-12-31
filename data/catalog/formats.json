@@ -105,6 +105,26 @@
     "moorethreads": {
       "vector": "MUSA 核心",
       "matrix": "Tensor Core"
+    },
+    "cambricon": {
+      "vector": "向量单元",
+      "matrix": "矩阵单元"
+    },
+    "kunlunxin": {
+      "vector": "向量单元",
+      "matrix": "矩阵单元"
+    },
+    "hygon": {
+      "vector": "向量单元",
+      "matrix": "矩阵单元"
+    },
+    "biren": {
+      "vector": "向量单元",
+      "matrix": "矩阵单元"
+    },
+    "metax": {
+      "vector": "向量单元",
+      "matrix": "矩阵单元"
     }
   },
   "accumulation": [
@@ -403,6 +423,15 @@
     },
     {
       "vendor": "intel",
+      "architectures": [
+        "Xe3 LPG",
+        "Xe2 HPG",
+        "Xe2 LPG",
+        "Xe HPC",
+        "Xe HPG",
+        "Xe LPG",
+        "Xe LP"
+      ],
       "fields": [
         "fp32"
       ],
@@ -414,6 +443,15 @@
     },
     {
       "vendor": "intel",
+      "architectures": [
+        "Xe3 LPG",
+        "Xe2 HPG",
+        "Xe2 LPG",
+        "Xe HPC",
+        "Xe HPG",
+        "Xe LPG",
+        "Xe LP"
+      ],
       "fields": [
         "fp64"
       ],
@@ -618,6 +656,119 @@
         "https://www.mthreads.com/product/S80"
       ],
       "reason": "{formats.mtMatrix}"
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Gaudi 3"
+      ],
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Gaudi 3"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Gaudi 2"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32"
+      ],
+      "unit": "matrix",
+      "accumulator": null,
+      "sources": [
+        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      ],
+      "reason": "{formats.gaudi2}"
+    },
+    {
+      "vendor": "cambricon",
+      "fields": [
+        "fp32",
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "int8",
+        "int4"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://www.cambricon.com/index.php?m=content&c=index&a=lists&catid=406"
+      ],
+      "reason": "{formats.chinaMatrix}"
+    },
+    {
+      "vendor": "kunlunxin",
+      "fields": [
+        "fp32",
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "int8",
+        "int4"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://www.kunlunxin.com/product/274.html"
+      ],
+      "reason": "{formats.chinaMatrix}"
+    },
+    {
+      "vendor": "biren",
+      "fields": [
+        "fp32",
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "int8",
+        "int4"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
+      ],
+      "reason": "{formats.chinaMatrix}"
     }
-  ]
+  ],
+  "architectureUnits": {
+    "Gaudi 2": {
+      "vector": "TPC",
+      "matrix": "MME"
+    },
+    "Gaudi 3": {
+      "vector": "TPC",
+      "matrix": "MME"
+    }
+  }
 }

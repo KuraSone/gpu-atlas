@@ -1,0 +1,50 @@
+{
+  "gaudi-3-oam-128gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-gaudi3-paper"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "bandwidth_GBps": [3700, "published"],
+      "power_w": [900, "published"],
+      "fp8_acc32": [1678, "published"],
+      "bf16_acc32": [1678, "published"],
+      "fp16_acc32": [459, "published"],
+      "tf32": [459, "published"],
+      "fp32": [14.3, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["intel-gaudi3-paper"]],
+      "lanes": ["16", "published", ["intel-gaudi3-paper"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "fp8_acc32": "official",
+      "bf16_acc32": "official",
+      "fp16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "gaudi-3-pcie-128gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-gaudi3-paper"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "power_w": [600, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["intel-gaudi3-paper"]],
+      "lanes": ["16", "published", ["intel-gaudi3-paper"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "power_w": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

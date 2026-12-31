@@ -1,0 +1,114 @@
+{
+  "mlu370-s4-pcie-24gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["cambricon-mlu370-s4"],
+    "base": {
+      "memory_gb": [24, "published"],
+      "bandwidth_GBps": [307.2, "published"],
+      "power_w": [75, "published"],
+      "int8": [192, "published"],
+      "fp16_acc32": [72, "published"],
+      "bf16_acc32": [72, "published"],
+      "fp32": [18, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["cambricon-mlu370-s4"]],
+      "lanes": ["16", "published", ["cambricon-mlu370-s4"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "mlu370-s8-pcie-48gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["cambricon-mlu370-s4"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "bandwidth_GBps": [307.2, "published"],
+      "power_w": [75, "published"],
+      "int8": [192, "published"],
+      "fp16_acc32": [72, "published"],
+      "bf16_acc32": [72, "published"],
+      "fp32": [18, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["cambricon-mlu370-s4"]],
+      "lanes": ["16", "published", ["cambricon-mlu370-s4"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "mlu370-x4-pcie-24gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["cambricon-mlu370-x4"],
+    "base": {
+      "memory_gb": [24, "published"],
+      "bandwidth_GBps": [307.2, "published"],
+      "power_w": [150, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [96, "published"],
+      "bf16_acc32": [96, "published"],
+      "fp32": [24, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["cambricon-mlu370-x4"]],
+      "lanes": ["16", "published", ["cambricon-mlu370-x4"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "mlu370-x8-pcie-48gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["cambricon-mlu370-x8"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "bandwidth_GBps": [614.4, "published"],
+      "power_w": [250, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [96, "published"],
+      "bf16_acc32": [96, "published"],
+      "fp32": [24, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["cambricon-mlu370-x8"]],
+      "lanes": ["16", "published", ["cambricon-mlu370-x8"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

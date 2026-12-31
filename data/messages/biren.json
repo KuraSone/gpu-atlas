@@ -1,0 +1,26 @@
+{
+  "dotProduct": {
+    "zh": "壁仞没有单列着色器的 INT8 点积算力。",
+    "en": "Biren does not list a shader INT8 dot-product rate."
+  },
+  "gaps.default": {
+    "zh": "壁仞公开规格没有列出这一项。",
+    "en": "Not listed in the public Biren specifications."
+  },
+  "gaps.msrp": {
+    "zh": "壁仞没有公布美元建议价。",
+    "en": "Biren publishes no US dollar price."
+  },
+  "published": {
+    "zh": "现有字段引用壁仞资料，可按链接核对具体规格。",
+    "en": "Taken from Biren documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "壁仞官网没有列出，采用第三方资料记录。",
+    "en": "Not listed by Biren; taken from a third-party source."
+  },
+  "rendering": {
+    "zh": "壁仞的这类产品是 AI 计算加速卡，没有列出图形渲染能力。",
+    "en": "These Biren products are AI compute accelerators, and no graphics rendering is listed."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "kunlunxin-k100-pcie-8gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["kunlunxin-k100"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "power_w": [75, "published"],
+      "int8": [128, "published"],
+      "fp16_acc32": [32, "published"],
+      "fp32": [8, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["kunlunxin-k100"]],
+      "lanes": ["8", "published", ["kunlunxin-k100"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "kunlunxin-k200-pcie-16gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["kunlunxin-k200"],
+    "base": {
+      "memory_gb": [16, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "power_w": [150, "published"],
+      "int8": [256, "published"],
+      "fp16_acc32": [64, "published"],
+      "fp32": [16, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["kunlunxin-k200"]],
+      "lanes": ["8", "published", ["kunlunxin-k200"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

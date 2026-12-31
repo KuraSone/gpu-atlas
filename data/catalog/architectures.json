@@ -172,5 +172,32 @@
   },
   "苏堤": {
     "vendor": "moorethreads"
+  },
+  "MLUarch03": {
+    "vendor": "cambricon"
+  },
+  "MLUv02": {
+    "vendor": "cambricon"
+  },
+  "XPU-R": {
+    "vendor": "kunlunxin"
+  },
+  "XPU-K": {
+    "vendor": "kunlunxin"
+  },
+  "深算一号": {
+    "vendor": "hygon"
+  },
+  "壁立仞": {
+    "vendor": "biren"
+  },
+  "MetaX（代次未公布）": {
+    "vendor": "metax"
+  },
+  "Gaudi 3": {
+    "vendor": "intel"
+  },
+  "Gaudi 2": {
+    "vendor": "intel"
   }
 }

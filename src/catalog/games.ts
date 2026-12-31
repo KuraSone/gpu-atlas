@@ -88,6 +88,14 @@ export type Score = {
 const deviceIds = Object.keys(devices) as Device[]
 const brandIds = Object.keys(brands) as Brand[]
 export const testIds = Object.keys(tests) as Test[]
+/** Tests that differ only in the graphics API share a name, with the API in brackets. */
+const familyOf = (id: Test) => tests[id].replace(/ \(.*\)$/, '')
+export const testFamilies = [...new Set(testIds.map(familyOf))].map((name) => ({
+  name,
+  variants: testIds
+    .filter((id) => familyOf(id) === name)
+    .map((id) => ({ id, api: tests[id].slice(name.length + 2, -1) })),
+}))
 
 const byId = new Map(gpus.map((g) => [g.id, g]))
 function entry(

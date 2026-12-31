@@ -79,6 +79,27 @@ const checks = {
     await choose(page, [first], 'tool')
     assert.notEqual((await cards(page))[0], first)
   },
+  async 'the tests fill their rows, and picking a variant moves nothing'(browser, url) {
+    await Promise.all(
+      [320, 390, 768, 1000, 1300].map(async (width) => {
+        const page = await open(browser, url, { viewport: { width, height: 800 } })
+        await openPage(page, 'games')
+        const bar = page.locator('.metrics.tests')
+        const height = () => bar.evaluate((e) => e.offsetHeight)
+        const before = await height()
+        await bar.getByText('Steel Nomad').click()
+        for (const api of ['Vulkan', 'DX12']) {
+          await bar.getByText(api).click()
+          assert.equal(await height(), before, api + ' at ' + width)
+          assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
+        }
+        const last = await bar.evaluate(
+          (e) => e.getBoundingClientRect().right - e.lastElementChild.getBoundingClientRect().right,
+        )
+        assert(last >= 0 && last <= 24, 'a ragged last row at ' + width)
+      }),
+    )
+  },
   async 'a gaming choice follows the test'(browser, url) {
     const page = await open(browser, url, { viewport: { width: 390, height: 664 }, hasTouch: true })
     await openPage(page, 'games')

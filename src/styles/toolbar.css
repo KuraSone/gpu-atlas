@@ -46,10 +46,6 @@
   flex-wrap: wrap;
   gap: 6px;
 }
-/* Eight tests do not fit one row. This splits them five and three instead of leaving one behind. */
-.metrics.tests {
-  max-width: 780px;
-}
 .metrics button {
   height: 34px;
   padding: 0 13px;
@@ -74,6 +70,60 @@
 .metrics button:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+/* The tests fill one row, or a grid of equal cells whose last one is kept for the variants. */
+.game-panel {
+  container: game-panel / inline-size;
+}
+.metrics.tests {
+  gap: 2px;
+}
+.metrics.tests button {
+  padding: 0 10px;
+}
+.metrics.tests .variants {
+  display: flex;
+  margin-left: auto;
+  padding: 3px;
+  border-radius: 17px;
+  background: var(--rail);
+}
+.metrics.tests .variants button {
+  flex: 1;
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.metrics.tests .variants [aria-pressed='true'] {
+  background: var(--card);
+  color: var(--green);
+}
+@container game-panel (max-width: 910px) {
+  .metrics.tests {
+    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .metrics.tests button {
+    padding: 0 4px;
+  }
+  .metrics.tests .variants {
+    margin: 0;
+  }
+}
+@container game-panel (max-width: 560px) {
+  .metrics.tests {
+    grid-template-columns: repeat(3, auto);
+  }
+  .metrics.tests .variants {
+    grid-column: span 2;
+  }
+}
+@container game-panel (max-width: 320px) {
+  .metrics.tests button {
+    padding: 0;
+    font-size: 12px;
+  }
 }
 .toolbar h2 {
   white-space: nowrap;
@@ -137,6 +187,9 @@
     font-size: 13px;
     height: 32px;
     padding: 0 10px;
+  }
+  .metrics.tests .variants {
+    padding: 2px;
   }
   .tool {
     padding: 0 7px;

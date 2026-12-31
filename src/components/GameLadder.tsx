@@ -4,7 +4,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
-import { brands, devices, scores, testIds, tests, type Score, type Test } from '../catalog/games'
+import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
 import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
 import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
@@ -97,6 +97,7 @@ export default function GameLadder({
         .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s) })),
     ],
   }
+  const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const shareData = () => ({
     title: t(display.titles[sections.games]),
@@ -163,16 +164,25 @@ export default function GameLadder({
           onFullscreen={onFullscreen}
         />
         <div className="metrics tests">
-          {testIds.map((id) => (
+          {testFamilies.map((family) => (
             <button
-              key={id}
-              aria-pressed={view.test === id}
-              className={view.test === id ? 'active' : ''}
-              onClick={() => pickTest(id)}
+              key={family.name}
+              aria-pressed={family === openFamily}
+              className={family === openFamily ? 'active' : ''}
+              onClick={() => family !== openFamily && pickTest(family.variants[0].id)}
             >
-              {tests[id]}
+              {family.name}
             </button>
           ))}
+          {openFamily.variants.length > 1 && (
+            <div className="variants">
+              {openFamily.variants.map(({ id, api }) => (
+                <button key={id} aria-pressed={view.test === id} onClick={() => pickTest(id)}>
+                  {api}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <ShownBar

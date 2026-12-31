@@ -4,10 +4,10 @@
     "timespy": "Time Spy",
     "timespyextreme": "Time Spy Extreme",
     "portroyal": "Port Royal",
-    "steelnomad": "Steel Nomad (DX12)",
-    "steelnomadvulkan": "Steel Nomad (Vulkan)",
     "firestrike": "Fire Strike",
-    "wildlifeextreme": "Wild Life Extreme"
+    "wildlifeextreme": "Wild Life Extreme",
+    "steelnomad": "Steel Nomad (DX12)",
+    "steelnomadvulkan": "Steel Nomad (Vulkan)"
   },
   "devices": {
     "integrated": "核显",

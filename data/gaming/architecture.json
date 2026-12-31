@@ -291,6 +291,10 @@
     "Xe LP": [
       "Server GPU XG310"
     ],
+    "Apple10 (Metal)": [
+      "Apple A19",
+      "Apple M5"
+    ],
     "Apple9 (Metal)": [
       "Apple A17 Pro / A18",
       "Apple M3 / M4"
@@ -444,6 +448,7 @@
       "Adreno A5xx"
     ],
     "apple": [
+      "Apple10 (Metal)",
       "Apple9 (Metal)",
       "Apple8 (Metal)",
       "Apple7 (Metal)",

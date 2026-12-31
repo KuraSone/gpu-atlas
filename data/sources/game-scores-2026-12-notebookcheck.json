@@ -1,9 +1,9 @@
 {
   "source": {
-    "title": "Notebookcheck 各显卡页 3DMark Speed Way 成绩中位数",
+    "title": "Notebookcheck 各显卡页 3DMark Speed Way 与 Wild Life Extreme Unlimited 成绩中位数",
     "author": "Notebookcheck",
-    "charts": "2026-12-30",
-    "edited": "2026-12-30",
+    "charts": "2026-12-31",
+    "edited": "2026-12-31",
     "url": "https://www.notebookcheck.com/Mobile-Grafikkarten-Benchmarkliste.735.0.html",
     "sourceCategory": "media"
   },
@@ -208,6 +208,110 @@
           "modelId": "rtx-a2000",
           "score": 1393,
           "url": "https://www.notebookcheck.com/Nvidia-RTX-A2000-Grafikkarte-Benchmarks-und-Spezifikationen.884631.0.html"
+        }
+      ]
+    },
+    "wildlifeextreme": {
+      "soc": [
+        {
+          "modelId": "apple-m4-max-apple9-40",
+          "score": 37434,
+          "url": "https://www.notebookcheck.com/Apple-M4-Max-40-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.937478.0.html"
+        },
+        {
+          "modelId": "apple-m3-max-apple9-40",
+          "score": 31336,
+          "url": "https://www.notebookcheck.com/Apple-M3-Max-40-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.765638.0.html"
+        },
+        {
+          "modelId": "apple-m2-max-apple8-38",
+          "score": 25103,
+          "url": "https://www.notebookcheck.com/Apple-M2-Max-38-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.682903.0.html"
+        },
+        {
+          "modelId": "apple-m2-max-apple8-30",
+          "score": 20692,
+          "url": "https://www.notebookcheck.com/Apple-M2-Max-30-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.682904.0.html"
+        },
+        {
+          "modelId": "apple-m1-max-apple7-32",
+          "score": 20261,
+          "url": "https://www.notebookcheck.com/Apple-M1-Max-32-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.581795.0.html"
+        },
+        {
+          "modelId": "apple-m4-pro-apple9-20",
+          "score": 19315,
+          "url": "https://www.notebookcheck.com/Apple-M4-Pro-20-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.937469.0.html"
+        },
+        {
+          "modelId": "apple-m4-pro-apple9-16",
+          "score": 16143,
+          "url": "https://www.notebookcheck.com/Apple-M4-Pro-16-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.937473.0.html"
+        },
+        {
+          "modelId": "apple-m1-max-apple7-24",
+          "score": 15730,
+          "url": "https://www.notebookcheck.com/Apple-M1-Max-24-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.581794.0.html"
+        },
+        {
+          "modelId": "apple-m3-pro-apple9-18",
+          "score": 14545,
+          "url": "https://www.notebookcheck.com/Apple-M3-Pro-18-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.765637.0.html"
+        },
+        {
+          "modelId": "apple-m2-pro-apple8-19",
+          "score": 12983,
+          "url": "https://www.notebookcheck.com/Apple-M2-Pro-19-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.682669.0.html"
+        },
+        {
+          "modelId": "apple-m3-pro-apple9-14",
+          "score": 12094,
+          "url": "https://www.notebookcheck.com/Apple-M3-Pro-14-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.775458.0.html"
+        },
+        {
+          "modelId": "apple-m5-apple10-10",
+          "score": 11614,
+          "url": "https://www.notebookcheck.com/Apple-M5-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.1139073.0.html"
+        },
+        {
+          "modelId": "apple-m2-pro-apple8-16",
+          "score": 11224,
+          "url": "https://www.notebookcheck.com/Apple-M2-Pro-16-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.682899.0.html"
+        },
+        {
+          "modelId": "apple-m1-pro-apple7-16",
+          "score": 10352,
+          "url": "https://www.notebookcheck.com/Apple-M1-Pro-16-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.581792.0.html"
+        },
+        {
+          "modelId": "apple-m1-pro-apple7-14",
+          "score": 9267,
+          "url": "https://www.notebookcheck.com/Apple-M1-Pro-14-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.576649.0.html"
+        },
+        {
+          "modelId": "apple-m4-apple9-10",
+          "score": 9092,
+          "url": "https://www.notebookcheck.com/Apple-M4-10-core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.905242.0.html"
+        },
+        {
+          "modelId": "apple-m3-apple9-10",
+          "score": 8286,
+          "url": "https://www.notebookcheck.com/Apple-M3-10-Core-GPU-Benchmarks-und-Spezifikationen.765632.0.html"
+        },
+        {
+          "modelId": "apple-m4-apple9-8",
+          "score": 7612,
+          "url": "https://www.notebookcheck.com/Apple-M4-8-core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.910369.0.html"
+        },
+        {
+          "modelId": "apple-m4-apple9-9",
+          "score": 7192,
+          "url": "https://www.notebookcheck.com/Apple-M4-9-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.1266635.0.html"
+        },
+        {
+          "modelId": "apple-m3-apple9-8",
+          "score": 6968,
+          "url": "https://www.notebookcheck.com/Apple-M3-8-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.775455.0.html"
         }
       ]
     }

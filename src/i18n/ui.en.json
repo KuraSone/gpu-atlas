@@ -20,6 +20,7 @@
   "显存有多大。能装下多大的模型，主要看它。": "How much memory there is. It mostly decides how large a model fits.",
   "稠密 <1> · <2> 累加": "Dense <1> with <2> accum.",
   "<1> 向量运算": "Vector <1>",
+  "<1> 核 GPU": "<1>-core GPU",
   "（部分未公布）": " (some undisclosed)",
   "稠密 <1> · 累加类型未公布": "Dense <1>, accum. undisclosed",
   "游戏天梯": "Gaming",

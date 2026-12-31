@@ -59,9 +59,10 @@ export default function GameLadder({
   const listed = new Set(allRanked.map((s) => s.card))
   // A test may lack a chosen card. Its name then comes from another test.
   const chosen = shown.ids.map((id) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)!)
+  const detailOf = (s: Score) => (s.cores ? t('<1> 核 GPU').replace('<1>', s.cores) : s.detail)
   const chosenItems = chosen.map((s) => ({
     id: s.card,
-    label: [nameOf(s), s.detail].filter(Boolean).join(' · '),
+    label: [nameOf(s), detailOf(s)].filter(Boolean).join(' · '),
     absent: !listed.has(s.card),
   }))
   const showAll = () => change({ shown: everything })
@@ -76,9 +77,9 @@ export default function GameLadder({
   })
   const rows = view.asc ? ranked.toReversed() : ranked
   const list = useRef<HTMLElement>(null)
-  // Memory and architecture. A power limit is added, because one laptop chip is ranked once per limit.
+  // Memory and architecture. A power limit or the GPU cores are added, because one chip is ranked once for each.
   const summary = (s: Score) =>
-    [t(gameValues.memory(s)), t(gameValues.arch(s)), s.detail].filter(Boolean).join(' · ')
+    [t(gameValues.memory(s)), t(gameValues.arch(s)), detailOf(s)].filter(Boolean).join(' · ')
   const rowKey = (s: Score) => s.name + ' ' + summary(s)
   const seen = new Map<string, number>()
   for (const s of rows) seen.set(rowKey(s), (seen.get(rowKey(s)) ?? 0) + 1)

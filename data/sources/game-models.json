@@ -2847,6 +2847,146 @@
       "chip": "Mali-G72 MP3",
       "brand": "mediatek",
       "arch": "Bifrost"
+    },
+    "apple-m4-max-apple9-40": {
+      "label": "Apple M4 Max (Apple9 ×40)",
+      "name": "Apple M4 Max",
+      "chip": "Apple9 ×40",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m3-max-apple9-40": {
+      "label": "Apple M3 Max (Apple9 ×40)",
+      "name": "Apple M3 Max",
+      "chip": "Apple9 ×40",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m2-max-apple8-38": {
+      "label": "Apple M2 Max (Apple8 ×38)",
+      "name": "Apple M2 Max",
+      "chip": "Apple8 ×38",
+      "brand": "apple",
+      "arch": "Apple8 (Metal)"
+    },
+    "apple-m2-max-apple8-30": {
+      "label": "Apple M2 Max (Apple8 ×30)",
+      "name": "Apple M2 Max",
+      "chip": "Apple8 ×30",
+      "brand": "apple",
+      "arch": "Apple8 (Metal)"
+    },
+    "apple-m1-max-apple7-32": {
+      "label": "Apple M1 Max (Apple7 ×32)",
+      "name": "Apple M1 Max",
+      "chip": "Apple7 ×32",
+      "brand": "apple",
+      "arch": "Apple7 (Metal)"
+    },
+    "apple-m4-pro-apple9-20": {
+      "label": "Apple M4 Pro (Apple9 ×20)",
+      "name": "Apple M4 Pro",
+      "chip": "Apple9 ×20",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m4-pro-apple9-16": {
+      "label": "Apple M4 Pro (Apple9 ×16)",
+      "name": "Apple M4 Pro",
+      "chip": "Apple9 ×16",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m1-max-apple7-24": {
+      "label": "Apple M1 Max (Apple7 ×24)",
+      "name": "Apple M1 Max",
+      "chip": "Apple7 ×24",
+      "brand": "apple",
+      "arch": "Apple7 (Metal)"
+    },
+    "apple-m3-pro-apple9-18": {
+      "label": "Apple M3 Pro (Apple9 ×18)",
+      "name": "Apple M3 Pro",
+      "chip": "Apple9 ×18",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m2-pro-apple8-19": {
+      "label": "Apple M2 Pro (Apple8 ×19)",
+      "name": "Apple M2 Pro",
+      "chip": "Apple8 ×19",
+      "brand": "apple",
+      "arch": "Apple8 (Metal)"
+    },
+    "apple-m3-pro-apple9-14": {
+      "label": "Apple M3 Pro (Apple9 ×14)",
+      "name": "Apple M3 Pro",
+      "chip": "Apple9 ×14",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m5-apple10-10": {
+      "label": "Apple M5 (Apple10 ×10)",
+      "name": "Apple M5",
+      "chip": "Apple10 ×10",
+      "brand": "apple",
+      "arch": "Apple10 (Metal)"
+    },
+    "apple-m2-pro-apple8-16": {
+      "label": "Apple M2 Pro (Apple8 ×16)",
+      "name": "Apple M2 Pro",
+      "chip": "Apple8 ×16",
+      "brand": "apple",
+      "arch": "Apple8 (Metal)"
+    },
+    "apple-m1-pro-apple7-16": {
+      "label": "Apple M1 Pro (Apple7 ×16)",
+      "name": "Apple M1 Pro",
+      "chip": "Apple7 ×16",
+      "brand": "apple",
+      "arch": "Apple7 (Metal)"
+    },
+    "apple-m1-pro-apple7-14": {
+      "label": "Apple M1 Pro (Apple7 ×14)",
+      "name": "Apple M1 Pro",
+      "chip": "Apple7 ×14",
+      "brand": "apple",
+      "arch": "Apple7 (Metal)"
+    },
+    "apple-m4-apple9-10": {
+      "label": "Apple M4 (Apple9 ×10)",
+      "name": "Apple M4",
+      "chip": "Apple9 ×10",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m3-apple9-10": {
+      "label": "Apple M3 (Apple9 ×10)",
+      "name": "Apple M3",
+      "chip": "Apple9 ×10",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m4-apple9-8": {
+      "label": "Apple M4 (Apple9 ×8)",
+      "name": "Apple M4",
+      "chip": "Apple9 ×8",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m4-apple9-9": {
+      "label": "Apple M4 (Apple9 ×9)",
+      "name": "Apple M4",
+      "chip": "Apple9 ×9",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
+    },
+    "apple-m3-apple9-8": {
+      "label": "Apple M3 (Apple9 ×8)",
+      "name": "Apple M3",
+      "chip": "Apple9 ×8",
+      "brand": "apple",
+      "arch": "Apple9 (Metal)"
     }
   }
 }

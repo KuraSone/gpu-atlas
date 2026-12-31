@@ -79,6 +79,8 @@ export type Score = {
   watts?: number
   detail: string
   chip: string
+  /** Apple sells one chip with different numbers of GPU cores. */
+  cores?: string
   note: string
   source: ChartSource
   sourceCategory: SourceCategory
@@ -135,6 +137,7 @@ function entry(
     name,
     detail: watts ? watts + ' W' : '',
     chip: model.chip ?? '',
+    cores: model.chip?.match(/^Apple\d+ ×(\d+)$/)?.[1],
     note,
     score,
     gpu,

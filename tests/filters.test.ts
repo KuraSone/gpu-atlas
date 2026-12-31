@@ -280,3 +280,25 @@ test('the memory bands hold every card once, from small to large', () => {
     last = Math.max(...sizes)
   }
 })
+
+test('Apple chips of one generation are faster with more GPU cores', () => {
+  const apple = scores.filter((s) => s.test === 'wildlifeextreme' && s.model.name?.startsWith('Apple M'))
+  const generations = new Map<string, { cores: number; score: number }[]>()
+  for (const { model, score } of apple) {
+    const generation = (model.name ?? '').slice(0, 'Apple M1'.length)
+    const cores = Number(model.chip?.split('×')[1])
+    generations.set(generation, [...(generations.get(generation) ?? []), { cores, score }])
+  }
+  for (const generation of ['M1', 'M2', 'M3', 'M4', 'M5'])
+    assert(generations.has('Apple ' + generation), generation)
+  for (const [generation, chips] of generations) {
+    // The 9-core M4 is only in tablets without a fan.
+    const cooled = chips.filter(({ cores }) => !(generation === 'Apple M4' && cores === 9))
+    const byCores = cooled.toSorted((a, b) => a.cores - b.cores).map(({ score }) => score)
+    assert.deepEqual(
+      byCores,
+      byCores.toSorted((a, b) => a - b),
+      generation,
+    )
+  }
+})

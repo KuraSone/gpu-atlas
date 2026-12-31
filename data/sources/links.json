@@ -1249,5 +1249,19 @@
   "17173-s6000": "https://news.17173.com/content/12302026/020239470.shtml",
   "c114-t1000": "https://www.c114.net.cn/chipnews/164245.html",
   "awtmt-mdc2026": "https://awtmt.com/articles/3789102",
-  "eogee-mdc2026": "https://eogee.com/article/585"
+  "eogee-mdc2026": "https://eogee.com/article/585",
+  "gpu-unlock": "https://github.com/Zagitta/gpu-unlock",
+  "gpu-unlock-ada": "https://github.com/JustAResearcher/gpu-unlock-ada",
+  "gpu-unlock-rtx-4090": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/rtx4090-register-report.md",
+  "gpu-unlock-rtx-4070-ti-super": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ada-2705-report.md",
+  "gpu-unlock-rtx-4070-ti": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ada-2782-report.md",
+  "gpu-unlock-rtx-4070-super": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ada-2783-report.md",
+  "gpu-unlock-rtx-4070": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ada-2786-report.md",
+  "gpu-unlock-rtx-4060": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ada-2882-report.md",
+  "gpu-unlock-rtx-3050-6gb": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/ga107-2584-report.md",
+  "kohakunlock-results": "https://github.com/KohakuBlueleaf/KohakUnlock/blob/main/docs/RESULTS.md",
+  "vramcalculator-gpu-unlock": "https://vramcalculator.com/gpu-unlock-nvidia-rtx/",
+  "wizardinglab-gpu-unlock": "https://wizardinglab.com/articles/blog/gpu-unlock-hidden-rtx-ai-compute/",
+  "sina-gpu-unlock-rtx-30": "https://finance.sina.com.cn/tech/digi/2026-10-25/doc-iniwkrxa3355098.shtml",
+  "sina-gpu-unlock-rtx-20-40": "https://finance.sina.com.cn/tech/roll/2026-10-26/doc-iniwpmtz2362119.shtml"
 }

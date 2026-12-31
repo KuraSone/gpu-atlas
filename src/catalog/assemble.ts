@@ -21,6 +21,7 @@ import { boardOverrides, boardSourceCategories } from './productSpecs'
 import { renderingEvidence } from './rendering'
 import { writeSpec } from './specWriter'
 import { tensorSpecs } from './tensorSpecs'
+import { unlockedCards } from './unlockedCards'
 import { videoOutputFor } from './videoOutputs'
 
 export type { GPU }
@@ -196,13 +197,7 @@ export const gpus: GPU[] = [...standard.map(enrich), ...moddedCards().map(enrich
   .map(tensorSpecs)
   .map(measuredSpecs)
 // Each step reads what the earlier ones wrote on every card.
-for (const step of [
-  addOutputs,
-  addLimitedTf32,
-  matchSameClock,
-  shareOfficialCategory,
-  inheritFp32,
-  collectSources,
-  labelBlanks,
-])
+for (const step of [addOutputs, addLimitedTf32, matchSameClock, shareOfficialCategory, inheritFp32])
   gpus.forEach(step)
+gpus.push(...unlockedCards(gpus))
+for (const step of [collectSources, labelBlanks]) gpus.forEach(step)

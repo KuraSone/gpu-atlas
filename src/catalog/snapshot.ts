@@ -16,6 +16,7 @@ const listed = [
   'videoOutput',
   'videoDefault',
   'modded',
+  'unlocked',
   'missing',
 ] as const
 export type ListedGPU = Pick<GPU, (typeof listed)[number]>

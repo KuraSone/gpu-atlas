@@ -4,7 +4,7 @@
     "video": "视频输出",
     "scope": "硬件形态",
     "category": "产品定位",
-    "version": "改装状态",
+    "version": "显卡版本",
     "memory": "显存容量",
     "arch": "芯片架构",
     "vendor": "厂商"
@@ -51,7 +51,8 @@
   "version": {
     "all": "全部",
     "standard": "原版",
-    "mod": "改装版"
+    "mod": "改装版",
+    "unlocked": "解锁版"
   },
   "scope": {
     "single": "全部单卡",

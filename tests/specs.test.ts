@@ -48,7 +48,7 @@ test('every field has a source or a reason', () => {
         if (g.calculations?.[key])
           assert(
             urls.length &&
-              kind === '本站推算' &&
+              ['本站推算', '解锁后峰值'].includes(kind) &&
               typeof reason === 'string' &&
               reason.trim() &&
               reason === g.calculations[key],

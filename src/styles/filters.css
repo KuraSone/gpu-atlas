@@ -284,6 +284,12 @@ input {
 .version-switch {
   margin-bottom: 0.625rem;
 }
+/* Four names do not fit in a row beside the list, in English at least. */
+@media (width > 47.5rem) {
+  .version-switch {
+    grid: auto-flow / 1fr 1fr;
+  }
+}
 @media (pointer: coarse) {
   .facet .option {
     min-height: 2.75rem;

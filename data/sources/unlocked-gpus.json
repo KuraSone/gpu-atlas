@@ -1,0 +1,284 @@
+[
+  {
+    "baseId": "geforce-rtx-4090-desktop-24gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-4090",
+        "results": {
+          "fp16_acc32": [165.6, 331.6],
+          "bf16_acc32": [165.5, 330.6]
+        }
+      },
+      {
+        "kind": "issue",
+        "source": "vramcalculator-gpu-unlock",
+        "results": {
+          "tf32": [80.1, 159.5]
+        }
+      },
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp8_acc32": [326.5, 648.9]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4080-super-desktop-16gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp16_acc32": [112.8, 225.1],
+          "fp8_acc32": [224.2, 446.8]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4080-desktop-16gb-gddr6x",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock",
+        "results": {
+          "bf16_acc32": [104, 193]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4070-ti-super-desktop-16gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-4070-ti-super",
+        "results": {
+          "fp16_acc32": [95, 189.9],
+          "bf16_acc32": [95, 189.7],
+          "tf32": [47.49, 94.51]
+        }
+      },
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp8_acc32": [184.2, 367]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4070-ti-desktop-12gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-4070-ti",
+        "results": {
+          "fp16_acc32": [84.8, 169.4],
+          "bf16_acc32": [84.7, 168.9],
+          "tf32": [42.4, 84]
+        }
+      },
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp8_acc32": [162, 325.9]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4070-super-desktop-12gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-4070-super",
+        "results": {
+          "fp16_acc32": [76.7, 153.6],
+          "bf16_acc32": [76.7, 153.6]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4070-desktop-12gb-gddr6x",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-4070",
+        "results": {
+          "fp16_acc32": [67, 133.8],
+          "bf16_acc32": [66.9, 133.7]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4060-ti-desktop-16gb-gddr6",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp16_acc32": [47.4, 94.8],
+          "fp8_acc32": [94.7, 188.8]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4060-ti-desktop-8gb-gddr6",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock-ada",
+        "results": {
+          "fp16_acc32": [43.4, 73.9]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-4060-desktop-8gb-gddr6",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock-rtx-4060",
+        "results": {
+          "fp16_acc32": [31.38, 44.23],
+          "bf16_acc32": [31.59, 45.37],
+          "tf32": [15.89, 25.3],
+          "fp8_acc32": [63.49, 100.43]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3090-ti-desktop-24gb-gddr6x",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "wizardinglab-gpu-unlock",
+        "results": {
+          "fp16_acc32": [87.46, 118.39],
+          "bf16_acc32": [87.5, 157.41],
+          "tf32": [42.58, 82.61]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3090-desktop-24gb-gddr6x",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "kohakunlock-results",
+        "results": {
+          "fp16_acc32": [73.03, 122.76],
+          "bf16_acc32": [73.82, 126.57],
+          "tf32": [38.48, 65.42]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3080-ti-desktop-12gb-gddr6x",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "sina-gpu-unlock-rtx-30",
+        "results": {
+          "bf16_acc32": [71.59, 113.98],
+          "tf32": [35.65, 65.28]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3080-desktop-10gb-gddr6x",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock",
+        "results": {
+          "bf16_acc32": [65, 113]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3070-desktop-8gb-gddr6",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock",
+        "results": {
+          "bf16_acc32": [40, 72]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3060-ti-desktop-8gb-gddr6",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock",
+        "results": {
+          "bf16_acc32": [37, 68]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3060-desktop-12gb-gddr6",
+    "tests": [
+      {
+        "kind": "gemm",
+        "source": "gpu-unlock",
+        "results": {
+          "bf16_acc32": [27, 51]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-3050-desktop-6gb-gddr6",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "gpu-unlock-rtx-3050-6gb",
+        "results": {
+          "fp16_acc32": [18.3, 36.6],
+          "bf16_acc32": [18.2, 36.3],
+          "tf32": [9.04, 18]
+        }
+      }
+    ]
+  },
+  {
+    "baseId": "geforce-rtx-2080-ti-desktop-11gb-gddr6",
+    "tests": [
+      {
+        "kind": "issue",
+        "source": "sina-gpu-unlock-rtx-20-40",
+        "results": {
+          "fp16_acc32": [46.94, 93.66]
+        }
+      },
+      {
+        "kind": "issue",
+        "source": "kohakunlock-results",
+        "results": {
+          "fp16_acc32": [59.9, 111]
+        }
+      }
+    ]
+  }
+]

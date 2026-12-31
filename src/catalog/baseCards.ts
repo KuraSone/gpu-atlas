@@ -86,6 +86,8 @@ function hydrate(p: (typeof products)[number]) {
 
 export type GPU = ReturnType<typeof hydrate> & {
   modded?: boolean
+  /** The original card, for one whose tensor cores were unlocked by software. */
+  unlocked?: string
   explicitMemoryType?: boolean
   attrs?: Record<string, string>
   calculations?: Record<string, string>

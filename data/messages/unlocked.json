@@ -1,0 +1,22 @@
+{
+  "about": {
+    "zh": "原卡用 GPU Unlock 类软件解除张量核心的半速限制，硬件不变。显存带宽、功耗上限和 FP32 不变，游戏帧率没有提高。项目并非官方，仍有稳定性风险。",
+    "en": "The original card with the half-speed limit of its tensor cores removed by software such as GPU Unlock. Memory bandwidth, power limit, FP32 and game frame rates do not change. The projects are unofficial and may affect stability."
+  },
+  "peak": {
+    "zh": "张量核心全速运行的峰值，是原卡 <1> TFLOPS 的两倍。",
+    "en": "Peak with the tensor cores at full speed, twice the <1> TFLOPS of the original card."
+  },
+  "issue": {
+    "zh": "同一张卡实测 <1> 指令吞吐：<2> → <3> TFLOPS。",
+    "en": "Measured <1> instruction throughput on one card: <2> → <3> TFLOPS."
+  },
+  "gemm": {
+    "zh": "同一张卡实测 <1> 矩阵乘法：<2> → <3> TFLOPS。",
+    "en": "Measured <1> matrix multiplication on one card: <2> → <3> TFLOPS."
+  },
+  "sparse": {
+    "zh": "没有解锁后的稀疏算力资料。",
+    "en": "No sparse results after unlocking are available."
+  }
+}

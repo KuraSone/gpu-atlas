@@ -220,6 +220,15 @@ export async function prepareCatalog() {
       [m.source, m.specSource, m.referenceSource, m.clockSource].filter((ref) => ref != null),
     )
   }
+  for (const { baseId, tests } of read('sources/unlocked-gpus')) {
+    register('unlocked-gpus.' + baseId, [...new Set(tests.map(({ source }) => source))])
+    for (const { kind, results } of tests) {
+      assert(['issue', 'gemm'].includes(kind), 'Unknown test ' + kind)
+      for (const [key, [before, after, ...rest]] of Object.entries(results))
+        // A result without a clear gain belongs to a card on which the unlock did not work.
+        assert(!rest.length && after! > before! * 1.3 && after! < before! * 2.1, baseId + ' ' + key)
+    }
+  }
   const tensorOverrides = read('sources/tensor-overrides')
   for (const row of tensorOverrides.ratings) {
     if (row.source !== 'vendor_tensor') register('tensor-overrides.ratings', [row.source])
@@ -242,7 +251,7 @@ export async function prepareCatalog() {
       checkGpu(g, g.id)
       assert(!ids.has(g.id), 'Duplicate GPU ' + g.id)
       ids.add(g.id)
-      if (!g.modded) baseIds.add(g.id)
+      if (!g.modded && !g.unlocked) baseIds.add(g.id)
       for (const code of g.codenames) {
         assert.equal(at(chips, code).arch, g.arch, g.id + ' arch mismatch with ' + code)
       }

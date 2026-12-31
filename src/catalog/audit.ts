@@ -2,6 +2,7 @@ import { say } from '../i18n/messages'
 import { inGroup, modelPatterns } from './modelPatterns'
 import text from '../../data/catalog/audit.json'
 import { chips } from './chipSpecs'
+import { isUnlockedPeak } from './derivedPeaks'
 import type { GPU } from './data'
 import { handheldGap, handheldReference, handheldSource, handheldUnsupported, isHandheld } from './handhelds'
 import { legacyFinding, legacyIrrelevant } from './legacySpecs'
@@ -159,7 +160,9 @@ function calculation(g: GPU, k: string) {
 const unofficial = new Set(['未核实', '第三方参考', '设备厂商', '外站资料', '来源冲突'])
 export const isVendorListing = (g: GPU, kind: string) => kind === vendorLabels[vendorOf(g)] + ' 来源'
 // Say which NVIDIA documents were read whenever the value is missing or comes from elsewhere.
-export function inspectField(g: GPU, k: string) {
+export function inspectField(card: GPU, k: string): ReturnType<typeof classifyField> {
+  // The other fields of an unlocked card are those of the original, which the rules name by its id.
+  const g = card.unlocked ? { ...card, id: card.unlocked } : card
   const result = classifyField(g, k)
   return unofficial.has(result.kind)
     ? { ...result, reason: result.reason + officialGap(g, k) + measuredGap(g, k) }
@@ -176,11 +179,14 @@ function classifyField(g: GPU, k: string) {
   if (value == null || value === '') {
     const skip = irrelevant(g, k)
     if (skip) return result('不适用', skip)
+    if (g.unlocked && k.endsWith('_sparse')) return result('未核实', say('unlocked.sparse'))
     if (g.modded) return result('改装未核实', say('audit.modifiedMissing') + requirement(g, k))
     return result('未核实', requirement(g, k))
   }
   if (text.conflictingIds.includes(g.id) && ['codename', 'die', 'transistors'].includes(k))
     return result('来源冲突', requirement(g, k))
+  // The peak is calculated, and the state and formula of the field say so. It is not a source category.
+  if (isUnlockedPeak(g, k)) return { ...result('解锁后峰值', calculation(g, k)), sourceCategory: undefined }
   if (g.state[k] === 'measured') return result('用户实测', measuredReason(g, k))
   if (g.state[k] === 'same_clock') return result('同频峰值', say('audit.sameClock'))
   if (g.state[k] === 'derived') return result('本站推算', calculation(g, k))

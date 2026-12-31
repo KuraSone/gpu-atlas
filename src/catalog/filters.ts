@@ -109,7 +109,7 @@ function value(g: ListedGPU, group: Group) {
   if (group === 'scope') return hardwareForm(g)
   if (group === 'video') return videoStatus(g)
   if (group === 'rendering') return g.gameRendering ?? 'unknown'
-  if (group === 'version') return g.modded ? 'mod' : 'standard'
+  if (group === 'version') return g.unlocked ? 'unlocked' : g.modded ? 'mod' : 'standard'
   if (group === 'vendor') return vendorOf(g)
   if (group !== 'memory') return g[group]
   return memoryBand(g.values.memory_gb)

@@ -110,7 +110,8 @@ function configCell(row: ChipConfig | undefined, key: string): ChipCell {
 }
 
 const cardsByCode = new Map<string, ListedGPU[]>()
-for (const card of gpus)
+// An unlocked card is the same board, so it is not one more configuration of its chip.
+for (const card of gpus.filter((g) => !g.unlocked))
   for (const code of card.codenames) cardsByCode.set(code, [...(cardsByCode.get(code) ?? []), card])
 
 export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {

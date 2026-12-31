@@ -7,6 +7,7 @@ type Topics = {
   official: typeof import('../../data/messages/official.json')
   readings: typeof import('../../data/messages/readings.json')
   shared: typeof import('../../data/messages/shared.json')
+  unlocked: typeof import('../../data/messages/unlocked.json')
 }
 type MessageId = { [T in keyof Topics]: `${T}.${keyof Topics[T] & string}` }[keyof Topics]
 export const say = (id: MessageId, ...args: (string | number)[]) => `{${[id, ...args].join('|')}}`

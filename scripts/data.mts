@@ -57,6 +57,7 @@ type Files = {
   'sources/products': typeof import('../data/sources/products.json')
   'sources/rendering-overrides': typeof import('../data/sources/rendering-overrides.json')
   'sources/tensor-overrides': typeof import('../data/sources/tensor-overrides.json')
+  'sources/unlocked-gpus': typeof import('../data/sources/unlocked-gpus.json')
   'sources/video-outputs': { defaults: Table<Output>; rules: { use: string }[]; overrides: Table<Output> }
 }
 

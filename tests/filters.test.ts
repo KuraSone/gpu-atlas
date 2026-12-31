@@ -76,6 +76,35 @@ test('the newest chart keeps every score', () => {
   assert(desktop.some((s) => s.source.url !== latest.source.url))
 })
 
+test('unlocked cards are twice as fast where the tensor cores were limited, and nowhere else', () => {
+  const cards = gpus.filter((g) => g.unlocked)
+  assert(cards.length > 0)
+  const doubled = new Set(['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
+  for (const g of cards) {
+    const base = gpus.find(({ id }) => id === g.unlocked)!
+    for (const [key, value] of Object.entries(g.values)) {
+      if (/^(fp|bf|tf).*_sparse$/.test(key)) assert.equal(value, null, g.id + ' ' + key)
+      else if (doubled.has(key) && base.values[key] != null)
+        assert(Math.abs(value! - 2 * base.values[key]) < 0.01, g.id + ' ' + key)
+      else assert.equal(value, base.values[key], g.id + ' ' + key)
+    }
+  }
+  for (const query of ['解锁版', 'Unlocked'])
+    assert.deepEqual(
+      new Set(
+        filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'memory_gb', false)
+          .rows,
+      ),
+      new Set(cards),
+    )
+  const standard = filterCatalog(
+    { ...emptyFilters, scope: [], vendor: [], version: ['standard'] },
+    'tf32',
+    false,
+  )
+  assert(standard.rows.every((g) => !g.unlocked))
+})
+
 test('modified cards are found by any of their names', () => {
   const modified = gpus.filter((g) => g.modded).map((g) => g.id)
   assert(modified.length > 0)

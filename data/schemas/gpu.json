@@ -63,6 +63,7 @@
     "sources": { "$ref": "#/definitions/urls" },
     "evidence": { "type": "object", "additionalProperties": { "$ref": "#/definitions/urls" } },
     "modded": { "type": "boolean" },
+    "unlocked": { "$ref": "#/definitions/text" },
     "explicitMemoryType": { "type": "boolean" },
     "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },
     "gameRenderingReason": { "$ref": "#/definitions/text" },

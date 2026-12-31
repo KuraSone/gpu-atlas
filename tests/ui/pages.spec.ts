@@ -648,6 +648,31 @@ test('the back button closes what is on top, then returns to the last page', asy
   await expect(other.locator('.ranking-row').first()).toBeVisible()
 })
 
+test('the filters are never wider than their panel', async ({ page }) => {
+  for (const lang of ['zh-CN', 'en'] as const) {
+    if (lang === 'en') await switchLanguage(page, lang)
+    for (const width of [320, 390, 761, 800, 1000, 1300]) {
+      await page.setViewportSize({ width, height: 800 })
+      if (width <= 760) await page.locator('.filter-open').click()
+      const options = page.locator(width <= 760 ? '.filter-sheet .options' : 'aside .options')
+      await options.waitFor()
+      const outside = await options.evaluate((panel) => {
+        const { left, right } = panel.getBoundingClientRect()
+        return [...panel.querySelectorAll('button, .option')]
+          .filter((e) => e.checkVisibility())
+          .filter((e) => {
+            const box = e.getBoundingClientRect()
+            return box.left < left - 1 || box.right > right + 1 || e.scrollWidth > e.clientWidth + 1
+          })
+          .map((e) => e.textContent)
+      })
+      expect(outside, lang + ' ' + width).toEqual([])
+      if (width <= 760) await page.goBack()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+    }
+  }
+})
+
 for (const width of [320, 390, 800, 1300])
   test('the text size of the browser is followed, at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })

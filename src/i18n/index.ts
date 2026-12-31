@@ -35,6 +35,8 @@ const detailTerms = {
   曲院: 'Quyuan',
   平湖: 'Pinghu',
   花港: 'Huagang',
+  深算三号: 'Shensuan 3',
+  '深算（代次未公布）': 'Shensuan (gen. undisclosed)',
   深算一号: 'Shensuan 1',
   壁立仞: 'Biliren',
 }

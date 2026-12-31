@@ -759,6 +759,61 @@
         "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
       ],
       "reason": "{formats.chinaMatrix}"
+    },
+    {
+      "vendor": "hygon",
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://arxiv.org/pdf/2504.07042",
+        "https://ai.gitee.com/docs/compute/clusters_gpu/hygon_gpu"
+      ]
+    },
+    {
+      "vendor": "hygon",
+      "fields": [
+        "fp64"
+      ],
+      "unit": "vector",
+      "accumulator": "FP64",
+      "sources": [
+        "https://arxiv.org/pdf/2504.07042",
+        "https://ai.gitee.com/docs/compute/clusters_gpu/hygon_gpu"
+      ]
+    },
+    {
+      "vendor": "hygon",
+      "fields": [
+        "fp16_acc32",
+        "bf16_acc32",
+        "int8"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://arxiv.org/pdf/2606.28421",
+        "https://ai.gitee.com/docs/compute/clusters_gpu/hygon_gpu"
+      ],
+      "reason": "{formats.chinaMatrix}"
+    },
+    {
+      "vendor": "metax",
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "int8"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://arxiv.org/pdf/2610.16374",
+        "https://www.tomshardware.com/news/metax-chinese-gpu-developer-unveils-first-product"
+      ],
+      "reason": "{formats.chinaMatrix}"
     }
   ],
   "architectureUnits": {

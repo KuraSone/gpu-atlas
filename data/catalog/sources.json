@@ -20,6 +20,8 @@
   ],
   "mediaHosts": [
     "pdf.dfcfw.com",
+    "arxiv.org",
+    "ai.gitee.com",
     "anandtech.com",
     "beyond3d.com",
     "cdrinfo.com",
@@ -61,6 +63,9 @@
   ],
   "communityHosts": [
     "bbs.archlinux.org",
+    "haink.org",
+    "wiki.hynx.com.cn",
+    "wogaosuni.cn",
     "bilibili.com",
     "browser.geekbench.com",
     "codebrowser.dev",

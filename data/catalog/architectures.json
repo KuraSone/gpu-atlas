@@ -185,6 +185,12 @@
   "XPU-K": {
     "vendor": "kunlunxin"
   },
+  "深算三号": {
+    "vendor": "hygon"
+  },
+  "深算（代次未公布）": {
+    "vendor": "hygon"
+  },
   "深算一号": {
     "vendor": "hygon"
   },

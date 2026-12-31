@@ -1,0 +1,47 @@
+{
+  "hygon-dcu-k100-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["arxiv-hygon-k100"],
+    "base": {
+      "memory_gb": [32, "reference"],
+      "bandwidth_GBps": [768, "reference"],
+      "power_w": [300, "reference"],
+      "fp32": [49, "reference"],
+      "fp64": [24.5, "reference"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "reference", ["arxiv-hygon-k100"]],
+      "lanes": ["16", "reference", ["arxiv-hygon-k100"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bandwidth_GBps": "media",
+      "power_w": "media",
+      "fp32": "media",
+      "fp64": "media",
+      "pcie": "media",
+      "lanes": "media"
+    }
+  },
+  "hygon-dcu-k100-ai-pcie-64gb": {
+    "sources": ["arxiv-hygon-k100-ai"],
+    "base": {
+      "memory_gb": [64, "reference"],
+      "bandwidth_GBps": [896, "reference"],
+      "fp16_acc32": [196, "reference"],
+      "bf16_acc32": [196, "reference"]
+    },
+    "overrides": {
+      "fp32": [49, "reference", ["wogaosuni-hygon-k100-ai"]],
+      "int8": [392, "reference", ["wogaosuni-hygon-k100-ai"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bandwidth_GBps": "media",
+      "fp16_acc32": "media",
+      "bf16_acc32": "media",
+      "fp32": "community",
+      "int8": "community"
+    }
+  }
+}

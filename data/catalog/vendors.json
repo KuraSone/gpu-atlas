@@ -211,7 +211,8 @@
   "hygon": {
     "label": "Hygon",
     "hosts": [
-      "hygon.cn"
+      "hygon.cn",
+      "static.sse.com.cn"
     ],
     "userHosts": [],
     "fields": [],

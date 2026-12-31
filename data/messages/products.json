@@ -644,8 +644,24 @@
     "en": "Announced on December 29, 2026, not on sale yet. Only the memory capacity and multi-display output are published so far."
   },
   "hygon-prospectus": {
-    "zh": "规格取自券商研报转引的海光招股说明书。研报给出的 FP32 和 FP64 峰值与核心数和频率对不上，暂不收录。",
-    "en": "Figures from the Hygon prospectus as quoted in a broker report. The FP32 and FP64 peaks given there do not match the core count and clocks, so they are left out."
+    "zh": "即海光 8100。显存容量和 PCIe 取自招股说明书，其余规格取自券商研报。研报给出的 FP32 和 FP64 峰值与核心数和频率对不上，暂不收录。",
+    "en": "Also known as the Hygon 8100. Memory size and PCIe come from the prospectus, the rest from a broker report. The FP32 and FP64 peaks in that report do not match the core count and clocks, so they are left out."
+  },
+  "hygon-k100": {
+    "zh": "规格取自中国科学院团队的论文。论文写明这款卡没有 Tensor Core，它的 FP16 100 TFLOPS 和 INT8 200 TOPS 是向量峰值，与本站的矩阵口径不同，不列入。",
+    "en": "Figures from a paper by a Chinese Academy of Sciences team. It states that the card has no Tensor Cores, so its 100 TFLOPS of FP16 and 200 TOPS of INT8 are vector peaks. They differ from the matrix peaks listed here and are left out."
+  },
+  "hygon-k100-ai": {
+    "zh": "显存、带宽、FP16 和 BF16 取自用这款卡训练模型的团队的技术报告，FP32 和 INT8 取自第三方规格站。另有资料把 FP16 写成 192 TFLOPS。显存类型和功耗说法不一，暂不收录。",
+    "en": "Memory size, bandwidth, FP16 and BF16 come from the technical report of a team that trained a model on this card, FP32 and INT8 from a third-party spec site. Other sources give 192 TFLOPS of FP16. Memory type and power vary between sources and are left out."
+  },
+  "hygon-bw1000": {
+    "zh": "规格取自提供这款卡的云平台“模力方舟”的文档，海光官网没有公布。功耗是典型值。",
+    "en": "Figures from the documentation of Moark, a cloud platform that offers this card. Hygon publishes none. The power is a typical value."
+  },
+  "metax-c500": {
+    "zh": "沐曦官网没有列出算力。这里是 PCIe 版的第三方数据，常见的 280 TFLOPS 属于 OAM 版。显存带宽从 1.2 到 1.8 TB/s 说法不一，暂不收录。",
+    "en": "MetaX lists no compute figures. These are third-party figures for the PCIe version. The often quoted 280 TFLOPS belongs to the OAM version. Memory bandwidth ranges from 1.2 to 1.8 TB/s between sources and is left out."
   },
   "biren-peaks": {
     "zh": "壁仞没有在官网列出规格，数值取自媒体转载的发布会资料。壁仞的 FP32 峰值没有说明由哪种单元计算，TF32+ 是壁仞自己的格式，都不收录。",

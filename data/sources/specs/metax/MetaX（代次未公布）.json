@@ -5,9 +5,15 @@
       "memory_gb": [16, "published"],
       "power_w": [70, "published"]
     },
+    "overrides": {
+      "fp16_acc32": [80, "reference", ["toms-metax-n100"]],
+      "int8": [160, "reference", ["toms-metax-n100"]]
+    },
     "sourceCategories": {
       "memory_gb": "official",
-      "power_w": "official"
+      "power_w": "official",
+      "fp16_acc32": "media",
+      "int8": "media"
     }
   },
   "metax-n260-pcie-64gb": {
@@ -27,9 +33,19 @@
       "memory_gb": [64, "published"],
       "power_w": [350, "published"]
     },
+    "overrides": {
+      "fp16_acc32": [240, "reference", ["arxiv-metax-c500"]],
+      "bf16_acc32": [240, "reference", ["arxiv-metax-c500"]],
+      "tf32": [120, "reference", ["hynx-metax-c500"]],
+      "int8": [480, "reference", ["hynx-metax-c500"]]
+    },
     "sourceCategories": {
       "memory_gb": "official",
-      "power_w": "official"
+      "power_w": "official",
+      "fp16_acc32": "media",
+      "bf16_acc32": "media",
+      "tf32": "community",
+      "int8": "community"
     }
   },
   "metax-c500x-pcie-64gb": {

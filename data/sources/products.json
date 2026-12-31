@@ -7332,6 +7332,27 @@
     "notes": "{products.hygon-prospectus}"
   },
   {
+    "id": "hygon-dcu-k100-pcie-32gb-gddr6",
+    "name": "K100",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.hygon-k100}"
+  },
+  {
+    "id": "hygon-dcu-k100-ai-pcie-64gb",
+    "name": "K100 AI",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.hygon-k100-ai}"
+  },
+  {
+    "id": "hygon-dcu-bw1000-pcie-64gb-hbm2e",
+    "name": "BW1000",
+    "category": "datacenter",
+    "form": "PCIe",
+    "notes": "{products.hygon-bw1000}"
+  },
+  {
     "id": "biren-br100-oam-64gb-hbm2e",
     "name": "BR100",
     "category": "datacenter",
@@ -7349,8 +7370,7 @@
     "id": "metax-n100-pcie-16gb",
     "name": "曦思 N100",
     "category": "datacenter",
-    "form": "PCIe",
-    "notes": "{products.metax-no-peaks}"
+    "form": "PCIe"
   },
   {
     "id": "metax-n260-pcie-64gb",
@@ -7364,7 +7384,7 @@
     "name": "曦云 C500",
     "category": "datacenter",
     "form": "PCIe",
-    "notes": "{products.metax-no-peaks}"
+    "notes": "{products.metax-c500}"
   },
   {
     "id": "metax-c500x-pcie-64gb",

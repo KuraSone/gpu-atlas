@@ -11035,6 +11035,33 @@
     ],
     "sourceCategory": "media"
   },
+  "hygon-dcu-k100-pcie-32gb-gddr6": {
+    "codes": [],
+    "arch": "深算（代次未公布）",
+    "status": "reference",
+    "sources": [
+      "arxiv-hygon-k100"
+    ],
+    "sourceCategory": "media"
+  },
+  "hygon-dcu-k100-ai-pcie-64gb": {
+    "codes": [],
+    "arch": "深算（代次未公布）",
+    "status": "reference",
+    "sources": [
+      "arxiv-hygon-k100-ai"
+    ],
+    "sourceCategory": "media"
+  },
+  "hygon-dcu-bw1000-pcie-64gb-hbm2e": {
+    "codes": [],
+    "arch": "深算三号",
+    "status": "reference",
+    "sources": [
+      "haink-hygon-dcu"
+    ],
+    "sourceCategory": "community"
+  },
   "biren-br100-oam-64gb-hbm2e": {
     "codes": [],
     "arch": "壁立仞",

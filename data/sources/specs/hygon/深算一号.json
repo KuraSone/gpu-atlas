@@ -3,24 +3,24 @@
     "memoryType": "HBM2",
     "sources": ["dfcfw-hygon-2025-05"],
     "base": {
-      "memory_gb": [32, "reference"],
+      "memory_gb": [32, "published", ["sse-hygon-prospectus-2021"]],
       "bandwidth_GBps": [1024, "reference"],
       "bus_bits": [4096, "reference"],
       "mem_rate": [2, "reference"],
       "power_w": [350, "reference"]
     },
     "overrides": {
-      "pcie": ["4.0", "reference", ["dfcfw-hygon-2025-05"]],
-      "lanes": ["16", "reference", ["dfcfw-hygon-2025-05"]]
+      "pcie": ["4.0", "published", ["sse-hygon-prospectus-2021"]],
+      "lanes": ["16", "published", ["sse-hygon-prospectus-2021"]]
     },
     "sourceCategories": {
-      "memory_gb": "media",
+      "memory_gb": "official",
       "bandwidth_GBps": "media",
       "bus_bits": "media",
       "mem_rate": "media",
       "power_w": "media",
-      "pcie": "media",
-      "lanes": "media"
+      "pcie": "official",
+      "lanes": "official"
     }
   }
 }

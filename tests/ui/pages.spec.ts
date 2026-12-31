@@ -731,6 +731,33 @@ test('the back button closes what is on top, then returns to the last page', asy
   await expect(other.locator('.ranking-row').first()).toBeVisible()
 })
 
+test('on a phone the filters are even chips, two in a row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  // The status bar has the colour of the page, and so has the header below it.
+  const colour = (selector: string) =>
+    page.locator(selector).evaluate((e) => getComputedStyle(e).backgroundColor)
+  expect(await colour('header')).toBe(await colour('.app'))
+  await page.locator('.filter-open').click()
+  const sheet = page.locator('.filter-sheet')
+  await sheet.waitFor()
+  await expect.poll(() => sheet.evaluate((e) => e.getAnimations().length)).toBe(0)
+  const [title, reset, close] = [
+    await boxOf(sheet.locator('.filter')),
+    await boxOf(sheet.locator('.reset')),
+    await boxOf(sheet.getByRole('button', { name: '关闭' })),
+  ]
+  expect(reset.x + reset.width).toBeLessThanOrEqual(close.x + 1)
+  expect(Math.abs(reset.y + reset.height / 2 - close.y - close.height / 2)).toBeLessThan(3)
+  const [first, second] = [sheet.locator('.facet .option').first(), sheet.locator('.facet .option').nth(1)]
+  const [left, right] = [await boxOf(first), await boxOf(second)]
+  expect(left.y).toBe(right.y)
+  expect(Math.abs(left.width - right.width)).toBeLessThan(1)
+  expect(Math.abs(left.x - title.x)).toBeLessThan(2)
+  await expect(first).toHaveClass(/active/)
+  await second.click()
+  await expect(second).toHaveClass(/active/)
+})
+
 test('the filters are never wider than their panel', async ({ page }) => {
   for (const lang of ['zh-CN', 'en'] as const) {
     if (lang === 'en') await switchLanguage(page, lang)

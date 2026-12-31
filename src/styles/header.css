@@ -159,6 +159,10 @@ header nav [data-slot='badge'] {
   }
 }
 @media (width <= 47.5rem) {
+  /* The browser paints the status bar above in the colour of the page, and the two should read as one. */
+  header {
+    background: var(--bg);
+  }
   header .wrap {
     height: auto;
     flex-wrap: wrap;

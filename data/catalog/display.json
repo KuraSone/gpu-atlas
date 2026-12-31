@@ -10,10 +10,7 @@
       "不同厂商",
       "各家的算力单元不同，核心数量不能跨厂商比较。FP16、BF16 等栏对 NVIDIA 记录 Tensor Core 峰值，对 AMD 记录 AI 加速器或矩阵核心、对 Intel 记录 XMX 引擎、对华为昇腾 950 记录 Cube 单元的稠密矩阵峰值。AMD 没有单列累加精度，跨厂商比较仅供参考。RDNA 3 和 RDNA 4 的 FP32 已计入双发射。Intel Arc 的 FP32 按图形频率换算，低于最高频率下的峰值。算力天梯默认按 TF32 排序，切换到 BF16、FP16、FP32 或显存带宽即可查看 AMD、Intel 和华为的显卡及加速卡的跨厂商排名。"
     ],
-    [
-      "显存",
-      "容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。"
-    ],
+    ["显存", "容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。"],
     [
       "来源与标记",
       "数据来源在详情中分为四类：官方（原厂及合作厂商资料）、媒体实测（科技媒体评测与规格库）、社区实测（用户设备读数与社区跑分）、推测（按规格公式推算或待核实聚合资料）。* 表示本站推算（含换算），† 表示第三方参考，‡ 表示用户实测。算力天梯只列有值的配置，可在规格库点击型号查看详情。"
@@ -28,39 +25,11 @@
     ]
   ],
   "defaultMetric": "tf32",
-  "visibleKeys": [
-    "tf32",
-    "bf16_acc32",
-    "bandwidth_GBps",
-    "fp32",
-    "fp16_acc32",
-    "memory_gb"
-  ],
-  "names": [
-    "算力天梯",
-    "规格库",
-    "显卡对比",
-    "游戏天梯",
-    "GPU 核心"
-  ],
-  "titles": [
-    "显卡算力天梯",
-    "显卡规格库",
-    "显卡对比",
-    "游戏显卡天梯",
-    "GPU 核心规格"
-  ],
-  "tabs": [
-    0,
-    3,
-    1,
-    4,
-    2
-  ],
-  "specColumns": [
-    "memory_gb",
-    "bandwidth_GBps"
-  ],
+  "visibleKeys": ["tf32", "bf16_acc32", "bandwidth_GBps", "fp32", "fp16_acc32", "memory_gb"],
+  "names": ["算力天梯", "规格库", "显卡对比", "游戏天梯", "GPU 核心"],
+  "titles": ["显卡算力天梯", "显卡规格库", "显卡对比", "游戏显卡天梯", "GPU 核心规格"],
+  "tabs": [0, 3, 1, 4, 2],
+  "specColumns": ["memory_gb", "bandwidth_GBps"],
   "ladders": {
     "compute": {
       "architectures": [
@@ -95,51 +64,25 @@
         "春晓",
         "苏堤"
       ],
-      "categories": [
-        "consumer",
-        "workstation",
-        "datacenter"
-      ],
-      "forms": [
-        "desktop",
-        "laptop",
-        "PCIe",
-        "MXM",
-        "SXM",
-        "OAM",
-        "HGX",
-        "multi",
-        "superchip",
-        "NPU"
-      ],
-      "excludeChips": [
-        "GM20B",
-        "GP10B",
-        "GV10B",
-        "GA10B",
-        "GA10F"
-      ]
+      "categories": ["consumer", "workstation", "datacenter"],
+      "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "NPU"],
+      "excludeChips": ["GM20B", "GP10B", "GV10B", "GA10B", "GA10F"]
     },
     "game": {
-      "devices": [
-        "desktop",
-        "laptop",
-        "integrated",
-        "soc"
-      ],
-      "excludeArchitectures": [
-        "Tesla",
-        "TeraScale"
-      ]
+      "devices": ["desktop", "laptop", "integrated", "soc"],
+      "excludeArchitectures": ["Tesla", "TeraScale"]
     }
   },
   "share": {
-    "pageSizes": [
-      5,
-      10,
-      20
-    ],
-    "defaultSize": 10,
+    "pageSizes": [10, 20, 50],
+    "defaultSize": 20,
+    "dense": {
+      "above": 20,
+      "aspect": 0.8,
+      "maxPixels": 13000000,
+      "ranking": { "width": 540, "height": 42, "cell": 130 },
+      "table": { "width": 840, "height": 38, "cell": 150 }
+    },
     "colors": {
       "consumer": "#12b28b",
       "nvidia": "#12b28b",

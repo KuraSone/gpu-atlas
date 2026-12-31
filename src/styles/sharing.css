@@ -27,6 +27,32 @@
   box-shadow: 0 6px 24px #0f1e2a24;
   transition: opacity 0.15s;
 }
+/* The button only carries the click. The image is laid out as if it were not there. */
+.share-zoom {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  cursor: zoom-in;
+}
+/* At full size, for reading the small print of a long list. */
+.share-pane.zoomed {
+  place-items: start;
+}
+.zoomed .share-zoom {
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
+}
+.share-pane.zoomed img {
+  max-width: none;
+  max-height: none;
+}
+.long .share-zoom {
+  height: auto;
+  cursor: auto;
+}
 /* A comparison has a chart per metric. It would be unreadable at the height of the dialog. */
 .share-pane.long {
   place-items: start center;

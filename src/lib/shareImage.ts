@@ -20,13 +20,26 @@ export type ShareData = {
 
 export const firstSection = (data: ShareData) => at(data.sections, 0)
 const colors: Record<string, string> = display.share.colors
-const width = 1200
 const pad = 56
-const right = width - pad
-const rowHeight = 80
+const gap = 44
 const footerHeight = 188
+const dense = display.share.dense
 
-async function drawSiteCode(ctx: CanvasRenderingContext2D, site: URL, top: number) {
+const font = (size: number, bold = false) =>
+  (bold ? '600 ' : '') + size + 'px Inter, Arial, "Microsoft YaHei", sans-serif'
+
+/** Up to a page of rows is one roomy column. More rows become compact and fill several columns. */
+function layout(count: number, isTable: boolean) {
+  if (count <= dense.above) return { columns: 1, k: 1, column: 1200 - 2 * pad, rowHeight: 80 }
+  const { width, height } = isTable ? dense.table : dense.ranking
+  // Phones refuse to draw a canvas of more than 16.7 million pixels, so very long lists get smaller.
+  const k = Math.min(1, Math.sqrt(dense.maxPixels / (count * width * height)))
+  const [column, rowHeight] = [Math.floor(width * k), Math.floor(height * k)]
+  const columns = Math.max(2, Math.round(Math.sqrt((count * rowHeight * dense.aspect) / column)))
+  return { columns, k, column, rowHeight }
+}
+
+async function drawSiteCode(ctx: CanvasRenderingContext2D, site: URL, right: number, top: number) {
   const { default: qrcode } = await import('qrcode-generator')
   const qr = qrcode(0, 'M')
   qr.addData(site.href)
@@ -64,6 +77,9 @@ export async function renderImage(
     rows: paged ? s.rows.slice(start, start + size) : s.rows,
   }))
   const isTable = firstSection(data).labels.length > 2
+  const { columns: stacks, k, column, rowHeight } = layout(paged ? at(sections, 0).rows.length : 0, isTable)
+  const width = 2 * pad + stacks * column + (stacks - 1) * gap
+  const right = width - pad
   const present = new Set(sections.flatMap((s) => s.rows.map((row) => row.color ?? '')))
   const legend = Object.entries(data.groups ?? {}).filter(([id]) => present.has(id))
   const showLegend = legend.length > 1
@@ -73,7 +89,7 @@ export async function renderImage(
   canvas.width = width
   canvas.height =
     headerHeight +
-    sections.reduce((h, s) => h + headingHeight + s.rows.length * rowHeight, 0) +
+    sections.reduce((h, s) => h + headingHeight + Math.ceil(s.rows.length / stacks) * rowHeight, 0) +
     (sections.length - 1) * 22 +
     32 +
     footerHeight
@@ -102,15 +118,13 @@ export async function renderImage(
     x: number,
     y: number,
     room: number,
-    font: number,
+    size: number,
     color = ink,
     bold = false,
     end = false,
   ) {
-    const setFont = (px: number) =>
-      (ctx.font = (bold ? '600 ' : '') + px + 'px Inter, Arial, "Microsoft YaHei", sans-serif')
-    setFont(font)
-    if (ctx.measureText(value).width > room) setFont(font * 0.86)
+    ctx.font = font(size, bold)
+    if (ctx.measureText(value).width > room) ctx.font = font(size * 0.86, bold)
     let shown = value
     while (shown && ctx.measureText(shown).width > room) shown = shown.slice(0, -2).trimEnd() + '…'
     ctx.fillStyle = color
@@ -150,41 +164,88 @@ export async function renderImage(
       x += 26 + text(label, x + 26, headerHeight - 37, 240, 22, muted) + 30
     }
   }
-  sections.forEach(({ labels, rows }, index) => {
-    if (index) y += 22
-    const columns = labels.length - 1
-    const colWidth = isTable ? 620 / columns : 0
-    const end = (i: number) => right - (columns - 1 - i) * colWidth
-    if (headingHeight) {
+  /** One line per card, with the bar as a line below it. */
+  function drawDense({ labels, rows }: Section) {
+    const perStack = Math.ceil(rows.length / stacks)
+    const cellWidth = (isTable ? dense.table.cell : dense.ranking.cell) * k
+    const rankWidth = rows.some((row) => row.rank) ? 58 * k : 0
+    for (let stack = 0; stack < stacks; stack++) {
+      const x = pad + stack * (column + gap)
+      const end = (i: number) => x + column - (labels.length - 2 - i) * cellWidth
       if (isTable) {
-        text(at(labels, 0), pad, y + 24, 400, 22, muted)
-        labels.slice(1).forEach((v, i) => text(v, end(i), y + 24, colWidth - 16, 22, muted, false, true))
-      } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
-      y += headingHeight
-    }
-    for (const row of rows) {
-      const middle = y + rowHeight / 2
-      const left = row.rank ? pad + 62 : pad
-      if (row.rank) text(row.rank, pad, middle, 54, 25, Number(row.rank) <= 3 ? accent : muted, true)
-      const barLeft = 480
-      const room = (isTable ? right - columns * colWidth : barLeft) - left - 24
-      text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
-      if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
-      if (isTable) row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
-      else {
-        const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - 130) * row.ratio)
-        if (length) bar(barLeft, middle, length, colors[row.color ?? ''] ?? '#12b28b')
-        text(at(row.cells, 0), barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
+        text(at(labels, 0), x, y + 24, 200, 20 * k, muted)
+        labels
+          .slice(1)
+          .forEach((v, i) => text(v, end(i), y + 24, cellWidth - 12 * k, 18 * k, muted, false, true))
       }
-      y += rowHeight
+      rows.slice(stack * perStack, (stack + 1) * perStack).forEach((row, i) => {
+        const top = y + headingHeight + i * rowHeight
+        const middle = top + rowHeight * 0.45
+        if (row.rank)
+          text(row.rank, x, middle, rankWidth, 19 * k, Number(row.rank) <= 3 ? accent : muted, true)
+        const left = x + rankWidth
+        const room = column - rankWidth - (labels.length - 1) * cellWidth
+        const used = text(row.name, left, middle, room, 22 * k, ink, true) + 12 * k
+        // Drop whole parts that do not fit. The memory goes last, as it tells apart cards of one name.
+        const parts = row.detail.split(' · ')
+        ctx.font = font(16 * k)
+        while (parts.length && ctx.measureText(parts.join(' · ')).width > room - used - 12 * k)
+          parts.splice(
+            Math.max(
+              0,
+              parts.findIndex((part) => !/\d\s[GM]B/.test(part)),
+            ),
+            1,
+          )
+        if (parts.length) text(parts.join(' · '), left + used, middle, room - used, 16 * k, muted)
+        row.cells.forEach((v, c) => text(v, end(c), middle, cellWidth - 12 * k, 21 * k, ink, true, true))
+        const line = top + rowHeight - 5 * k
+        rect(left, line, column - rankWidth, isTable ? 1 : 4 * k, soft, 2 * k)
+        if (row.ratio) {
+          const length = Math.max(4 * k, (column - rankWidth) * row.ratio)
+          rect(left, line, length, 4 * k, colors[row.color ?? ''] ?? '#12b28b', 2 * k)
+        }
+      })
     }
-  })
+    y += headingHeight + perStack * rowHeight
+  }
+  if (stacks > 1) drawDense(at(sections, 0))
+  else
+    sections.forEach(({ labels, rows }, index) => {
+      if (index) y += 22
+      const columns = labels.length - 1
+      const colWidth = isTable ? 620 / columns : 0
+      const end = (i: number) => right - (columns - 1 - i) * colWidth
+      if (headingHeight) {
+        if (isTable) {
+          text(at(labels, 0), pad, y + 24, 400, 22, muted)
+          labels.slice(1).forEach((v, i) => text(v, end(i), y + 24, colWidth - 16, 22, muted, false, true))
+        } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
+        y += headingHeight
+      }
+      for (const row of rows) {
+        const middle = y + rowHeight / 2
+        const left = row.rank ? pad + 62 : pad
+        if (row.rank) text(row.rank, pad, middle, 54, 25, Number(row.rank) <= 3 ? accent : muted, true)
+        const barLeft = 480
+        const room = (isTable ? right - columns * colWidth : barLeft) - left - 24
+        text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
+        if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
+        if (isTable) row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
+        else {
+          const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - 130) * row.ratio)
+          if (length) bar(barLeft, middle, length, colors[row.color ?? ''] ?? '#12b28b')
+          text(at(row.cells, 0), barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
+        }
+        y += rowHeight
+      }
+    })
   y += 32
   rect(0, y, width, footerHeight, soft)
   logo(pad, y + 56, 1.05)
   text('GPU Atlas', pad + 64, y + 78, 600, 34, ink, true)
   text(site.host + site.pathname.replace(/\/$/, ''), pad, y + 126, 800, 23, muted)
-  await drawSiteCode(ctx, site, y)
+  await drawSiteCode(ctx, site, right, y)
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error('PNG'))), 'image/png'),
   )

@@ -84,6 +84,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
   const [shot, setShot] = useState<Shot>()
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [zoomed, setZoomed] = useState(false)
   const total = firstSection(data).rows.length
   const end = Math.min(total, start + size)
   const paged = data.sections.length === 1
@@ -133,7 +134,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
   }
   const canCopy = 'clipboard' in navigator && typeof ClipboardItem !== 'undefined'
   const canShare = !!shot && !!navigator.canShare?.({ files: [shot.file] })
-  const sizes = pageSizes.filter((_, i) => !i || total > pageSizes[i - 1]!)
+  const sizes = [...pageSizes.filter((n) => n < total), Infinity]
   const settings = (
     <div className="share-settings">
       {paged && sizes.length > 1 && (
@@ -142,8 +143,8 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
           <Choices
             className="share-sizes"
             label={t('每张显示')}
-            options={sizes.map((n) => ({ id: String(n), label: String(n) }))}
-            value={String(sizes.includes(size) ? size : sizes.at(-1))}
+            options={sizes.map((n) => ({ id: String(n), label: n === Infinity ? t('全部') : String(n) }))}
+            value={String(sizes.includes(size) ? size : Infinity)}
             pick={(n) => change(0, Number(n))}
           />
         </section>
@@ -214,11 +215,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
                 label: '预览图片',
                 primary: true,
                 run: (ids) => {
-                  change(
-                    0,
-                    ids.length > defaultSize ? Math.max(...pageSizes) : defaultSize,
-                    selectedData(source, new Set(ids)),
-                  )
+                  change(0, Infinity, selectedData(source, new Set(ids)))
                   setChoosing(false)
                 },
               },
@@ -226,8 +223,24 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
           />
         ) : (
           <div className="share-body">
-            <div ref={pane} className={'share-pane' + (paged ? '' : ' long')} aria-busy={!ready && !error}>
-              {shot ? <img src={shot.url} alt={data.title} /> : !error && <p>{t('正在生成图片')}</p>}
+            <div
+              ref={pane}
+              className={'share-pane' + (paged ? '' : ' long') + (paged && zoomed ? ' zoomed' : '')}
+              aria-busy={!ready && !error}
+            >
+              {shot ? (
+                <button
+                  className="share-zoom"
+                  disabled={!paged}
+                  aria-label={t('放大预览')}
+                  aria-pressed={zoomed}
+                  onClick={() => setZoomed(!zoomed)}
+                >
+                  <img src={shot.url} alt={data.title} />
+                </button>
+              ) : (
+                !error && <p>{t('正在生成图片')}</p>
+              )}
             </div>
             {settings}
             <div className="share-buttons">

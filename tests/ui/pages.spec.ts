@@ -247,4 +247,21 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: '保存图片' }).click()
   expect((await download).suggestedFilename()).toBe('GPU-Atlas-21-40.png')
+  // Every card fits in one image that phones can still draw.
+  for (const name of ['compute', 'library'] as const) {
+    await page.keyboard.press('Escape')
+    await openPage(page, name)
+    const count = await page.locator('.toolbar h2 > :last-child').innerText()
+    await page.locator('.tool.share').click()
+    await page.locator('.share-sizes button').last().click()
+    await expect(page.locator('.share-pages')).toHaveCount(0)
+    await expect(pane).toHaveAttribute('aria-busy', 'false', { timeout: 20_000 })
+    const pixels = await pane
+      .locator('img')
+      .evaluate((img: HTMLImageElement) => img.naturalWidth * img.naturalHeight)
+    expect(pixels).toBeLessThan(2 ** 24)
+    const all = page.waitForEvent('download')
+    await page.getByRole('button', { name: '保存图片' }).click()
+    expect((await all).suggestedFilename()).toBe(`GPU-Atlas-1-${count}.png`)
+  }
 })

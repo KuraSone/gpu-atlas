@@ -1,3 +1,4 @@
+import { wrapAfterDots } from '../lib/utils'
 import { memo } from 'react'
 import { Check, EyeOff, Plus } from 'lucide-react'
 import { Button } from './ui/button'
@@ -58,7 +59,7 @@ function Name({ g, english, show }: Common) {
   return (
     <button className="name" title={nameOf(g) + ' · ' + subtitle(g)} onClick={() => show(g)}>
       <b>{nameOf(g)}</b>
-      <small>{subtitle(g)}</small>
+      <small>{wrapAfterDots(subtitle(g))}</small>
     </button>
   )
 }

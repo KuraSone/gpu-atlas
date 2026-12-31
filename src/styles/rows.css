@@ -37,7 +37,8 @@
 }
 .row {
   display: grid;
-  grid-template-columns: 2.875rem minmax(10.9375rem, 26%) 1fr 4.125rem;
+  /* Room for the longest details under a name. */
+  grid-template-columns: 2.875rem minmax(16rem, 26%) 1fr 4.125rem;
   gap: 0.75rem;
   align-items: center;
   padding: 0 var(--inset);
@@ -193,8 +194,16 @@ sup {
 }
 @media (width <= 60rem) {
   .row {
-    grid-template-columns: 2rem 31% 1fr 4rem;
+    grid-template-columns: 2rem 38% 1fr 4rem;
     gap: 0.5rem;
+  }
+  /* Too narrow for the details on one line, on phones too. */
+  .row.ranking-row {
+    height: 5.375rem;
+    contain-intrinsic-height: auto 5.375rem;
+  }
+  .ranking-row .name small {
+    white-space: normal;
   }
 }
 @media (width <= 47.5rem) {
@@ -236,10 +245,10 @@ sup {
     gap: 0.25rem;
   }
   .row.ranking-row {
-    height: 5.25rem;
-    grid-template-rows: 2.875rem 1.25rem;
+    height: 6rem;
+    grid-template-rows: 3.5rem 1.25rem;
     row-gap: 0.25rem;
-    contain-intrinsic-height: auto 5.25rem;
+    contain-intrinsic-height: auto 6rem;
   }
   .ranking-row .name {
     align-self: end;
@@ -249,6 +258,11 @@ sup {
   }
   .ranking-row .name small {
     margin-top: 2px;
+  }
+}
+@media (width <= 22rem) {
+  .ranking-row .name b {
+    font-size: var(--t-note);
   }
 }
 @media (hover: none), (any-pointer: coarse), (width <= 47.5rem) {

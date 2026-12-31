@@ -1,3 +1,4 @@
+import { wrapAfterDots } from '../lib/utils'
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
@@ -225,7 +226,7 @@ export default function GameLadder({
                 const label = (
                   <>
                     <b>{nameOf(s)}</b>
-                    {detail && <small>{detail}</small>}
+                    {detail && <small>{wrapAfterDots(detail)}</small>}
                   </>
                 )
                 return (

@@ -774,6 +774,35 @@ test('a page that cannot be loaded says so, and loads again', async ({ page }) =
   await expect(page.locator('article .name').first()).toBeVisible()
 })
 
+for (const width of [320, 390, 780, 1000, 1280])
+  test('no text of a card in the ladders is cut, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const lang of ['zh-CN', 'en'] as const) {
+      if (lang === 'en') await switchLanguage(page, 'en')
+      for (const name of ['compute', 'games'] as const) {
+        await openPage(page, name)
+        // Rows off screen skip layout, and then nothing in them looks cut.
+        await page.addStyleTag({ content: '.row.ranking-row { content-visibility: visible }' })
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.ranking-row .name')]
+            .filter(
+              (e) =>
+                e.getBoundingClientRect().top <
+                  e.closest('.row')!.getBoundingClientRect().top + (innerWidth < 760 ? 5 : 1) ||
+                [...e.querySelectorAll('b, small')].some(
+                  (text) =>
+                    text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 2,
+                ),
+            )
+            .map((e) => e.textContent),
+        )
+        expect(cut, name + ' ' + lang).toEqual([])
+        const bar = await page.locator('.ranking-row .chart i').first().boundingBox()
+        expect(bar!.width, 'longest bar, ' + name + ' ' + lang).toBeGreaterThan(60)
+      }
+    }
+  })
+
 for (const width of [780, 1000, 1280])
   test('no name in the sidebar is cut, at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })

@@ -9,7 +9,7 @@
   color: var(--muted);
 }
 .game-panel .game-row {
-  grid-template-columns: 2.875rem minmax(10.9375rem, 30%) 1fr 2.0625rem;
+  grid-template-columns: 2.875rem minmax(17.5rem, 30%) 1fr 2.0625rem;
 }
 .game-panel .headings span:nth-child(3),
 :lang(en) .game-panel .headings span:nth-child(3) {
@@ -37,6 +37,11 @@ div.name:hover b {
   width: 0.8125rem;
   height: 0.8125rem;
   margin-left: 0.1875rem;
+}
+@media (width <= 60rem) {
+  .game-panel .game-row {
+    grid-template-columns: 2rem 38% 1fr 2.0625rem;
+  }
 }
 @media (width <= 47.5rem) {
   .game-panel .game-row {

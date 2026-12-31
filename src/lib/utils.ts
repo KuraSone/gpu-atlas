@@ -6,3 +6,5 @@ export const flip = <T>(list: T[], id: T) =>
 export function cn(...values: ClassValue[]) {
   return twMerge(clsx(values))
 }
+/** Details that may wrap after a dot, never before it. */
+export const wrapAfterDots = (details: string) => details.replaceAll(' · ', '\u00a0· ')

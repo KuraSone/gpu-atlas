@@ -3,12 +3,15 @@ import { loadChinese, loadEnglish } from '../i18n'
 // Explanations need their Chinese texts before the page draws.
 const withTexts = <T>(page: Promise<T>) => Promise.all([page, loadChinese()]).then(([module]) => module)
 
+let details: typeof import('../components/GpuDialog') | undefined
+// React keeps a loading notice up for 0.3 s, even over a page that is already here. This one shows at once.
+export const readyGpuDialog = () => details?.default
 // Pages, details and the English texts outside the first view keep their own chunks. They load once the first view is idle,
 // so opening one later does not wait for the network.
 const loaders = {
   game: () => import('../components/GameLadder'),
   chips: () => withTexts(import('../components/ChipAtlas')),
-  details: () => withTexts(import('../components/GpuDialog')),
+  details: async () => (details = await withTexts(import('../components/GpuDialog'))),
   english: loadEnglish,
 }
 let warming = false

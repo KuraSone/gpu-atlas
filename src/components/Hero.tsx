@@ -15,7 +15,8 @@ export default function Hero({
 }) {
   return (
     <section className="hero">
-      <Card />
+      {/* A new page spins the fans again. */}
+      <Card key={page} />
       <h1>{title}</h1>
       <p>
         {page === sections.compare ? (

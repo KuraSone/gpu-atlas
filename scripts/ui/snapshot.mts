@@ -49,7 +49,11 @@ const read = (page: Page) =>
 
 const result: Record<string, Row[]> = {}
 async function visit(browser: Browser, url: string, [width, colorScheme, lang]: View) {
-  const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme })
+  const context = await browser.newContext({
+    viewport: { width, height: 800 },
+    colorScheme,
+    reducedMotion: 'reduce',
+  })
   await context.addInitScript((l) => localStorage.setItem('gpu-atlas.language', l), lang)
   const page = await context.newPage()
   page.setDefaultTimeout(8000)

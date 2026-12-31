@@ -18,6 +18,7 @@
 @import './styles/picker.css';
 @import './styles/sharing.css';
 @import './styles/fullscreen.css';
+@import './styles/motion.css';
 @source "./App.tsx";
 @source "./components";
 @custom-variant dark (&:where(.dark,.dark *));

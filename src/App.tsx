@@ -1,4 +1,4 @@
-import { lazy, useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 import display from '../data/catalog/display.json'
 import type { ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
@@ -15,7 +15,8 @@ import Hero from './components/Hero'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
-import { openChipAtlas, openGameLadder, openGpuDialog, warmPages } from './lib/pages'
+import { useRise } from './lib/motion'
+import { openChipAtlas, openGameLadder, openGpuDialog, readyGpuDialog, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useTheme } from './lib/theme'
 import { useCompact } from './lib/useCompact'
@@ -23,7 +24,12 @@ import { useFullscreen } from './lib/useFullscreen'
 
 const GameLadder = lazy(openGameLadder)
 const ChipAtlas = lazy(openChipAtlas)
-const GpuDialog = lazy(openGpuDialog)
+const LazyGpuDialog = lazy(openGpuDialog)
+function GpuDialog(props: ComponentProps<typeof LazyGpuDialog>) {
+  // Keeps its first choice, because another component would start the dialog afresh.
+  const [View] = useState(() => readyGpuDialog() ?? LazyGpuDialog)
+  return <View {...props} />
+}
 
 function savedMetric() {
   const saved = load('tab', 'metric')
@@ -43,6 +49,9 @@ export default function App({ language }: { language: Language }) {
   useEffect(() => save('tab', 'page', page), [page])
   useEffect(() => save('tab', 'metric', metric), [metric])
   useEffect(warmPages, [])
+
+  const main = useRef<HTMLElement>(null)
+  useRise(main, page)
 
   const compact = useCompact()
   const [filters, setFilters] = useState({ open: false, compact })
@@ -94,7 +103,7 @@ export default function App({ language }: { language: Language }) {
           chooseTheme={chooseTheme}
         />
       )}
-      <main className={fullscreen ? undefined : 'wrap'}>
+      <main ref={main} className={fullscreen ? undefined : 'wrap'}>
         {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
         {page === sections.games ? (
           <GameLadder

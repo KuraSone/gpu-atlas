@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { at } from '../lib/at'
+import { useSlidingMark } from '../lib/motion'
 import { Info, Moon, Sun } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { sections } from '../catalog/sections'
@@ -33,6 +35,8 @@ export default function Header({
   dark: boolean
   chooseTheme: (dark: boolean) => void
 }) {
+  const nav = useRef<HTMLElement>(null)
+  useSlidingMark(nav, '.on > span', '::after', page)
   return (
     <header>
       <div className="wrap flex items-center">
@@ -46,7 +50,7 @@ export default function Header({
             GPU<span>Atlas</span>
           </strong>
         </button>
-        <nav>
+        <nav ref={nav}>
           {tabs.map((i) => (
             <button
               key={i}
@@ -57,6 +61,8 @@ export default function Header({
               <span>{t(at(names, i))}</span>
               {i === sections.compare && pickedCount > 0 && (
                 <Badge
+                  // A new count is a new element, so it plays its animation.
+                  key={pickedCount}
                   variant="default"
                   className="h-5 min-w-5 px-1.5"
                   aria-label={

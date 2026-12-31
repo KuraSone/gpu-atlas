@@ -1,4 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
+import { useSlidingMark } from '../lib/motion'
+
+const current = '[aria-pressed=true]'
 
 /** A row of buttons with one pressed. Its highlight slides over from the previous one. */
 export default function Choices<Id extends string>({
@@ -13,28 +16,13 @@ export default function Choices<Id extends string>({
   pick: (id: Id) => void
 }) {
   const bar = useRef<HTMLDivElement>(null)
-  const last = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const row = bar.current!
-    const to = row.querySelector<HTMLElement>('[aria-pressed=true]')
-    const from = last.current
-    last.current = to
-    if (!to) return
+    const pressed = row.querySelector<HTMLElement>(current)
     // On a phone the row may scroll. Centring the pressed button also brings its neighbours into reach.
-    row.scrollLeft = to.offsetLeft - (row.clientWidth - to.offsetWidth) / 2
-    if (!from || from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const centre = (e: HTMLElement) => e.offsetLeft + e.offsetWidth / 2
-    const move = `translate(${centre(from) - centre(to)}px, ${from.offsetTop - to.offsetTop}px)`
-    // Only a transform, so it stays smooth while the list below is drawn.
-    to.animate(
-      [{ transform: `${move} scaleX(${from.offsetWidth / to.offsetWidth})` }, { transform: 'none' }],
-      {
-        duration: 260,
-        easing: 'cubic-bezier(0.3, 0.8, 0.3, 1)',
-        pseudoElement: '::before',
-      },
-    )
+    if (pressed) row.scrollLeft = pressed.offsetLeft - (row.clientWidth - pressed.offsetWidth) / 2
   }, [value])
+  useSlidingMark(bar, current, '::before', value)
   return (
     <div className={'choices ' + className} ref={bar}>
       {options.map(({ id, label }) => (

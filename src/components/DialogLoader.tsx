@@ -6,7 +6,7 @@ type Props = { title: string; t: (text: string) => string; close: () => void; ch
 function Shell({ title, t, close, children }: Props) {
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
-      <DialogContent className="dialog p-0" closeLabel={t('关闭')}>
+      <DialogContent className="dialog p-0 loading" closeLabel={t('关闭')}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>

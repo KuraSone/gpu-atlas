@@ -5,7 +5,7 @@ import { openPage, pages, withBrowser, type PageName } from './browser.mts'
 
 const errors: string[] = []
 async function open(browser: Browser, url: string, options?: BrowserContextOptions) {
-  const page = await (await browser.newContext(options)).newPage()
+  const page = await (await browser.newContext({ reducedMotion: 'reduce', ...options })).newPage()
   page.setDefaultTimeout(8000)
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(url)
@@ -150,6 +150,31 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
             .filter((a) => (a.effect as KeyframeEffect).pseudoElement).length
         })
       assert.equal(slides, reducedMotion === 'reduce' ? 0 : 1, reducedMotion)
+    }
+  },
+  async 'the page moves only for readers who have not asked for less motion'(browser, url) {
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+      const page = await open(browser, url, { reducedMotion })
+      const moving = () =>
+        page.evaluate(async () => {
+          await new Promise(requestAnimationFrame)
+          return document.getAnimations().length
+        })
+      const seen: number[] = []
+      await settle(page)
+      await page.locator('.metrics button').last().click()
+      seen.push(await moving())
+      await openPage(page, 'library')
+      seen.push(await moving())
+      await page.locator('.info').click()
+      seen.push(await moving())
+      assert(
+        seen.every((count) => count > 0 === (reducedMotion !== 'reduce')),
+        reducedMotion + ' ' + seen.join(' '),
+      )
+      // Nothing keeps running once the page is at rest.
+      await page.waitForTimeout(2200)
+      assert.equal(await moving(), 0, 'an animation does not end')
     }
   },
   async 'the fullscreen rows have three widths, kept between visits'(browser, url) {

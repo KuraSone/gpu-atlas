@@ -68,7 +68,7 @@ export default function Card() {
           </g>
         ))}
         {[73, 205, 337].map((x) => (
-          <use key={x} href="#fan" x={x} y="72" />
+          <use className="fan" style={{ transformOrigin: x + 'px 72px' }} key={x} href="#fan" x={x} y="72" />
         ))}
         {[14, 395].flatMap((x) =>
           [16, 127].map((y) => (

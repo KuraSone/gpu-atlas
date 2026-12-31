@@ -1,0 +1,113 @@
+/* Every animation of the page, apart from the ones in src/lib/motion.ts. Readers who ask for less motion get none. */
+@keyframes grow-right {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.12;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+  }
+}
+@keyframes spin-down {
+  from {
+    transform: rotate(-900deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The rows further down are off screen when a list changes. */
+  .item:nth-child(-n + 24) .chart i,
+  .fs-rows .fs-entry:nth-child(-n + 24) .fs-bar i {
+    transform-origin: left;
+    animation: grow-right 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .fs-columns .fs-entry:nth-child(-n + 60) .fs-bar i {
+    transform-origin: bottom;
+    animation: grow-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .fan {
+    animation: spin-down 1.8s cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  [data-slot='dialog-overlay'] {
+    animation: fade 0.18s ease-out;
+  }
+  [data-slot='dialog-content'] {
+    animation: open 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* The details are usually there within a frame. Only a slow download shows that it is loading. */
+  [data-slot='dialog-overlay']:has(+ .loading),
+  .loading {
+    animation-delay: 0.15s;
+    animation-fill-mode: backwards;
+  }
+  header nav [data-slot='badge'],
+  .add.active svg {
+    animation: pop 0.28s ease-out;
+  }
+  .hidden-bar,
+  .picked-card {
+    animation: open 0.2s ease-out;
+  }
+  .tool.sort svg {
+    animation: turn 0.25s ease-out;
+  }
+  .tool,
+  .add:not(.hide-btn),
+  .primary {
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s,
+      scale 0.15s;
+  }
+  .tool:active,
+  .add:active,
+  .primary:active {
+    scale: 0.94;
+  }
+  .facet summary svg,
+  .filter .mob {
+    transition: transform 0.2s;
+  }
+  .facet {
+    interpolate-size: allow-keywords;
+  }
+  .facet::details-content {
+    height: 0;
+    overflow: clip;
+    /* Leaves room for the focus rings. */
+    overflow-clip-margin: 6px;
+    transition:
+      height 0.22s ease-out,
+      content-visibility 0.22s allow-discrete;
+  }
+  .facet[open]::details-content {
+    height: auto;
+  }
+}

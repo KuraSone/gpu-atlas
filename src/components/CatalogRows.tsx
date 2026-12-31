@@ -85,7 +85,8 @@ export function MetricBar({ g, english, show, metric, top }: Common & { metric: 
       className="chart"
       aria-label={nameOf(g) + ' ' + metricTitle(t, metric) + ' ' + t(fmt(g, metric))}
     >
-      {value != null && <i className={g.category} style={barStyle(value / top)} />}
+      {/* Each metric has a bar of its own, which grows when it appears. */}
+      {value != null && <i key={metric} className={g.category} style={barStyle(value / top)} />}
       <strong>
         <Value g={g} metric={metric} t={t} />
       </strong>

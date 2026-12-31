@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { ArchitectureGroups } from './ArchitectureFilter'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import Toolbar from './Toolbar'
+import Choices from './Choices'
 import ChipDialog from './ChipDialog'
 import GradualRows from './GradualRows'
 import { ChipValue, chipFieldTitle, chipText } from './chipDisplay'
@@ -168,18 +169,12 @@ export default function ChipAtlas({
           sort={(next) => change({ asc: next })}
           build={shareData}
         />
-        <div className="metrics chip-metrics">
-          {(Object.keys(sortKeys) as SortKey[]).map((k) => (
-            <button
-              key={k}
-              aria-pressed={key === k}
-              className={key === k ? 'active' : ''}
-              onClick={() => change({ key: k })}
-            >
-              {t(sortKeys[k])}
-            </button>
-          ))}
-        </div>
+        <Choices
+          className="metrics chip-metrics"
+          options={(Object.keys(sortKeys) as SortKey[]).map((id) => ({ id, label: t(sortKeys[id]) }))}
+          value={key}
+          pick={(next) => change({ key: next })}
+        />
         {rows.length ? (
           <div className="chips">
             <Table>

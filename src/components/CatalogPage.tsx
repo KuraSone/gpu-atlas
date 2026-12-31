@@ -7,6 +7,7 @@ import { maxPicked } from '../catalog/usePicked'
 import type { ShareData } from '../lib/shareImage'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
+import Choices from './Choices'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
 import { chipName, defaultMetric, fmt, metrics, metricTitle, textsFor } from './gpuDisplay'
@@ -222,18 +223,12 @@ export default function CatalogPage({
           build={ranking ? shareLadder : shareLibrary}
           onFullscreen={ranking ? toggleFullscreen : undefined}
         />
-        <div className="metrics">
-          {Object.entries(metrics).map(([k, v]) => (
-            <button
-              key={k}
-              aria-pressed={metric === k}
-              className={metric === k ? 'active' : ''}
-              onClick={() => setMetric(k)}
-            >
-              {t(v)}
-            </button>
-          ))}
-        </div>
+        <Choices
+          className="metrics"
+          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
+          value={metric}
+          pick={setMetric}
+        />
         <ShownBar
           only={shown.only}
           items={chosenItems}

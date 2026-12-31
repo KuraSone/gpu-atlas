@@ -1,6 +1,6 @@
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
@@ -11,6 +11,7 @@ import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/sh
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { modelName } from '../i18n'
 import { save } from '../lib/stored'
+import Choices from './Choices'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
@@ -41,13 +42,6 @@ export default function GameLadder({
   const [open, expand] = useState(false)
   useEffect(() => save('visits', 'games', view.shown), [view.shown])
   useEffect(() => save('tab', 'test', view.test), [view.test])
-  // On a phone the tests slide sideways. Centring the picked one also brings its neighbours into reach.
-  const bar = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const active = bar.current?.querySelector<HTMLElement>('.active')
-    if (active)
-      bar.current!.scrollLeft = active.offsetLeft - (bar.current!.clientWidth - active.offsetWidth) / 2
-  }, [view.test, fullscreen])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
   const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
   const reset = () => setView((prev = firstGameView) => openTest(prev.test))
@@ -106,13 +100,12 @@ export default function GameLadder({
   }
   const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
   const variants = openFamily.variants.length > 1 && (
-    <div className="variants">
-      {openFamily.variants.map(({ id, api }) => (
-        <button key={id} aria-pressed={view.test === id} onClick={() => pickTest(id)}>
-          {api}
-        </button>
-      ))}
-    </div>
+    <Choices
+      className="variants"
+      options={openFamily.variants.map(({ id, api }) => ({ id, label: api }))}
+      value={view.test}
+      pick={pickTest}
+    />
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const shareData = () => ({
@@ -181,18 +174,12 @@ export default function GameLadder({
         >
           {variants}
         </Toolbar>
-        <div className="metrics tests" ref={bar}>
-          {testFamilies.map((family) => (
-            <button
-              key={family.name}
-              aria-pressed={family === openFamily}
-              className={family === openFamily ? 'active' : ''}
-              onClick={() => family !== openFamily && pickTest(family.variants[0].id)}
-            >
-              {family.name}
-            </button>
-          ))}
-        </div>
+        <Choices
+          className="metrics tests"
+          options={testFamilies.map(({ name }) => ({ id: name, label: name }))}
+          value={openFamily.name}
+          pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0].id)}
+        />
 
         <ShownBar
           only={shown.only}

@@ -40,7 +40,25 @@
 .tool.expand {
   --label: 65px;
 }
+.choices {
+  position: relative;
+  /* Keeps the highlight below every label, also while it slides. */
+  isolation: isolate;
+}
+.choices button {
+  position: relative;
+  transition: color 0.2s;
+}
+.choices [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--highlight);
+}
 .metrics {
+  --highlight: var(--pale);
   padding: 0 var(--inset) 14px;
   display: flex;
   flex-wrap: wrap;
@@ -65,12 +83,11 @@
 .metrics:not(.tests) button {
   min-width: calc(5.6em + 26px);
 }
-.metrics button:not(.active):hover {
+.metrics button[aria-pressed='false']:hover {
   color: var(--ink);
   background: var(--rail);
 }
-.metrics button.active {
-  background: var(--pale);
+.metrics [aria-pressed='true'] {
   color: var(--green);
 }
 .metrics button:focus-visible {
@@ -82,10 +99,10 @@
   container: ladder / inline-size;
 }
 .metrics.tests {
-  position: relative;
   justify-content: space-between;
 }
 .variants {
+  --highlight: var(--card);
   display: flex;
   padding: 3px;
   border-radius: 17px;
@@ -105,7 +122,6 @@
   color: var(--muted);
 }
 .app .variants [aria-pressed='true'] {
-  background: var(--card);
   color: var(--green);
 }
 @container ladder (max-width: 720px) {

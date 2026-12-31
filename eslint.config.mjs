@@ -17,10 +17,14 @@ export default defineConfig([
     files: ['scripts/ui/*.mjs'],
     languageOptions: {
       globals: Object.fromEntries(
-        ['document', 'getComputedStyle', 'innerHeight', 'innerWidth', 'localStorage'].map((name) => [
-          name,
-          'readonly',
-        ]),
+        [
+          'document',
+          'getComputedStyle',
+          'innerHeight',
+          'innerWidth',
+          'localStorage',
+          'requestAnimationFrame',
+        ].map((name) => [name, 'readonly']),
       ),
     },
   },

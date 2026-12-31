@@ -94,7 +94,7 @@ const checks = {
           const before = await place()
           await tests.last().click()
           await page.waitForFunction(() => {
-            const [bar, active] = ['.tests', '.tests .active'].map((s) =>
+            const [bar, active] = ['.tests', '.tests [aria-pressed=true]'].map((s) =>
               document.querySelector(s).getBoundingClientRect(),
             )
             return active.left >= bar.left && active.right <= bar.right
@@ -124,6 +124,20 @@ const checks = {
         })
         assert(Math.abs(left - right) < 2, [name, width, left, right].join(' '))
       }
+    }
+  },
+  async 'the highlight slides to the picked metric, unless motion is reduced'(browser, url) {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const page = await open(browser, url, { reducedMotion })
+      const slides = await page
+        .locator('.metrics button')
+        .last()
+        .evaluate(async (button) => {
+          button.click()
+          await new Promise(requestAnimationFrame)
+          return button.getAnimations({ subtree: true }).filter((a) => a.effect.pseudoElement).length
+        })
+      assert.equal(slides, reducedMotion === 'reduce' ? 0 : 1, reducedMotion)
     }
   },
   async 'the fullscreen rows have three widths, kept between visits'(browser, url) {

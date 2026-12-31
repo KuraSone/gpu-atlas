@@ -107,7 +107,7 @@ html:has(body[data-scroll-locked]) {
 }
 .dialog .comparison {
   border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  border-radius: var(--r-panel);
 }
 .dialog .comparison :is(th, td) {
   padding: 9px 12px;
@@ -147,7 +147,7 @@ html:has(body[data-scroll-locked]) {
 }
 .dialog .source-list a {
   margin: 0;
-  border-radius: var(--r-control);
+  border-radius: var(--r-panel);
   background: var(--bg);
   color: var(--ink);
   padding: 9px;
@@ -173,7 +173,7 @@ html:has(body[data-scroll-locked]) {
   align-items: center;
   margin-left: 6px;
   padding: 1px 6px;
-  border-radius: var(--r-round);
+  border-radius: var(--r-control);
   font-size: 11px;
   font-style: normal;
   font-weight: 500;

@@ -26,15 +26,12 @@ html {
   --ring: #007e62;
   /* Filled buttons keep one green in both themes, dark enough for white text. */
   --solid: #007d60;
-  --radius: 0.75rem;
-  --r-panel: 15px;
-  --r-frame: 12px;
-  --r-control: 9px;
-  --r-small: 6px;
+  /* Two shapes: controls are pills, everything that holds content is a panel. The rest is for bars and dots. */
+  --r-control: 999px;
+  --r-panel: 14px;
   --r-dot: 3px;
-  --r-bar: 3px 7px 7px 3px;
-  --r-round: 999px;
-  --raised: #ffffff;
+  --r-end: 7px;
+  --r-bar: var(--r-dot) var(--r-end) var(--r-end) var(--r-dot);
   /* Legacy aliases mapped to shadcn tokens */
   --bg: var(--background);
   --card: var(--card-surface);
@@ -63,7 +60,6 @@ html.dark,
   --background: #10151a;
   --foreground: #ebf3f8;
   --card-surface: #182129;
-  --raised: #3a4754;
   --card-foreground: #ebf3f8;
   --popover: #182129;
   --popover-foreground: #ebf3f8;
@@ -121,7 +117,7 @@ em {
   font-weight: 600;
   background: var(--rail);
   color: var(--muted);
-  border-radius: var(--r-small);
+  border-radius: var(--r-control);
   padding: 1px 7px;
   font-style: normal;
 }

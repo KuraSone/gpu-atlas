@@ -36,7 +36,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 7px 2px 9px;
-  border-radius: var(--r-round);
+  border-radius: var(--r-control);
   background: var(--rail);
   color: var(--ink);
   font-size: 12px;

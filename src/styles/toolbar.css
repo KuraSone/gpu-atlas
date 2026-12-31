@@ -29,16 +29,12 @@
   min-width: 34px;
   padding: 0;
 }
-/* Every choice is in view. It fills a row, or two even rows where the page is narrow. */
+/* Every choice is in view. It fills a row, or a few rows where the page is narrow. */
 .metrics {
   margin: 0 var(--inset) 16px;
 }
-.metrics.tests {
-  grid-auto-columns: auto;
-}
 .metrics button {
-  height: 34px;
-  padding: 0 8px;
+  padding: 0;
   font-size: 14px;
 }
 /* These share a row with the title, so they are only as wide as their names. */
@@ -53,7 +49,7 @@
 }
 .unit-choices {
   display: flex;
-  gap: 4px;
+  gap: 12px;
   margin-right: auto;
 }
 .unit-choices .variants {
@@ -64,13 +60,15 @@
     grid: auto-flow / repeat(3, 1fr);
   }
 }
-@container ladder (width <= 860px) {
-  .metrics.tests {
-    grid: auto-flow / repeat(4, 1fr);
+/* Buttons share the row evenly. Once they would be narrower than the longest name, they wrap, four to a row at most. */
+@container ladder (width <= 910px) {
+  .metrics.tests button {
+    font-size: 12px;
   }
-  /* The longest of seven names takes the eighth place, too. */
-  .metrics.tests button:nth-child(6):nth-last-child(2) {
-    grid-column: span 2;
+}
+@container ladder (width <= 790px) {
+  .metrics.tests {
+    grid: auto-flow / repeat(auto-fit, minmax(max(106px, 25%), 1fr));
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */
@@ -165,7 +163,6 @@
   .metrics button {
     font-size: 13px;
     height: 36px;
-    padding: 0 4px;
   }
   .tool {
     padding: 0 7px;

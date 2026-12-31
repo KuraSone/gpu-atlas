@@ -167,7 +167,7 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.units')).toHaveCount(0)
 })
 
-test('every metric is in view, in rows without gaps', async ({ page }) => {
+test('every metric is in view, on one line each', async ({ page }) => {
   for (const lang of ['zh-CN', 'en'] as const) {
     if (lang === 'en') await switchLanguage(page, lang)
     for (const name of ['compute', 'games', 'dies'] as const) {
@@ -181,14 +181,25 @@ test('every metric is in view, in rows without gaps', async ({ page }) => {
             cut: c.scrollWidth > c.clientWidth || c.scrollHeight > c.clientHeight,
           }))
           const tops = new Set(all.map(({ r }) => Math.round(r.top)))
-          const even = [...tops].every((top) => {
-            const row = all.filter(({ r }) => Math.round(r.top) === top)
-            const [left, right] = [row[0]!.r.left - box.left, box.right - row.at(-1)!.r.right]
-            return left >= 0 && right >= 0 && Math.abs(left - right) < 2
+          const row = all.filter(({ r }) => Math.round(r.top) === Math.min(...tops))
+          const [left, right] = [row[0]!.r.left - box.left, box.right - row.at(-1)!.r.right]
+          const filled = left >= 0 && right >= 0 && Math.abs(left - right) < 2
+          const wrapped = [...bar.children].some((c) => {
+            const text = document.createRange()
+            text.selectNodeContents(c)
+            return text.getClientRects().length > 1
           })
-          return { even, few: tops.size <= 2, cut: all.some(({ cut }) => cut) }
+          const widths = all.map(({ r }) => r.width)
+          const equal = Math.max(...widths) - Math.min(...widths) < 1
+          return { filled, equal, few: tops.size <= 4, cut: all.some(({ cut }) => cut), wrapped }
         })
-        expect(layout, [lang, name, width].join(' ')).toEqual({ even: true, few: true, cut: false })
+        expect(layout, [lang, name, width].join(' ')).toEqual({
+          filled: true,
+          equal: true,
+          few: true,
+          cut: false,
+          wrapped: false,
+        })
       }
     }
   }

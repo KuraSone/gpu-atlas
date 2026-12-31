@@ -38,7 +38,7 @@
   justify-content: space-between;
   gap: 6px;
   background: var(--rail);
-  border-radius: var(--r-frame);
+  border-radius: var(--r-panel);
   padding: 10px 8px 10px 12px;
 }
 .picked-card .name {
@@ -48,7 +48,7 @@
 .remove {
   flex: none;
   padding: 4px;
-  border-radius: var(--r-small);
+  border-radius: var(--r-control);
   color: var(--muted);
 }
 .remove:hover {

@@ -51,7 +51,7 @@
   max-width: 100%;
   padding: 2px 6px;
   background: color-mix(in srgb, var(--card) 10%, transparent);
-  border-radius: var(--r-small);
+  border-radius: var(--r-control);
 }
 .series-tip {
   display: flex;
@@ -63,7 +63,7 @@
   background: var(--ink);
   color: var(--card);
   padding: 8px;
-  border-radius: var(--r-control);
+  border-radius: var(--r-panel);
   font-size: 12px;
   line-height: 1.5;
   box-shadow: 0 4px 14px #071c3026;

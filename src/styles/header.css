@@ -109,7 +109,7 @@ header nav [data-slot='badge'] {
   padding: 0 4px;
   font-size: 11px;
   line-height: 1;
-  border-radius: var(--r-small);
+  border-radius: var(--r-control);
 }
 .header-tools .language {
   width: 48px;

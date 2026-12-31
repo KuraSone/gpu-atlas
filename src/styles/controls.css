@@ -1,6 +1,6 @@
 /* The look of every control. Other files only place them. */
 
-/* One of several: a raised button in a sunken frame. */
+/* One of several: a pale pill marks the current one. */
 .choices {
   position: relative;
   /* Keeps the highlight below every label, also while it slides. */
@@ -8,9 +8,6 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  padding: 3px;
-  border-radius: var(--r-frame);
-  background: var(--rail);
 }
 .choices button {
   position: relative;
@@ -18,13 +15,14 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 28px;
+  height: 34px;
   padding: 0 12px;
   border-radius: var(--r-control);
   color: var(--muted);
   font-size: 13px;
   font-weight: 550;
-  line-height: 1.15;
+  line-height: 1;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 .choices button:hover {
@@ -39,8 +37,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--raised);
-  box-shadow: 0 1px 2px #071c301f;
+  background: var(--pale);
 }
 .choices button:focus-visible {
   outline: 2px solid var(--green);

@@ -83,7 +83,7 @@
 }
 .fs-entry {
   text-align: left;
-  border-radius: var(--r-frame);
+  border-radius: var(--r-panel);
 }
 .fs-entry:hover {
   color: inherit;
@@ -223,14 +223,14 @@ button.fs-entry:hover b {
   margin: -26px 0 4px;
   padding-inline: 4px;
   line-height: 22px;
-  border-radius: var(--r-small);
+  border-radius: var(--r-control);
   background: var(--card);
   font-size: 14px;
 }
 .fs-columns .fs-bar i {
   width: 34px;
   height: max(3px, 100% * var(--ratio));
-  border-radius: var(--r-control) var(--r-control) 0 0;
+  border-radius: var(--r-end) var(--r-end) 0 0;
   background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 45%, var(--card)));
 }
 .fs-meta {

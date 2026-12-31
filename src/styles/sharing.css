@@ -24,7 +24,7 @@
 .share-pane img {
   display: block;
   width: 100%;
-  border-radius: var(--r-frame);
+  border-radius: var(--r-panel);
   box-shadow: 0 6px 24px #0f1e2a24;
   transition: opacity 0.15s;
 }
@@ -45,9 +45,7 @@
 .share-pane[aria-busy='true'] img {
   opacity: 0.55;
 }
-/* All settings are as high as a row of choices. */
 .share-sizes button {
-  height: 32px;
   padding: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -75,8 +73,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 38px;
-  border-radius: var(--r-frame);
+  height: 34px;
+  border-radius: var(--r-control);
   background: var(--rail);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -97,7 +95,7 @@
 .share-panel .pick-gpus {
   justify-content: flex-start;
   width: 100%;
-  height: 38px;
+  height: 34px;
   padding: 0 12px;
 }
 .pick-gpus small {

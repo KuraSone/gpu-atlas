@@ -38,7 +38,7 @@
   justify-content: space-between;
   gap: 6px;
   background: var(--rail);
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
   padding: 10px 8px 10px 12px;
 }
 .picked-card .name {

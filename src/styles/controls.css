@@ -73,3 +73,24 @@
   border-color: var(--green);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent);
 }
+
+/* Continuous corners bend gradually instead of switching from a line to an arc. They look tighter than an arc of
+   the same radius, so the radius grows. Browsers without them keep the arc. */
+@supports (corner-shape: squircle) {
+  :root,
+  .app {
+    --r-panel: 34px;
+    --r-dialog: 44px;
+    --r-least: 18px;
+  }
+  .panel,
+  .picked-card,
+  .fs-entry,
+  .series-tip,
+  .share-pane img,
+  .dialog .comparison,
+  .dialog .source-list a,
+  [data-slot='dialog-content'] {
+    corner-shape: squircle;
+  }
+}

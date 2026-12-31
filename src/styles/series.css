@@ -63,7 +63,7 @@
   background: var(--ink);
   color: var(--card);
   padding: 8px;
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
   font-size: 12px;
   line-height: 1.5;
   box-shadow: 0 4px 14px #071c3026;

@@ -64,6 +64,7 @@
 .dialog {
   /* Matches the DialogHeader inset so titles and body text share one edge. */
   --pad: 1.25rem;
+  --r-nested: max(var(--r-least), var(--r-dialog) - var(--pad));
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
@@ -107,7 +108,7 @@ html:has(body[data-scroll-locked]) {
 }
 .dialog .comparison {
   border: 1px solid var(--line);
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
 }
 .dialog .comparison :is(th, td) {
   padding: 9px 12px;
@@ -147,7 +148,7 @@ html:has(body[data-scroll-locked]) {
 }
 .dialog .source-list a {
   margin: 0;
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
   background: var(--bg);
   color: var(--ink);
   padding: 9px;

@@ -24,7 +24,7 @@
 .share-pane img {
   display: block;
   width: 100%;
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
   box-shadow: 0 6px 24px #0f1e2a24;
   transition: opacity 0.15s;
 }

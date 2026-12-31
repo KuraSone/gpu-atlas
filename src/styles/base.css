@@ -26,9 +26,13 @@ html {
   --ring: #007e62;
   /* Filled buttons keep one green in both themes, dark enough for white text. */
   --solid: #007d60;
-  /* Two shapes: controls are pills, everything that holds content is a panel. The rest is for bars and dots. */
+  /* Corners follow Apple's three shapes. Controls are capsules. Panels and dialogs have a fixed radius, which
+     grows with their size. What they hold is concentric: the outer radius less the gap. See controls.css. */
   --r-control: 999px;
-  --r-panel: 14px;
+  --r-panel: 22px;
+  --r-dialog: 30px;
+  --r-least: 12px;
+  --r-nested: var(--r-least);
   --r-dot: 3px;
   --r-end: 7px;
   --r-bar: var(--r-dot) var(--r-end) var(--r-end) var(--r-dot);
@@ -130,6 +134,7 @@ em {
 .panel {
   background: var(--card);
   border: 1px solid var(--line);
+  --r-nested: max(var(--r-least), var(--r-panel) - var(--inset));
   border-radius: var(--r-panel);
   box-shadow: 0 3px 8px #23395304;
   overflow: hidden;

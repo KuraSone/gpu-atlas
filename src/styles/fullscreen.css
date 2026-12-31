@@ -83,7 +83,7 @@
 }
 .fs-entry {
   text-align: left;
-  border-radius: var(--r-panel);
+  border-radius: var(--r-nested);
 }
 .fs-entry:hover {
   color: inherit;

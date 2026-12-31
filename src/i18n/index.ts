@@ -42,7 +42,8 @@ const han = /[一-龥]/
 export function translate(text: string): string {
   if (!han.test(text) && !text.includes('{')) return text
   // Card details combine a few fixed terms. Searches need them before the dictionary has loaded.
-  if (text.includes(' · '))
+  // A text with a blank to fill, such as <1>, is a label.
+  if (text.includes(' · ') && !text.includes('<1>'))
     return Object.entries(detailTerms).reduce((out, [zh, en]) => out.replace(zh, en), text)
   return dictionary?.toEnglish(text) ?? text
 }

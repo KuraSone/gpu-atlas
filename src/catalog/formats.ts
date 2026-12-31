@@ -23,28 +23,36 @@ const matches = (rule: Rule, vendor: Vendor, arch: string, k: string) =>
   rule.fields.includes(k) &&
   (!rule.architectures || rule.architectures.includes(arch))
 
-/** What a column of figures counts, over all of its cards. `open` tells that some vendors leave the accumulator out. */
+function ruleOf(g: { arch: string }, k: string) {
+  const vendor = vendorOf(g)
+  const [rule, ...others] = accumulation.filter((rule) => matches(rule, vendor, g.arch, k))
+  if (!rule || others.length) throw Error(`${rule ? others.length + 1 : 0} 条累加规则对应 ${g.arch} ${k}`)
+  return rule
+}
+
+/** What a column of figures counts, over all of its cards. `open` tells that some vendors leave it out. */
 export function countedIn(cards: { arch: string; values: Record<string, number | null> }[], k: string) {
   const metric = metrics[k]
   const listed = new Map(cards.filter((g) => g.values[k] != null).map((g) => [g.arch, g]))
   if (!metric || !listed.size) return undefined
-  const accumulators = new Set([...listed.values()].map((g) => formatOf(g, k)!.accumulator))
-  const open = accumulators.delete(null)
-  return { ...metric, accumulators: [...accumulators], open }
+  const rules = [...listed.values()].map((g) => ruleOf(g, k))
+  const vector = rules.some((rule) => rule.unit === 'vector')
+  // Vector units add up in the format they read, so only the unit is worth telling.
+  const accumulators = new Set(rules.map((rule) => rule.accumulator))
+  const undisclosed = accumulators.delete(null)
+  const open = vector ? rules.some((rule) => !rule.unit) : undisclosed
+  return { ...metric, vector, accumulators: [...accumulators], open }
 }
 
 /** What a figure counts: its input, how it adds up, whether it is sparse, and which part of the chip does it. */
 export function formatOf(g: { arch: string }, k: string) {
   const metric = metrics[k]
   if (!metric) return undefined
-  const vendor = vendorOf(g)
-  const rules = accumulation.filter((rule) => matches(rule, vendor, g.arch, k))
-  if (rules.length !== 1) throw Error(`${rules.length} 条累加规则对应 ${g.arch} ${k}`)
-  const [{ unit, accumulator, sources, reason }] = rules as [Rule]
+  const { unit, accumulator, sources, reason } = ruleOf(g, k)
   return {
     ...metric,
     accumulator,
-    unit: unit && (architectureUnits[g.arch] ?? units[vendor]!)[unit],
+    unit: unit && (architectureUnits[g.arch] ?? units[vendorOf(g)]!)[unit],
     sources,
     reason,
   }

@@ -293,15 +293,16 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
 
 test('hovering a metric tells what it counts', async ({ page }) => {
   const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
-  await expect(metric('TF32')).toHaveAttribute('title', '稠密 TF32，FP32 累加')
-  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16，FP32 累加')
+  await expect(metric('TF32')).toHaveAttribute('title', '稠密 TF32 · FP32 累加')
+  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加')
+  await expect(metric('FP32')).toHaveAttribute('title', 'FP32 向量运算')
   await expect(metric('显存带宽')).not.toHaveAttribute('title')
   // Other vendors leave the accumulator open, and the hint says so.
   await openPage(page, 'library')
-  await expect(metric('BF16')).toHaveAttribute('title', /部分厂商未公布/)
+  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加（部分未公布）')
   await openPage(page, 'compute')
   await switchLanguage(page, 'en')
-  await expect(metric('TF32')).toHaveAttribute('title', 'Dense TF32 with FP32 accumulation')
+  await expect(metric('TF32')).toHaveAttribute('title', 'Dense TF32 with FP32 accum.')
 })
 
 test('every row of tests is centred', async ({ page }) => {

@@ -76,12 +76,16 @@ export default function CatalogPage({
   const hint = (k: string) => {
     const format = counted[k]
     if (!format) return undefined
-    const text = !format.accumulators.length
-      ? '稠密 <1>，未公布累加类型'
-      : format.open
-        ? '稠密 <1>，<2> 累加（部分厂商未公布累加类型）'
-        : '稠密 <1>，<2> 累加'
-    return t(text).replace('<1>', format.input).replace('<2>', format.accumulators.join(' / '))
+    const text = format.vector
+      ? '<1> 向量运算'
+      : format.accumulators.length
+        ? '稠密 <1> · <2> 累加'
+        : '稠密 <1> · 累加类型未公布'
+    const partly = format.open && (format.vector || format.accumulators.length)
+    return (
+      t(text).replace('<1>', format.input).replace('<2>', format.accumulators.join(' / ')) +
+      (partly ? t('（部分未公布）') : '')
+    )
   }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))

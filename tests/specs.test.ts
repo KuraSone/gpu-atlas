@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
+import { formatMetrics, formatOf } from '../src/catalog/formats'
 import { metrics, attributes } from '../src/catalog/data'
 import { resolveSource } from '../src/catalog/links'
 import { classifySource, classifyUrl } from '../src/catalog/sourceCategories'
@@ -20,6 +21,27 @@ const card = (id: string) => {
   assert(g, 'Missing card ' + id)
   return g
 }
+
+test('every figure of computing power says what it counts', () => {
+  const missing = new Set<string>()
+  for (const g of gpus)
+    for (const k of formatMetrics) {
+      if (g.values[k] == null) continue
+      const format = formatOf(g, k)
+      assert(format, g.id + ' ' + k)
+      if (!format.unit || !format.accumulator) missing.add(g.arch + ' ' + k)
+    }
+  // The dense TF32 peak of every NVIDIA card is a Tensor Core figure with FP32 accumulation.
+  assert.deepEqual(formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32'), {
+    input: 'TF32',
+    sparsity: 'dense',
+    accumulator: 'FP32',
+    unit: 'Tensor Core',
+    sources: formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32')!.sources,
+    reason: undefined,
+  })
+  assert(missing.size < 40, [...missing].join('\n'))
+})
 
 test('every field has a source or a reason', () => {
   const ids = new Set<string>()

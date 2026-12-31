@@ -1,0 +1,30 @@
+{
+  "amdInt4": {
+    "zh": "AMD 列出了 INT4 峰值，但矩阵核心指令集里没有 INT4 输入的指令，无从确认累加类型。",
+    "en": "AMD lists an INT4 peak, but the Matrix Core instruction set has no INT4 input, so the accumulator cannot be confirmed."
+  },
+  "intelDp4a": {
+    "zh": "Intel 只列出 DP4A 每周期的运算次数，没有写明累加的位数。",
+    "en": "Intel lists DP4A operations per clock without stating the accumulator width."
+  },
+  "intelInt4": {
+    "zh": "Intel 只列出 INT4 吞吐，矩阵扩展的类型表里没有 INT4，无从确认累加类型。",
+    "en": "Intel lists INT4 throughput, but its matrix extension lists no INT4 type, so the accumulator cannot be confirmed."
+  },
+  "huaweiFp32": {
+    "zh": "华为没有写明这一 FP32 峰值来自 Cube 单元还是 Vector 单元。",
+    "en": "Huawei does not say whether this FP32 peak comes from the Cube or the Vector unit."
+  },
+  "huaweiMatrix": {
+    "zh": "华为只公布 Cube 单元的峰值，没有写明累加类型。",
+    "en": "Huawei publishes only Cube unit peaks, without the accumulator type."
+  },
+  "mtNoTensor": {
+    "zh": "这一代没有 Tensor Core，摩尔线程没有写明 INT8 由哪种单元计算、如何累加。",
+    "en": "This generation has no Tensor Cores. Moore Threads does not say which unit computes INT8 or how it accumulates."
+  },
+  "mtMatrix": {
+    "zh": "摩尔线程只公布峰值，没有写明累加类型。",
+    "en": "Moore Threads publishes only peaks, without the accumulator type."
+  }
+}

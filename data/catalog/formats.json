@@ -1,0 +1,623 @@
+{
+  "metrics": {
+    "fp32": {
+      "input": "FP32",
+      "sparsity": "dense"
+    },
+    "fp64": {
+      "input": "FP64",
+      "sparsity": "dense"
+    },
+    "tf32": {
+      "input": "TF32",
+      "sparsity": "dense"
+    },
+    "fp16_acc32": {
+      "input": "FP16",
+      "sparsity": "dense"
+    },
+    "bf16_acc32": {
+      "input": "BF16",
+      "sparsity": "dense"
+    },
+    "int8": {
+      "input": "INT8",
+      "sparsity": "dense"
+    },
+    "fp8_acc32": {
+      "input": "FP8",
+      "sparsity": "dense"
+    },
+    "fp6_acc32": {
+      "input": "FP6",
+      "sparsity": "dense"
+    },
+    "int4": {
+      "input": "INT4",
+      "sparsity": "dense"
+    },
+    "fp4_acc32": {
+      "input": "FP4",
+      "sparsity": "dense"
+    },
+    "int8_dp4a": {
+      "input": "INT8",
+      "sparsity": "dense"
+    },
+    "fp16_vector": {
+      "input": "FP16",
+      "sparsity": "dense"
+    },
+    "fp32_matrix": {
+      "input": "FP32",
+      "sparsity": "dense"
+    },
+    "fp64_matrix": {
+      "input": "FP64",
+      "sparsity": "dense"
+    },
+    "tf32_sparse": {
+      "input": "TF32",
+      "sparsity": "2:4"
+    },
+    "bf16_sparse": {
+      "input": "BF16",
+      "sparsity": "2:4"
+    },
+    "fp16_sparse": {
+      "input": "FP16",
+      "sparsity": "2:4"
+    },
+    "fp8_sparse": {
+      "input": "FP8",
+      "sparsity": "2:4"
+    },
+    "fp4_sparse": {
+      "input": "FP4",
+      "sparsity": "2:4"
+    },
+    "int8_sparse": {
+      "input": "INT8",
+      "sparsity": "2:4"
+    },
+    "int4_sparse": {
+      "input": "INT4",
+      "sparsity": "2:4"
+    }
+  },
+  "units": {
+    "nvidia": {
+      "vector": "CUDA 核心",
+      "matrix": "Tensor Core"
+    },
+    "amd": {
+      "vector": "流处理器",
+      "matrix": "AI 加速器 / 矩阵核心"
+    },
+    "intel": {
+      "vector": "矢量引擎 / 执行单元",
+      "matrix": "XMX 引擎"
+    },
+    "huawei": {
+      "vector": "Vector 单元",
+      "matrix": "Cube 单元"
+    },
+    "moorethreads": {
+      "vector": "MUSA 核心",
+      "matrix": "Tensor Core"
+    }
+  },
+  "accumulation": [
+    {
+      "vendor": "nvidia",
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "fields": [
+        "fp64"
+      ],
+      "unit": "vector",
+      "accumulator": "FP64",
+      "sources": [
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Pascal"
+      ],
+      "fields": [
+        "int8_dp4a"
+      ],
+      "unit": "vector",
+      "accumulator": "INT32",
+      "sources": [
+        "https://developer.nvidia.com/blog/mixed-precision-programming-cuda-8/"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Volta",
+        "Turing",
+        "Ampere",
+        "Ada Lovelace",
+        "Hopper",
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://docs.nvidia.com/cuda/archive/12.9.0/cuda-c-programming-guide/index.html#element-types-and-matrix-sizes",
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+        "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29",
+        "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Volta",
+        "Turing",
+        "Ampere",
+        "Ada Lovelace",
+        "Hopper",
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "fields": [
+        "int8",
+        "int4",
+        "int8_sparse",
+        "int4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "INT32",
+      "sources": [
+        "https://docs.nvidia.com/cuda/archive/12.9.0/cuda-c-programming-guide/index.html#element-types-and-matrix-sizes"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "fields": [
+        "fp64"
+      ],
+      "unit": "vector",
+      "accumulator": "FP64",
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "fields": [
+        "fp16_vector"
+      ],
+      "unit": "vector",
+      "accumulator": "FP16",
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "GCN 5"
+      ],
+      "fields": [
+        "int8_dp4a"
+      ],
+      "unit": "vector",
+      "accumulator": "INT32",
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 1",
+        "CDNA 2",
+        "CDNA 3",
+        "CDNA 4",
+        "CDNA 5"
+      ],
+      "fields": [
+        "fp32_matrix"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-matrix-cores-readme/",
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 1",
+        "CDNA 2",
+        "CDNA 3",
+        "CDNA 4",
+        "CDNA 5"
+      ],
+      "fields": [
+        "fp64_matrix"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP64",
+      "sources": [
+        "https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-matrix-cores-readme/",
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 1",
+        "CDNA 2",
+        "CDNA 3",
+        "CDNA 4",
+        "CDNA 5"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-matrix-cores-readme/",
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 1",
+        "CDNA 2",
+        "CDNA 3",
+        "CDNA 4",
+        "CDNA 5"
+      ],
+      "fields": [
+        "int8",
+        "int8_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "INT32",
+      "sources": [
+        "https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-matrix-cores-readme/",
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 1",
+        "CDNA 2",
+        "CDNA 3",
+        "CDNA 4",
+        "CDNA 5"
+      ],
+      "fields": [
+        "int4"
+      ],
+      "unit": "matrix",
+      "accumulator": null,
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ],
+      "reason": "{formats.amdInt4}"
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "RDNA 3",
+        "RDNA 3.5",
+        "RDNA 4"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://gpuopen.com/learn/wmma_on_rdna3/",
+        "https://gpuopen.com/learn/using_matrix_core_amd_rdna4/",
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "RDNA 3",
+        "RDNA 3.5",
+        "RDNA 4"
+      ],
+      "fields": [
+        "int8",
+        "int4",
+        "int8_sparse",
+        "int4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "INT32",
+      "sources": [
+        "https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/lib/Target/AMDGPU/VOP3PInstructions.td"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "fields": [
+        "fp64"
+      ],
+      "unit": "vector",
+      "accumulator": "FP64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Xe LP",
+        "Xe LPG"
+      ],
+      "fields": [
+        "int8_dp4a"
+      ],
+      "unit": "vector",
+      "accumulator": null,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "reason": "{formats.intelDp4a}"
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Xe HPG",
+        "Xe HPC",
+        "Xe2 HPG",
+        "Xe2 LPG",
+        "Xe3 LPG"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "FP32",
+      "sources": [
+        "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc#intel-xmx-supported-combinations"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Xe HPG",
+        "Xe HPC",
+        "Xe2 HPG",
+        "Xe2 LPG",
+        "Xe3 LPG"
+      ],
+      "fields": [
+        "int8",
+        "int8_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": "INT32",
+      "sources": [
+        "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc#intel-xmx-supported-combinations"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Xe HPG",
+        "Xe HPC",
+        "Xe2 HPG",
+        "Xe2 LPG",
+        "Xe3 LPG"
+      ],
+      "fields": [
+        "int4",
+        "int4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": null,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "reason": "{formats.intelInt4}"
+    },
+    {
+      "vendor": "huawei",
+      "architectures": [
+        "Ascend 950"
+      ],
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://www.hiascend.com/hardware/processor"
+      ]
+    },
+    {
+      "vendor": "huawei",
+      "architectures": [
+        "Ascend 910B"
+      ],
+      "fields": [
+        "fp32"
+      ],
+      "unit": null,
+      "accumulator": "FP32",
+      "sources": [
+        "https://www.hiascend.com/hardware/processor"
+      ],
+      "reason": "{formats.huaweiFp32}"
+    },
+    {
+      "vendor": "huawei",
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse",
+        "int8",
+        "int4",
+        "int8_sparse",
+        "int4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": null,
+      "sources": [
+        "https://www.hiascend.com/hardware/processor"
+      ],
+      "reason": "{formats.huaweiMatrix}"
+    },
+    {
+      "vendor": "moorethreads",
+      "fields": [
+        "fp32"
+      ],
+      "unit": "vector",
+      "accumulator": "FP32",
+      "sources": [
+        "https://www.mthreads.com/product/S80"
+      ]
+    },
+    {
+      "vendor": "moorethreads",
+      "architectures": [
+        "苏堤"
+      ],
+      "fields": [
+        "int8"
+      ],
+      "unit": null,
+      "accumulator": null,
+      "sources": [
+        "https://www.mthreads.com/product/S80"
+      ],
+      "reason": "{formats.mtNoTensor}"
+    },
+    {
+      "vendor": "moorethreads",
+      "architectures": [
+        "曲院",
+        "平湖",
+        "花港",
+        "MUSA（代次未公布）"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "fp8_acc32",
+        "fp6_acc32",
+        "fp4_acc32",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "fp8_sparse",
+        "fp4_sparse",
+        "int8",
+        "int4",
+        "int8_sparse",
+        "int4_sparse"
+      ],
+      "unit": "matrix",
+      "accumulator": null,
+      "sources": [
+        "https://www.mthreads.com/product/S80"
+      ],
+      "reason": "{formats.mtMatrix}"
+    }
+  ]
+}

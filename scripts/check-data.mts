@@ -132,6 +132,32 @@ for (const groups of Object.values(read('gaming/memory'))) {
   }
 }
 
+// Every figure of computing power says what it counts. See src/catalog/formats.ts.
+const formats = read('catalog/formats')
+const computeFields = Object.keys(metrics).filter((k) => /^(fp|tf|bf|int)\d/.test(k))
+assert.deepEqual(Object.keys(formats.metrics).toSorted(), computeFields.toSorted(), 'formats.json metrics')
+for (const [k, { input, sparsity }] of Object.entries(formats.metrics)) {
+  assert(/^(FP|TF|BF|INT)\d+$/.test(input) && ['dense', '2:4'].includes(sparsity), k)
+  assert.equal(sparsity === '2:4', k.endsWith('_sparse'), k)
+}
+assert.deepEqual(Object.keys(formats.units).toSorted(), Object.keys(vendors).toSorted())
+for (const rule of formats.accumulation) {
+  const where = rule.vendor + ' ' + rule.fields.join(',')
+  assert(Object.hasOwn(vendors, rule.vendor), where)
+  for (const arch of rule.architectures ?? [])
+    assert.equal(architectures[arch]?.vendor, rule.vendor, where + ' ' + arch)
+  for (const k of rule.fields) {
+    assert(Object.hasOwn(formats.metrics, k), where)
+    // The name of a field promises FP32 accumulation, which a rule may leave open but never contradict.
+    if (k.endsWith('_acc32')) assert([null, 'FP32'].includes(rule.accumulator), where)
+  }
+  assert([null, 'vector', 'matrix'].includes(rule.unit), where)
+  assert(rule.accumulator === null || /^(FP|INT)\d+$/.test(rule.accumulator), where)
+  assert(rule.sources?.length, where)
+  rule.sources.forEach(source)
+  assert.equal(rule.reason != null, rule.unit === null || rule.accumulator === null, where)
+}
+
 const { patterns } = read('catalog/modelRules')
 const { vendorAliases } = read('catalog/search')
 for (const pattern of Object.values(patterns)) assert(new RegExp(pattern).source)

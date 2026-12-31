@@ -24,6 +24,7 @@ type Files = {
   'catalog/computeCapabilities': Table<Profile & { paper?: string }>
   'catalog/display': typeof import('../data/catalog/display.json')
   'catalog/fields': { metrics: Table<string>; attributes: Table<string> }
+  'catalog/formats': typeof import('../data/catalog/formats.json')
   'catalog/filters': typeof import('../data/catalog/filters.json')
   'catalog/handheld': typeof import('../data/catalog/handheld.json')
   'catalog/huawei': typeof import('../data/catalog/huawei.json')

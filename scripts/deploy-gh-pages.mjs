@@ -43,6 +43,10 @@ try {
   run('git', ['--work-tree=dist', 'add', '-A'], { env })
   const tree = gitOutput(['write-tree'], { env })
   const { name, email } = gitIdentity()
+  // `commit-tree` runs no hooks.
+  const message = join(tempDir, 'message')
+  writeFileSync(message, 'Deploy dist to gh-pages\n')
+  run('.githooks/commit-msg', [message])
   const commit = gitOutput(
     [
       '-c',
@@ -51,8 +55,8 @@ try {
       `user.email=${email}`,
       'commit-tree',
       tree,
-      '-m',
-      'Deploy dist to gh-pages',
+      '-F',
+      message,
     ],
     { env },
   )

@@ -1,0 +1,4 @@
+#!/bin/sh
+# GitHub counts a commit for its co-authors too, so work done by an AI also counts for the owner.
+git interpret-trailers --in-place --if-exists addIfDifferent \
+  --trailer 'Co-Authored-By: KuraSone <61506443+KuraSone@users.noreply.github.com>' "$1"

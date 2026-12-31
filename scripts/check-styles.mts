@@ -11,6 +11,10 @@ for (const file of readdirSync(dir)) {
     if (/(min|max)-width/.test(params))
       problems.push(file + ': write @' + name + ' ' + params + ' with <= or >=')
   })
+  // The few radii are named in base.css, so that all controls keep one shape.
+  sheet.walkDecls('border-radius', ({ value, source }) => {
+    if (/\dpx/.test(value)) problems.push(file + ':' + source?.start?.line + ': use a --r-* radius')
+  })
   sheet.walkRules((rule) => {
     const media: string[] = []
     for (let p: Node | undefined = rule.parent; p; p = p.parent)

@@ -3,14 +3,6 @@
   gap: 8px;
   flex-wrap: wrap;
 }
-.tool {
-  border-radius: 8px;
-  box-shadow: none;
-  font-size: 13px;
-  height: 33px;
-  padding: 0 11px;
-  gap: 6px;
-}
 .toolbar-title {
   min-width: 4em;
 }
@@ -32,78 +24,29 @@
 .tool.choose {
   --label: 40px;
 }
-.app .tool.choose[aria-pressed='true'] {
-  background: var(--pale);
-  color: var(--green);
-  border-color: var(--green);
+/* The icon says enough, and no wide gap is left around a short label. */
+.toolbar .tool.expand {
+  min-width: 34px;
+  padding: 0;
 }
-.tool.expand {
-  --label: 65px;
-}
-.choices {
-  position: relative;
-  /* Keeps the highlight below every label, also while it slides. */
-  isolation: isolate;
-}
-.choices button {
-  position: relative;
-  transition: color 0.2s;
-}
-.choices [aria-pressed='true']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--highlight);
-}
+/* Every choice is in view. It fills a row, or two even rows where the page is narrow. */
 .metrics {
-  --highlight: var(--pale);
-  padding: 0 var(--inset) 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  margin: 0 var(--inset) 16px;
+}
+.metrics.tests {
+  grid-auto-columns: auto;
 }
 .metrics button {
   height: 34px;
-  padding: 0 13px;
-  border-radius: 17px;
+  padding: 0 8px;
   font-size: 14px;
-  font-weight: 550;
-  line-height: 1;
-  color: var(--muted);
-  white-space: nowrap;
 }
-/* Six metrics fill one row, or two rows of three. Equal cells keep their place in both languages. */
-.metrics:not(.tests) {
-  display: grid;
-  grid-template-columns: repeat(6, auto);
-  justify-content: space-between;
-}
-.metrics:not(.tests) button {
-  min-width: calc(5.6em + 26px);
-}
-.metrics button[aria-pressed='false']:hover {
-  color: var(--ink);
-  background: var(--rail);
-}
-.metrics [aria-pressed='true'] {
-  color: var(--green);
-}
-.metrics button:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-/* The tests spread over one row. A narrower panel shows a grid, and a phone one sliding row. */
-.metrics.tests {
-  justify-content: space-between;
-}
+/* These share a row with the title, so they are only as wide as their names. */
 .variants {
-  --highlight: var(--card);
-  display: flex;
-  padding: 3px;
-  border-radius: 17px;
-  background: var(--rail);
+  grid-auto-columns: auto;
+}
+.variants button {
+  font-size: 12px;
 }
 .toolbar .variants {
   margin: -1px auto -1px 6px;
@@ -116,37 +59,18 @@
 .unit-choices .variants {
   margin-right: 0;
 }
-.app .variants button {
-  flex: 1;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 14px;
-  font-size: 12px;
-  font-weight: 550;
-  line-height: 1;
-  color: var(--muted);
-}
-.app .variants [aria-pressed='true'] {
-  color: var(--green);
-}
-@container ladder (width <= 720px) {
+@container ladder (width <= 620px) {
   .metrics:not(.tests) {
-    grid-template-columns: repeat(3, 1fr);
-    justify-content: stretch;
-  }
-  .metrics:not(.tests) button {
-    min-width: 0;
-    padding: 0 4px;
+    grid: auto-flow / repeat(3, 1fr);
   }
 }
 @container ladder (width <= 860px) {
   .metrics.tests {
-    display: grid;
-    justify-content: stretch;
-    grid-template-columns: repeat(4, auto);
+    grid: auto-flow / repeat(4, 1fr);
   }
-  .metrics.tests button {
-    padding: 0 4px;
+  /* The longest of seven names takes the eighth place, too. */
+  .metrics.tests button:nth-child(6):nth-last-child(2) {
+    grid-column: span 2;
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */
@@ -154,15 +78,14 @@
   .toolbar .toolbar-actions {
     flex-basis: 100%;
   }
+  .toolbar-actions .tool:not(.expand) {
+    flex: 1;
+  }
   .toolbar h2 {
     min-height: 34px;
   }
   .toolbar .variants {
     margin-block: 0;
-    padding: 2px;
-  }
-  .app .toolbar .variants button {
-    height: 30px;
   }
   /* Two units do not fit beside the title, so they share the next row. */
   .unit-choices:has(> :nth-child(2)) {
@@ -178,13 +101,13 @@
   }
 }
 @container ladder (width <= 480px) {
-  .app .toolbar .units button {
+  .toolbar .units button {
     padding: 0 8px;
   }
 }
 @container ladder (width <= 340px) {
-  .app .toolbar .units button {
-    padding: 0 4px;
+  .toolbar .units button {
+    padding: 0 3px;
     font-size: 11px;
   }
 }
@@ -192,26 +115,11 @@
   .toolbar .variants {
     margin-left: 0;
   }
-  .app .toolbar .variants button {
+  .toolbar .variants:not(.units) button {
     padding: 0 4px;
   }
   .game-panel .toolbar {
     column-gap: 4px;
-  }
-}
-@container ladder (width <= 480px) {
-  .metrics.tests {
-    display: flex;
-    flex-wrap: nowrap;
-    padding-right: 48px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, transparent, #000 var(--inset) calc(100% - 48px), transparent);
-  }
-  .metrics.tests button {
-    flex: none;
-    padding: 0 12px;
   }
 }
 .toolbar h2 {
@@ -222,17 +130,6 @@
   font-weight: 700;
   gap: 7px;
 }
-/* These outweigh the colours of the shared button component. Dialogs sit outside `.app`. */
-:is(.app, .dialog) .tool {
-  background: var(--card);
-  color: var(--muted);
-  border: 1px solid var(--line);
-}
-:is(.app, .dialog) .tool:enabled:hover {
-  background: var(--pale);
-  color: var(--green);
-  border-color: var(--green);
-}
 .toolbar svg {
   flex: none;
 }
@@ -240,13 +137,6 @@
   .toolbar .tool {
     --chrome: 35px;
     padding-inline: 5px;
-  }
-  /* The icon says enough where four buttons share a narrow row. */
-  .toolbar .tool.expand {
-    min-width: 33px;
-  }
-  .toolbar .tool.expand span {
-    display: none;
   }
 }
 @media (width <= 960px) {
@@ -270,12 +160,12 @@
     padding-block: 14px;
   }
   .metrics {
-    padding-bottom: 12px;
+    margin-bottom: 14px;
   }
   .metrics button {
     font-size: 13px;
-    height: 32px;
-    padding: 0 10px;
+    height: 36px;
+    padding: 0 4px;
   }
   .tool {
     padding: 0 7px;
@@ -288,8 +178,8 @@
     padding: 0 5px;
     gap: 3px;
   }
-  .metrics {
-    gap: 2px;
+  .metrics button {
+    font-size: 12px;
   }
   .toolbar-actions {
     gap: 5px;

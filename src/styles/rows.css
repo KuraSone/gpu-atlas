@@ -21,7 +21,7 @@
 }
 .add {
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--r-control);
   box-shadow: none;
   height: 29px;
   width: 29px;
@@ -111,7 +111,7 @@
   flex: none;
   width: max(3px, (100% - 84px) * var(--ratio));
   height: 13px;
-  border-radius: 3px 7px 7px 3px;
+  border-radius: var(--r-bar);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
 }
 .chart strong {

@@ -37,9 +37,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 6px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  background: var(--rail);
+  border-radius: var(--r-frame);
   padding: 10px 8px 10px 12px;
 }
 .picked-card .name {
@@ -49,7 +48,7 @@
 .remove {
   flex: none;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: var(--r-small);
   color: var(--muted);
 }
 .remove:hover {

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { useSlidingMark } from '../lib/motion'
 
 const current = '[aria-pressed=true]'
@@ -14,22 +14,17 @@ export default function Choices<Id extends string>({
   className: string
   // Names the group for screen readers.
   label?: string
-  options: { id: Id; label: string; title?: string }[]
+  options: { id: Id; label: string; title?: string; icon?: ReactNode }[]
   value: Id
   pick: (id: Id) => void
 }) {
   const bar = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const row = bar.current!
-    const pressed = row.querySelector<HTMLElement>(current)
-    // On a phone the row may scroll. Centring the pressed button also brings its neighbours into reach.
-    if (pressed) row.scrollLeft = pressed.offsetLeft - (row.clientWidth - pressed.offsetWidth) / 2
-  }, [value])
   useSlidingMark(bar, current, '::before', value)
   return (
     <div className={'choices ' + className} ref={bar} role={label && 'group'} aria-label={label}>
-      {options.map(({ id, label, title }) => (
+      {options.map(({ id, label, title, icon }) => (
         <button key={id} title={title} aria-pressed={id === value} onClick={() => id !== value && pick(id)}>
+          {icon}
           {label}
         </button>
       ))}

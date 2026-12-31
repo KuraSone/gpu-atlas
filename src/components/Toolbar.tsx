@@ -54,7 +54,6 @@ export default function Toolbar({
             onClick={onFullscreen}
           >
             <Maximize2 />
-            <span>{t('全屏')}</span>
           </Button>
         )}
       </div>

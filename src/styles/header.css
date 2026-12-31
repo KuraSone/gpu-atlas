@@ -94,7 +94,7 @@ header nav .on > span:first-child:after {
   bottom: 0;
   inset-inline: 0;
   height: 3px;
-  border-radius: 3px;
+  border-radius: var(--r-dot);
   background: var(--green);
 }
 header nav [data-slot='badge'] {
@@ -109,24 +109,15 @@ header nav [data-slot='badge'] {
   padding: 0 4px;
   font-size: 11px;
   line-height: 1;
-  border-radius: 6px;
+  border-radius: var(--r-small);
 }
-.language {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
+.header-tools .language {
   width: 48px;
-  min-height: 32px;
-  white-space: nowrap;
+  padding: 0;
 }
 .info span {
   min-width: 68px;
   text-align: left;
-}
-.language:hover {
-  color: var(--green);
-  background: var(--pale);
-  border-radius: 6px;
 }
 @media (width >= 761px) {
   header .wrap {

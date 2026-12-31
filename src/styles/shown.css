@@ -30,16 +30,14 @@
 }
 .hidden-chip.absent {
   opacity: 0.5;
-  border-style: dashed;
 }
 .hidden-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 2px 7px 2px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border-radius: var(--r-round);
+  background: var(--rail);
   color: var(--ink);
   font-size: 12px;
   line-height: 1.5;
@@ -57,7 +55,6 @@
   color: var(--muted);
 }
 .hidden-chip:hover {
-  border-color: var(--green);
   color: var(--green);
   background: var(--pale);
 }

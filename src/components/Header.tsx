@@ -84,7 +84,7 @@ export default function Header({
             </button>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="header-tools ml-auto flex items-center gap-2">
           {pickedCount > 0 && (
             <Button variant="ghost" size="sm" className="clear-picked" onClick={clearPicked}>
               {t('清空对比')}
@@ -96,8 +96,7 @@ export default function Header({
           </Button>
           <Button
             variant="outline"
-            size="sm"
-            className="language"
+            className="tool language"
             lang={english ? 'zh-CN' : 'en'}
             aria-label={english ? '切换到中文' : 'Switch to English'}
             onClick={switchLanguage}

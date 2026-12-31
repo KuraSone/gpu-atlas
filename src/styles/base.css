@@ -27,6 +27,14 @@ html {
   /* Filled buttons keep one green in both themes, dark enough for white text. */
   --solid: #007d60;
   --radius: 0.75rem;
+  --r-panel: 15px;
+  --r-frame: 12px;
+  --r-control: 9px;
+  --r-small: 6px;
+  --r-dot: 3px;
+  --r-bar: 3px 7px 7px 3px;
+  --r-round: 999px;
+  --raised: #ffffff;
   /* Legacy aliases mapped to shadcn tokens */
   --bg: var(--background);
   --card: var(--card-surface);
@@ -55,6 +63,7 @@ html.dark,
   --background: #10151a;
   --foreground: #ebf3f8;
   --card-surface: #182129;
+  --raised: #3a4754;
   --card-foreground: #ebf3f8;
   --popover: #182129;
   --popover-foreground: #ebf3f8;
@@ -112,7 +121,7 @@ em {
   font-weight: 600;
   background: var(--rail);
   color: var(--muted);
-  border-radius: 6px;
+  border-radius: var(--r-small);
   padding: 1px 7px;
   font-style: normal;
 }
@@ -125,7 +134,7 @@ em {
 .panel {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--r-panel);
   box-shadow: 0 3px 8px #23395304;
   overflow: hidden;
 }

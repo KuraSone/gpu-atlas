@@ -24,7 +24,7 @@
 .share-pane img {
   display: block;
   width: 100%;
-  border-radius: 10px;
+  border-radius: var(--r-frame);
   box-shadow: 0 6px 24px #0f1e2a24;
   transition: opacity 0.15s;
 }
@@ -44,6 +44,12 @@
 }
 .share-pane[aria-busy='true'] img {
   opacity: 0.55;
+}
+/* All settings are as high as a row of choices. */
+.share-sizes button {
+  height: 32px;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
 }
 .share-settings {
   grid-area: settings;
@@ -65,33 +71,13 @@
 .share-all {
   color: var(--green);
 }
-.share-sizes {
-  --highlight: var(--card);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--rail);
-}
-.share-sizes button {
-  height: 32px;
-  border-radius: 7px;
-  color: var(--muted);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.share-sizes [aria-pressed='true'] {
-  color: var(--green);
-  font-weight: 650;
-}
 .share-pages {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--r-frame);
+  background: var(--rail);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -113,9 +99,6 @@
   width: 100%;
   height: 38px;
   padding: 0 12px;
-  border-radius: 9px;
-  box-shadow: none;
-  font-size: 14px;
 }
 .pick-gpus small {
   margin-left: auto;
@@ -134,7 +117,7 @@
 }
 .share-panel :is(.share-buttons, .picker-actions) button {
   height: 42px;
-  border-radius: 9px;
+  border-radius: var(--r-control);
   font-size: 14px;
 }
 .share-panel .primary {

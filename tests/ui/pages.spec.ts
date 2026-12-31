@@ -167,18 +167,29 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.units')).toHaveCount(0)
 })
 
-test('the metrics fill their rows', async ({ page }) => {
-  for (const name of ['compute', 'dies'] as const) {
-    await openPage(page, name)
-    for (const width of [320, 390, 768, 1000, 1300]) {
-      await page.setViewportSize({ width, height: 800 })
-      const uneven = await page.locator('.metrics').evaluate((bar) => {
-        const box = bar.getBoundingClientRect()
-        const first = bar.firstElementChild!.getBoundingClientRect()
-        const last = bar.lastElementChild!.getBoundingClientRect()
-        return Math.abs(first.left - box.left - (box.right - last.right))
-      })
-      expect(uneven, name + ' at ' + width).toBeLessThan(2)
+test('every metric is in view, in rows without gaps', async ({ page }) => {
+  for (const lang of ['zh-CN', 'en'] as const) {
+    if (lang === 'en') await switchLanguage(page, lang)
+    for (const name of ['compute', 'games', 'dies'] as const) {
+      await openPage(page, name)
+      for (const width of [320, 360, 390, 502, 768, 800, 1000, 1300]) {
+        await page.setViewportSize({ width, height: 800 })
+        const layout = await page.locator('.metrics').evaluate((bar) => {
+          const box = bar.getBoundingClientRect()
+          const all = [...bar.children].map((c) => ({
+            r: c.getBoundingClientRect(),
+            cut: c.scrollWidth > c.clientWidth || c.scrollHeight > c.clientHeight,
+          }))
+          const tops = new Set(all.map(({ r }) => Math.round(r.top)))
+          const even = [...tops].every((top) => {
+            const row = all.filter(({ r }) => Math.round(r.top) === top)
+            const [left, right] = [row[0]!.r.left - box.left, box.right - row.at(-1)!.r.right]
+            return left >= 0 && right >= 0 && Math.abs(left - right) < 2
+          })
+          return { even, few: tops.size <= 2, cut: all.some(({ cut }) => cut) }
+        })
+        expect(layout, [lang, name, width].join(' ')).toEqual({ even: true, few: true, cut: false })
+      }
     }
   }
 })

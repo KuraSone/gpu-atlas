@@ -174,7 +174,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
             </button>
           )}
         </h3>
-        <Button variant="outline" className="pick-gpus" onClick={() => setChoosing(true)}>
+        <Button variant="outline" className="tool pick-gpus" onClick={() => setChoosing(true)}>
           <ListChecks />
           {t('选择显卡')}
           <small>{data === source ? t('全部') : total}</small>

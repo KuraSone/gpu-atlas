@@ -1,0 +1,78 @@
+/* The look of every control. Other files only place them. */
+
+/* One of several: a raised button in a sunken frame. */
+.choices {
+  position: relative;
+  /* Keeps the highlight below every label, also while it slides. */
+  isolation: isolate;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: var(--r-frame);
+  background: var(--rail);
+}
+.choices button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-control);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+.choices button:hover {
+  color: var(--ink);
+}
+.choices button[aria-pressed='true'] {
+  color: var(--green);
+}
+.choices [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--raised);
+  box-shadow: 0 1px 2px #071c301f;
+}
+.choices button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+/* An action. These outweigh the colours of the shared button component. Dialogs sit outside `.app`. */
+:is(.app, .dialog) .tool {
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-color: transparent;
+  border-radius: var(--r-control);
+  background: var(--rail);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+:is(.app, .dialog) .tool:enabled:hover,
+:is(.app, .dialog) .tool[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--green);
+}
+
+/* Text to type. */
+[data-slot='input'] {
+  border-color: transparent;
+  border-radius: var(--r-control);
+  background: var(--rail);
+  box-shadow: none;
+}
+[data-slot='input']:focus-visible {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent);
+}

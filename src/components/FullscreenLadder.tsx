@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BarChart3, Info, Rows3, X } from 'lucide-react'
 import { load, save } from '../lib/stored'
+import Choices from './Choices'
 import { Button } from './ui/button'
 import GradualRows from './GradualRows'
 import { barStyle, formatCount } from './gpuDisplay'
@@ -126,10 +127,6 @@ export default function FullscreenLadder({
     return () => el.removeEventListener('wheel', onWheel)
   }, [horizontal])
   const present = Object.keys(groups).filter((id) => items.some((item) => item.group === id))
-  const layouts = [
-    { on: false, label: t('纵向展示'), icon: <Rows3 /> },
-    { on: true, label: t('横向展示'), icon: <BarChart3 /> },
-  ]
   return (
     <section className={'fs ' + (horizontal ? 'fs-columns' : 'fs-rows ' + width)} aria-label={title}>
       <header className="fs-head">
@@ -154,29 +151,23 @@ export default function FullscreenLadder({
         )}
         <div className="fs-tools">
           {!horizontal && (
-            <div className="fs-switch fs-widths" role="group" aria-label={t('内容宽度')}>
-              {(Object.keys(widths) as Width[]).map((id) => (
-                <button key={id} type="button" aria-pressed={width === id} onClick={() => setWidth(id)}>
-                  {t(widths[id])}
-                </button>
-              ))}
-            </div>
+            <Choices
+              className="fs-widths"
+              label={t('内容宽度')}
+              options={(Object.keys(widths) as Width[]).map((id) => ({ id, label: t(widths[id]) }))}
+              value={width}
+              pick={setWidth}
+            />
           )}
-          <div className="fs-switch">
-            {layouts.map(({ on, label, icon }) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={horizontal === on}
-                aria-label={label}
-                title={label}
-                onClick={() => setHorizontal(on)}
-              >
-                {icon}
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
+          <Choices
+            className="fs-switch"
+            options={[
+              { id: 'rows', label: t('纵向展示'), icon: <Rows3 /> },
+              { id: 'columns', label: t('横向展示'), icon: <BarChart3 /> },
+            ]}
+            value={horizontal ? 'columns' : 'rows'}
+            pick={(id) => setHorizontal(id === 'columns')}
+          />
           <Button
             variant="ghost"
             size="icon"

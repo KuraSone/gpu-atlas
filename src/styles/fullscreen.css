@@ -2,7 +2,7 @@
   flex: none;
   width: max(3px, (100% - 84px) * var(--ratio));
   height: 13px;
-  border-radius: 3px 7px 7px 3px;
+  border-radius: var(--r-bar);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
 }
 /* Fullscreen rankings: rows with a bar each, or columns on a shared scale. */
@@ -59,7 +59,7 @@
 .fs-legend i {
   width: 9px;
   height: 9px;
-  border-radius: 3px;
+  border-radius: var(--r-dot);
   background: var(--tone);
 }
 .fs-tools {
@@ -68,28 +68,6 @@
   align-items: center;
   gap: 10px;
   margin-left: auto;
-}
-.fs-switch {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--rail);
-}
-.fs-switch button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 7px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.fs-switch button[aria-pressed='true'] {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 1px 3px #071c3024;
 }
 .fs-exit {
   color: var(--muted);
@@ -105,7 +83,7 @@
 }
 .fs-entry {
   text-align: left;
-  border-radius: 10px;
+  border-radius: var(--r-frame);
 }
 .fs-entry:hover {
   color: inherit;
@@ -245,14 +223,14 @@ button.fs-entry:hover b {
   margin: -26px 0 4px;
   padding-inline: 4px;
   line-height: 22px;
-  border-radius: 5px;
+  border-radius: var(--r-small);
   background: var(--card);
   font-size: 14px;
 }
 .fs-columns .fs-bar i {
   width: 34px;
   height: max(3px, 100% * var(--ratio));
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--r-control) var(--r-control) 0 0;
   background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 45%, var(--card)));
 }
 .fs-meta {
@@ -307,11 +285,11 @@ button.fs-entry:hover b {
   .fs-head h2 small {
     font-size: 12px;
   }
+  /* Only the icon is seen. The name stays for screen readers. */
   .fs-switch button {
+    gap: 0;
     padding: 0 9px;
-  }
-  .fs-switch button span {
-    display: none;
+    font-size: 0;
   }
   .fs-legend {
     order: 1;

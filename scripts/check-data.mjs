@@ -1,6 +1,6 @@
 import { prepareCatalog, specFiles } from './catalog.mjs'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { readMessages } from './messages.mjs'
 
 const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'))
@@ -187,4 +187,10 @@ for (const [, text] of textFiles('src', /\.tsx?$/))
     if (Object.hasOwn(messages, id)) used.add(id)
 for (const id of Object.keys(messages)) assert(used.has(id), 'Unused message ' + id)
 await prepareCatalog()
+// Documents point to files that still exist.
+for (const file of ['README.md', 'AGENTS.md', 'data/NOTES.md']) {
+  const url = new URL('../' + file, import.meta.url)
+  for (const [, link] of readFileSync(url, 'utf8').matchAll(/\]\((\.[^)#]*)/g))
+    assert(existsSync(new URL(link, url)), file + ' links to a missing file: ' + link)
+}
 console.log('Catalog data checks passed.')

@@ -40,7 +40,35 @@
     transform: rotate(-900deg);
   }
 }
+/* A number that can be animated, so bars change their length smoothly when the longest one changes. */
+@property --ratio {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+/* The copy of a row that a filter took away, below the rows that take its place. See RowSlide. */
+.gone {
+  position: absolute;
+  z-index: -1;
+  margin: 0;
+}
+/* The row shows itself as it was, without playing its entrance again. */
+.gone * {
+  animation: none !important;
+  transition: none !important;
+}
+tr.gone.gone > td:nth-child(n) {
+  width: auto;
+}
+tr.gone {
+  display: grid;
+  align-items: center;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .chart i,
+  .fs-bar i {
+    transition: --ratio 0.3s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
   /* The rows further down are off screen when a list changes. */
   .item:nth-child(-n + 24) .chart i,
   .fs-rows .fs-entry:nth-child(-n + 24) .fs-bar i {

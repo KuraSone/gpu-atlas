@@ -7,7 +7,7 @@ import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
 import { maxPicked } from '../catalog/usePicked'
 import type { ShareData } from '../lib/shareImage'
-import { useRowSlide } from '../lib/motion'
+import { RowSlide } from '../lib/motion'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
@@ -65,7 +65,6 @@ export default function CatalogPage({
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf } = useMeasure()
   const list = useRef<HTMLElement>(null)
-  useRowSlide(list, rows)
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
@@ -222,6 +221,7 @@ export default function CatalogPage({
         expand={expandFilters}
       />
       <article className="panel" ref={list}>
+        <RowSlide list={list} rows={rows} />
         <Toolbar
           t={t}
           title={t(ranking ? '算力排名' : '硬件规格')}

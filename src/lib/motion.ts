@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react'
+import { Component, useLayoutEffect, useRef, type RefObject } from 'react'
 
 const easing = 'cubic-bezier(0.3, 0.8, 0.3, 1)'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
 // Only transforms and opacity, so it stays smooth while the page below is drawn. See motion.css for the rest.
-function play(target: Element | null | undefined, frames: Keyframe[], pseudoElement?: string) {
-  if (!reduced.matches) target?.animate(frames, { duration: 260, easing, pseudoElement })
+function play(target: Element | null | undefined, frames: Keyframe[], options?: KeyframeAnimationOptions) {
+  return reduced.matches ? undefined : target?.animate(frames, { duration: 260, easing, ...options })
 }
 
 /** Slides the mark of the current item, a pseudo-element, over from the previous one. */
@@ -24,7 +24,7 @@ export function useSlidingMark(
     const [a, b] = [from.getBoundingClientRect(), to.getBoundingClientRect()]
     const x = a.left + a.width / 2 - (b.left + b.width / 2)
     const transform = `translate(${x}px, ${a.top - b.top}px) scaleX(${a.width / b.width})`
-    play(to, [{ transform }, { transform: 'none' }], mark)
+    play(to, [{ transform }, { transform: 'none' }], { pseudoElement: mark })
   }, [row, current, mark, value])
 }
 
@@ -39,31 +39,94 @@ export function useStillPage(parent: RefObject<HTMLElement | null>, page: number
   }, [parent, page])
 }
 
-// The rows that fill a screen. motion.css counts on the same number.
-const watched = 24
+type Before = { places: Map<Element, number>; seen: Map<HTMLElement, DOMRect>; panel: DOMRect }
+type SlideProps = { list: RefObject<HTMLElement | null>; rows: unknown[] }
 
-/** Lets the rows of a list slide to their new places when a filter, the order or the metric changes. */
-export function useRowSlide(list: RefObject<HTMLElement | null>, rows: unknown[]) {
-  const places = useRef(new Map<Element, number>())
-  useLayoutEffect(() => {
-    const before = places.current
-    const found = [...(list.current?.querySelectorAll('.ranking-row, tbody tr') ?? [])]
-    places.current = new Map(found.map((row, place) => [row, place]))
-    const visible = found.slice(0, watched)
-    // Another page or test brings a list of its own, which has its own entrance.
-    if (reduced.matches || !visible.some((row) => before.has(row))) return
-    const height = visible[0]!.getBoundingClientRect().height
-    visible.forEach((row, place) => {
-      const old = before.get(row)
-      if (old === place) return
-      if (old === undefined) return play(row, [{ opacity: 0 }, { opacity: 1 }])
-      // A short way is enough to show the direction. Rows that cross the screen would only blur it.
-      const steps = Math.max(-2, Math.min(2, old - place))
-      const opacity = steps === old - place ? 1 : 0.3
-      play(row, [
-        { transform: `translateY(${steps * height}px)`, opacity },
-        { transform: 'none', opacity: 1 },
-      ])
+/**
+ * Leads the eye from one list to the next when a filter, the order or the metric changes. Rows that stay slide over
+ * from where they were, the others fade. A class, because only a class can look at the page right before it changes.
+ */
+export class RowSlide extends Component<SlideProps> {
+  override getSnapshotBeforeUpdate(last: SlideProps): Before | null {
+    const panel = this.props.list.current
+    if (reduced.matches || last.rows === this.props.rows || !panel) return null
+    const rows = [...panel.querySelectorAll<HTMLElement>('.ranking-row, tbody tr')]
+    const seen = new Map<HTMLElement, DOMRect>()
+    for (const row of rows) {
+      const box = row.getBoundingClientRect()
+      if (box.top > innerHeight) break
+      if (box.bottom > 0) seen.set(row, box)
+    }
+    return { places: new Map(rows.map((row, i) => [row, i])), seen, panel: panel.getBoundingClientRect() }
+  }
+
+  override componentDidUpdate(_props: SlideProps, _state: unknown, before: Before | null) {
+    const panel = this.props.list.current
+    // Another test brings a list of its own, which has its own entrance.
+    if (!before || !panel || ![...before.places.keys()].some((row) => row.isConnected)) return
+    const frame = panel.getBoundingClientRect()
+    const now: [HTMLElement, DOMRect][] = []
+    for (const row of panel.querySelectorAll<HTMLElement>('.ranking-row, tbody tr')) {
+      // A row may still be on its way from the last change.
+      for (const animation of row.getAnimations()) animation.cancel()
+      // Bars grow when a page opens. A row that only moved up among the first ones has shown its bar before.
+      if (before.places.has(row))
+        for (const animation of row.getAnimations({ subtree: true }))
+          if (animation instanceof CSSAnimation) animation.finish()
+      const box = row.getBoundingClientRect()
+      if (box.top > innerHeight) break
+      if (box.bottom > 0) now.push([row, box])
+    }
+    const kept = now.flatMap(([row]) => before.places.get(row) ?? [])
+    const sorted = kept.some((place, i) => i > 0 && place < kept[i - 1]!)
+    now.forEach(([row, box], i) => {
+      const from = before.seen.get(row)
+      const place = before.places.get(row)
+      if (sorted && place !== undefined) {
+        // Rows that cross each other over the whole screen would be a blur. A short way shows the direction.
+        const steps = Math.max(-2, Math.min(2, place - i))
+        if (steps) play(row, [{ transform: `translateY(${steps * box.height}px)`, opacity: 0.3 }, {}])
+      } else if (from) {
+        const way = from.top - box.top
+        if (Math.abs(way) > 1) play(row, [{ transform: `translateY(${way}px)` }, {}])
+      } else {
+        arrive(row)
+      }
     })
-  }, [list, rows])
+    for (const [row, box] of before.seen) if (!row.isConnected) fadeOut(row, box, panel, before.panel)
+    const foot = panel.querySelector('.foot, .score-source')
+    if (foot && foot.getBoundingClientRect().top < innerHeight) arrive(foot)
+    // The lower edge glides too, as far as it is in view.
+    const start = Math.min(before.panel.height, innerHeight - frame.top)
+    if (frame.bottom < innerHeight && start > frame.height)
+      play(panel, [{ minHeight: start + 'px' }, { minHeight: frame.height + 'px' }])
+  }
+
+  override render() {
+    return null
+  }
+}
+
+// What stays makes room first.
+const arrive = (target: Element) =>
+  play(target, [{ transform: 'translateY(16px)', opacity: 0 }, {}], { delay: 60, fill: 'backwards' })
+
+// React has taken the row away, so a copy of it fades where it was.
+function fadeOut(row: HTMLElement, box: DOMRect, panel: HTMLElement, frame: DOMRect) {
+  const home = panel.querySelector('tbody') ?? panel
+  const copy = row.cloneNode(true) as HTMLElement
+  copy.inert = true
+  copy.classList.add('gone')
+  Object.assign(copy.style, {
+    top: box.top - frame.top - panel.clientTop + 'px',
+    left: box.left - frame.left - panel.clientLeft + 'px',
+    width: box.width + 'px',
+    height: box.height + 'px',
+  })
+  // Outside its table a row forgets the widths of its columns.
+  const columns = [...panel.querySelectorAll<HTMLElement>('thead th')].map((th) => th.offsetWidth)
+  if (columns.some(Boolean)) copy.style.gridTemplateColumns = columns.map((width) => width + 'px').join(' ')
+  home.append(copy)
+  const fade = play(copy, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' })
+  if (fade) fade.onfinish = () => copy.remove()
 }

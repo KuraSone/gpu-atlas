@@ -27,6 +27,21 @@ test('the notice to AI crawlers is served but not shown', async ({ page, request
   await expect(page.locator('#ai-notice')).toBeHidden()
 })
 
+async function loseFont(page: Page) {
+  await page.route('**/*.woff2', (route) => route.abort())
+  await page.reload()
+  await page.locator('.toolbar').waitFor()
+}
+const hasFont = (page: Page) =>
+  page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded'))
+
+test('the font comes with the site', async ({ page }) => {
+  await page.reload()
+  await expect.poll(() => hasFont(page)).toBe(true)
+  await loseFont(page)
+  expect(await hasFont(page)).toBe(false)
+})
+
 test.describe('nothing moves', () => {
   const controls =
     'nav button, header .ml-auto > :not(.clear-picked), .hero, .tool, .metrics button, aside .filter, .panel'
@@ -61,10 +76,12 @@ test.describe('nothing moves', () => {
     await expect.poll(moved, what).toEqual([])
   }
   // Folded filters are laid out in one way with motion and in another without, so both are measured.
+  // The second time the font is missing too, as on a first visit on a slow line.
   for (const reducedMotion of ['no-preference', 'reduce'] as const)
     for (const width of [320, 360, 390, 486, 768, 800, 1000, 1300]) {
       test(`when the language changes, at ${width}, ${reducedMotion}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion })
+        if (reducedMotion === 'reduce') await loseFont(page)
         await page.setViewportSize({ width, height: 800 })
         for (const name of pageNames) {
           await openPage(page, name)
@@ -76,6 +93,7 @@ test.describe('nothing moves', () => {
       })
       test(`when another metric is picked, at ${width}, ${reducedMotion}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion })
+        if (reducedMotion === 'reduce') await loseFont(page)
         await page.setViewportSize({ width, height: 800 })
         for (const name of ['compute', 'games'] as const) {
           await openPage(page, name)
@@ -472,6 +490,50 @@ test('the wishes set in the system are followed', async ({ page }) => {
     await expect.poll(async () => (await styles()).contrast, scheme).toBeGreaterThan(7)
   }
 })
+
+for (const name of ['games', 'library', 'dies'] as const)
+  test('a filter leads from one list to the next, ' + name, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await openPage(page, name)
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) animation.finish()
+      scrollTo(0, 150)
+      // Holds every new animation at its first frame.
+      const animate = Element.prototype.animate
+      Element.prototype.animate = function (...args) {
+        const animation = animate.apply(this, args)
+        animation.pause()
+        return animation
+      }
+    })
+    // Where each row in view is seen, by name.
+    const seen = (rows: string) =>
+      page.evaluate((rows) => {
+        const boxes = [...document.querySelectorAll(rows)].map((row) => {
+          const { top, width } = row.getBoundingClientRect()
+          return [row.querySelector('.name')!.textContent!, Math.round(top), Math.round(width)] as const
+        })
+        return boxes.filter(([, top]) => top > 0 && top < innerHeight)
+      }, rows)
+    const row = ':is(.ranking-row, article tbody tr)'
+    const before = await seen(row)
+    const amd = page.locator('aside .option', { hasText: 'AMD' }).first()
+    await amd.click()
+    await expect(page.locator('.gone').first()).toBeAttached()
+    expect(await page.evaluate(() => scrollY)).toBe(150)
+    // A row that goes does not play its entrance again.
+    const replayed = await page.evaluate(
+      () => [...document.querySelectorAll('.gone *')].filter((e) => e.getAnimations().length).length,
+    )
+    expect(replayed).toBe(0)
+    // At first every row, also one that goes, is where it was.
+    for (const box of await seen('.gone')) expect(before).toContainEqual(box)
+    const names = new Map(before.map((box) => [box[0], box]))
+    for (const box of await seen(row + ':not(.gone)'))
+      if (names.has(box[0])) expect(box).toEqual(names.get(box[0]))
+    await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
+    await expect(page.locator('.gone')).toHaveCount(0)
+  })
 
 test('a closed dialog leaves nothing behind', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })

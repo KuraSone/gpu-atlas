@@ -11,7 +11,7 @@ import { sections } from '../catalog/sections'
 import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { modelName } from '../i18n'
-import { useRowSlide } from '../lib/motion'
+import { RowSlide } from '../lib/motion'
 import { save } from '../lib/stored'
 import Choices from './Choices'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
@@ -73,7 +73,6 @@ export default function GameLadder({
   })
   const rows = view.asc ? ranked.toReversed() : ranked
   const list = useRef<HTMLElement>(null)
-  useRowSlide(list, rows)
   // Memory and architecture. A power limit is added, because one laptop chip is ranked once per limit.
   const summary = (s: Score) =>
     [t(gameValues.memory(s)), t(gameValues.arch(s)), s.detail].filter(Boolean).join(' · ')
@@ -166,6 +165,7 @@ export default function GameLadder({
         expand={expand}
       />
       <article className="panel game-panel" ref={list}>
+        <RowSlide list={list} rows={rows} />
         <Toolbar
           t={t}
           title={t('3DMark 排名')}

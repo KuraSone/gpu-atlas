@@ -18,7 +18,7 @@ import { consoleBrandOf, headings, vendorOptions } from '../catalog/filters'
 import { architectures, attributes, categories, type ListedGPU } from '../catalog/data'
 import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
-import { useRowSlide } from '../lib/motion'
+import { RowSlide } from '../lib/motion'
 import { flip } from '../lib/utils'
 
 const groups = ['vendor', 'arch', 'category'] as const
@@ -107,7 +107,6 @@ export default function ChipAtlas({
       return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
     })
   const list = useRef<HTMLElement>(null)
-  useRowSlide(list, rows)
   const count = groups.reduce((n, k) => n + view[k].length, Number(!!query))
   const title = (k: SortKey) => chipFieldTitle(t, sortKeys[k], k)
   const detail = (c: Chip) =>
@@ -173,6 +172,7 @@ export default function ChipAtlas({
         })}
       </FilterPanel>
       <article className="panel" ref={list}>
+        <RowSlide list={list} rows={rows} />
         <Toolbar
           t={t}
           title={t('完整核心规格')}

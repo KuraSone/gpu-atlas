@@ -87,6 +87,9 @@
   .metrics.tests button:last-child {
     max-width: 11em;
   }
+  .toolbar .variants:not(.units) button {
+    padding: 0 8px;
+  }
 }
 @container ladder (width <= 340px) {
   .metrics.tests button {

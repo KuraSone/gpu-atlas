@@ -45,7 +45,8 @@ try {
   const { name, email } = gitIdentity()
   // `commit-tree` runs no hooks.
   const message = join(tempDir, 'message')
-  writeFileSync(message, 'chore(deploy): 发布网站\n')
+  const source = gitOutput(['rev-parse', '--short', 'HEAD'])
+  writeFileSync(message, 'chore(deploy): 发布网站\n\n由 main 的 ' + source + ' 构建。\n')
   run('.githooks/commit-msg', [message])
   const commit = gitOutput(
     ['-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit-tree', tree, '-F', message],

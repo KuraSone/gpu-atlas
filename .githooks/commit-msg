@@ -1,9 +1,17 @@
 #!/bin/sh
-# Merge, revert and fixup titles are written by Git itself.
-if ! head -n 1 "$1" | grep -Eq '^((feat|fix|data|refactor|perf|style|docs|test|build|chore)(\([a-z0-9-]+\))?!?: [^ ]|Merge |Revert "|(fixup|squash|amend)! )'; then
-  echo '提交标题要写成“类型: 说明”或“类型(范围): 说明”。' >&2
-  echo '类型：feat fix data refactor perf style docs test build chore' >&2
-  exit 1
+title=$(head -n 1 "$1")
+# Merge, revert and fixup messages are written by Git itself.
+if ! printf '%s\n' "$title" | grep -Eq '^(Merge |Revert "|(fixup|squash|amend)! )'; then
+  if ! printf '%s\n' "$title" | grep -Eq '^(feat|fix|data|refactor|perf|style|docs|test|build|chore)\([a-z0-9-]+\)!?: [^ ]'; then
+    echo '提交标题要写成“类型(范围): 说明”，如 fix(specs): 修正显存带宽。' >&2
+    echo '类型：feat fix data refactor perf style docs test build chore' >&2
+    exit 1
+  fi
+  # Comments and trailers such as Co-Authored-By do not count as a body.
+  if ! sed 1d "$1" | grep -Ev '^#|^[A-Za-z-]+: ' | grep -q '[^[:space:]]'; then
+    echo '提交要有正文：空一行，再写为什么改。' >&2
+    exit 1
+  fi
 fi
 # GitHub counts a commit for its co-authors too, so work done by an AI also counts for the owner.
 git interpret-trailers --in-place --if-exists addIfDifferent \

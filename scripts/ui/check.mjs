@@ -79,26 +79,35 @@ const checks = {
     await choose(page, [first], 'tool')
     assert.notEqual((await cards(page))[0], first)
   },
-  async 'the tests fill their rows, and picking a variant moves nothing'(browser, url) {
+  async 'variants sit by the title, and picking a test moves nothing'(browser, url) {
     await Promise.all(
-      [320, 390, 768, 1000, 1300].map(async (width) => {
-        const page = await open(browser, url, { viewport: { width, height: 800 } })
+      ['zh-CN', 'en'].map(async (lang) => {
+        const page = await open(browser, url)
         await openPage(page, 'games')
-        const bar = page.locator('.metrics.tests')
-        const height = () => bar.evaluate((e) => e.offsetHeight)
-        const before = await height()
-        await bar.getByText('Steel Nomad').click()
-        for (const api of ['Vulkan', 'DX12']) {
-          await page.locator('.variants button:visible', { hasText: api }).click()
-          assert.equal(await height(), before, api + ' at ' + width)
-          assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
+        if (lang === 'en') await switchLanguage(page, lang)
+        const tests = page.locator('.metrics.tests button')
+        const box = (selector) => page.locator('.game-panel ' + selector).boundingBox()
+        const place = async () => [(await box('.toolbar')).height, (await box('.metrics')).height]
+        for (const width of [320, 390, 502, 600, 768, 1000, 1300]) {
+          await page.setViewportSize({ width, height: 800 })
+          await tests.first().click()
+          const before = await place()
+          await tests.last().click()
+          await page.waitForFunction(() => {
+            const [bar, active] = ['.tests', '.tests .active'].map((s) =>
+              document.querySelector(s).getBoundingClientRect(),
+            )
+            return active.left >= bar.left && active.right <= bar.right
+          })
+          for (const api of ['Vulkan', 'DX12']) {
+            await page.locator('.variants button', { hasText: api }).click()
+            assert.deepEqual(await place(), before, [api, lang, width].join(' '))
+            assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
+          }
+          const [title, variants] = [await box('.toolbar h2'), await box('.variants')]
+          const middle = (r) => r.y + r.height / 2
+          assert(Math.abs(middle(title) - middle(variants)) < 3, 'variants left the title at ' + width)
         }
-        const last = await bar.evaluate(
-          (e) =>
-            e.getBoundingClientRect().right -
-            Math.max(...[...e.children].map((c) => c.getBoundingClientRect().right)),
-        )
-        assert(last >= 0 && last <= 24, 'a ragged last row at ' + width)
       }),
     )
   },

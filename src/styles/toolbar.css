@@ -71,12 +71,12 @@
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-/* The tests spread over one row, with their variants by the title.
-   A narrow panel shows a grid of equal cells instead, whose last one is kept for the variants. */
+/* The tests spread over one row. A narrower panel shows a grid, and a phone one sliding row. */
 .game-panel {
   container: game-panel / inline-size;
 }
 .metrics.tests {
+  position: relative;
   justify-content: space-between;
 }
 .variants {
@@ -87,9 +87,6 @@
 }
 .toolbar .variants {
   margin: -1px auto -1px 6px;
-}
-.metrics.tests .variants {
-  display: none;
 }
 .app .variants button {
   flex: 1;
@@ -105,34 +102,56 @@
   background: var(--card);
   color: var(--green);
 }
-@container game-panel (max-width: 910px) {
+@container game-panel (max-width: 860px) {
   .metrics.tests {
     display: grid;
     justify-content: stretch;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, auto);
   }
   .metrics.tests button {
     padding: 0 4px;
   }
-  .toolbar .variants {
-    display: none;
-  }
-  .metrics.tests .variants {
-    display: flex;
-  }
 }
-@container game-panel (max-width: 560px) {
-  .metrics.tests {
-    grid-template-columns: repeat(3, auto);
+/* The title and the variants keep a row of their own, so the buttons below never move. */
+@container game-panel (max-width: 700px) {
+  .toolbar .toolbar-actions {
+    flex-basis: 100%;
   }
-  .metrics.tests .variants {
-    grid-column: span 2;
+  .toolbar h2 {
+    min-height: 30px;
+  }
+  .toolbar .variants {
+    margin-block: 0;
+    padding: 2px;
+  }
+  .app .toolbar .variants button {
+    height: 26px;
   }
 }
 @container game-panel (max-width: 320px) {
+  .toolbar .variants {
+    margin-left: 0;
+  }
+  .app .toolbar .variants button {
+    padding: 0 4px;
+  }
+  .game-panel .toolbar {
+    column-gap: 4px;
+  }
+}
+@container game-panel (max-width: 480px) {
+  .metrics.tests {
+    display: flex;
+    flex-wrap: nowrap;
+    padding-right: 48px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--inset) calc(100% - 48px), transparent);
+  }
   .metrics.tests button {
-    padding: 0;
-    font-size: 12px;
+    flex: none;
+    padding: 0 12px;
   }
 }
 .toolbar h2 {
@@ -197,9 +216,6 @@
     font-size: 13px;
     height: 32px;
     padding: 0 10px;
-  }
-  .metrics.tests .variants {
-    padding: 2px;
   }
   .tool {
     padding: 0 7px;

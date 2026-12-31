@@ -1,6 +1,6 @@
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
@@ -41,6 +41,13 @@ export default function GameLadder({
   const [open, expand] = useState(false)
   useEffect(() => save('visits', 'games', view.shown), [view.shown])
   useEffect(() => save('tab', 'test', view.test), [view.test])
+  // On a phone the tests slide sideways. Centring the picked one also brings its neighbours into reach.
+  const bar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const active = bar.current?.querySelector<HTMLElement>('.active')
+    if (active)
+      bar.current!.scrollLeft = active.offsetLeft - (bar.current!.clientWidth - active.offsetWidth) / 2
+  }, [view.test, fullscreen])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
   const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
   const reset = () => setView((prev = firstGameView) => openTest(prev.test))
@@ -174,7 +181,7 @@ export default function GameLadder({
         >
           {variants}
         </Toolbar>
-        <div className="metrics tests">
+        <div className="metrics tests" ref={bar}>
           {testFamilies.map((family) => (
             <button
               key={family.name}
@@ -185,7 +192,6 @@ export default function GameLadder({
               {family.name}
             </button>
           ))}
-          {variants}
         </div>
 
         <ShownBar

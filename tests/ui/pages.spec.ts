@@ -163,6 +163,24 @@ test('the compute ladder opens on NVIDIA cards, the library on all', async ({ pa
   await expect(checked).toHaveCount(0)
 })
 
+test('the ladder lists only vendors with figures for the metric', async ({ page }) => {
+  const vendor = (name: string) => page.locator('.facet').first().locator('.option', { hasText: name })
+  const metric = (name: string) => page.locator('.metrics button', { hasText: name }).click()
+  await expect(vendor('AMD')).toBeVisible()
+  await expect(vendor('Cambricon')).toHaveCount(0)
+  await expect(vendor('PlayStation')).toHaveCount(0)
+  await metric('BF16')
+  await vendor('Cambricon').click()
+  await expect(cards(page).filter({ hasText: 'MLU370' }).first()).toBeVisible()
+  // A picked vendor stays, so that it can be taken out again.
+  await metric('TF32')
+  await expect(vendor('Cambricon')).toBeVisible()
+  await vendor('Cambricon').click()
+  await expect(vendor('Cambricon')).toHaveCount(0)
+  await openPage(page, 'library')
+  await expect(vendor('Hygon')).toBeVisible()
+})
+
 test('the filters stay short, and say what is picked', async ({ page }) => {
   await openPage(page, 'library')
   const group = (title: string) =>

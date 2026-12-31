@@ -87,6 +87,10 @@ export function filterCatalog(filters: Filters, key: string, ranking: boolean) {
   return { rows, counts, hasMatches }
 }
 
+/** The vendors with figures for a metric of the ladder. Filters do not count, so ticking one never changes the list. */
+const vendorsRankedBy = (key: string) =>
+  new Set<string>(gpus.filter((g) => inComputeLadder(g) && g.values[key] != null).map(vendorOf))
+
 const byId = new Map(gpus.map((g) => [g.id, g]))
 export const cardsOf = (ids: string[]) => ids.flatMap((id) => byId.get(id) ?? [])
 // The choices of the ladder (0) and the library (1).
@@ -171,6 +175,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     () => (page === 0 || page === 1 ? filterCatalog(filters, key, page === 0) : null),
     [filters, key, page],
   )
+  const ranked = useMemo(() => (page === 0 ? vendorsRankedBy(key) : undefined), [page, key])
   const allRows = useMemo(
     () =>
       result
@@ -204,6 +209,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     showAll,
     max,
     counts: result?.counts,
+    ranked,
     hasMatches: result?.hasMatches,
     resetHome: () => {
       resetFilters()

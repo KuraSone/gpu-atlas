@@ -234,14 +234,7 @@ export default function CatalogPage({
   )
   return (
     <div className="layout">
-      <CatalogFilters
-        ranking={ranking}
-        catalog={catalog}
-        t={t}
-        compact={compact}
-        open={filtersOpen}
-        expand={expandFilters}
-      />
+      <CatalogFilters catalog={catalog} t={t} compact={compact} open={filtersOpen} expand={expandFilters} />
       <article className="panel" ref={list}>
         <RowSlide list={list} rows={rows} />
         <Toolbar

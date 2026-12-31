@@ -1,5 +1,6 @@
 import { groups, headings, isSingle, isDisplayMode, formHints, type Group } from '../catalog/filters'
 import type { useCatalog } from '../catalog/useCatalog'
+import { vendorOf } from '../catalog/vendors'
 import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
 import Choices from './Choices'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
@@ -9,22 +10,26 @@ import { outsideComputeLadder } from '../catalog/ladders'
 const shownFirst: Group[] = ['vendor', 'category', 'scope']
 
 export default function CatalogFilters({
-  ranking,
   catalog,
   t,
   compact,
   open,
   expand,
 }: {
-  ranking: boolean
   catalog: ReturnType<typeof useCatalog>
   t: (text: string) => string
   compact: boolean
   open: boolean
   expand: (open: boolean) => void
 }) {
-  const { filters, filterCount, reset, search, counts, version, select, update } = catalog
+  const { filters, filterCount, reset, search, counts, ranked, version, select, update } = catalog
   if (!counts) return null
+  // The ladder leaves out what it cannot rank.
+  const listed = (group: Group, id: string) =>
+    !ranked ||
+    (group === 'vendor'
+      ? ranked.has(id)
+      : !outsideComputeLadder(group, id) && (group !== 'arch' || ranked.has(vendorOf({ arch: id }))))
   return (
     <FilterPanel
       id="filter-options"
@@ -43,7 +48,7 @@ export default function CatalogFilters({
         const selected = filters[group]
         const items = counts
           .get(group)!
-          .filter(({ id }) => !ranking || selected.includes(id) || !outsideComputeLadder(group, id))
+          .filter(({ id }) => selected.includes(id) || listed(group, id))
           .map((item) => ({ ...item, title: t(item.title) }))
         const names = items.filter(({ id }) => selected.includes(id)).map(({ title }) => title)
         if (group === 'vendor' && items.length < 2) return null

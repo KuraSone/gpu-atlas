@@ -17,6 +17,7 @@ export default function GameFilters({
   compact,
   open,
   expand,
+  total,
 }: {
   view: GameView
   filtered: Filtered
@@ -26,6 +27,7 @@ export default function GameFilters({
   compact: boolean
   open: boolean
   expand: (open: boolean) => void
+  total: number
 }) {
   const mergeSeries = view.test !== benchmarks.crossPlatform
   const count =
@@ -69,6 +71,7 @@ export default function GameFilters({
       open={open}
       expand={expand}
       count={count}
+      total={total}
       reset={reset}
       placeholder={t('搜索显卡型号')}
       query={view.query}

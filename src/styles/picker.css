@@ -4,18 +4,18 @@
   align-items: center;
 }
 .picker-tools {
-  padding: 10px var(--pad);
-  gap: 12px;
+  padding: 0.625rem var(--pad);
+  gap: 0.75rem;
   flex-wrap: wrap;
   font-size: var(--t-text);
 }
 .picker-tools label {
   margin-right: auto;
-  gap: 6px;
+  gap: 0.375rem;
 }
 .picker-tools button {
   color: var(--green);
-  padding: 4px 0;
+  padding: 0.25rem 0;
 }
 .picker-tools button:disabled {
   color: var(--muted);
@@ -24,8 +24,8 @@
 .share-panel .picker-list {
   padding: 0 var(--pad);
   /* Short screens keep the buttons below the list in view. */
-  height: min(52dvh, 100dvh - 310px);
-  min-height: 120px;
+  height: min(52dvh, 100dvh - 19.375rem);
+  min-height: 7.5rem;
   background: var(--card);
   border-block: 1px solid var(--line);
 }
@@ -34,19 +34,19 @@
   display: flex;
   width: 100%;
   margin: 0;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
   margin-block: 2px;
   border-radius: var(--r-nested);
   content-visibility: auto;
-  contain-intrinsic-height: auto 62px;
+  contain-intrinsic-height: auto 3.875rem;
 }
 .picker-list .option:has([data-state='checked']) {
   background: var(--rail);
 }
 .picker-list .option small {
   display: block;
-  margin-top: 3px;
+  margin-top: 0.1875rem;
 }
 .picker-list strong {
   margin-left: auto;
@@ -54,9 +54,9 @@
 }
 .picker-list p {
   text-align: center;
-  padding: 20px;
+  padding: 1.25rem;
 }
-@media (width <= 420px) {
+@media (width <= 26.25rem) {
   .picker-tools {
     font-size: var(--t-note);
   }

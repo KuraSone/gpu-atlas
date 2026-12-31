@@ -43,6 +43,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --spacing: 0.203125rem;
   --text-xs: var(--t-note);
   --text-sm: var(--t-text);
   --text-lg: var(--t-title);

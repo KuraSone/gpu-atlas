@@ -1,15 +1,15 @@
 .score-source {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 10px var(--inset) 0;
-  padding: 14px 0 18px;
+  gap: 0.25rem 0.875rem;
+  margin: 0.625rem var(--inset) 0;
+  padding: 0.875rem 0 1.125rem;
   border-top: 1px solid var(--line);
   font-size: var(--t-note);
   color: var(--muted);
 }
 .game-panel .game-row {
-  grid-template-columns: 46px minmax(175px, 30%) 1fr 33px;
+  grid-template-columns: 2.875rem minmax(10.9375rem, 30%) 1fr 2.0625rem;
 }
 .game-panel .headings span:nth-child(3),
 :lang(en) .game-panel .headings span:nth-child(3) {
@@ -34,17 +34,17 @@ div.name:hover b {
 }
 .score-source svg {
   flex: none;
-  width: 13px;
-  height: 13px;
-  margin-left: 3px;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin-left: 0.1875rem;
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   .game-panel .game-row {
-    grid-template-columns: 26px 1fr 30px;
+    grid-template-columns: 1.625rem 1fr 1.875rem;
   }
   .game-panel .headings.game-row,
   :lang(en) .game-panel .headings.game-row {
-    grid-template-columns: 30px auto 1fr 30px;
+    grid-template-columns: 1.875rem auto 1fr 1.875rem;
   }
   :lang(en) .game-panel .headings.game-row span:nth-child(3),
   .game-panel .headings.game-row span:nth-child(3) {

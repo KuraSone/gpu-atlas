@@ -228,6 +228,7 @@ export default function CatalogPage({
           t={t}
           title={t(ranking ? '算力排名' : '硬件规格')}
           count={rows.length}
+          filter={compact && { count: catalog.filterCount, open: () => expandFilters(true) }}
           digits={ranking ? 3 : 4}
           asc={asc}
           sort={sort}

@@ -45,7 +45,7 @@ export default function ShareImage({ t, disabled, build }: Props) {
         }}
       >
         <Share2 />
-        {t('分享')}
+        <span>{t('分享')}</span>
       </Button>
       {prepared && <Preview prepared={prepared} t={t} close={() => setPrepared(undefined)} />}
     </>

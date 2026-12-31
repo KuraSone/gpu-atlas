@@ -34,6 +34,19 @@
         }
       }
     </script>
+    <script>
+      // iPhones keep the text size from their settings to themselves. `-apple-system-body` tells it: 17px by default.
+      if (CSS.supports('-webkit-touch-callout', 'none')) {
+        const probe = document.createElement('p')
+        probe.style.font = '-apple-system-body'
+        document.documentElement.append(probe)
+        const scale = Math.min(parseFloat(getComputedStyle(probe).fontSize) / 17, screen.width / 320)
+        probe.remove()
+        // A scaled viewport also picks the layout that fits, which a larger font alone would not.
+        if (scale > 1.05)
+          document.querySelector('meta[name="viewport"]').content = 'initial-scale=' + scale.toFixed(2)
+      }
+    </script>
     <title>GPU Atlas · 显卡算力天梯</title>
   </head>
   <body style="margin: 0">

@@ -1,6 +1,6 @@
 import { lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import display from '../data/catalog/display.json'
-import type { ListedGPU } from './catalog/data'
+import { gpus, type ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
 import { usePicked } from './catalog/usePicked'
@@ -26,10 +26,12 @@ import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
 import { useStillPage } from './lib/motion'
+import { openPage, startNavigation } from './lib/navigation'
 import { openChipAtlas, openGameLadder, openGpuDialog, readyGpuDialog, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useTheme } from './lib/theme'
 import { useCompact } from './lib/useCompact'
+import { useFilters } from './lib/useFilters'
 import { useFullscreen } from './lib/useFullscreen'
 
 const GameLadder = lazy(openGameLadder)
@@ -75,13 +77,20 @@ export default function App({ language }: { language: Language }) {
   useEffect(() => save('tab', 'metric', metric), [metric])
   useEffect(warmPages, [])
 
+  useEffect(
+    () =>
+      startNavigation(initialPage, ({ page, detail }) => {
+        setPage(page)
+        show(detail === 'info' ? 'info' : (gpus.find((g) => g.id === detail) ?? null))
+      }),
+    [],
+  )
+
   const main = useRef<HTMLElement>(null)
   useStillPage(main, page)
 
   const compact = useCompact()
-  const [filters, setFilters] = useState({ open: false, compact })
-  // Crossing to the other layout folds the filters back to their default.
-  if (filters.compact !== compact) setFilters({ open: false, compact })
+  const [filtersOpen, expandFilters] = useFilters(compact)
 
   const { theme, dark, nextTheme } = useTheme()
   const { english, englishRow, switchLanguage } = useLanguage(language)
@@ -101,6 +110,7 @@ export default function App({ language }: { language: Language }) {
 
   const go = (next: number) => {
     setPage(next)
+    openPage(next)
     show(null)
     window.scrollTo(0, 0)
   }
@@ -156,7 +166,7 @@ export default function App({ language }: { language: Language }) {
               english={english}
               show={show}
               toggle={toggle}
-              browse={() => setPage(sections.compute)}
+              browse={() => go(sections.compute)}
               pickUnit={pickUnit}
             />
           ) : (
@@ -172,8 +182,8 @@ export default function App({ language }: { language: Language }) {
               englishRow={englishRow}
               picked={picked}
               toggle={toggle}
-              filtersOpen={filters.open}
-              expandFilters={(open) => setFilters({ open, compact })}
+              filtersOpen={filtersOpen}
+              expandFilters={expandFilters}
               toggleFullscreen={toggleFullscreen}
               pickUnit={pickUnit}
             />
@@ -183,6 +193,7 @@ export default function App({ language }: { language: Language }) {
           <DialogLoader
             title={modal === 'info' ? t('数据说明') : nameOf(modal)}
             t={t}
+            route={modal === 'info' ? 'info' : modal.id}
             close={() => show(null)}
           >
             <GpuDialog modal={modal} t={t} nameOf={nameOf} subtitle={subtitle} close={() => show(null)} />

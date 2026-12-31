@@ -128,7 +128,7 @@ tr.gone {
     /* Without this the margin of the first group would leak out and push the page down. */
     display: flow-root;
     overflow: clip;
-    overflow-clip-margin: 6px;
+    overflow-clip-margin: 0.375rem;
     transition:
       height 0.25s ease-out,
       margin 0.25s ease-out,
@@ -154,7 +154,7 @@ tr.gone {
     height: 0;
     overflow: clip;
     /* Leaves room for the focus rings. */
-    overflow-clip-margin: 6px;
+    overflow-clip-margin: 0.375rem;
     transition:
       height 0.22s ease-out,
       content-visibility 0.22s allow-discrete;
@@ -163,17 +163,8 @@ tr.gone {
     height: auto;
   }
 }
-/* The button folds the filters on a wide screen and unfolds them on a phone. */
-@media (prefers-reduced-motion: no-preference) and (width >= 761px) {
+@media (prefers-reduced-motion: no-preference) and (width >= 47.5625rem) {
   aside.panel.open .options {
-    height: 0;
-    margin-top: 0;
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (width <= 760px) {
-  aside.panel:not(.open) .options {
     height: 0;
     margin-top: 0;
     opacity: 0;

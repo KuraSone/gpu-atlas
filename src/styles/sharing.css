@@ -1,18 +1,18 @@
 /* The preview on the left, what to show and what to do with it on the right. A phone stacks them. */
 .app .share-preview,
 .share-preview {
-  width: min(900px, 94vw);
+  width: min(56.25rem, 94vw);
 }
 .share-body {
   display: grid;
-  grid-template: 'pane settings' 1fr 'pane buttons' auto / minmax(0, 1fr) 264px;
+  grid-template: 'pane settings' 1fr 'pane buttons' auto / minmax(0, 1fr) 16.5rem;
   min-height: 0;
 }
 /* A fixed size, so that nothing moves when the image changes its shape. The image fills the width and scrolls. */
 .share-pane {
   grid-area: pane;
-  height: min(620px, 86dvh - 60px);
-  padding: 20px;
+  height: min(38.75rem, 86dvh - 3.75rem);
+  padding: 1.25rem;
   overflow: auto;
   background: var(--bg);
 }
@@ -53,18 +53,18 @@
   grid-area: settings;
   display: grid;
   align-content: start;
-  gap: 20px;
-  padding: 20px;
+  gap: 1.25rem;
+  padding: 1.25rem;
   border-left: 1px solid var(--line);
 }
 .share-settings h3 {
   display: flex;
   justify-content: space-between;
-  margin: 0 0 8px;
+  margin: 0 0 0.5rem;
   color: var(--muted);
   font-size: var(--t-text);
   font-weight: 600;
-  line-height: 18px;
+  line-height: 1.125rem;
 }
 .share-all {
   color: var(--green);
@@ -73,7 +73,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 34px;
+  height: 2.125rem;
   border-radius: var(--r-control);
   background: var(--rail);
   font-size: var(--t-text);
@@ -83,20 +83,20 @@
 .share-pages button {
   display: grid;
   place-items: center;
-  width: 38px;
+  width: 2.375rem;
   height: 100%;
 }
 .share-pages button:disabled {
   opacity: 0.3;
 }
 .share-pages svg {
-  width: 18px;
+  width: 1.125rem;
 }
 .share-panel .pick-gpus {
   justify-content: flex-start;
   width: 100%;
-  height: 34px;
-  padding: 0 12px;
+  height: 2.125rem;
+  padding: 0 0.75rem;
 }
 .pick-gpus small {
   margin-left: auto;
@@ -105,8 +105,8 @@
 .share-buttons {
   grid-area: buttons;
   display: grid;
-  gap: 10px;
-  padding: 20px;
+  gap: 0.625rem;
+  padding: 1.25rem;
   border-left: 1px solid var(--line);
 }
 .share-buttons [role='alert'] {
@@ -114,7 +114,7 @@
   font-size: var(--t-text);
 }
 .share-panel :is(.share-buttons, .picker-actions) button {
-  height: 42px;
+  height: 2.625rem;
   border-radius: var(--r-control);
   font-size: var(--t-text);
 }
@@ -129,8 +129,8 @@
 .picker-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px var(--pad);
+  gap: 0.625rem;
+  padding: 0.875rem var(--pad);
 }
 .picker-actions span {
   margin-right: auto;
@@ -139,21 +139,21 @@
   font-variant-numeric: tabular-nums;
 }
 .picker-actions button {
-  padding: 0 18px;
+  padding: 0 1.125rem;
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   .share-body {
     grid-template: 'pane' auto 'settings' auto 'buttons' auto / minmax(0, 1fr);
     overflow-y: auto;
   }
   .share-pane {
     height: min(88vw, 46dvh);
-    padding: 14px;
+    padding: 0.875rem;
   }
   .share-settings {
     grid-template-columns: 1fr 1fr;
-    gap: 14px 12px;
-    padding: 14px var(--pad) 0;
+    gap: 0.875rem 0.75rem;
+    padding: 0.875rem var(--pad) 0;
     border: 0;
   }
   /* An odd one out takes the whole row. */
@@ -161,24 +161,24 @@
     grid-column: 1 / -1;
   }
   .share-settings h3 {
-    margin-bottom: 6px;
+    margin-bottom: 0.375rem;
   }
   .share-buttons {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 14px var(--pad);
+    gap: 0.5rem;
+    padding: 0.875rem var(--pad);
     border: 0;
   }
   .share-buttons [role='alert'] {
     grid-column: 1 / -1;
   }
   .share-panel :is(.share-buttons, .picker-actions) button {
-    gap: 6px;
-    padding: 0 10px;
+    gap: 0.375rem;
+    padding: 0 0.625rem;
   }
   .share-panel .share-buttons button {
-    padding: 0 4px;
+    padding: 0 0.25rem;
     font-size: var(--t-text);
   }
 }

@@ -15,7 +15,7 @@
 /* Keep anchored rows clear of the sticky header. */
 html {
   scrollbar-gutter: stable;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 4.75rem;
 }
 :root,
 .app {
@@ -41,12 +41,12 @@ html {
   /* Filled buttons keep one green in both themes, dark enough for white text. */
   --solid: #007d60;
   /* Six sizes of text. */
-  --t-note: 12px;
-  --t-text: 13px;
-  --t-strong: 15px;
-  --t-title: 18px;
-  --t-large: 24px;
-  --t-huge: 32px;
+  --t-note: 0.75rem;
+  --t-text: 0.8125rem;
+  --t-strong: 0.9375rem;
+  --t-title: 1.125rem;
+  --t-large: 1.5rem;
+  --t-huge: 2rem;
   /* Corners follow Apple's three shapes. Controls are capsules. Panels and dialogs have a fixed radius, which
      grows with their size. What they hold is concentric: the outer radius less the gap. See controls.css. */
   --r-control: 999px;
@@ -73,13 +73,17 @@ html {
   --rail: var(--secondary);
   background: var(--background);
   color: var(--foreground);
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+/* Not on the root, whose size is the unit of every other one. */
+body,
+.app {
   font:
     var(--t-text) / 1.5 'Inter Variable',
     Arial,
     'Microsoft YaHei',
     sans-serif;
-  min-height: 100vh;
-  padding-bottom: 32px;
 }
 /* .app carries the bottom space. Padding here would show below the dialog overlay. */
 :root {
@@ -140,11 +144,11 @@ html.dark,
   }
 }
 .wrap {
-  width: min(1200px, 93%);
+  width: min(75rem, 93%);
   margin: auto;
-  --sidebar: 238px;
-  --gutter: 20px;
-  --inset: 20px;
+  --sidebar: 14.875rem;
+  --gutter: 1.25rem;
+  --inset: 1.25rem;
 }
 button,
 a,
@@ -163,8 +167,8 @@ a:hover {
   color: var(--primary-foreground);
 }
 svg.lucide {
-  width: 17px;
-  height: 17px;
+  width: 1.0625rem;
+  height: 1.0625rem;
   stroke-width: 1.8;
 }
 h2 {
@@ -172,7 +176,7 @@ h2 {
   align-items: center;
   font-size: var(--t-title);
   font-weight: 700;
-  gap: 10px;
+  gap: 0.625rem;
 }
 em {
   font-size: var(--t-note);
@@ -180,7 +184,7 @@ em {
   background: var(--rail);
   color: var(--muted);
   border-radius: var(--r-control);
-  padding: 1px 7px;
+  padding: 1px 0.4375rem;
   font-style: normal;
 }
 .layout {
@@ -188,6 +192,10 @@ em {
   grid-template-columns: var(--sidebar) minmax(0, 1fr);
   gap: var(--gutter);
   align-items: start;
+}
+/* Until the filters arrive, as when a phone is turned, the list does not squeeze into their column. */
+.layout > article:only-child {
+  grid-column: 1 / -1;
 }
 .panel {
   background: var(--card);
@@ -199,7 +207,7 @@ em {
 }
 h3 {
   font-weight: 650;
-  margin: 0 0 9px 3px;
+  margin: 0 0 0.5625rem 0.1875rem;
 }
 tr:hover {
   background: var(--bg);
@@ -214,7 +222,7 @@ table {
 }
 td,
 th {
-  padding: 13px 20px;
+  padding: 0.8125rem 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 th {
@@ -264,14 +272,14 @@ a:focus-visible {
     overflow-y: scroll;
   }
 }
-@media (width <= 960px) {
+@media (width <= 60rem) {
   .wrap {
-    --sidebar: 198px;
-    --gutter: 12px;
-    --inset: 14px;
+    --sidebar: 12.375rem;
+    --gutter: 0.75rem;
+    --inset: 0.875rem;
   }
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   .layout {
     display: block;
   }
@@ -282,11 +290,11 @@ a:focus-visible {
     font-size: var(--t-title);
   }
   html {
-    scroll-padding-top: 102px;
+    scroll-padding-top: 6.375rem;
   }
 }
-@media (width <= 380px) {
+@media (width <= 23.75rem) {
   article.panel {
-    --inset: 10px;
+    --inset: 0.625rem;
   }
 }

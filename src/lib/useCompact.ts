@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const narrow = matchMedia('(width <= 760px)')
+const narrow = matchMedia('(width <= 47.5rem)')
 
 /** Whether the page uses its phone layout. The width matches the breakpoint in src/styles. */
 export function useCompact() {

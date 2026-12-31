@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { addLayer } from './navigation'
 
 /** The fullscreen view. Phones fill the page only, because their browsers handle real fullscreen poorly. */
 export function useFullscreen(compact: boolean, dialogOpen: boolean) {
@@ -16,6 +17,15 @@ export function useFullscreen(compact: boolean, dialogOpen: boolean) {
     document.addEventListener('fullscreenchange', onChange)
     return () => document.removeEventListener('fullscreenchange', onChange)
   }, [])
+  useEffect(() => {
+    if (!on) return
+    return addLayer({
+      close: () => {
+        setOn(false)
+        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
+      },
+    })
+  }, [on])
   useEffect(() => {
     if (!on) return
     const before = document.body.style.overflow

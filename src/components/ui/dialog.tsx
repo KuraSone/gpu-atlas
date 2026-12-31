@@ -22,10 +22,13 @@ function DialogContent({
   children,
   closeLabel = 'Close',
   container,
+  route,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   closeLabel?: string
   container?: HTMLElement | null
+  /** The end of the address while the dialog is open, for one that can be linked to. */
+  route?: string
 }) {
   return (
     <DialogPortal container={container}>
@@ -33,8 +36,9 @@ function DialogContent({
       <DialogPrimitive.Content
         ref={dialogMotion}
         data-slot="dialog-content"
+        data-route={route}
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 flex max-h-[86vh] w-[min(640px,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xl outline-none',
+          'fixed top-1/2 left-1/2 z-50 flex max-h-[86vh] w-[min(40rem,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xl outline-none',
           className,
         )}
         {...props}

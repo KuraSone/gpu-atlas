@@ -1,7 +1,7 @@
 .hero {
   isolation: isolate;
   position: relative;
-  padding: 36px 0 35px;
+  padding: 2.25rem 0 2.1875rem;
   overflow: hidden;
 }
 .hero:before {
@@ -18,7 +18,7 @@
   position: absolute;
   right: 2%;
   top: 0;
-  width: 465px;
+  width: 29.0625rem;
   height: 100%;
   filter: drop-shadow(0 8px 7px #163e3626);
   z-index: -1;
@@ -29,13 +29,13 @@ h1 {
   letter-spacing: -0.9px;
 }
 .hero p {
-  margin-top: 7px;
+  margin-top: 0.4375rem;
   color: var(--muted);
 }
 .hero b {
   color: var(--green);
 }
-@media (width >= 761px) {
+@media (width >= 47.5625rem) {
   .gpu {
     height: 90%;
     top: 4%;
@@ -44,21 +44,21 @@ h1 {
     content: ' · ';
   }
 }
-@media (width <= 960px) {
+@media (width <= 60rem) {
   .gpu {
     right: -5%;
   }
 }
-@media (761px <= width <= 960px) {
+@media (47.5625rem <= width <= 60rem) {
   :lang(en) .hero p {
     max-width: 52%;
   }
   :lang(en) .hero h1 {
     font-size: var(--t-large);
-    line-height: 48px;
+    line-height: 3rem;
   }
 }
-@media (761px <= width <= 880px) {
+@media (47.5625rem <= width <= 55rem) {
   .gpu {
     width: 48%;
     right: 0;
@@ -67,29 +67,24 @@ h1 {
     max-width: 51%;
   }
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
+  /* The page is for its cards, so the banner is no more than a title. */
   .hero {
-    padding: 21px 0;
+    padding: 0.6875rem 0;
   }
   .gpu {
-    width: 44%;
-    top: -6%;
+    width: 34%;
+    top: -4%;
     right: 0;
   }
   .hero p {
-    font-size: var(--t-note);
-    min-height: 36px;
-    max-width: 63%;
-    text-wrap: pretty;
+    display: none;
   }
   /* One line of the same height in both languages, so the banner keeps its size. */
   .hero h1 {
     font-size: var(--t-large);
-    line-height: 33px;
+    line-height: 2.0625rem;
     white-space: nowrap;
-  }
-  .hero p span {
-    display: block;
   }
   :lang(en) .hero h1 {
     font-size: var(--t-title);

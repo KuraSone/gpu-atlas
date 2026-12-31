@@ -33,6 +33,7 @@ export default function CatalogFilters({
       open={open}
       expand={expand}
       count={filterCount}
+      total={catalog.rows.length}
       reset={reset}
       query={filters.query}
       search={search}

@@ -7,6 +7,7 @@ import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
 import { choose, everything, hideFrom, keepShown, restoreShown, unchoose, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
+import { routeOf } from '../lib/navigation'
 import { load, save } from '../lib/stored'
 
 const initialScope = new URLSearchParams(globalThis.location?.search).get('scope') ?? ''
@@ -14,7 +15,9 @@ const libraryScope = initialScope && Object.hasOwn(options.scope, initialScope) 
 const linkedPage = libraryScope.length || initialScope === 'mod' ? 1 : undefined
 const savedPage = load('tab', 'page')
 export const initialPage =
-  linkedPage ?? (typeof savedPage === 'number' && Object.hasOwn(display.names, savedPage) ? savedPage : 0)
+  linkedPage ??
+  routeOf()?.page ??
+  (typeof savedPage === 'number' && Object.hasOwn(display.names, savedPage) ? savedPage : 0)
 function searchText(g: ListedGPU) {
   const mod = g.name.includes(modifiedSearch.desktop)
     ? modifiedSearch.mobileAliases

@@ -178,7 +178,11 @@ export default function GpuDialog({
   )
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
-      <DialogContent className="dialog p-0" closeLabel={t('关闭')}>
+      <DialogContent
+        className="dialog p-0"
+        route={modal === 'info' ? 'info' : modal.id}
+        closeLabel={t('关闭')}
+      >
         <DialogHeader>
           <DialogTitle>{modal === 'info' ? t('数据说明') : nameOf(modal)}</DialogTitle>
           {modal !== 'info' && <DialogDescription>{subtitle(modal)}</DialogDescription>}

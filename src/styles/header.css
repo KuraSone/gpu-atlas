@@ -2,7 +2,7 @@ nav button,
 .info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .info,
 .theme {
@@ -28,23 +28,23 @@ header {
   z-index: 5;
 }
 header .wrap {
-  height: 69px;
+  height: 4.3125rem;
   align-items: center;
 }
 .brand {
-  gap: 8px;
+  gap: 0.5rem;
   font-size: var(--t-large);
   line-height: 1;
   letter-spacing: -1px;
 }
 .brand-mark {
   display: block;
-  width: 39px;
-  height: 31px;
+  width: 2.4375rem;
+  height: 1.9375rem;
 }
 .brand span {
   color: var(--green);
-  margin-left: 4px;
+  margin-left: 0.25rem;
 }
 nav {
   align-items: center;
@@ -55,11 +55,14 @@ nav .on {
   color: var(--green);
 }
 .theme svg {
-  width: 19px;
-  height: 19px;
+  width: 1.1875rem;
+  height: 1.1875rem;
 }
 .clear-picked span {
-  min-width: 58px;
+  min-width: 3.625rem;
+}
+.clear-picked svg {
+  display: none;
 }
 .clear-picked {
   font-size: var(--t-text);
@@ -78,7 +81,7 @@ header nav {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0;
-  width: clamp(440px, 44vw, 560px);
+  width: clamp(27.5rem, 44vw, 35rem);
 }
 header nav button {
   width: 100%;
@@ -98,68 +101,68 @@ header nav .on > span:first-child:after {
   position: absolute;
   bottom: 0;
   inset-inline: 0;
-  height: 3px;
+  height: 0.1875rem;
   border-radius: var(--r-dot);
   background: var(--green);
 }
 header nav [data-slot='badge'] {
   position: absolute;
-  left: calc(50% + 2.85em + 4px);
+  left: calc(50% + 2.85em + 0.25rem);
   top: 50%;
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
+  min-width: 1.0625rem;
+  height: 1.0625rem;
+  padding: 0 0.25rem;
   font-size: var(--t-note);
   line-height: 1;
   border-radius: var(--r-control);
 }
 .header-tools .language {
-  width: 48px;
+  width: 3rem;
   padding: 0;
 }
 .info span {
-  min-width: 68px;
+  min-width: 4.25rem;
   text-align: left;
 }
-@media (width >= 761px) {
+@media (width >= 47.5625rem) {
   header .wrap {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    column-gap: 12px;
+    column-gap: 0.75rem;
   }
   .brand {
     justify-self: start;
   }
 }
-@media (width <= 1080px) {
+@media (width <= 67.5rem) {
   header .info span {
     display: none;
   }
   header .ml-auto {
-    gap: 10px;
+    gap: 0.625rem;
   }
 }
-@media (width <= 960px) {
+@media (width <= 60rem) {
   header nav {
-    width: min(100%, 420px);
+    width: min(100%, 26.25rem);
   }
   header nav button {
     font-size: var(--t-text);
   }
 }
-@media (761px <= width <= 960px) {
+@media (47.5625rem <= width <= 60rem) {
   header .wrap {
     grid-template-columns: auto 1fr auto;
   }
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   header .wrap {
     height: auto;
     flex-wrap: wrap;
-    padding-top: 13px;
+    padding-top: 0.3125rem;
   }
   .brand {
     font-size: var(--t-title);
@@ -167,11 +170,28 @@ header nav [data-slot='badge'] {
   nav {
     justify-content: center;
     order: 3;
-    margin: 7px 0 0;
-    height: 44px;
+    margin: 0;
+    height: 2.75rem;
   }
-  .clear-picked {
-    font-size: var(--t-note);
+  /* Icons with room for a finger. The words would need a second row. */
+  .header-tools.header-tools {
+    gap: 0;
+    margin-right: -0.6875rem;
+  }
+  .header-tools > :is(.clear-picked, .info, .theme) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .app .header-tools .language {
+    height: 2.75rem;
+    border-block: 5px solid transparent;
+    background-clip: padding-box;
+  }
+  .clear-picked span {
+    display: none;
+  }
+  .clear-picked svg {
+    display: block;
   }
   header nav {
     width: 100%;
@@ -181,38 +201,23 @@ header nav [data-slot='badge'] {
     top: 24%;
   }
 }
-@media (width <= 400px) {
-  header .ml-auto {
-    gap: 6px;
-  }
+@media (width <= 25rem) {
   header .brand {
     font-size: var(--t-title);
-    gap: 4px;
+    gap: 0.25rem;
   }
   header .brand-mark {
-    width: 29px;
-    height: 24px;
+    width: 1.8125rem;
+    height: 1.5rem;
   }
 }
-@media (width <= 370px) {
+@media (width <= 23.125rem) {
   header nav button {
     font-size: var(--t-text);
   }
   header nav [data-slot='badge'] {
-    min-width: 15px;
-    height: 15px;
+    min-width: 0.9375rem;
+    height: 0.9375rem;
     font-size: var(--t-note);
-  }
-}
-/* The words would push the header onto a second row. */
-.clear-picked svg {
-  display: none;
-}
-@media (width <= 400px) {
-  .clear-picked span {
-    display: none;
-  }
-  .clear-picked svg {
-    display: block;
   }
 }

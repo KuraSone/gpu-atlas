@@ -1,7 +1,7 @@
 .fs-rows .fs-bar i {
   flex: none;
-  width: max(3px, (100% - 84px) * var(--ratio));
-  height: 13px;
+  width: max(0.1875rem, (100% - 5.25rem) * var(--ratio));
+  height: 0.8125rem;
   border-radius: var(--r-bar);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
 }
@@ -10,7 +10,7 @@
   padding-bottom: 0;
 }
 .fs {
-  --inset: clamp(16px, 3.2vw, 56px);
+  --inset: clamp(1rem, 3.2vw, 3.5rem);
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -25,12 +25,12 @@
   border: 0;
   display: flex;
   align-items: center;
-  gap: 12px 28px;
-  padding: calc(20px + env(safe-area-inset-top)) var(--inset) 16px;
+  gap: 0.75rem 1.75rem;
+  padding: calc(1.25rem + env(safe-area-inset-top)) var(--inset) 1rem;
 }
 .fs-head h2 {
   align-items: baseline;
-  gap: 8px;
+  gap: 0.5rem;
   font-size: var(--t-large);
   line-height: 1.25;
   letter-spacing: -0.3px;
@@ -46,19 +46,19 @@
 .fs-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
+  gap: 0.25rem 1.125rem;
   font-size: var(--t-text);
   color: var(--muted);
 }
 .fs-legend li {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.4375rem;
   white-space: nowrap;
 }
 .fs-legend i {
-  width: 9px;
-  height: 9px;
+  width: 0.5625rem;
+  height: 0.5625rem;
   border-radius: var(--r-dot);
   background: var(--tone);
 }
@@ -66,7 +66,7 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   margin-left: auto;
 }
 .fs-exit {
@@ -124,8 +124,8 @@ button.fs-entry:hover b {
 /* Rows: the value sits right after its bar, so no empty rail is needed. */
 .fs-rows .fs-list {
   overflow-y: auto;
-  padding: 0 max(var(--inset) - 12px, (100% - max(660px, var(--width))) / 2)
-    calc(24px + env(safe-area-inset-bottom));
+  padding: 0 max(var(--inset) - 0.75rem, (100% - max(41.25rem, var(--width))) / 2)
+    calc(1.5rem + env(safe-area-inset-bottom));
 }
 /* Shares of the screen, so the three differ on a laptop as well as on a large display. */
 .fs-rows.narrow {
@@ -139,12 +139,12 @@ button.fs-entry:hover b {
 }
 .fs-rows .fs-entry {
   display: grid;
-  grid-template-columns: 34px minmax(200px, 24%) minmax(0, 1fr);
+  grid-template-columns: 2.125rem minmax(12.5rem, 24%) minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   width: 100%;
-  min-height: 54px;
-  padding: 5px 12px;
+  min-height: 3.375rem;
+  padding: 0.3125rem 0.75rem;
 }
 .fs-rows .fs-label {
   min-width: 0;
@@ -155,15 +155,15 @@ button.fs-entry:hover b {
 .fs-rows .fs-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   font-size: var(--t-strong);
 }
 /* Columns: the grid lies behind the scrolling list and shares its scale. */
 .fs-columns {
-  --axis: 56px;
-  --meta: 142px;
-  --headroom: 30px;
-  --foot: calc(10px + env(safe-area-inset-bottom));
+  --axis: 3.5rem;
+  --meta: 8.875rem;
+  --headroom: 1.875rem;
+  --foot: calc(0.625rem + env(safe-area-inset-bottom));
 }
 .fs-columns .fs-body {
   margin: 0 var(--inset);
@@ -193,15 +193,15 @@ button.fs-entry:hover b {
   position: relative;
   margin-left: var(--axis);
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
   overflow: auto hidden;
-  padding: 0 32px var(--foot) 0;
+  padding: 0 2rem var(--foot) 0;
   /* Fade the column cut off at the edge. */
   mask-image: linear-gradient(90deg, black calc(100% - 32px), transparent);
 }
 .fs-columns .fs-entry {
-  flex: 1 0 104px;
-  max-width: 150px;
+  flex: 1 0 6.5rem;
+  max-width: 9.375rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -220,28 +220,28 @@ button.fs-entry:hover b {
 .fs-columns .fs-bar strong {
   order: -1;
   flex: none;
-  margin: -26px 0 4px;
-  padding-inline: 4px;
-  line-height: 22px;
+  margin: -1.625rem 0 0.25rem;
+  padding-inline: 0.25rem;
+  line-height: 1.375rem;
   border-radius: var(--r-control);
   background: var(--card);
   font-size: var(--t-text);
 }
 .fs-columns .fs-bar i {
-  width: 34px;
-  height: max(3px, 100% * var(--ratio));
+  width: 2.125rem;
+  height: max(0.1875rem, 100% * var(--ratio));
   border-radius: var(--r-end) var(--r-end) 0 0;
   background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 45%, var(--card)));
 }
 .fs-meta {
   flex: none;
   height: var(--meta);
-  padding: 10px 5px 0;
+  padding: 0.625rem 0.3125rem 0;
   overflow: hidden;
 }
 .fs-columns .fs-label b {
   font-size: var(--t-text);
-  margin: 2px 0 3px;
+  margin: 2px 0 0.1875rem;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -251,7 +251,7 @@ button.fs-entry:hover b {
   font-size: var(--t-note);
 }
 /* No room for a choice of widths, nor much to choose between. */
-@media (width <= 1000px) {
+@media (width <= 62.5rem) {
   .fs-widths {
     display: none;
   }
@@ -259,12 +259,12 @@ button.fs-entry:hover b {
     --width: 100%;
   }
 }
-@media (max-height: 500px) {
+@media (max-height: 31.25rem) {
   .fs-head {
-    padding-block: calc(8px + env(safe-area-inset-top)) 4px;
+    padding-block: calc(0.5rem + env(safe-area-inset-top)) 0.25rem;
   }
   .fs-columns {
-    --meta: 66px;
+    --meta: 4.125rem;
   }
   .fs-columns .fs-label b {
     -webkit-line-clamp: 2;
@@ -274,10 +274,10 @@ button.fs-entry:hover b {
     display: none;
   }
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   .fs-head {
     flex-wrap: wrap;
-    padding-block: calc(12px + env(safe-area-inset-top)) 10px;
+    padding-block: calc(0.75rem + env(safe-area-inset-top)) 0.625rem;
   }
   .fs-head h2 {
     font-size: var(--t-title);
@@ -288,22 +288,22 @@ button.fs-entry:hover b {
   /* Only the icon is seen. The name stays for screen readers. */
   .fs-switch button {
     gap: 0;
-    padding: 0 9px;
+    padding: 0 0.5625rem;
     font-size: 0;
   }
   .fs-legend {
     order: 1;
     width: 100%;
     font-size: var(--t-note);
-    column-gap: 14px;
+    column-gap: 0.875rem;
   }
   .fs-rows .fs-list {
-    padding-inline: 6px;
+    padding-inline: 0.375rem;
   }
   .fs-rows .fs-entry {
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 5px 8px;
-    padding: 8px 10px;
+    grid-template-columns: 1.625rem minmax(0, 1fr);
+    gap: 0.3125rem 0.5rem;
+    padding: 0.5rem 0.625rem;
   }
   .fs-rows .fs-rank {
     align-self: start;
@@ -313,19 +313,19 @@ button.fs-entry:hover b {
     font-size: var(--t-text);
   }
   .fs-rows .fs-bar i {
-    height: 10px;
-    width: max(3px, (100% - 72px) * var(--ratio));
+    height: 0.625rem;
+    width: max(0.1875rem, (100% - 4.5rem) * var(--ratio));
   }
   .fs-columns {
-    --axis: 50px;
+    --axis: 3.125rem;
   }
   .fs-columns .fs-body {
     margin-right: 0;
   }
   .fs-columns .fs-entry {
-    flex-basis: 88px;
+    flex-basis: 5.5rem;
   }
   .fs-columns .fs-bar i {
-    width: 28px;
+    width: 1.75rem;
   }
 }

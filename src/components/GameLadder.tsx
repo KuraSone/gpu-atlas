@@ -1,7 +1,7 @@
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react'
 import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
@@ -14,6 +14,7 @@ import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
 import { save } from '../lib/stored'
+import { useFilters } from '../lib/useFilters'
 import Choices from './Choices'
 import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
@@ -43,7 +44,7 @@ export default function GameLadder({
   fullscreen?: Stage
   onFullscreen: () => void
 }) {
-  const [open, expand] = useState(false)
+  const [open, expand] = useFilters(compact)
   useEffect(() => save('visits', 'games', view.shown), [view.shown])
   useEffect(() => save('tab', 'test', view.test), [view.test])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
@@ -131,6 +132,7 @@ export default function GameLadder({
       },
     ],
   })
+  const conditions = conditionsOf(view, change, t)
   const listView = JSON.stringify({ ...view, shown: shown.only })
   if (fullscreen)
     return (
@@ -165,6 +167,7 @@ export default function GameLadder({
         compact={compact}
         open={open}
         expand={expand}
+        total={rows.length}
       />
       <article className="panel game-panel" ref={list}>
         <RowSlide list={list} rows={rows} />
@@ -172,6 +175,12 @@ export default function GameLadder({
           t={t}
           title={t('3DMark 排名')}
           count={rows.length}
+          filter={
+            compact && {
+              count: conditions.reduce((n, { labels }) => n + labels.length, 0),
+              open: () => expand(true),
+            }
+          }
           asc={view.asc}
           sort={(asc) => change({ asc })}
           choice={choice}
@@ -186,7 +195,7 @@ export default function GameLadder({
           value={openFamily.name}
           pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
         />
-        <FilterBar t={t} picked={conditionsOf(view, change, t)} />
+        <FilterBar t={t} picked={conditions} />
         <ShownBar
           only={shown.only}
           items={chosenItems}

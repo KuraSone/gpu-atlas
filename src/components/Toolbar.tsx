@@ -1,4 +1,4 @@
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, Maximize2 } from 'lucide-react'
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, Maximize2, SlidersHorizontal } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ShareData } from '../lib/shareImage'
 import { ChooseCards, type Choice } from './CardPicker'
@@ -17,6 +17,7 @@ export default function Toolbar({
   choice,
   build,
   onFullscreen,
+  filter,
   children,
 }: {
   title: string
@@ -29,6 +30,8 @@ export default function Toolbar({
   choice?: Choice
   build: () => ShareData
   onFullscreen?: () => void
+  /** Opens the filters, on a phone. */
+  filter?: { count: number; open: () => void } | false
   children?: ReactNode
 }) {
   return (
@@ -41,10 +44,22 @@ export default function Toolbar({
       </h2>
       {children}
       <div className="toolbar-actions flex gap-2">
+        {filter && (
+          <Button variant="outline" className="tool filter-open" onClick={filter.open}>
+            <SlidersHorizontal />
+            {t('筛选条件')}
+            {filter.count > 0 && <Badge variant="secondary">{filter.count}</Badge>}
+          </Button>
+        )}
         {sort && (
-          <Button variant="outline" className="tool sort" onClick={() => sort(!asc)}>
+          <Button
+            variant="outline"
+            className="tool sort"
+            title={t(asc ? '从低到高' : '从高到低')}
+            onClick={() => sort(!asc)}
+          >
             {asc ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
-            {t(asc ? '从低到高' : '从高到低')}
+            <span>{t(asc ? '从低到高' : '从高到低')}</span>
           </Button>
         )}
         {choice && <ChooseCards t={t} {...choice} />}

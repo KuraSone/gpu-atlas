@@ -1,0 +1,95 @@
+import { sections } from '../catalog/sections'
+
+// Pages, and whatever opens above them, are steps in the browser's history. So the back button closes what is on top,
+// then returns to the page before, and every page and card has an address: `#games`, `#library/<card>`.
+type Page = (typeof sections)[keyof typeof sections]
+type Step = { page: number; depth: number }
+export type Layer = { close: () => void; route?: string | undefined }
+type Route = { page: number; detail?: string | undefined }
+
+const slugs = Object.keys(sections) as (keyof typeof sections)[]
+const slugOf = (page: number) => slugs.find((slug) => sections[slug] === page)!
+
+/** What the address names, if it names a page. */
+export function routeOf(hash = globalThis.location?.hash ?? ''): Route | undefined {
+  const [slug, ...detail] = decodeURIComponent(hash.slice(1)).split('/')
+  const page: Page | undefined = Object.hasOwn(sections, slug!)
+    ? sections[slug as keyof typeof sections]
+    : undefined
+  return page === undefined ? undefined : { page, detail: detail.join('/') || undefined }
+}
+
+const layers: Layer[] = []
+// Where the history stands. It follows `layers` and `page` a moment later, see settle.
+let step: Step = { page: 0, depth: 0 }
+let page = 0
+let returning = false
+let scheduled = false
+
+function push(next: Step, route?: string) {
+  step = next
+  history.pushState(next, '', '#' + slugOf(next.page) + (route ? '/' + encodeURIComponent(route) : ''))
+}
+function settle() {
+  scheduled = false
+  // The browser goes back in its own time, and calls again when it is there.
+  if (returning) return
+  const depth = page === step.page ? layers.length : 0
+  if (step.depth > depth) {
+    returning = true
+    return history.go(depth - step.depth)
+  }
+  if (page !== step.page) push({ page, depth: 0 })
+  while (step.depth < layers.length) push({ page, depth: step.depth + 1 }, layers[step.depth]!.route)
+}
+// One dialog may replace another in the same step.
+function schedule() {
+  if (!scheduled) queueMicrotask(settle)
+  scheduled = true
+}
+
+/** Something that covers the page. The back button calls `close`. */
+export function addLayer(layer: Layer) {
+  layers.push(layer)
+  schedule()
+  return () => {
+    layers.splice(layers.indexOf(layer), 1)
+    schedule()
+  }
+}
+
+export function openPage(next: number) {
+  page = next
+  schedule()
+}
+
+/** Starts at `first`. `follow` opens what the reader returns to. */
+export function startNavigation(first: number, follow: (route: Route) => void) {
+  page = first
+  // After a reload the steps below this one are still there.
+  step = { page, depth: (history.state as Step | null)?.depth ?? 0 }
+  const opened = routeOf()
+  // A link to a card gets its page as the step below.
+  history.replaceState(step, '', opened && !step.depth ? '#' + slugOf(first) : undefined)
+  if (opened?.detail) follow(opened)
+  else schedule()
+  const onPopState = ({ state }: PopStateEvent) => {
+    const route = routeOf()
+    // An address typed by hand has no state.
+    step = (state as Step | null) ?? { page: route?.page ?? page, depth: 0 }
+    if (!state) history.replaceState(step, '')
+    if (returning) {
+      returning = false
+      return settle()
+    }
+    for (const layer of layers.slice(step.depth).toReversed()) layer.close()
+    if (step.page !== page || (route?.detail && step.depth > layers.length) || (!state && route?.detail)) {
+      page = step.page
+      follow({ page, detail: route?.detail })
+    }
+    // A dialog that closes in two steps is still there, and gets its place in the history back.
+    setTimeout(schedule)
+  }
+  addEventListener('popstate', onPopState)
+  return () => removeEventListener('popstate', onPopState)
+}

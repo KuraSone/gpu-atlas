@@ -7,10 +7,10 @@
 .architecture-option label {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.4375rem;
   flex: 1;
   min-width: 0;
-  padding-block: 7px;
+  padding-block: 0.4375rem;
   overflow-wrap: anywhere;
 }
 .series-info {
@@ -18,14 +18,14 @@
   align-items: center;
   justify-content: center;
   color: color-mix(in srgb, var(--muted) 65%, transparent);
-  width: 26px;
-  height: 34px;
+  width: 1.625rem;
+  height: 2.125rem;
   flex: none;
   cursor: pointer;
 }
 .series-info svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 .series-info:focus-visible,
 .series-info[aria-expanded='true'] {
@@ -46,20 +46,20 @@
 .series-tip > span:not(:has(svg)) {
   display: inline-block;
   max-width: 100%;
-  padding: 2px 6px;
+  padding: 2px 0.375rem;
   background: color-mix(in srgb, var(--card) 10%, transparent);
   border-radius: var(--r-control);
 }
 .series-tip {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 0.25rem;
   z-index: 10;
-  max-width: min(328px, 82vw);
+  max-width: min(20.5rem, 82vw);
   overflow-wrap: anywhere;
   background: var(--ink);
   color: var(--card);
-  padding: 8px;
+  padding: 0.5rem;
   border-radius: var(--r-nested);
   font-size: var(--t-note);
   line-height: 1.5;
@@ -71,8 +71,8 @@
 }
 @media (pointer: coarse) {
   .series-info {
-    width: 40px;
-    height: 40px;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }
 @media (hover: hover) {

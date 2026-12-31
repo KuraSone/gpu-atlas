@@ -4,6 +4,7 @@ import { cn } from '../lib/utils'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Checkbox } from './ui/checkbox'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import { Input } from './ui/input'
 
 type Translate = (text: string) => string
@@ -14,6 +15,8 @@ type PanelProps = {
   open: boolean
   expand: (open: boolean) => void
   count: number
+  /** How many cards are left. */
+  total: number
   reset: () => void
   placeholder: string
   query: string
@@ -28,50 +31,85 @@ export function FilterPanel({
   open,
   expand,
   count,
+  total,
   reset,
   placeholder,
   query,
   search,
   children,
 }: PanelProps) {
+  const title = (
+    <>
+      <span className="filter-title">{t('筛选条件')}</span>
+      {count > 0 && <Badge variant="secondary">{count}</Badge>}
+    </>
+  )
+  const clear = (
+    <Button variant="ghost" size="sm" className="reset h-7 px-2" onClick={reset}>
+      <RotateCcw className="size-3.5" />
+      <span>{t('重置')}</span>
+    </Button>
+  )
+  const field = (
+    <div className="search-field relative">
+      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        aria-label={placeholder}
+        value={query}
+        placeholder={placeholder}
+        className="h-9 pr-8 pl-8"
+        onChange={(e) => search(e.target.value)}
+      />
+      {query && (
+        <button
+          className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          aria-label={t('清空搜索')}
+          onClick={() => search('')}
+        >
+          <X className="size-3.5" />
+        </button>
+      )}
+    </div>
+  )
+  // A phone keeps the page for its content and opens the filters from the toolbar.
+  if (compact)
+    return (
+      open && (
+        <Dialog open onOpenChange={() => expand(false)}>
+          <DialogContent
+            className="dialog filter-sheet p-0"
+            closeLabel={t('关闭')}
+            // The first field would bring up the keyboard.
+            onOpenAutoFocus={(e) => e.preventDefault()}
+          >
+            <DialogHeader>
+              <DialogTitle className="filter">{title}</DialogTitle>
+              {clear}
+            </DialogHeader>
+            {field}
+            <div className="dialog-body options" id={id}>
+              {children}
+            </div>
+            <div className="picker-actions">
+              <Button className="primary" onClick={() => expand(false)}>
+                {t('查看结果')} · {total}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )
+    )
   return (
     <aside className={'panel ' + (open ? 'open' : '')}>
       <div className="flex items-center justify-between">
-        <button
-          className="filter"
-          aria-expanded={compact ? open : !open}
-          aria-controls={id}
-          onClick={() => expand(!open)}
-        >
+        <button className="filter" aria-expanded={!open} aria-controls={id} onClick={() => expand(!open)}>
           <SlidersHorizontal />
-          <span className="filter-title">{t('筛选条件')}</span>
-          {count > 0 && <Badge variant="secondary">{count}</Badge>}
+          {title}
           <ChevronDown className="mob" />
         </button>
-        <Button variant="ghost" size="sm" className="reset h-7 px-2" onClick={reset}>
-          <RotateCcw className="size-3.5" />
-          <span>{t('重置')}</span>
-        </Button>
+        {clear}
       </div>
-      <div className="relative mt-3 mb-2">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          aria-label={placeholder}
-          value={query}
-          placeholder={placeholder}
-          className="h-9 pr-8 pl-8"
-          onChange={(e) => search(e.target.value)}
-        />
-        {query && (
-          <button
-            className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            aria-label={t('清空搜索')}
-            onClick={() => search('')}
-          >
-            <X className="size-3.5" />
-          </button>
-        )}
-      </div>
+      {field}
       <div className="options" id={id}>
         {children}
       </div>

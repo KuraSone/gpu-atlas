@@ -8,10 +8,10 @@
   border-bottom: 0;
 }
 .comparison :is(th, td) {
-  padding: 11px 15px;
+  padding: 0.6875rem 0.9375rem;
 }
 .comparison tr > :is(th, td):first-child {
-  width: clamp(112px, 26%, 230px);
+  width: clamp(7rem, 26%, 14.375rem);
   position: sticky;
   left: 0;
   background: var(--bg);
@@ -23,23 +23,23 @@
 }
 .comparison tr > th:first-child,
 .comparison td:first-child {
-  padding-left: var(--inset, 14px);
+  padding-left: var(--inset, 0.875rem);
 }
 /* Compare page: ladder rows grouped by metric. */
 .picked {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  padding: 0 var(--inset) 20px;
+  gap: 0.625rem;
+  padding: 0 var(--inset) 1.25rem;
 }
 .picked-card {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 6px;
+  gap: 0.375rem;
   background: var(--rail);
   border-radius: var(--r-nested);
-  padding: 10px 8px 10px 12px;
+  padding: 0.625rem 0.5rem 0.625rem 0.75rem;
 }
 .picked-card .name {
   min-width: 0;
@@ -47,7 +47,7 @@
 }
 .remove {
   flex: none;
-  padding: 4px;
+  padding: 0.25rem;
   border-radius: var(--r-control);
   color: var(--muted);
 }
@@ -57,40 +57,40 @@
 }
 .ladder {
   border-top: 1px solid var(--line);
-  padding-bottom: 8px;
+  padding-bottom: 0.5rem;
 }
 .ladder h3 {
   margin: 0;
-  padding: 9px var(--inset);
+  padding: 0.5625rem var(--inset);
 }
 .ladder h3 small {
   font-weight: 400;
-  margin-left: 3px;
+  margin-left: 0.1875rem;
 }
 .ladder .item {
-  grid-template-columns: 46px minmax(175px, 26%) 1fr;
-  min-height: 46px;
-  padding-block: 6px;
+  grid-template-columns: 2.875rem minmax(10.9375rem, 26%) 1fr;
+  min-height: 2.875rem;
+  padding-block: 0.375rem;
   border-bottom: 0;
 }
-@media (width <= 960px) {
+@media (width <= 60rem) {
   .comparison :is(th, td) {
-    padding: 10px;
+    padding: 0.625rem;
     font-size: var(--t-text);
   }
 }
-@container (width <= 760px) {
+@container (width <= 47.5rem) {
   .picked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   .picked {
-    gap: 8px;
-    padding-bottom: 14px;
+    gap: 0.5rem;
+    padding-bottom: 0.875rem;
   }
   .ladder .item {
-    grid-template-columns: 26px 1fr;
-    gap: 3px 7px;
+    grid-template-columns: 1.625rem 1fr;
+    gap: 0.1875rem 0.4375rem;
   }
 }

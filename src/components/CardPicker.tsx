@@ -135,7 +135,7 @@ export function ChooseCards({ t, cards, shown, apply }: Choice & { t: Translate 
         onClick={() => setRows(cards())}
       >
         <ListChecks />
-        {t('选卡')}
+        <span>{t('选卡')}</span>
       </Button>
       {rows && (
         <Dialog open onOpenChange={(open) => !open && close()}>

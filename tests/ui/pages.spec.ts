@@ -45,11 +45,13 @@ test('the font comes with the site', async ({ page }) => {
 test.describe('nothing moves', () => {
   const controls =
     'nav button, header .ml-auto > :not(.clear-picked), .hero, .tool, .metrics button, aside .filter, .panel'
-  const filters = 'aside :is(.reset, input, summary, .option, .choices button), .toolbar .choices button'
+  const filters =
+    ':is(.reset, .options :is(input, summary, .option, .choices button)), .toolbar .choices button'
   // Moving things are measured where they come to rest, without the wait.
   const positions = (page: Page, selector: string) =>
     page.evaluate((selector) => {
       scrollTo(0, 0)
+      document.querySelector('.filter-sheet .options')?.scrollTo(0, 0)
       for (const animation of document.getAnimations()) animation.finish()
       return [...document.querySelectorAll<HTMLElement>(selector)]
         .filter((e) => e.checkVisibility({ visibilityProperty: true }))
@@ -130,9 +132,9 @@ test.describe('nothing moves', () => {
       test(`when filters are ticked, ${name} at ${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 })
         await openPage(page, name)
-        if (width <= 760) await page.locator('aside .filter').click()
-        await page.locator('aside .option').first().waitFor()
-        for (const facet of await page.locator('aside .facet').all()) {
+        if (width <= 760) await page.locator('.filter-open').click()
+        await page.locator('.options .option').first().waitFor()
+        for (const facet of await page.locator('.facet').all()) {
           await facet.evaluate((group: HTMLDetailsElement) => {
             if (!group.open) group.querySelector('summary')!.click()
           })
@@ -445,31 +447,53 @@ test.describe('with a finger', () => {
     await expect(dialog).toHaveCount(0)
     await expect(page.locator('.leaving')).toHaveCount(0)
   })
-  test('the small buttons of a row react within 44px, without overlap', async ({ page }) => {
-    for (const name of ['compute', 'games', 'library'] as const) {
-      await openPage(page, name)
-      const hits = await page
-        .locator('.add')
-        .first()
-        .evaluate((first) => {
-          const buttons = [...(first.closest('.row-actions, .row')?.querySelectorAll('.add') ?? [])]
-          return buttons.map((button) => {
-            button.scrollIntoView({ block: 'center' })
-            const { x, y, width, height } = button.getBoundingClientRect()
-            const [cx, cy] = [x + width / 2, y + height / 2]
-            const reach = [
-              [-21, 0],
-              [21, 0],
-              [0, -21],
-              [0, 21],
-            ] as const
-            return reach.every(
-              ([dx, dy]) => document.elementFromPoint(cx + dx, cy + dy)?.closest('.add') === button,
+  test('every button reacts within 44px, and the cards start high', async ({ page }) => {
+    const missed = () =>
+      page.evaluate(() => {
+        const sheet = document.querySelector('[role=dialog]')
+        const buttons = (sheet ?? document).querySelectorAll<HTMLElement>('button, summary, .option')
+        return [...buttons].flatMap((button) => {
+          // An option reacts as a whole, not only its box.
+          if (button.matches('[role=checkbox]') || !button.checkVisibility({ visibilityProperty: true }))
+            return []
+          if (
+            button.matches(
+              '.brand, .name, .chart, .search-field button, .headings button, .option:has(button:not([role]))',
             )
+          )
+            return []
+          if (
+            button.closest('.row, tr') !== document.querySelector('.ranking-row, article tbody tr') &&
+            button.closest('.row, tr')
+          )
+            return []
+          button.scrollIntoView({ block: 'center' })
+          const { x, y, width, height } = button.getBoundingClientRect()
+          const [cx, cy] = [x + width / 2, y + height / 2]
+          const reach = [
+            [-20, 0],
+            [20, 0],
+            [0, -20],
+            [0, 20],
+          ] as const
+          const hit = reach.every(([dx, dy]) => {
+            // The edge of the screen ends the reach.
+            const at = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(1, cx + dx)), cy + dy)
+            return !!at && button.contains(at)
           })
+          return hit ? [] : [button.getAttribute('aria-label') || button.innerText || button.className]
         })
-      expect(hits.length, name).toBeGreaterThan(0)
-      expect(hits, name).not.toContain(false)
+      })
+    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+      await openPage(page, name)
+      const first = await boxOf(page.locator(':is(.ranking-row, article tbody tr)').first())
+      expect(first.y, name).toBeLessThan(500)
+      expect(await missed(), name).toEqual([])
+      await page.locator('.filter-open').click()
+      await page.locator('.filter-sheet').waitFor()
+      expect(await missed(), name + ' filters').toEqual([])
+      await page.goBack()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
     }
   })
 })
@@ -564,6 +588,91 @@ for (const name of ['games', 'library', 'dies'] as const)
       if (names.has(box[0])) expect(box).toEqual(names.get(box[0]))
     await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
     await expect(page.locator('.gone')).toHaveCount(0)
+  })
+
+test('the back button closes what is on top, then returns to the last page', async ({ page }) => {
+  const dialog = page.getByRole('dialog')
+  const name = page.locator('.ranking-row .name').first()
+  await name.click()
+  await expect(page).toHaveURL(/#compute\/.+/)
+  const card = page.url()
+  await page.goBack()
+  await expect(dialog).toHaveCount(0)
+  await expect(page).not.toHaveURL(card)
+  await page.goForward()
+  await expect(dialog).toBeVisible()
+  await expect(page).toHaveURL(card)
+  // A reload keeps the card and adds no step.
+  await page.reload()
+  await expect(dialog).toBeVisible()
+  await page.goBack()
+  await expect(dialog).toHaveCount(0)
+  await page.goForward()
+  await expect(dialog).toBeVisible()
+  // Closed by hand, a dialog leaves no step behind.
+  await page.keyboard.press('Escape')
+  await expect(page).not.toHaveURL(card)
+  await openPage(page, 'games')
+  await openPage(page, 'library')
+  await expect(page).toHaveURL(/#library$/)
+  await page.locator('.tool.share').click()
+  await page.locator('.pick-gpus').click()
+  await expect(page.locator('.picker-list')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.picker-list')).toHaveCount(0)
+  await expect(dialog).toBeVisible()
+  await page.goBack()
+  await expect(dialog).toHaveCount(0)
+  await page.goBack()
+  await expect(page).toHaveURL(/#games$/)
+  await expect(page.locator('.metrics.tests')).toBeVisible()
+  await page.locator('.tool.expand').click()
+  await expect(page.locator('.fs')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.fs')).toHaveCount(0)
+  // A reload under the filters or another cover returns to the page below.
+  await page.locator('.tool.share').click()
+  await expect(dialog).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.metrics.tests')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => (history.state as { depth: number }).depth)).toBe(0)
+  await page.goBack()
+  await expect(name).toBeVisible()
+  await expect(page.locator('nav [aria-current]')).toHaveText('算力天梯')
+  // The address of a card opens it, above its page.
+  const other = await page.context().newPage()
+  await other.goto(card)
+  await expect(other.getByRole('dialog')).toBeVisible()
+  await other.goBack()
+  await expect(other.getByRole('dialog')).toHaveCount(0)
+  await expect(other.locator('.ranking-row').first()).toBeVisible()
+})
+
+for (const width of [320, 390, 800, 1300])
+  test('the text size of the browser is followed, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    const system = await page.context().newCDPSession(page)
+    const size = () =>
+      page
+        .locator('.ranking-row .name b')
+        .first()
+        .evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
+    const before = await size()
+    await system.send('Page.setFontSizes', { fontSizes: { standard: 20 } })
+    await page.reload()
+    await page.locator('.toolbar').waitFor()
+    await expect.poll(size).toBeCloseTo(before * 1.25, 1)
+    for (const name of pageNames) {
+      await openPage(page, name)
+      const clipped = await page.evaluate(() => [
+        document.documentElement.scrollWidth - innerWidth,
+        ...[...document.querySelectorAll('.choices button, .tool, nav button')]
+          .filter((e) => e.scrollWidth > e.clientWidth + 1)
+          .map((e) => e.textContent),
+      ])
+      expect(clipped, name).toEqual([expect.any(Number)])
+      expect(clipped[0], name).toBeLessThanOrEqual(0)
+    }
   })
 
 test('a closed dialog leaves nothing behind', async ({ page }) => {

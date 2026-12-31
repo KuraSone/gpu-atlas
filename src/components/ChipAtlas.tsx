@@ -20,6 +20,7 @@ import { architectures, attributes, categories, type ListedGPU } from '../catalo
 import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
+import { useFilters } from '../lib/useFilters'
 import { flip } from '../lib/utils'
 
 const groups = ['vendor', 'arch', 'category'] as const
@@ -90,7 +91,7 @@ export default function ChipAtlas({
   subtitle: (g: ListedGPU) => string
   show: (g: ListedGPU) => void
 }) {
-  const [open, expand] = useState(false)
+  const [open, expand] = useFilters(compact)
   const [chip, setChip] = useState<Chip | null>(null)
   const change = (next: Partial<ChipView>) => setView((prev = defaultView) => ({ ...prev, ...next }))
   const reset = () => setView((prev = defaultView) => ({ ...defaultView, key: prev.key, asc: prev.asc }))
@@ -136,6 +137,7 @@ export default function ChipAtlas({
         open={open}
         expand={expand}
         count={count}
+        total={rows.length}
         reset={reset}
         placeholder={t('搜索核心代号或显卡型号')}
         query={view.query}
@@ -184,6 +186,7 @@ export default function ChipAtlas({
           t={t}
           title={t('完整核心规格')}
           count={rows.length}
+          filter={compact && { count, open: () => expand(true) }}
           asc={asc}
           sort={(next) => change({ asc: next })}
           build={shareData}

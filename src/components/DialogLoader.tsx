@@ -1,12 +1,18 @@
 import { Component, Suspense, type ReactNode } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 
-type Props = { title: string; t: (text: string) => string; close: () => void; children: ReactNode }
+type Props = {
+  title: string
+  route: string
+  t: (text: string) => string
+  close: () => void
+  children: ReactNode
+}
 
-function Shell({ title, t, close, children }: Props) {
+function Shell({ title, route, t, close, children }: Props) {
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
-      <DialogContent className="dialog p-0 loading" closeLabel={t('关闭')}>
+      <DialogContent className="dialog p-0 loading" route={route} closeLabel={t('关闭')}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -23,9 +29,9 @@ export default class DialogLoader extends Component<Props, { failed: boolean }> 
     return { failed: true }
   }
   override render() {
-    const { title, t, close, children } = this.props
+    const { title, route, t, close, children } = this.props
     const shell = (text: string) => (
-      <Shell title={title} t={t} close={close}>
+      <Shell title={title} route={route} t={t} close={close}>
         <p role="status">{t(text)}</p>
       </Shell>
     )

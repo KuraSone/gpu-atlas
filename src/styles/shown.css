@@ -2,10 +2,10 @@
 .filter-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 38px;
-  margin-top: -6px;
-  padding: 0 var(--inset) 12px;
+  gap: 0.375rem;
+  height: 2.375rem;
+  margin-top: -0.375rem;
+  padding: 0 var(--inset) 0.75rem;
   overflow-x: auto;
   scrollbar-width: none;
   color: var(--muted);
@@ -19,30 +19,30 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 2px var(--inset) 14px;
+  gap: 0.5rem;
+  padding: 2px var(--inset) 0.875rem;
   font-size: var(--t-note);
   color: var(--muted);
 }
 .hidden-bar-label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 0.3125rem;
   white-space: nowrap;
   font-weight: 500;
 }
 .hidden-bar-label svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 /* Long selections scroll instead of pushing the list down. */
 .hidden-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.375rem;
   flex: 1;
   min-width: 0;
-  max-height: 88px;
+  max-height: 5.5rem;
   overflow-y: auto;
 }
 .hidden-chip.absent {
@@ -51,14 +51,14 @@
 .hidden-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px 2px 9px;
+  gap: 0.25rem;
+  padding: 2px 0.4375rem 2px 0.5625rem;
   border-radius: var(--r-control);
   background: var(--rail);
   color: var(--ink);
   font-size: var(--t-note);
   line-height: 1.5;
-  max-width: 220px;
+  max-width: 13.75rem;
 }
 .hidden-chip span {
   overflow: hidden;
@@ -66,8 +66,8 @@
   white-space: nowrap;
 }
 .hidden-chip svg {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   flex: none;
   color: var(--muted);
 }
@@ -86,7 +86,7 @@
 .hidden-restore:hover {
   color: var(--green);
 }
-@media (width <= 760px) {
+@media (width <= 47.5rem) {
   /* The label and the reset button share a line, and the cards get the full width below. */
   .hidden-chips {
     order: 1;

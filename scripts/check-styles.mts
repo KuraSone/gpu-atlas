@@ -19,6 +19,13 @@ for (const file of readdirSync(dir)) {
     if (/[1-9]\d*(\.\d+)?(px|rem|em|vw)/.test(value))
       problems.push(file + ':' + source?.start?.line + ': use a --t-* text size')
   })
+  // Sizes in rem grow with the text size that the reader has set. Hairlines stay as they are.
+  sheet.walkAtRules(/^(media|container)$/, ({ params }) => {
+    if (/\dpx/.test(params)) problems.push(file + ': write ' + params + ' in rem')
+  })
+  sheet.walkDecls(/^((min-|max-)?(width|height)|padding.*|gap|grid.*|flex.*)$/, ({ value, source }) => {
+    if (/([3-9]|\d\d)px/.test(value)) problems.push(file + ':' + source?.start?.line + ': use rem')
+  })
   sheet.walkRules((rule) => {
     const media: string[] = []
     for (let p: Node | undefined = rule.parent; p; p = p.parent)

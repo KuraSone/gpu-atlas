@@ -1,7 +1,9 @@
 // How dialogs come and go. A wide screen grows them out of the row or button that was clicked, and shrinks them back into it.
 // A phone slides them up from the bottom edge, where they can be pulled down again. dialogs.css draws both shapes.
+import { addLayer } from './navigation'
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const sheet = matchMedia('(width <= 760px)')
+const sheet = matchMedia('(width <= 47.5rem)')
 const easing = 'cubic-bezier(0.3, 0.8, 0.3, 1)'
 
 // Safari does not focus a clicked button, so the focus cannot tell what opened a dialog.
@@ -118,10 +120,12 @@ function pull(dialog: HTMLElement, signal: AbortSignal) {
 }
 
 let replaced = false
-/** The ref of every dialog. */
+/** The ref of every dialog. It also puts the dialog into the browser's history. */
 export function dialogMotion(dialog: HTMLElement | null) {
   if (!dialog) return
   const origin = clicked
+  const close = () => dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
+  const removeLayer = addLayer({ close, route: dialog.dataset.route })
   const listeners = new AbortController()
   pull(dialog, listeners.signal)
   if (!reduced.matches && !replaced) {
@@ -136,6 +140,7 @@ export function dialogMotion(dialog: HTMLElement | null) {
   }
   return () => {
     listeners.abort()
+    removeLayer()
     replaced = true
     queueMicrotask(() => (replaced = false))
     if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, origin)

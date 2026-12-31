@@ -73,14 +73,19 @@
 html body[data-scroll-locked] {
   margin-right: 0 !important;
 }
-/* A class, because the copy that fades out in dialogMotion.ts has no slot. */
+/* The scroll lock sets this on the body. Inherited, it would style every element of the page again. */
+@property --removed-body-scroll-bar-size {
+  syntax: '*';
+  inherits: false;
+}
+/* A class, because the copy that fades out in dialogMotion.ts has no slot.
+   No blur: it would be drawn anew over the whole window in every frame of the motion. */
 .dialog-shade {
   background: rgb(0 0 0 / var(--shade));
-  -webkit-backdrop-filter: var(--blur-shade);
-  backdrop-filter: var(--blur-shade);
 }
-/* The overlay cannot cover the reserved gutter; tint it to match. */
-html:has(body[data-scroll-locked]) {
+/* The overlay cannot cover the reserved gutter; tint it to match. The body colours the canvas,
+   because a change of the root would style every element of the page again. */
+body[data-scroll-locked] {
   background: color-mix(in srgb, black var(--shade), var(--background));
 }
 .dialog a:not(.ref) {

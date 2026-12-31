@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { dialogOpen } from './dialog'
 import { addLayer } from './navigation'
 
 /** The fullscreen view. Phones fill the page only, because their browsers handle real fullscreen poorly. */
-export function useFullscreen(compact: boolean, dialogOpen: boolean) {
+export function useFullscreen(compact: boolean) {
   const [on, setOn] = useState(false)
   const toggle = () => {
     setOn(!on)
@@ -31,13 +32,13 @@ export function useFullscreen(compact: boolean, dialogOpen: boolean) {
     const before = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !dialogOpen && !e.defaultPrevented) setOn(false)
+      if (e.key === 'Escape' && !dialogOpen() && !e.defaultPrevented) setOn(false)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = before
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [on, dialogOpen])
+  }, [on])
   return [on, toggle] as const
 }

@@ -22,7 +22,6 @@ import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
 import { visibleKeys, chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
 
-const notes = display.notes as [title: string, text: string][]
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
 function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
   const value = t(fmt(g, k))
@@ -71,7 +70,7 @@ export default function GpuDialog({
   subtitle,
   close,
 }: {
-  modal: ListedGPU | 'info'
+  modal: ListedGPU
   t: (text: string) => string
   nameOf: (g: ListedGPU) => string
   subtitle: (g: ListedGPU) => string
@@ -79,8 +78,8 @@ export default function GpuDialog({
 }) {
   const { fmt: listedValue, unitOf } = useMeasure()
   const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
-  const modal = selected === 'info' ? selected : detailed(selected)
-  const aiKeys = modal === 'info' ? [] : vendors[vendorOf(modal)].aiKeys
+  const modal = detailed(selected)
+  const aiKeys = vendors[vendorOf(modal)].aiKeys
   const foreign = (g: GPU, k: string) => (fieldOwner(k) ?? vendorOf(g)) !== vendorOf(g)
   const refs = (g: GPU, k: string) => (
     <>
@@ -178,135 +177,116 @@ export default function GpuDialog({
   )
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
-      <DialogContent
-        className="dialog p-0"
-        route={modal === 'info' ? 'info' : modal.id}
-        closeLabel={t('关闭')}
-      >
+      <DialogContent className="dialog p-0" route={modal.id} closeLabel={t('关闭')}>
         <DialogHeader>
-          <DialogTitle>{modal === 'info' ? t('数据说明') : nameOf(modal)}</DialogTitle>
-          {modal !== 'info' && <DialogDescription>{subtitle(modal)}</DialogDescription>}
+          <DialogTitle>{nameOf(modal)}</DialogTitle>
+          <DialogDescription>{subtitle(modal)}</DialogDescription>
         </DialogHeader>
         <div className="dialog-body">
-          {modal === 'info' ? (
-            <>
-              {notes.map(([title, text]) => (
-                <section className="note" key={t(title)}>
-                  <h3>{t(title)}</h3>
-                  <p>{t(text)}</p>
-                </section>
-              ))}
-            </>
-          ) : (
-            <>
-              {details(modal)}
-              {aiKeys.length > 0 && (
-                <Section key={'tensor-' + modal.id} title={t('AI、Tensor 算力与 NVLink')}>
-                  {() => (
-                    <>
-                      <p>
-                        {t('AI TOPS 的精度和稀疏性因型号而异。2:4 表示结构化稀疏。不同口径不能直接比较。')}
-                      </p>
-                      {aiKeys.map((k) => {
-                        const { value, kind, reason, sourceCategory } = inspectField(modal, k)
-                        return (
-                          <div className="audit-row" key={k}>
-                            <div>
-                              <strong>{t(catalogAttributes[k] ?? at(catalogMetrics, k))}</strong>{' '}
-                              {value != null && (
-                                <b>
-                                  {t(fmt(modal, k))} {typeof value === 'number' ? t(unitOf(k)) : ''}
-                                </b>
-                              )}{' '}
-                              {sourceCategory && (
-                                <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
-                                  {t(sourceCategoryLabels[sourceCategory])}
-                                </Badge>
-                              )}{' '}
-                              <Badge variant="secondary">{t(kind)}</Badge>
-                              {refs(modal, k)}
-                            </div>
-                            {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
-                          </div>
-                        )
-                      })}
-                    </>
-                  )}
-                </Section>
+          {details(modal)}
+          {aiKeys.length > 0 && (
+            <Section key={'tensor-' + modal.id} title={t('AI、Tensor 算力与 NVLink')}>
+              {() => (
+                <>
+                  <p>{t('AI TOPS 的精度和稀疏性因型号而异。2:4 表示结构化稀疏。不同口径不能直接比较。')}</p>
+                  {aiKeys.map((k) => {
+                    const { value, kind, reason, sourceCategory } = inspectField(modal, k)
+                    return (
+                      <div className="audit-row" key={k}>
+                        <div>
+                          <strong>{t(catalogAttributes[k] ?? at(catalogMetrics, k))}</strong>{' '}
+                          {value != null && (
+                            <b>
+                              {t(fmt(modal, k))} {typeof value === 'number' ? t(unitOf(k)) : ''}
+                            </b>
+                          )}{' '}
+                          {sourceCategory && (
+                            <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
+                              {t(sourceCategoryLabels[sourceCategory])}
+                            </Badge>
+                          )}{' '}
+                          <Badge variant="secondary">{t(kind)}</Badge>
+                          {refs(modal, k)}
+                        </div>
+                        {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
+                      </div>
+                    )
+                  })}
+                </>
               )}
-              <Section key={modal.id} title={t('逐项来源核对')}>
-                {() => (
-                  <>
-                    <p>
-                      {t(
-                        '按现有链接和字段记录分类。「NVIDIA 来源」这类厂商标签表示已关联原厂资料，仍可能存在不同版本。未核实表示当前资料不足。',
-                      )}
-                    </p>
-                    {Object.entries({
-                      codename: '核心代号',
-                      ...Object.fromEntries(rowKeys(modal).map((k) => [k, titles[k]])),
-                    }).map(([k, title]) => {
-                      const { kind, reason, urls, sourceCategory } = inspectField(modal, k)
-                      return (
-                        <div className="audit-row" key={k}>
-                          <div>
-                            <strong>{t(title)}</strong>
-                            {sourceCategory && (
-                              <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
-                                {t(sourceCategoryLabels[sourceCategory])}
-                              </Badge>
-                            )}
-                            <span>{t(kind)}</span>
-                            {urls.length > 0 && refs(modal, k)}
-                          </div>
-                          {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
-                        </div>
-                      )
-                    })}
-                  </>
-                )}
-              </Section>
-              <Section key={'gaps-' + modal.id} title={t('其他规格缺失原因')}>
-                {() => (
-                  <>
-                    {Object.entries({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
-                      if (visibleKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
-                      const { value, kind, reason } = inspectField(modal, k)
-                      if (value != null) return null
-                      return (
-                        <div className="audit-row" key={k}>
-                          <div>
-                            <strong>{t(title)}</strong> <span>{t(kind)}</span>
-                          </div>
-                          <div>{t(reason)}</div>
-                        </div>
-                      )
-                    })}
-                  </>
-                )}
-              </Section>
-              {modal.notes && <p>{t(modal.notes)}</p>}
-              <p className="legend">
-                {t(display.legend)}
-                {'\u3000'}
-                {t('未核实表示缺少同口径资料')}
-              </p>
-              <h3>{t('参考来源')}</h3>
-              <div className="source-list">
-                {modal.sources.map((u, i) => {
-                  const category = classifyUrl(u)
+            </Section>
+          )}
+          <Section key={modal.id} title={t('逐项来源核对')}>
+            {() => (
+              <>
+                <p>
+                  {t(
+                    '按现有链接和字段记录分类。「NVIDIA 来源」这类厂商标签表示已关联原厂资料，仍可能存在不同版本。未核实表示当前资料不足。',
+                  )}
+                </p>
+                {Object.entries({
+                  codename: '核心代号',
+                  ...Object.fromEntries(rowKeys(modal).map((k) => [k, titles[k]])),
+                }).map(([k, title]) => {
+                  const { kind, reason, urls, sourceCategory } = inspectField(modal, k)
                   return (
-                    <a key={u} href={u} target="_blank" rel="noreferrer">
-                      <span>{i + 1}</span>
-                      {new URL(u).hostname}
-                      <em className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</em>
-                      <ExternalLink />
-                    </a>
+                    <div className="audit-row" key={k}>
+                      <div>
+                        <strong>{t(title)}</strong>
+                        {sourceCategory && (
+                          <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
+                            {t(sourceCategoryLabels[sourceCategory])}
+                          </Badge>
+                        )}
+                        <span>{t(kind)}</span>
+                        {urls.length > 0 && refs(modal, k)}
+                      </div>
+                      {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
+                    </div>
                   )
                 })}
-              </div>
-            </>
-          )}
+              </>
+            )}
+          </Section>
+          <Section key={'gaps-' + modal.id} title={t('其他规格缺失原因')}>
+            {() => (
+              <>
+                {Object.entries({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
+                  if (visibleKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
+                  const { value, kind, reason } = inspectField(modal, k)
+                  if (value != null) return null
+                  return (
+                    <div className="audit-row" key={k}>
+                      <div>
+                        <strong>{t(title)}</strong> <span>{t(kind)}</span>
+                      </div>
+                      <div>{t(reason)}</div>
+                    </div>
+                  )
+                })}
+              </>
+            )}
+          </Section>
+          {modal.notes && <p>{t(modal.notes)}</p>}
+          <p className="legend">
+            {t(display.legend)}
+            {'\u3000'}
+            {t('未核实表示缺少同口径资料')}
+          </p>
+          <h3>{t('参考来源')}</h3>
+          <div className="source-list">
+            {modal.sources.map((u, i) => {
+              const category = classifyUrl(u)
+              return (
+                <a key={u} href={u} target="_blank" rel="noreferrer">
+                  <span>{i + 1}</span>
+                  {new URL(u).hostname}
+                  <em className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</em>
+                  <ExternalLink />
+                </a>
+              )
+            })}
+          </div>
         </div>
       </DialogContent>
     </Dialog>

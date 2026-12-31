@@ -711,6 +711,47 @@ for (const name of ['compute', 'games', 'library', 'dies'] as const)
     await expect(page.locator('article :is(.ranking-row, tbody tr)')).toHaveCount(0, { timeout: 2000 })
   })
 
+test('the data notes do not wait for the sources of every card', async ({ page }) => {
+  await page.route('**/GpuDialog-*.js', () => {})
+  await page.reload()
+  await page.locator('header .info').click()
+  await expect(page.locator('.dialog .note')).toHaveCount(6)
+})
+
+test('the page behind a dialog is not drawn again', async ({ page }) => {
+  await openPage(page, 'library')
+  // The rows come in steps.
+  const total = Number(await page.locator('article [data-slot="badge"]').first().innerText())
+  await expect(page.locator('tbody tr')).toHaveCount(total)
+  await page.evaluate(() => {
+    document.title = ''
+    // React writes to every field it draws, even when nothing changed. The title keeps the list for the test.
+    new MutationObserver((records) => {
+      for (const { target, attributeName } of records)
+        document.title += target.nodeName + ' ' + attributeName + '; '
+    }).observe(document.querySelector('main')!, { subtree: true, childList: true, attributes: true })
+  })
+  await page.locator('header .info').click()
+  await expect(page.locator('.dialog .note').first()).toBeVisible()
+  expect(await page.title()).toBe('')
+})
+
+test('the page behind a dialog is not styled again', async ({ page, browser }) => {
+  type Event = { name: string; args: { elementCount?: number } }
+  await openPage(page, 'library')
+  await page.locator('tbody tr').nth(20).waitFor()
+  await page.waitForTimeout(500)
+  await browser.startTracing(page, { categories: ['devtools.timeline'] })
+  await page.locator('header .info').click()
+  await expect(page.locator('.dialog .note').first()).toBeVisible()
+  const trace = JSON.parse((await browser.stopTracing()).toString()) as { traceEvents: Event[] }
+  const styled = trace.traceEvents
+    .filter((e) => e.name === 'UpdateLayoutTree')
+    .map((e) => e.args.elementCount ?? 0)
+  expect(styled.length).toBeGreaterThan(0)
+  expect(Math.max(...styled)).toBeLessThan(500)
+})
+
 for (const width of [390, 1280, 1600])
   test('a button leads back to the top, at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })

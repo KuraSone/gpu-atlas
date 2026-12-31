@@ -1,6 +1,6 @@
-import { lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
+import { lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import display from '../data/catalog/display.json'
-import { gpus, type ListedGPU } from './catalog/data'
+import { gpus } from './catalog/data'
 import { sections } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
 import { usePicked } from './catalog/usePicked'
@@ -8,7 +8,7 @@ import BackToTop from './components/BackToTop'
 import CatalogPage from './components/CatalogPage'
 import type { ChipView } from './components/ChipAtlas'
 import ComparePage from './components/ComparePage'
-import DialogLoader from './components/DialogLoader'
+import Dialogs from './components/Dialogs'
 import type { GameView } from './catalog/gameView'
 import {
   defaultMetric,
@@ -26,9 +26,10 @@ import Hero from './components/Hero'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
+import { show } from './lib/dialog'
 import { useStillPage } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
-import { openChipAtlas, openGameLadder, openGpuDialog, readyGpuDialog, warmPages } from './lib/pages'
+import { openChipAtlas, openGameLadder, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useTheme } from './lib/theme'
 import { useCompact } from './lib/useCompact'
@@ -37,12 +38,6 @@ import { useFullscreen } from './lib/useFullscreen'
 
 const GameLadder = lazy(openGameLadder)
 const ChipAtlas = lazy(openChipAtlas)
-const LazyGpuDialog = lazy(openGpuDialog)
-function GpuDialog(props: ComponentProps<typeof LazyGpuDialog>) {
-  // Keeps its first choice, because another component would start the dialog afresh.
-  const [View] = useState(() => readyGpuDialog() ?? LazyGpuDialog)
-  return <View {...props} />
-}
 
 function savedMetric() {
   const saved = load('tab', 'metric')
@@ -69,7 +64,6 @@ export default function App({ language }: { language: Language }) {
     save('visits', quantity, unit)
   }
   const [asc, sort] = useState(false)
-  const [modal, show] = useState<ListedGPU | 'info' | null>(null)
   const [gameView, setGameView] = useState<GameView>()
   const [chipView, setChipView] = useState<ChipView>()
   const [horizontal, setHorizontal] = useState(false)
@@ -103,7 +97,7 @@ export default function App({ language }: { language: Language }) {
 
   const { picked, toggle, clear } = usePicked()
   const catalog = useCatalog(page, metric, asc)
-  const [fullscreenOn, toggleFullscreen] = useFullscreen(compact, modal !== null)
+  const [fullscreenOn, toggleFullscreen] = useFullscreen(compact)
   const fullscreen =
     fullscreenOn && (page === sections.compute || page === sections.games)
       ? { horizontal, setHorizontal, exit: toggleFullscreen }
@@ -191,16 +185,7 @@ export default function App({ language }: { language: Language }) {
           )}
         </main>
         {!fullscreen && <BackToTop t={t} />}
-        {modal && (
-          <DialogLoader
-            title={modal === 'info' ? t('数据说明') : nameOf(modal)}
-            t={t}
-            route={modal === 'info' ? 'info' : modal.id}
-            close={() => show(null)}
-          >
-            <GpuDialog modal={modal} t={t} nameOf={nameOf} subtitle={subtitle} close={() => show(null)} />
-          </DialogLoader>
-        )}
+        <Dialogs t={t} nameOf={nameOf} subtitle={subtitle} />
       </div>
     </Measure>
   )

@@ -184,21 +184,24 @@ test('every metric is in view, on one line each', async ({ page }) => {
           const row = all.filter(({ r }) => Math.round(r.top) === Math.min(...tops))
           const [left, right] = [row[0]!.r.left - box.left, box.right - row.at(-1)!.r.right]
           const filled = left >= 0 && right >= 0 && Math.abs(left - right) < 2
+          const cramped = [...bar.children].some((c) => {
+            const text = document.createRange()
+            text.selectNodeContents(c)
+            return c.clientWidth - text.getBoundingClientRect().width < 16
+          })
           const wrapped = [...bar.children].some((c) => {
             const text = document.createRange()
             text.selectNodeContents(c)
             return text.getClientRects().length > 1
           })
-          const widths = all.map(({ r }) => r.width)
-          const equal = Math.max(...widths) - Math.min(...widths) < 1
-          return { filled, equal, few: tops.size <= 4, cut: all.some(({ cut }) => cut), wrapped }
+          return { filled, few: tops.size <= 4, cut: all.some(({ cut }) => cut), wrapped, cramped }
         })
         expect(layout, [lang, name, width].join(' ')).toEqual({
           filled: true,
-          equal: true,
           few: true,
           cut: false,
           wrapped: false,
+          cramped: false,
         })
       }
     }

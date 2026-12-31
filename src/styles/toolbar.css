@@ -60,15 +60,30 @@
     grid: auto-flow / repeat(3, 1fr);
   }
 }
-/* Buttons share the row evenly. Once they would be narrower than the longest name, they wrap, four to a row at most. */
-@container ladder (width <= 910px) {
+/* Each test is at least as wide as its own name with some room, and grows to fill the row. */
+.metrics.tests {
+  display: flex;
+  flex-wrap: wrap;
+}
+.metrics.tests button {
+  flex: 1 0 auto;
+  max-width: 17em;
+  padding: 0 10px;
+}
+@container ladder (width <= 860px) {
   .metrics.tests button {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
-@container ladder (width <= 790px) {
-  .metrics.tests {
-    grid: auto-flow / repeat(auto-fit, minmax(max(106px, 25%), 1fr));
+/* Four to a row at most, so that no single test is left over. */
+@container ladder (width <= 700px) {
+  .metrics.tests button {
+    min-width: 22%;
+  }
+}
+@container ladder (width <= 340px) {
+  .metrics.tests button {
+    font-size: 12px;
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */

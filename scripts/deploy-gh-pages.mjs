@@ -48,16 +48,7 @@ try {
   writeFileSync(message, 'Deploy dist to gh-pages\n')
   run('.githooks/commit-msg', [message])
   const commit = gitOutput(
-    [
-      '-c',
-      `user.name=${name}`,
-      '-c',
-      `user.email=${email}`,
-      'commit-tree',
-      tree,
-      '-F',
-      message,
-    ],
+    ['-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit-tree', tree, '-F', message],
     { env },
   )
   run('git', ['update-ref', 'refs/heads/gh-pages', commit])

@@ -38,6 +38,7 @@
 ## 游戏成绩
 
 - 一个来源一个文件，命名 `game-scores-年-月-来源.json`。同一型号以日期新的为准。
+- 优先用 2025 年 11 月的 B 站天梯图，缺的沿用 2023 年 10 月的。Speed Way 桌面卡主要取 ComputerBase，笔记本取 Notebookcheck 中位数，不标功耗。Fire Strike 新卡取 LanOC 和超能网，老卡取 technical.city。
 - 异常分数先和同级显卡比，明显不合理的不收。
 - Fire Strike 与 Time Spy 的比例，如果同时偏离同架构和性能相近的显卡约 15% 以上，就剔除。没有 Time Spy 成绩的老卡无法这样核对。
 - 功耗不同的分开排名。原图里同名的多条成绩都保留。

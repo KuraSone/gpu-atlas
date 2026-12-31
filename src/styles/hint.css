@@ -19,3 +19,32 @@
 .dark .hint {
   background: var(--rail);
 }
+/* What a metric tells, opened from its heading. The same bubble, for a finger as well. */
+.metric-tip {
+  /* Above the fullscreen ladder as well. */
+  z-index: 60;
+  max-width: min(20rem, 100vw - 1.5rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--card);
+  box-shadow: 0 6px 20px #23395326;
+  color: var(--ink);
+  font-size: var(--t-text);
+}
+.metric-tip b {
+  font-size: var(--t-strong);
+}
+.metric-tip p {
+  text-wrap: pretty;
+  margin: 0.125rem 0 0;
+}
+.metric-tip small {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: var(--t-note);
+}
+.dark .metric-tip {
+  background: var(--rail);
+}

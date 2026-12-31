@@ -17,6 +17,7 @@ import UnitChoice, { type PickUnit } from './UnitChoice'
 import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
+import MetricInfo from './MetricInfo'
 import { chipName, defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
@@ -53,7 +54,7 @@ export default function CatalogPage({
   sort: (asc: boolean) => void
   english: boolean
   englishRow: (index: number) => boolean
-  show: (target: ListedGPU | 'info') => void
+  show: (target: ListedGPU) => void
   picked: ListedGPU[]
   toggle: (g: ListedGPU) => void
   compact: boolean
@@ -87,6 +88,8 @@ export default function CatalogPage({
       (partly ? t('（部分未公布）') : '')
     )
   }
+  const metricName = t(at(metrics, metric))
+  const about = { metric, name: metricName, hint: hint(metric), t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
@@ -151,7 +154,11 @@ export default function CatalogPage({
         {...fullscreen}
         title={t(at(metrics, metric))}
         unit={unitOf(metric)}
-        explain={() => show('info')}
+        explain={
+          <MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')}>
+            <Info />
+          </MetricInfo>
+        }
         items={ranked.map(({ g, rank }) => ({
           id: g.id,
           rank,
@@ -217,9 +224,9 @@ export default function CatalogPage({
       <div className="row headings">
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
-        <button title={hint(metric)} onClick={() => show('info')}>
-          {t(at(metrics, metric))} ({unitOf(metric)}) <Info />
-        </button>
+        <MetricInfo {...about} title={about.hint}>
+          {metricName} ({unitOf(metric)}) <Info />
+        </MetricInfo>
         <span>{t('操作')}</span>
       </div>
       <GradualRows

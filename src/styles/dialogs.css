@@ -132,8 +132,15 @@ html:has(body[data-scroll-locked]) {
 .note:first-child h3 {
   margin-top: 0;
 }
+.note h3 {
+  margin: 1.125rem 0 0.125rem;
+  color: var(--ink);
+  font-size: var(--t-strong);
+}
 .note p {
-  margin: 0 0 0.625rem;
+  text-wrap: pretty;
+  margin: 0;
+  color: var(--muted);
 }
 .dialog .legend,
 .dialog .source-audit p,

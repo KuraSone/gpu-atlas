@@ -99,7 +99,8 @@ tr.gone {
   .picked-card {
     animation: open 0.2s ease-out;
   }
-  .hint {
+  .hint,
+  .metric-tip {
     animation: fade 0.12s ease-out;
   }
   .to-top {

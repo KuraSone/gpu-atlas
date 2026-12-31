@@ -323,6 +323,41 @@ test('hovering a metric tells what it counts', async ({ page }) => {
   await expect(metric('TF32')).toHaveAttribute('title', 'Dense TF32 with FP32 accum.')
 })
 
+for (const width of [390, 1280])
+  test('the heading explains the metric, the header the site, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    const tip = page.locator('.metric-tip')
+    const explain = page.locator('.headings button')
+    await explain.click()
+    await expect(tip).toContainText('AI 训练用的格式')
+    await expect(tip).toContainText('稠密 TF32 · FP32 累加')
+    const box = await boxOf(tip)
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(width)
+    await page.keyboard.press('Escape')
+    await expect(tip).toHaveCount(0)
+    await page.locator('.metrics button').last().click()
+    await explain.click()
+    await expect(tip).toContainText('能装下多大的模型')
+    await page.keyboard.press('Escape')
+    await page.locator('header .info').click()
+    // Short enough to read: no section is longer than a few lines.
+    const notes = page.locator('.dialog .note p')
+    await expect(notes).toHaveCount(6)
+    for (const note of await notes.allInnerTexts()) expect(note.length).toBeLessThan(80)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.locator('.tool.expand').click()
+    await page.locator('.fs-head h2 button').click()
+    await expect(tip).toContainText('能装下多大的模型')
+    // On top of the fullscreen ladder, not behind it.
+    const covered = await tip.evaluate((e) => {
+      const { left, top, width, height } = e.getBoundingClientRect()
+      return !e.contains(document.elementFromPoint(left + width / 2, top + height / 2))
+    })
+    expect(covered).toBe(false)
+  })
+
 test('hints look like the rest of the site', async ({ page }) => {
   const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
   const hint = page.locator('.hint')

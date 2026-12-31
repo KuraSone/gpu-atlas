@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { BarChart3, Info, Rows3, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { BarChart3, Rows3, X } from 'lucide-react'
 import { load, save } from '../lib/stored'
 import Choices from './Choices'
 import { Button } from './ui/button'
@@ -109,7 +109,8 @@ export default function FullscreenLadder({
   view: string
   groups: Record<string, string>
   t: (text: string) => string
-  explain?: () => void
+  /** The button that explains the metric. */
+  explain?: ReactNode
 }) {
   const [width, setWidth] = useState(savedWidth)
   useEffect(() => save('visits', 'width', width), [width])
@@ -133,11 +134,7 @@ export default function FullscreenLadder({
         <h2>
           {title}
           <small>{unit}</small>
-          {explain && (
-            <button type="button" aria-label={t('数据说明')} title={t('数据说明')} onClick={explain}>
-              <Info />
-            </button>
-          )}
+          {explain}
         </h2>
         {present.length > 1 && (
           <ul className="fs-legend">

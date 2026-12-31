@@ -83,7 +83,7 @@ tr.gone {
     animation: spin-down 1.8s cubic-bezier(0.1, 0.6, 0.3, 1);
   }
   [data-slot='dialog-overlay'] {
-    animation: fade 0.18s ease-out;
+    animation: fade 0.25s ease-out;
   }
   /* The details are usually there within a frame. Only a slow download shows that it is loading. */
   [data-slot='dialog-overlay']:has(+ .loading) {

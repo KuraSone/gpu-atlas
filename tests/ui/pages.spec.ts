@@ -171,7 +171,10 @@ test('the ladder lists only vendors with figures for the metric', async ({ page 
   await expect(vendor('PlayStation')).toHaveCount(0)
   await metric('BF16')
   await vendor('Cambricon').click()
+  const search = page.locator('.search-field input')
+  await search.fill('MLU370')
   await expect(cards(page).filter({ hasText: 'MLU370' }).first()).toBeVisible()
+  await search.fill('')
   // A picked vendor stays, so that it can be taken out again.
   await metric('TF32')
   await expect(vendor('Cambricon')).toBeVisible()
@@ -667,7 +670,7 @@ for (const name of ['games', 'library', 'dies'] as const)
         })
         return boxes.filter(([, top]) => top > 0 && top < innerHeight)
       }, rows)
-    const row = ':is(.ranking-row, article tbody tr)'
+    const row = ':is(.ranking-row, article tbody tr:not(.rest))'
     const before = await seen(row)
     const amd = page.locator('aside .option', { hasText: 'AMD' }).first()
     await amd.click()
@@ -711,6 +714,23 @@ for (const name of ['compute', 'games', 'library', 'dies'] as const)
     await expect(page.locator('article :is(.ranking-row, tbody tr)')).toHaveCount(0, { timeout: 2000 })
   })
 
+test('the shade fades out together with its dialog', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.locator('header .info').click()
+  await page.waitForTimeout(600)
+  await page.evaluate(() => {
+    const { animate } = Element.prototype
+    Element.prototype.animate = function (...args) {
+      const animation = animate.apply(this, args)
+      animation.pause()
+      return animation
+    }
+  })
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.dialog.leaving')).toBeAttached()
+  await expect(page.locator('.dialog-shade.leaving')).toHaveCSS('opacity', '1')
+})
+
 test('the data notes do not wait for the sources of every card', async ({ page }) => {
   await page.route('**/GpuDialog-*.js', () => {})
   await page.reload()
@@ -721,8 +741,7 @@ test('the data notes do not wait for the sources of every card', async ({ page }
 test('the page behind a dialog is not drawn again', async ({ page }) => {
   await openPage(page, 'library')
   // The rows come in steps.
-  const total = Number(await page.locator('article [data-slot="badge"]').first().innerText())
-  await expect(page.locator('tbody tr')).toHaveCount(total)
+  await page.waitForTimeout(500)
   await page.evaluate(() => {
     document.title = ''
     // React writes to every field it draws, even when nothing changed. The title keeps the list for the test.
@@ -734,6 +753,34 @@ test('the page behind a dialog is not drawn again', async ({ page }) => {
   await page.locator('header .info').click()
   await expect(page.locator('.dialog .note').first()).toBeVisible()
   expect(await page.title()).toBe('')
+})
+
+test('a long list draws only the rows near the screen, and the others in time', async ({ page }) => {
+  await openPage(page, 'library')
+  const rows = page.locator('tbody tr:not(.rest)')
+  const total = Number(await page.locator('article [data-slot="badge"]').first().innerText())
+  expect(total).toBeGreaterThan(1000)
+  await page.waitForTimeout(1000)
+  expect(await rows.count()).toBeLessThan(130)
+  // The scroll bar has its final length from the start.
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight)
+  const early = await height()
+  await expect(async () => {
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    await expect(rows).toHaveCount(total, { timeout: 200 })
+  }).toPass()
+  expect(Math.abs((await height()) / early - 1)).toBeLessThan(0.05)
+  // Another order holds the place, and never shows a gap.
+  const place = await page.evaluate(() => {
+    scrollTo(0, 6000)
+    return scrollY
+  })
+  await page.locator('.tool.sort').evaluate((button: HTMLElement) => button.click())
+  const gap = await page.evaluate(
+    () => document.querySelector('.rest')!.getBoundingClientRect().top - innerHeight,
+  )
+  expect(gap).toBeGreaterThanOrEqual(0)
+  expect(await page.evaluate(() => scrollY)).toBe(place)
 })
 
 test('the page behind a dialog is not styled again', async ({ page, browser }) => {

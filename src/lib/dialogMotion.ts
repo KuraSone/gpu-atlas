@@ -1,10 +1,14 @@
 // How dialogs come and go. A wide screen grows them out of the row or button that was clicked, and shrinks them back into it.
 // A phone slides them up from the bottom edge, where they can be pulled down again. dialogs.css draws both shapes.
 import { addLayer } from './navigation'
+import { spring } from './spring'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const sheet = matchMedia('(width <= 47.5rem)')
-const easing = 'cubic-bezier(0.3, 0.8, 0.3, 1)'
+
+// A dialog swings in a little. A sheet must not, because the page would show below it.
+const opening = () => (sheet.matches ? spring(0.42) : spring(0.4, 0.8))
+const closing = (velocity = 0) => spring(sheet.matches ? 0.38 : 0.32, 1, velocity)
 
 // Safari does not focus a clicked button, so the focus cannot tell what opened a dialog.
 let clicked: Element | undefined
@@ -16,43 +20,36 @@ addEventListener(
   true,
 )
 
-const below: Keyframe = { transform: 'translateY(100%)' }
-const faint: Keyframe = { transform: 'scale(0.96)' }
+const resting = 'none'
+const below = 'translateY(100%)'
+const faint = 'scale(0.9)'
 
-/** The dialog cut and moved to cover its origin, without squeezing its text. */
-function placeOver(origin: Element | undefined, dialog: Element): Keyframe {
-  const [from, to] = [origin?.getBoundingClientRect(), dialog.getBoundingClientRect()]
+/** The dialog moved and shrunk onto its origin. Only transforms and opacity, which phones draw without the main thread. */
+function placeOver(origin: Element | undefined, dialog: HTMLElement): string {
+  const from = origin?.getBoundingClientRect()
   if (!from?.width || from.bottom < 0 || from.top > innerHeight) return faint
-  const scale = Math.min(1, Math.max(0.3, from.width / to.width))
-  const x = from.left + from.width / 2 - (to.left + to.width / 2)
-  const y = from.top + from.height / 2 - (to.top + to.height / 2)
-  const cut = Math.max(0, (to.height - from.height / scale) / 2)
-  return {
-    transform: `translate(${x}px, ${y}px) scale(${scale})`,
-    clipPath: `inset(${cut}px 0 round 24px)`,
-  }
+  // Its own place, also while it is still on the move.
+  const box = getComputedStyle(dialog)
+  const [width, height] = [parseFloat(box.width), parseFloat(box.height)]
+  const scale = Math.min(0.9, Math.max(0.2, from.width / width, from.height / height))
+  const x = from.left + from.width / 2 - document.documentElement.clientWidth / 2
+  const y = from.top + from.height / 2 - innerHeight / 2
+  return `translate(${x}px, ${y}px) scale(${scale})`
 }
-// The negative inset leaves room for the shadow.
-const open: Keyframe = { transform: 'none', clipPath: 'inset(-60px round 60px)' }
-// The dialog is solid for most of the way, so that its text never mixes with the page behind.
-const appear: Keyframe[] = [
-  { opacity: 0, offset: 0 },
-  { opacity: 1, offset: 0.25 },
-]
-const vanish: Keyframe[] = [
-  { opacity: 1, offset: 0.7 },
-  { opacity: 0, offset: 1 },
-]
+
+// How fast a finger threw the sheet down, in sheets per second.
+let thrown = 0
 
 /** React takes a closed dialog away at once, so a copy of it leaves the screen. */
-function leave(dialog: HTMLElement, origin: Element | undefined) {
-  const overlay = dialog.previousElementSibling
+function leave(dialog: HTMLElement, overlay: Element | null, origin: Element | undefined) {
   const parent = dialog.parentElement
   if (!parent) return
   const end = sheet.matches ? below : placeOver(origin?.isConnected ? origin : undefined, dialog)
-  const start = sheet.matches ? { transform: dialog.style.transform || 'none' } : open
+  // It may close while it still opens, or below a finger, and goes on from there.
+  const { transform: start, opacity } = getComputedStyle(dialog)
+  const timing = { ...closing(thrown), fill: 'forwards' } as const
+  thrown = 0
   const scrolled = [...dialog.querySelectorAll('*')].map((e) => e.scrollTop)
-  const timing = { duration: 240, easing, fill: 'forwards' } as const
   const copies = [overlay, dialog].flatMap((node) => (node ? [node.cloneNode(true) as HTMLElement] : []))
   // Another dialog may take its place in the same step, such as the details after their loading notice.
   queueMicrotask(() => {
@@ -68,8 +65,11 @@ function leave(dialog: HTMLElement, origin: Element | undefined) {
     ;[...last.querySelectorAll('*')].forEach((e, i) => {
       if (scrolled[i]) e.scrollTop = scrolled[i]
     })
-    if (copies.length > 1) copies[0]!.animate([{ opacity: 1 }, { opacity: 0 }], timing)
-    last.animate(sheet.matches ? [start, end] : [start, ...vanish, end], timing).onfinish = () =>
+    last.style.transform = ''
+    const fade = { duration: timing.duration * 0.6, easing: 'ease-out', fill: 'forwards' } as const
+    if (copies.length > 1) copies[0]!.animate([{ opacity: 1 }, { opacity: 0 }], fade)
+    if (!sheet.matches) last.animate([{ opacity }, { opacity: 0 }], { ...fade, easing: 'ease-in' })
+    last.animate([{ transform: start }, { transform: end }], timing).onfinish = () =>
       copies.forEach((copy) => copy.remove())
   })
 }
@@ -85,8 +85,7 @@ function pull(dialog: HTMLElement, signal: AbortSignal) {
   const settle = () => {
     const from = dialog.style.transform
     place(0)
-    if (from && !reduced.matches)
-      dialog.animate([{ transform: from }, { transform: 'none' }], { duration: 220, easing })
+    if (from && !reduced.matches) dialog.animate([{ transform: from }, { transform: resting }], spring(0.35))
   }
   const on = <K extends 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel'>(
     type: K,
@@ -112,6 +111,7 @@ function pull(dialog: HTMLElement, signal: AbortSignal) {
     const speed = way / (performance.now() - start.at)
     start = undefined
     if (way < dialog.offsetHeight / 4 && !(way > 40 && speed > 0.5)) return settle()
+    thrown = Math.min(12, (speed * 1000) / Math.max(1, dialog.offsetHeight - way))
     dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
     // Closing may only lead one step back, which keeps the dialog.
     setTimeout(() => dialog.isConnected && settle())
@@ -124,25 +124,24 @@ let replaced = false
 export function dialogMotion(dialog: HTMLElement | null) {
   if (!dialog) return
   const origin = clicked
+  // By the time the dialog leaves, its overlay is gone.
+  const overlay = dialog.previousElementSibling
   const close = () => dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
   const removeLayer = addLayer({ close, route: dialog.dataset.route })
   const listeners = new AbortController()
   pull(dialog, listeners.signal)
   if (!reduced.matches && !replaced) {
-    const notice = dialog.classList.contains('loading')
-    dialog.animate(sheet.matches ? [below, open] : [placeOver(origin, dialog), ...appear, open], {
-      duration: sheet.matches ? 320 : 280,
-      easing,
-      // The details are usually there within a frame. Only a slow download shows that it is loading.
-      delay: notice ? 150 : 0,
-      fill: 'backwards',
-    })
+    // The details are usually there within a frame. Only a slow download shows that it is loading.
+    const delay = dialog.classList.contains('loading') ? 150 : 0
+    const start = sheet.matches ? below : placeOver(origin, dialog)
+    dialog.animate([{ transform: start }, { transform: resting }], { ...opening(), delay, fill: 'backwards' })
+    if (!sheet.matches) dialog.animate([{ opacity: 0 }, {}], { duration: 140, delay, fill: 'backwards' })
   }
   return () => {
     listeners.abort()
     removeLayer()
     replaced = true
     queueMicrotask(() => (replaced = false))
-    if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, origin)
+    if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, overlay, origin)
   }
 }

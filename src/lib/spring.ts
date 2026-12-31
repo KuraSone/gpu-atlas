@@ -1,0 +1,29 @@
+type Timing = { duration: number; easing: string }
+
+// Safari before 17.2 throws on a curve made of points.
+const drawsPoints = globalThis.CSS?.supports('transition-timing-function', 'linear(0, 1)') ?? true
+
+/**
+ * The motion of a spring, as in Apple's systems: fast at first, then a long soft end.
+ * `response` is the time of one swing in seconds. With a `damping` of 1 it stops without passing its goal, below 1 it
+ * goes a little too far and comes back. `velocity` is how fast it moves already, in whole ways per second.
+ */
+export function spring(response: number, damping = 1, velocity = 0): Timing {
+  const speed = (2 * Math.PI) / response
+  const decay = damping * speed
+  const swing = speed * Math.sqrt(Math.max(0, 1 - damping ** 2))
+  const left = (t: number) =>
+    Math.exp(-decay * t) *
+    (swing
+      ? Math.cos(swing * t) + ((decay - velocity) / swing) * Math.sin(swing * t)
+      : 1 + (decay - velocity) * t)
+  // What is left of the way is too short to see.
+  const seconds = Math.log(400) / decay + (damping === 1 ? 0.3 * response : 0)
+  const duration = Math.round(seconds * 1000)
+  if (!drawsPoints) return { duration, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' }
+  const count = Math.ceil(seconds * 60)
+  const points = Array.from({ length: count + 1 }, (_, i) =>
+    i === 0 ? 0 : i === count ? 1 : +(1 - left((seconds * i) / count)).toFixed(4),
+  )
+  return { duration, easing: `linear(${points.join(', ')})` }
+}

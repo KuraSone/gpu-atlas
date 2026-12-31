@@ -6,6 +6,7 @@ import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
 import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
+import { conditionsOf } from '../catalog/gameConditions'
 import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
 import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
@@ -14,6 +15,7 @@ import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
 import { save } from '../lib/stored'
 import Choices from './Choices'
+import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
@@ -184,7 +186,7 @@ export default function GameLadder({
           value={openFamily.name}
           pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
         />
-
+        <FilterBar t={t} picked={conditionsOf(view, change, t)} />
         <ShownBar
           only={shown.only}
           items={chosenItems}

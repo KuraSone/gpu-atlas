@@ -135,6 +135,17 @@ tr.gone {
       opacity 0.25s,
       visibility 0.25s;
   }
+  .arch-children {
+    transition:
+      height 0.22s ease-out,
+      visibility 0.22s;
+  }
+  .arch-head > button svg {
+    transition: transform 0.2s;
+  }
+  .filter-bar .hidden-chip {
+    animation: open 0.2s ease-out;
+  }
   .facet,
   aside {
     interpolate-size: allow-keywords;

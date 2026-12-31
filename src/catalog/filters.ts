@@ -61,17 +61,21 @@ export function videoStatus(g: ListedGPU) {
   }
 }
 export const isSingle = (id: string) => Object.hasOwn(singleForms, id)
-// 常用容量独立筛选，其余相邻容量按区间统计。
-const memoryRanges = config.memoryRanges as [number, number][]
-const memoryLabel = (n?: number | null) => {
-  if (n == null) return '未收录容量'
-  if (n <= config.minimumMemoryGroup.max) return config.minimumMemoryGroup.label
-  const range = memoryRanges.find(([lo, hi]) => n >= lo && n <= hi)
-  return (range ? range.join('–') : n) + ' GB'
+const capacities = gpus.flatMap((g) => g.values.memory_gb ?? [])
+const { memoryLimits, memoryEnds } = config
+// A band is named after the smallest and the largest memory of the cards in it.
+const memoryBands = [...memoryLimits, Infinity].map((end, i) => {
+  if (!i) return memoryEnds.below
+  if (end === Infinity) return memoryEnds.above
+  const sizes = capacities.filter((n) => n >= memoryLimits[i - 1]! && n < end)
+  return [...new Set([Math.min(...sizes), Math.max(...sizes)])].join('–') + ' GB'
+})
+const noCapacity = '未收录容量'
+export function memoryBand(n?: number | null) {
+  if (n == null) return noCapacity
+  const band = memoryLimits.findIndex((end) => n < end)
+  return memoryBands.at(band)!
 }
-const capacities = [...new Set(gpus.map((g) => g.values.memory_gb))]
-  .sort((a, b) => (a ?? Infinity) - (b ?? Infinity))
-  .map(memoryLabel)
 export const options: Record<Group, Record<string, string>> = {
   scope: {
     single: config.scope.single,
@@ -93,7 +97,12 @@ export const options: Record<Group, Record<string, string>> = {
   },
   version: config.version,
   vendor: vendorOptions,
-  memory: Object.fromEntries(capacities.map((x) => [x, x])),
+  memory: Object.fromEntries(
+    [...memoryBands, ...(gpus.some((g) => g.values.memory_gb == null) ? [noCapacity] : [])].map((x) => [
+      x,
+      x,
+    ]),
+  ),
   arch: Object.fromEntries(architectures.map((x) => [x, x])),
 }
 function value(g: ListedGPU, group: Group) {
@@ -103,7 +112,7 @@ function value(g: ListedGPU, group: Group) {
   if (group === 'version') return g.modded ? 'mod' : 'standard'
   if (group === 'vendor') return vendorOf(g)
   if (group !== 'memory') return g[group]
-  return memoryLabel(g.values.memory_gb)
+  return memoryBand(g.values.memory_gb)
 }
 export function matchesOption(g: ListedGPU, group: Group, id: string) {
   if (group === 'version' && id === 'all') return true

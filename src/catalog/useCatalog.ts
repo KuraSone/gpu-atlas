@@ -157,6 +157,13 @@ export function useCatalog(page: number, key: string, asc: boolean) {
       return setOwn((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
     update((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
   }
+  /** Takes out one picked option of a group, or all of them. */
+  function clear(group: Group, index?: number) {
+    const rest = index === undefined ? [] : filters[group].filter((_, i) => i !== index)
+    if (group === 'version') setOwn((prev) => ({ ...prev, version: 'all' }))
+    else if (group === 'scope' || group === 'vendor') setOwn((prev) => ({ ...prev, [group]: rest }))
+    else update((prev) => ({ ...prev, [group]: rest }))
+  }
   const result = useMemo(
     () => (page === 0 || page === 1 ? filterCatalog(filters, key, page === 0) : null),
     [filters, key, page],
@@ -181,6 +188,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     reset,
     filterCount,
     select,
+    clear,
     version,
     update,
     rows,

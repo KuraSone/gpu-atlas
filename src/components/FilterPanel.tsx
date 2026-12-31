@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { Badge } from './ui/badge'
@@ -81,23 +81,33 @@ export function FilterPanel({
 
 export function Facet({
   title,
-  count,
+  picked,
+  folded = false,
   className,
   children,
 }: {
   title: string
-  count: number
+  /** The names of the ticked options. A folded group shows them beside its title. */
+  picked: string[]
+  /** Starts closed, for a group that is needed less often. */
+  folded?: boolean
   className?: string
   children: ReactNode
 }) {
+  const [visit, setVisit] = useState(0)
+  const details = useRef<HTMLDetailsElement>(null)
   return (
-    <details className="facet" open>
-      <summary>
-        {title}
-        {count > 0 && <Badge variant="secondary">{count}</Badge>}
+    <details className="facet" ref={details} open={!folded}>
+      <summary onClick={() => !details.current?.open && setVisit(visit + 1)}>
+        <span>{title}</span>
+        {picked.length > 0 && <Badge variant="secondary">{picked.length}</Badge>}
+        <small>{picked.join(' · ')}</small>
         <ChevronDown aria-hidden="true" />
       </summary>
-      <div className={className}>{children}</div>
+      {/* Opened anew, so that what it unfolds follows the other filters then, and never moves under a reader. */}
+      <div key={visit} className={className}>
+        {children}
+      </div>
     </details>
   )
 }

@@ -1,5 +1,5 @@
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { headings as catalogHeadings } from '../catalog/filters'
+import { gameHeadings } from '../catalog/gameConditions'
 import { gameVendorLabels, gameVendorOf } from '../catalog/gameArchitecture'
 import { extraGroups, gameFilterValues, gameOptions } from '../catalog/gameFilters'
 import { brands, brandsIn, devices, devicesIn, type Device } from '../catalog/games'
@@ -7,8 +7,6 @@ import type { Filtered, GameView } from '../catalog/gameView'
 import { flip } from '../lib/utils'
 import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
-
-const headings = { ...catalogHeadings, ...benchmarks.headings }
 
 export default function GameFilters({
   view,
@@ -48,8 +46,9 @@ export default function GameFilters({
     pick: (id: T) => void,
     total: (id: T) => number,
     dots = false,
+    folded = false,
   ) => (
-    <Facet title={t(title)} count={selected.length}>
+    <Facet title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
       {ids.map((id) => (
         <FilterOption
           key={id}
@@ -114,10 +113,11 @@ export default function GameFilters({
         if (!ids.length) return null
         if (k === 'arch')
           return (
-            <Facet key={k} title={t(headings.arch)} count={view.arch.length}>
+            <Facet key={k} title={t(gameHeadings.arch)} picked={view.arch.map((id) => t(id))} folded>
               <ArchitectureGroups
                 ids={ids}
                 selected={view.arch}
+                vendors={view.brands}
                 change={(arch) => change({ arch })}
                 count={(id) => totals.get(id) ?? 0}
                 labels={Object.fromEntries(
@@ -142,12 +142,14 @@ export default function GameFilters({
         return (
           <div key={k}>
             {facet(
-              headings[k],
+              gameHeadings[k],
               ids,
               Object.fromEntries(ids.map((id) => [id, id])),
               view[k],
               (id) => change({ [k]: flip(view[k], id) }),
               (id) => totals.get(id) ?? 0,
+              false,
+              true,
             )}
           </div>
         )

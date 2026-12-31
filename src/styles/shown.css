@@ -1,3 +1,20 @@
+/* One row, always there. What does not fit scrolls sideways. */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  margin-top: -6px;
+  padding: 0 var(--inset) 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  color: var(--muted);
+  font-size: var(--t-note);
+  white-space: nowrap;
+}
+.filter-bar .hidden-chip {
+  flex: none;
+}
 .hidden-bar {
   display: flex;
   align-items: center;

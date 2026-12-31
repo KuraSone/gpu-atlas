@@ -5,6 +5,7 @@ import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { ArchitectureGroups } from './ArchitectureFilter'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import FilterBar from './FilterBar'
 import Toolbar from './Toolbar'
 import Choices from './Choices'
 import ChipDialog from './ChipDialog'
@@ -155,11 +156,17 @@ export default function ChipAtlas({
             />
           )
           return (
-            <Facet key={group} title={t(titles[group])} count={selected.length}>
+            <Facet
+              key={group}
+              title={t(titles[group])}
+              picked={selected.map((id) => t(labels[group][id] ?? id))}
+              folded={group === 'arch'}
+            >
               {group === 'arch' ? (
                 <ArchitectureGroups
                   ids={ids}
                   selected={selected}
+                  vendors={view.vendor}
                   change={(arch) => change({ arch })}
                   count={total}
                   render={option}
@@ -186,6 +193,24 @@ export default function ChipAtlas({
           options={sortIds.map((id) => ({ id, label: t(sortKeys[id]) }))}
           value={key}
           pick={(next) => change({ key: next })}
+        />
+        <FilterBar
+          t={t}
+          picked={[
+            ...groups.map((group) => ({
+              group,
+              title: t(titles[group]),
+              labels: view[group].map((id) => t(labels[group][id] ?? id)),
+              remove: (index?: number) =>
+                change({ [group]: index === undefined ? [] : view[group].filter((_, i) => i !== index) }),
+            })),
+            {
+              group: 'query',
+              title: '',
+              labels: [view.query.trim()].filter(Boolean),
+              remove: () => change({ query: '' }),
+            },
+          ]}
         />
         {rows.length ? (
           <div className="chips">

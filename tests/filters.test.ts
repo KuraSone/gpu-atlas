@@ -237,3 +237,17 @@ test('facet counts match an independent count', () => {
         }
       }
 })
+
+test('the memory bands hold every card once, from small to large', () => {
+  const bands = Object.keys(options.memory)
+  assert.equal(new Set(bands).size, bands.length)
+  const found = bands.map((id) => gpus.filter((g) => matchesOption(g, 'memory', id)))
+  assert.equal(found.flat().length, gpus.length)
+  let last = 0
+  for (const cards of found) {
+    const sizes = cards.flatMap((g) => g.values.memory_gb ?? [])
+    if (!sizes.length) continue
+    assert(Math.min(...sizes) > last)
+    last = Math.max(...sizes)
+  }
+})

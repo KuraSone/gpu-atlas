@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, type ListedGPU } from '../catalog/data'
+import { groups, headings, options } from '../catalog/filters'
 import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
 import { maxPicked } from '../catalog/usePicked'
@@ -12,6 +13,7 @@ import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
 import UnitChoice, { type PickUnit } from './UnitChoice'
+import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
 import { chipName, defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
@@ -240,6 +242,23 @@ export default function CatalogPage({
           options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
           value={metric}
           pick={setMetric}
+        />
+        <FilterBar
+          t={t}
+          picked={[
+            ...groups.map((group) => ({
+              group,
+              title: t(headings[group]),
+              labels: catalog.filters[group].map((id) => t(options[group][id] ?? id)),
+              remove: (index?: number) => catalog.clear(group, index),
+            })),
+            {
+              group: 'query',
+              title: '',
+              labels: [catalog.filters.query.trim()].filter(Boolean),
+              remove: () => catalog.search(''),
+            },
+          ]}
         />
         <ShownBar
           only={shown.only}

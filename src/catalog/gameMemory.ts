@@ -1,5 +1,6 @@
 import memory from '../../data/gaming/memory.json'
 import { gpus } from './data'
+import { memoryBand } from './filters'
 import type { Score } from './games'
 
 // These tables describe board memory, not benchmark scores. A list means
@@ -33,5 +34,5 @@ export function memoryOf(score: Score) {
 export function memoryOptionsOf(score: Score): string[] {
   const sizes = memorySizes(score)
   if (!sizes) return []
-  return sizes.length ? sizes.map((n) => n + ' GB') : ['未收录容量']
+  return sizes.length ? [...new Set(sizes.map(memoryBand))] : [memoryBand()]
 }

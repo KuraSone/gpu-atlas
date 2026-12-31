@@ -3,6 +3,7 @@ import benchmarks from '../../data/gaming/benchmarks.json'
 import { memoryOf, memoryOptionsOf } from './gameMemory'
 import { architectureOf } from './gameArchitecture'
 import type { Score } from './games'
+import { memoryBand, options } from './filters'
 
 // Use model families printed in the chart, without inferring chip architectures.
 const families = benchmarks.series.map(({ pattern, label, flags }) => ({
@@ -45,8 +46,11 @@ export function gameFilterValues(s: Score, group: ExtraGroup): string[] {
 export function gameOptions(rows: Score[], group: ExtraGroup) {
   const values = [...new Set(rows.flatMap((s) => gameFilterValues(s, group)))].filter(Boolean)
   if (values.length < 2) return []
-  if (group === 'series' || group === 'memory')
-    values.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  if (group === 'series') values.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  if (group === 'memory')
+    return [...Object.keys(options.memory), memoryBand()].filter(
+      (v, i, all) => values.includes(v) && all.indexOf(v) === i,
+    )
   if (group === 'power') return powerBands.filter((v) => values.includes(v))
   return values
 }

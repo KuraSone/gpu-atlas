@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { Popover } from 'radix-ui'
-import { Info } from 'lucide-react'
+import { ChevronDown, Info } from 'lucide-react'
 import { architecture } from '../catalog/architectures'
 import { archRelease, newestArchFirst } from '../catalog/filters'
 import { seriesOfArchitecture } from '../catalog/gameArchitecture'
 import { vendorLabels } from '../catalog/vendors'
-import { cn } from '../lib/utils'
+import { cn, flip } from '../lib/utils'
 import { FilterOption } from './FilterPanel'
 import { Checkbox } from './ui/checkbox'
 
@@ -77,6 +77,7 @@ export function ArchitectureGroups({
   render,
   labels = vendorLabels,
   vendorOf = (id) => architecture(id).vendor,
+  vendors,
 }: {
   ids: string[]
   selected: string[]
@@ -85,7 +86,10 @@ export function ArchitectureGroups({
   render: (id: string) => ReactNode
   labels?: Record<string, string>
   vendorOf?: (id: string) => string | undefined
+  /** The vendors picked in their own filter. Their architectures start unfolded. */
+  vendors: string[]
 }) {
+  const [open, setOpen] = useState(() => [...vendors, ...selected.map(vendorOf)])
   const groups = Object.entries(labels).map(([vendor, label]) => {
     const list = ids.filter((id) => vendorOf(id) === vendor).sort(newestArchFirst)
     if (!list.length) return null
@@ -94,13 +98,23 @@ export function ArchitectureGroups({
     const others = selected.filter((id) => !list.includes(id))
     return (
       <div className="arch-group" key={vendor}>
-        <FilterOption
-          className="arch-parent"
-          label={label}
-          count={list.reduce((n, id) => n + count(id), 0)}
-          checked={all || (picked > 0 && 'indeterminate')}
-          pick={() => change(all ? others : [...others, ...list])}
-        />
+        <div className={cn('arch-head', all && 'active')}>
+          <FilterOption
+            className="arch-parent"
+            label={label}
+            count={list.reduce((n, id) => n + count(id), 0)}
+            checked={all || (picked > 0 && 'indeterminate')}
+            pick={() => change(all ? others : [...others, ...list])}
+          />
+          <button
+            type="button"
+            aria-label={label + ' · ' + list.length}
+            aria-expanded={open.includes(vendor)}
+            onClick={() => setOpen(flip(open, vendor))}
+          >
+            <ChevronDown />
+          </button>
+        </div>
         <div className="arch-children">{list.map(render)}</div>
       </div>
     )

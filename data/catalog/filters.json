@@ -12,24 +12,15 @@
   "consoleBrands": {
     "playstation": {
       "label": "PlayStation",
-      "productIds": [
-        "playstation-5-console-16gb-gddr6",
-        "playstation-5-pro-console-16gb-gddr6"
-      ]
+      "productIds": ["playstation-5-console-16gb-gddr6", "playstation-5-pro-console-16gb-gddr6"]
     },
     "xbox": {
       "label": "Xbox",
-      "productIds": [
-        "xbox-series-s-console-10gb-gddr6",
-        "xbox-series-x-console-16gb-gddr6"
-      ]
+      "productIds": ["xbox-series-s-console-10gb-gddr6", "xbox-series-x-console-16gb-gddr6"]
     },
     "nintendo": {
       "label": "Nintendo",
-      "productIds": [
-        "nintendo-switch-console-4gb-lpddr4",
-        "nintendo-switch-2-console-12gb-lpddr5x"
-      ]
+      "productIds": ["nintendo-switch-console-4gb-lpddr4", "nintendo-switch-2-console-12gb-lpddr5x"]
     }
   },
   "singleForms": {
@@ -52,35 +43,11 @@
     "off": "默认关闭",
     "unspecified": "默认状态未核实"
   },
-  "memoryRanges": [
-    [
-      10,
-      11
-    ],
-    [
-      64,
-      72
-    ],
-    [
-      80,
-      84
-    ],
-    [
-      94,
-      96
-    ],
-    [
-      141,
-      144
-    ]
-  ],
+  "memoryLimits": [8, 16, 32, 64, 128, 256],
   "hardwareForms": {
     "a800-40gb-active-desktop-40gb-hbm2": "PCIe"
   },
-  "minimumMemoryGroup": {
-    "max": 6,
-    "label": "6 GB 及以下"
-  },
+  "memoryEnds": { "below": "8 GB 以下", "above": "256 GB 及以上" },
   "version": {
     "all": "全部",
     "standard": "原版",

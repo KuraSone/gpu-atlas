@@ -133,6 +133,9 @@ test.describe('nothing moves', () => {
         if (width <= 760) await page.locator('aside .filter').click()
         await page.locator('aside .option').first().waitFor()
         for (const facet of await page.locator('aside .facet').all()) {
+          await facet.evaluate((group: HTMLDetailsElement) => {
+            if (!group.open) group.querySelector('summary')!.click()
+          })
           const option = facet.locator('.option').first()
           // Ticked, and back.
           for (const step of ['first', 'second'])
@@ -156,6 +159,34 @@ test('the compute ladder opens on NVIDIA cards, the library on all', async ({ pa
   await expect.poll(count).toBe(nvidia)
   await openPage(page, 'library')
   await expect(checked).toHaveCount(0)
+})
+
+test('the filters stay short, and say what is picked', async ({ page }) => {
+  await openPage(page, 'library')
+  const group = (title: string) =>
+    page.locator('.facet', { has: page.locator('summary', { hasText: title }) })
+  const [arch, memory] = [group('芯片架构'), group('显存容量')]
+  const bar = page.locator('.filter-bar')
+  expect((await boxOf(page.locator('aside'))).height).toBeLessThan(1600)
+  await expect(arch).not.toHaveAttribute('open')
+  await expect(bar).toHaveText('未加筛选条件')
+  await group('厂商').locator('.option', { hasText: 'AMD' }).click()
+  // Opened, the group shows the architectures of the picked vendor only.
+  await arch.locator('summary').click()
+  await expect(arch.locator('.option', { hasText: 'RDNA 4' })).toBeVisible()
+  await expect(arch.locator('.option', { hasText: 'Blackwell' }).first()).toBeHidden()
+  await arch.getByRole('button', { name: /^NVIDIA/ }).click()
+  await expect(arch.locator('.option', { hasText: 'Blackwell' }).first()).toBeVisible()
+  await arch.locator('.option', { hasText: 'RDNA 4' }).click()
+  await arch.locator('summary').click()
+  await expect(arch.locator('summary small')).toHaveText('RDNA 4')
+  await memory.locator('summary').click()
+  expect(await memory.locator('.option').count()).toBeLessThan(9)
+  await expect(bar.getByRole('button')).toHaveCount(2)
+  await bar.getByRole('button', { name: 'RDNA 4' }).click()
+  await bar.getByRole('button', { name: 'AMD' }).click()
+  await expect(bar).toHaveText('未加筛选条件')
+  await expect(page.locator('aside').getByRole('checkbox', { checked: true })).toHaveCount(0)
 })
 
 test('a choice of cards lasts until it is cleared', async ({ page }) => {

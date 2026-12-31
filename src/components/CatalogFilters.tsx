@@ -1,9 +1,12 @@
-import { groups, headings, isSingle, isDisplayMode, formHints } from '../catalog/filters'
+import { groups, headings, isSingle, isDisplayMode, formHints, type Group } from '../catalog/filters'
 import type { useCatalog } from '../catalog/useCatalog'
 import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
 import Choices from './Choices'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import { outsideComputeLadder } from '../catalog/ladders'
+
+// The groups most readers need. The others start folded.
+const shownFirst: Group[] = ['vendor', 'category', 'scope']
 
 export default function CatalogFilters({
   ranking,
@@ -41,6 +44,7 @@ export default function CatalogFilters({
           .get(group)!
           .filter(({ id }) => !ranking || selected.includes(id) || !outsideComputeLadder(group, id))
           .map((item) => ({ ...item, title: t(item.title) }))
+        const names = items.filter(({ id }) => selected.includes(id)).map(({ title }) => title)
         if (group === 'vendor' && items.length < 2) return null
         if (group === 'version')
           return (
@@ -61,10 +65,11 @@ export default function CatalogFilters({
         if (group === 'arch') {
           const totals = new Map(items.map(({ id, count }) => [id, count]))
           return (
-            <Facet key={group} title={t(headings[group])} count={selected.length}>
+            <Facet key={group} title={t(headings[group])} picked={names} folded>
               <ArchitectureGroups
                 ids={[...totals.keys()]}
                 selected={selected}
+                vendors={filters.vendor}
                 change={(arch) => update((prev) => ({ ...prev, arch }))}
                 count={(id) => totals.get(id)!}
                 render={(id) => (
@@ -85,7 +90,8 @@ export default function CatalogFilters({
           <Facet
             key={group}
             title={t(headings[group])}
-            count={selected.length}
+            picked={names}
+            folded={!shownFirst.includes(group)}
             className={
               group === 'memory'
                 ? 'capacity-list'

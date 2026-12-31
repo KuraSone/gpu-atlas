@@ -16,6 +16,12 @@
 .option.active {
   background: var(--rail);
 }
+/* Names keep to one line. */
+.option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .option small {
   font-variant-numeric: tabular-nums;
   margin-left: auto;
@@ -56,6 +62,21 @@ input {
   /* As high as the count, which comes and goes. */
   min-height: 33px;
 }
+.facet summary > span {
+  flex: none;
+}
+/* What a folded group has picked. */
+.facet summary small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.facet[open] summary small {
+  visibility: hidden;
+}
 .facet summary svg {
   margin-left: auto;
   color: var(--muted);
@@ -77,8 +98,29 @@ input {
   color: var(--muted);
 }
 /* Vendor rows lead their architectures, which hang from a tree line like the single-card forms. */
-.arch-group + .arch-group {
-  margin-top: 10px;
+.arch-head {
+  display: flex;
+}
+.arch-head > button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  flex: none;
+  color: var(--muted);
+}
+.arch-head > button svg {
+  width: 14px;
+}
+.arch-head > [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.arch-children {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.arch-head:has([aria-expanded='false']) + .arch-children {
+  height: 0;
+  visibility: hidden;
 }
 .facet .arch-parent {
   font-weight: 650;
@@ -108,7 +150,7 @@ input {
   border-top: 1px solid var(--line);
 }
 /* A fully picked vendor is highlighted once, not on every row below it. */
-.arch-parent.active + .arch-children .option.active:not(:hover) {
+.arch-head.active + .arch-children .option.active:not(:hover) {
   background: none;
 }
 /* Fade everything but the tree line, so an option without results reads as empty at a glance. */
@@ -207,6 +249,9 @@ input {
 @media (pointer: coarse) {
   .facet .option {
     min-height: 40px;
+  }
+  .arch-head > button {
+    width: 40px;
   }
 }
 @media (width >= 761px) {

@@ -1,0 +1,21 @@
+/* The bubble with the title of what the pointer rests on. See src/lib/hints.ts. */
+.hint {
+  position: fixed;
+  inset: auto;
+  max-width: min(22rem, 100vw - 1rem);
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-least);
+  background: var(--card);
+  box-shadow: 0 6px 20px #23395326;
+  color: var(--ink);
+  font-size: var(--t-note);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+/* In the dark a shadow does not set it apart from a dialog. */
+.dark .hint {
+  background: var(--rail);
+}

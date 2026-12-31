@@ -99,6 +99,9 @@ tr.gone {
   .picked-card {
     animation: open 0.2s ease-out;
   }
+  .hint {
+    animation: fade 0.12s ease-out;
+  }
   .to-top {
     translate: 0 0.5rem;
     transition:

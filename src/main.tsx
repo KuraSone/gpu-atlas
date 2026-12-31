@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { initialLanguage, loadEnglish } from './i18n'
+import { showHints } from './lib/hints'
 import { isWarming } from './lib/pages'
 import './main.css'
 
@@ -12,6 +13,8 @@ window.addEventListener('vite:preloadError', () => {
   sessionStorage.setItem('reloaded', String(Date.now()))
   location.reload()
 })
+
+showHints()
 
 // Wait for the dictionary instead of showing Chinese first. If it fails, start in Chinese.
 const language = initialLanguage()

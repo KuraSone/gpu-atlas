@@ -305,6 +305,35 @@ test('hovering a metric tells what it counts', async ({ page }) => {
   await expect(metric('TF32')).toHaveAttribute('title', 'Dense TF32 with FP32 accum.')
 })
 
+test('hints look like the rest of the site', async ({ page }) => {
+  const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
+  const hint = page.locator('.hint')
+  await metric('BF16').hover()
+  await expect(hint).toHaveText('稠密 BF16 · FP32 累加')
+  // The browser would show its own box for a title.
+  await expect(metric('BF16')).not.toHaveAttribute('title')
+  const [button, bubble] = [await boxOf(metric('BF16')), await boxOf(hint)]
+  expect(bubble.y).toBeGreaterThan(button.y + button.height)
+  expect(Math.abs(bubble.x + bubble.width / 2 - button.x - button.width / 2)).toBeLessThan(1)
+  await metric('显存带宽').hover()
+  await expect(hint).toBeHidden()
+  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加')
+  // The words are on the button already.
+  await page.locator('.tool.sort').hover()
+  await page.waitForTimeout(600)
+  await expect(hint).toBeHidden()
+  // At the edge of the window it stays in view.
+  await page.setViewportSize({ width: 800, height: 700 })
+  await page.locator('.theme').hover()
+  await expect(hint).toBeVisible()
+  const edge = await boxOf(hint)
+  expect(edge.x + edge.width).toBeLessThanOrEqual(800)
+  // Inside a dialog it lies on top.
+  await page.locator('.ranking-row .name').first().click()
+  await page.locator('.dialog .ref').first().hover()
+  await expect(hint).toHaveText(/^https:/)
+})
+
 test('every row of tests is centred', async ({ page }) => {
   await openPage(page, 'games')
   for (const width of [320, 360, 390, 430, 502, 768, 1000, 1300]) {
@@ -776,7 +805,7 @@ test.describe('in a dark system', () => {
     await expect(root).not.toContainClass('dark')
     await page.emulateMedia({ colorScheme: 'light' })
     await page.locator('.theme').click()
-    await expect(page.locator('.theme')).toHaveAttribute('title', '主题：跟随系统')
+    await expect(page.locator('.theme')).toHaveAccessibleName('主题：跟随系统')
     await page.emulateMedia({ colorScheme: 'dark' })
     await expect(root).toContainClass('dark')
   })

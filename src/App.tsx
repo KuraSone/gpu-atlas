@@ -15,7 +15,7 @@ import Hero from './components/Hero'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
-import { useRise } from './lib/motion'
+import { useStillPage } from './lib/motion'
 import { openChipAtlas, openGameLadder, openGpuDialog, readyGpuDialog, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useTheme } from './lib/theme'
@@ -51,7 +51,7 @@ export default function App({ language }: { language: Language }) {
   useEffect(warmPages, [])
 
   const main = useRef<HTMLElement>(null)
-  useRise(main, page)
+  useStillPage(main, page)
 
   const compact = useCompact()
   const [filters, setFilters] = useState({ open: false, compact })

@@ -28,17 +28,15 @@ export function useSlidingMark(
   }, [row, current, mark, value])
 }
 
-/** Lets the last child of an element rise into place when the value changes, but not on arrival. */
-export function useRise(parent: RefObject<HTMLElement | null>, value: number) {
-  const last = useRef(value)
+/** Shows a new page at once. Bars that grow and icons that pop are for changes within a page. */
+export function useStillPage(parent: RefObject<HTMLElement | null>, page: number) {
+  const last = useRef(page)
   useLayoutEffect(() => {
-    if (last.current === value) return
-    last.current = value
-    play(parent.current?.lastElementChild, [
-      { opacity: 0, transform: 'translateY(10px)' },
-      { opacity: 1, transform: 'none' },
-    ])
-  }, [parent, value])
+    if (last.current === page) return
+    last.current = page
+    for (const animation of parent.current?.lastElementChild?.getAnimations({ subtree: true }) ?? [])
+      animation.finish()
+  }, [parent, page])
 }
 
 // The rows that fill a screen. motion.css counts on the same number.

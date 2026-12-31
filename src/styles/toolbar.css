@@ -160,6 +160,14 @@
     height: 26px;
   }
 }
+@container ladder (width <= 480px) {
+  .units button span {
+    display: none;
+  }
+  .units button {
+    min-width: 28px;
+  }
+}
 @container ladder (width <= 320px) {
   .toolbar .variants {
     margin-left: 0;

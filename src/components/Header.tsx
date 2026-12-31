@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { at } from '../lib/at'
 import { useSlidingMark } from '../lib/motion'
-import { Info, Moon, Sun } from 'lucide-react'
+import type { Theme } from '../lib/theme'
+import { Info, Moon, Sun, SunMoon } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { sections } from '../catalog/sections'
 import { maxPicked } from '../catalog/usePicked'
@@ -9,6 +10,11 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 
 const { names, tabs } = display
+const themes: Record<Theme, { label: string; Icon: typeof Sun }> = {
+  system: { label: '主题：跟随系统', Icon: SunMoon },
+  light: { label: '主题：浅色', Icon: Sun },
+  dark: { label: '主题：深色', Icon: Moon },
+}
 
 export default function Header({
   t,
@@ -20,8 +26,8 @@ export default function Header({
   clearPicked,
   showInfo,
   switchLanguage,
-  dark,
-  chooseTheme,
+  theme,
+  nextTheme,
 }: {
   t: (text: string) => string
   english: boolean
@@ -32,9 +38,10 @@ export default function Header({
   clearPicked: () => void
   showInfo: () => void
   switchLanguage: () => void
-  dark: boolean
-  chooseTheme: (dark: boolean) => void
+  theme: Theme
+  nextTheme: () => void
 }) {
+  const { label, Icon } = themes[theme]
   const nav = useRef<HTMLElement>(null)
   useSlidingMark(nav, '.on > span', '::after', page)
   return (
@@ -101,11 +108,11 @@ export default function Header({
             variant="ghost"
             size="icon-sm"
             className="theme"
-            aria-pressed={dark}
-            aria-label={t('切换主题')}
-            onClick={() => chooseTheme(!dark)}
+            title={t(label)}
+            aria-label={t(label)}
+            onClick={nextTheme}
           >
-            {dark ? <Sun /> : <Moon />}
+            <Icon />
           </Button>
         </div>
       </div>

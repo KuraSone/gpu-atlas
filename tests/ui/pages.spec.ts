@@ -109,6 +109,31 @@ for (const lang of ['zh-CN', 'en'] as const)
     }
   })
 
+test('the throughput unit applies everywhere and lasts', async ({ page }) => {
+  const pick = (unit: string) => page.locator('.units button[title=' + unit + ']').click()
+  const value = page.locator('.ranking-row .chart strong').first()
+  const teraflops = Number((await value.innerText()).replace(',', ''))
+  await pick('GFLOPS')
+  await expect(value).toHaveText((teraflops * 1000).toLocaleString('en-US'))
+  await pick('PFLOPS')
+  await expect(value).toHaveText(String(teraflops / 1000))
+  await page.reload()
+  await expect(page.locator('.headings')).toContainText('PFLOPS')
+  await page.locator('.ranking-row .name').first().click()
+  await expect(page.locator('.dialog .comparison')).toContainText('PFLOPS')
+  await expect(page.locator('.dialog .comparison')).not.toContainText('TFLOPS')
+  await page.keyboard.press('Escape')
+  await page.locator('.ranking-row .add').first().click()
+  await openPage(page, 'library')
+  await expect(page.locator('.specs thead')).toContainText('PFLOPS')
+  await openPage(page, 'compare')
+  await expect(page.locator('.ladder h3').first()).toContainText('PFLOPS')
+  // Other metrics have no unit to choose.
+  await openPage(page, 'compute')
+  await page.locator('.metrics button').last().click()
+  await expect(page.locator('.units')).toHaveCount(0)
+})
+
 test('the metrics fill their rows', async ({ page }) => {
   for (const name of ['compute', 'dies'] as const) {
     await openPage(page, name)
@@ -218,6 +243,16 @@ test.describe('in a dark system', () => {
     await expect(root).not.toContainClass('dark')
     await page.locator('.theme').click()
     await page.reload()
+    await expect(root).toContainClass('dark')
+    // The next choice is light, and the one after follows the system again.
+    await page.locator('.theme').click()
+    await expect(root).not.toContainClass('dark')
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await expect(root).not.toContainClass('dark')
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.locator('.theme').click()
+    await expect(page.locator('.theme')).toHaveAttribute('title', '主题：跟随系统')
+    await page.emulateMedia({ colorScheme: 'dark' })
     await expect(root).toContainClass('dark')
   })
 })

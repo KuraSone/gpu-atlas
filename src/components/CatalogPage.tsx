@@ -2,7 +2,7 @@ import { at } from '../lib/at'
 import { useRef } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
-import { categories, unit, type ListedGPU } from '../catalog/data'
+import { categories, type ListedGPU } from '../catalog/data'
 import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
 import { maxPicked } from '../catalog/usePicked'
@@ -11,9 +11,10 @@ import { useRowSlide } from '../lib/motion'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
+import FlopsChoice from './FlopsChoice'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
-import { chipName, defaultMetric, fmt, metrics, metricTitle, textsFor } from './gpuDisplay'
+import { chipName, defaultMetric, isFlops, metrics, textsFor, useMeasure, type FlopsUnit } from './gpuDisplay'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -38,6 +39,7 @@ export default function CatalogPage({
   expandFilters,
   fullscreen,
   toggleFullscreen,
+  pickFlops,
 }: {
   page: number
   catalog: ReturnType<typeof useCatalog>
@@ -56,10 +58,12 @@ export default function CatalogPage({
   expandFilters: (open: boolean) => void
   fullscreen?: Stage
   toggleFullscreen: () => void
+  pickFlops: (unit: FlopsUnit) => void
 }) {
   const ranking = page === sections.compute
   const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
+  const { fmt, metricTitle, unitOf } = useMeasure()
   const list = useRef<HTMLElement>(null)
   useRowSlide(list, rows)
   const view = JSON.stringify([page, metric, asc, catalog.filters])
@@ -125,7 +129,7 @@ export default function CatalogPage({
       <FullscreenLadder
         {...fullscreen}
         title={t(at(metrics, metric))}
-        unit={unit(metric)}
+        unit={unitOf(metric)}
         explain={() => show('info')}
         items={ranked.map(({ g, rank }) => ({
           id: g.id,
@@ -193,7 +197,7 @@ export default function CatalogPage({
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
         <button onClick={() => show('info')}>
-          {t(at(metrics, metric))} ({unit(metric)}) <Info />
+          {t(at(metrics, metric))} ({unitOf(metric)}) <Info />
         </button>
         <span>{t('操作')}</span>
       </div>
@@ -227,7 +231,9 @@ export default function CatalogPage({
           choice={choice}
           build={ranking ? shareLadder : shareLibrary}
           onFullscreen={ranking ? toggleFullscreen : undefined}
-        />
+        >
+          {(!ranking || isFlops(metric)) && <FlopsChoice t={t} pick={pickFlops} />}
+        </Toolbar>
         <Choices
           className="metrics"
           options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}

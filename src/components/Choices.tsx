@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useSlidingMark } from '../lib/motion'
 
 const current = '[aria-pressed=true]'
@@ -14,7 +14,7 @@ export default function Choices<Id extends string>({
   className: string
   // Names the group for screen readers.
   label?: string
-  options: { id: Id; label: string; title?: string }[]
+  options: { id: Id; label: ReactNode; title?: string }[]
   value: Id
   pick: (id: Id) => void
 }) {

@@ -9,7 +9,14 @@ import type { ChipView } from './components/ChipAtlas'
 import ComparePage from './components/ComparePage'
 import DialogLoader from './components/DialogLoader'
 import type { GameView } from './catalog/gameView'
-import { defaultMetric, textsFor, visibleKeys } from './components/gpuDisplay'
+import {
+  defaultMetric,
+  Flops,
+  isFlopsUnit,
+  textsFor,
+  visibleKeys,
+  type FlopsUnit,
+} from './components/gpuDisplay'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import type { Language } from './i18n'
@@ -36,10 +43,16 @@ function savedMetric() {
   return typeof saved === 'string' && visibleKeys.includes(saved) ? saved : defaultMetric
 }
 
+function savedFlops(): FlopsUnit {
+  const saved = load('visits', 'flops')
+  return isFlopsUnit(saved) ? saved : 'TFLOPS'
+}
+
 // Holds the state that outlives a page change. Each page lives in its own component.
 export default function App({ language }: { language: Language }) {
   const [page, setPage] = useState<number>(initialPage)
   const [metric, setMetric] = useState(savedMetric)
+  const [flops, pickFlops] = useState(savedFlops)
   const [asc, sort] = useState(false)
   const [modal, show] = useState<ListedGPU | 'info' | null>(null)
   const [gameView, setGameView] = useState<GameView>()
@@ -48,6 +61,7 @@ export default function App({ language }: { language: Language }) {
   // A refresh returns to the same page and metric. A new visit starts at the front.
   useEffect(() => save('tab', 'page', page), [page])
   useEffect(() => save('tab', 'metric', metric), [metric])
+  useEffect(() => save('visits', 'flops', flops), [flops])
   useEffect(warmPages, [])
 
   const main = useRef<HTMLElement>(null)
@@ -58,7 +72,7 @@ export default function App({ language }: { language: Language }) {
   // Crossing to the other layout folds the filters back to their default.
   if (filters.compact !== compact) setFilters({ open: false, compact })
 
-  const [dark, chooseTheme] = useTheme()
+  const { theme, dark, nextTheme } = useTheme()
   const { english, englishRow, switchLanguage } = useLanguage(language)
   const { t, nameOf, subtitle } = textsFor(english)
   const title = t(at(display.titles, page))
@@ -87,75 +101,83 @@ export default function App({ language }: { language: Language }) {
   }
   const shared = { english, show, compact, fullscreen }
   return (
-    <div className={'app' + (dark ? ' dark' : '') + (fullscreen ? ' fullscreen-mode' : '')}>
-      {!fullscreen && (
-        <Header
-          t={t}
-          english={english}
-          page={page}
-          go={go}
-          goHome={goHome}
-          pickedCount={picked.length}
-          clearPicked={clear}
-          showInfo={() => show('info')}
-          switchLanguage={switchLanguage}
-          dark={dark}
-          chooseTheme={chooseTheme}
-        />
-      )}
-      <main ref={main} className={fullscreen ? undefined : 'wrap'}>
-        {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
-        {page === sections.games ? (
-          <GameLadder
-            {...shared}
-            view={gameView}
-            setView={setGameView}
+    <Flops value={flops}>
+      <div className={'app' + (dark ? ' dark' : '') + (fullscreen ? ' fullscreen-mode' : '')}>
+        {!fullscreen && (
+          <Header
             t={t}
-            onFullscreen={toggleFullscreen}
-          />
-        ) : page === sections.dies ? (
-          <ChipAtlas
-            view={chipView}
-            setView={setChipView}
-            compact={compact}
-            t={t}
-            nameOf={nameOf}
-            subtitle={subtitle}
-            show={show}
-          />
-        ) : page === sections.compare ? (
-          <ComparePage
-            picked={picked}
-            title={title}
             english={english}
-            show={show}
-            toggle={toggle}
-            browse={() => setPage(sections.compute)}
-          />
-        ) : (
-          <CatalogPage
-            {...shared}
             page={page}
-            catalog={catalog}
-            title={title}
-            metric={metric}
-            setMetric={setMetric}
-            asc={asc}
-            sort={sort}
-            englishRow={englishRow}
-            picked={picked}
-            toggle={toggle}
-            filtersOpen={filters.open}
-            expandFilters={(open) => setFilters({ open, compact })}
-            toggleFullscreen={toggleFullscreen}
+            go={go}
+            goHome={goHome}
+            pickedCount={picked.length}
+            clearPicked={clear}
+            showInfo={() => show('info')}
+            switchLanguage={switchLanguage}
+            theme={theme}
+            nextTheme={nextTheme}
           />
         )}
-      </main>
-      {modal && (
-        <DialogLoader title={modal === 'info' ? t('数据说明') : nameOf(modal)} t={t} close={() => show(null)}>
-          <GpuDialog modal={modal} t={t} nameOf={nameOf} subtitle={subtitle} close={() => show(null)} />
-        </DialogLoader>
-      )}
-    </div>
+        <main ref={main} className={fullscreen ? undefined : 'wrap'}>
+          {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
+          {page === sections.games ? (
+            <GameLadder
+              {...shared}
+              view={gameView}
+              setView={setGameView}
+              t={t}
+              onFullscreen={toggleFullscreen}
+            />
+          ) : page === sections.dies ? (
+            <ChipAtlas
+              view={chipView}
+              setView={setChipView}
+              compact={compact}
+              t={t}
+              nameOf={nameOf}
+              subtitle={subtitle}
+              show={show}
+            />
+          ) : page === sections.compare ? (
+            <ComparePage
+              picked={picked}
+              title={title}
+              english={english}
+              show={show}
+              toggle={toggle}
+              browse={() => setPage(sections.compute)}
+              pickFlops={pickFlops}
+            />
+          ) : (
+            <CatalogPage
+              {...shared}
+              page={page}
+              catalog={catalog}
+              title={title}
+              metric={metric}
+              setMetric={setMetric}
+              asc={asc}
+              sort={sort}
+              englishRow={englishRow}
+              picked={picked}
+              toggle={toggle}
+              filtersOpen={filters.open}
+              expandFilters={(open) => setFilters({ open, compact })}
+              toggleFullscreen={toggleFullscreen}
+              pickFlops={pickFlops}
+            />
+          )}
+        </main>
+        {modal && (
+          <DialogLoader
+            title={modal === 'info' ? t('数据说明') : nameOf(modal)}
+            t={t}
+            close={() => show(null)}
+          >
+            <GpuDialog modal={modal} t={t} nameOf={nameOf} subtitle={subtitle} close={() => show(null)} />
+          </DialogLoader>
+        )}
+      </div>
+    </Flops>
   )
 }

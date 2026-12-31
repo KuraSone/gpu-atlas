@@ -1,27 +1,30 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
 // index.html reads the same key to set the colours before the first paint.
 const preference = 'gpu-atlas.theme'
 const system = matchMedia('(prefers-color-scheme: dark)')
 
-function hasChoice() {
+export type Theme = 'system' | 'light' | 'dark'
+function savedTheme(): Theme {
   try {
-    return localStorage.getItem(preference) !== null
+    const saved = localStorage.getItem(preference)
+    return saved === 'light' || saved === 'dark' ? saved : 'system'
   } catch {
-    return false
+    return 'system'
   }
 }
 
-/** Follows the system until the reader picks the other theme. Picking the system's theme follows it again. */
+/** Follows the system unless the reader picks a theme. */
 export function useTheme() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  useEffect(() => {
-    const follow = () => {
-      if (!hasChoice()) setDark(system.matches)
-    }
-    system.addEventListener('change', follow)
-    return () => system.removeEventListener('change', follow)
-  }, [])
+  const [theme, setTheme] = useState(savedTheme)
+  const systemDark = useSyncExternalStore(
+    (changed) => {
+      system.addEventListener('change', changed)
+      return () => system.removeEventListener('change', changed)
+    },
+    () => system.matches,
+  )
+  const dark = theme === 'system' ? systemDark : theme === 'dark'
   useLayoutEffect(() => {
     // Swap the colours at once. Fading thousands of buttons together would freeze the page.
     const root = document.documentElement
@@ -33,14 +36,17 @@ export function useTheme() {
     const frame = requestAnimationFrame(() => root.classList.remove('still'))
     return () => cancelAnimationFrame(frame)
   }, [dark])
-  const choose = useCallback((next: boolean) => {
-    setDark(next)
+  function nextTheme() {
+    // The first click always changes the colours, the third one follows the system again.
+    const [other, same] = systemDark ? (['light', 'dark'] as const) : (['dark', 'light'] as const)
+    const next = theme === 'system' ? other : theme === other ? same : 'system'
+    setTheme(next)
     try {
-      if (next === system.matches) localStorage.removeItem(preference)
-      else localStorage.setItem(preference, next ? 'dark' : 'light')
+      if (next === 'system') localStorage.removeItem(preference)
+      else localStorage.setItem(preference, next)
     } catch {
       /* Storage may be disabled. */
     }
-  }, [])
-  return [dark, choose] as const
+  }
+  return { theme, dark, nextTheme }
 }

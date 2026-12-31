@@ -1,9 +1,10 @@
 import { X } from 'lucide-react'
-import { categories, unit, type ListedGPU } from '../catalog/data'
+import { categories, type ListedGPU } from '../catalog/data'
 import type { ShareData } from '../lib/shareImage'
 import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
-import { chipName, fmt, metrics, metricTitle, textsFor, visibleKeys } from './gpuDisplay'
+import FlopsChoice from './FlopsChoice'
+import { chipName, metrics, textsFor, useMeasure, visibleKeys, type FlopsUnit } from './gpuDisplay'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
 
@@ -20,6 +21,7 @@ export default function ComparePage({
   show,
   toggle,
   browse,
+  pickFlops,
 }: {
   picked: ListedGPU[]
   title: string
@@ -27,8 +29,10 @@ export default function ComparePage({
   show: (g: ListedGPU) => void
   toggle: (g: ListedGPU) => void
   browse: () => void
+  pickFlops: (unit: FlopsUnit) => void
 }) {
   const { t, nameOf, subtitle } = textsFor(english)
+  const { fmt, metricTitle, unitOf } = useMeasure()
   const shareData = (): ShareData => ({
     title,
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
@@ -52,7 +56,9 @@ export default function ComparePage({
   return (
     <div>
       <article className="panel">
-        <Toolbar t={t} title={t('对比清单')} count={picked.length} build={shareData} />
+        <Toolbar t={t} title={t('对比清单')} count={picked.length} build={shareData}>
+          {picked.length > 0 && <FlopsChoice t={t} pick={pickFlops} />}
+        </Toolbar>
         {picked.length ? (
           <>
             <div className="picked">
@@ -80,7 +86,7 @@ export default function ComparePage({
               return (
                 <section className="ladder" key={k} aria-label={metricTitle(t, k)}>
                   <h3>
-                    {t(at(metrics, k))} <small>{unit(k)}</small>
+                    {t(at(metrics, k))} <small>{unitOf(k)}</small>
                   </h3>
                   {list.map((g) => (
                     <div className="row item" key={g.id}>

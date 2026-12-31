@@ -4,7 +4,7 @@ import { Button } from './ui/button'
 import { TableCell, TableRow } from './ui/table'
 import { openGpuDialog } from '../lib/pages'
 import type { ListedGPU } from '../catalog/data'
-import { barStyle, chipName, fmt, metricTitle, textsFor } from './gpuDisplay'
+import { barStyle, chipName, textsFor, useMeasure } from './gpuDisplay'
 
 // Rows are memoized, so a dialog, the theme or one picked card does not redraw a long list.
 // Every callback passed here has to be stable.
@@ -65,6 +65,7 @@ function Name({ g, english, show }: Common) {
 
 // A blank value explains itself in the tooltip. The reason is part of the details, so it is fetched on hover.
 function Value({ g, metric, t }: { g: ListedGPU; metric: string; t: (text: string) => string }) {
+  const { fmt } = useMeasure()
   if (g.values[metric] != null) return fmt(g, metric)
   const explain = async (target: HTMLElement) => {
     if (target.title) return
@@ -78,6 +79,7 @@ function Value({ g, metric, t }: { g: ListedGPU; metric: string; t: (text: strin
 
 export function MetricBar({ g, english, show, metric, top }: Common & { metric: string; top: number }) {
   const { t, nameOf } = textsFor(english)
+  const { fmt, metricTitle } = useMeasure()
   const value = g.values[metric]
   return (
     <button
@@ -126,6 +128,7 @@ export const SpecRow = memo(function SpecRow({
 }: Common & RowActions & { specs: string }) {
   const { g, english } = common
   const { t } = textsFor(english)
+  const { metricTitle } = useMeasure()
   return (
     <TableRow>
       <TableCell>

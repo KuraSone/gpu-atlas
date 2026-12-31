@@ -20,12 +20,11 @@ import { inspectField, isVendorListing } from '../catalog/audit'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { visibleKeys, chipName, fmt as listedValue, formatCount, localUnit } from './gpuDisplay'
+import { visibleKeys, chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
 
 const notes = display.notes as [title: string, text: string][]
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
-const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
-function metricValue(g: GPU, k: string, t: (text: string) => string) {
+function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
   const value = t(fmt(g, k))
   if (g.values[k] == null)
     return (
@@ -78,6 +77,8 @@ export default function GpuDialog({
   subtitle: (g: ListedGPU) => string
   close: () => void
 }) {
+  const { fmt: listedValue, unitOf } = useMeasure()
+  const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
   const modal = selected === 'info' ? selected : detailed(selected)
   const aiKeys = modal === 'info' ? [] : vendors[vendorOf(modal)].aiKeys
   const foreign = (g: GPU, k: string) => (fieldOwner(k) ?? vendorOf(g)) !== vendorOf(g)
@@ -163,10 +164,10 @@ export default function GpuDialog({
           {rowKeys(g).map((k) => (
             <TableRow key={k}>
               <TableCell>
-                {t(at(titles, k))} {k in catalogMetrics && <small>{t(unit(k))}</small>}
+                {t(at(titles, k))} {k in catalogMetrics && <small>{t(unitOf(k))}</small>}
               </TableCell>
               <TableCell>
-                {k in catalogMetrics ? metricValue(g, k, t) : t(fmt(g, k))}
+                {k in catalogMetrics ? metricValue(g, k, t, fmt) : t(fmt(g, k))}
                 {refs(g, k)}
               </TableCell>
             </TableRow>
@@ -210,7 +211,7 @@ export default function GpuDialog({
                               <strong>{t(catalogAttributes[k] ?? at(catalogMetrics, k))}</strong>{' '}
                               {value != null && (
                                 <b>
-                                  {t(fmt(modal, k))} {typeof value === 'number' ? t(unit(k)) : ''}
+                                  {t(fmt(modal, k))} {typeof value === 'number' ? t(unitOf(k)) : ''}
                                 </b>
                               )}{' '}
                               {sourceCategory && (

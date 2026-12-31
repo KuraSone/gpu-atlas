@@ -290,7 +290,7 @@
   "花港": "Huagang",
   "MUSA 核心": "MUSA cores",
   "MTLink 带宽": "MTLink bandwidth",
-  "MUSA（代次未公布）": "MUSA (gen. undisclosed)",
+  "MUSA（代次未公布）": "MUSA (gen. unknown)",
   "GPU 核心": "GPU dies",
   "GPU 核心规格": "GPU Die Specifications",
   "完整核心规格": "Full dies",
@@ -341,10 +341,10 @@
   "MetaX 来源": "MetaX source",
   "MetaX 芯片资料": "MetaX chip data",
   "壁立仞": "Biliren",
-  "MetaX（代次未公布）": "MetaX (gen. undisclosed)",
+  "MetaX（代次未公布）": "MetaX (gen. unknown)",
   "曦思": "Xisi",
   "曦云": "Xiyun",
   "深算三号": "Shensuan 3",
-  "深算（代次未公布）": "Shensuan (gen. undisclosed)",
+  "深算（代次未公布）": "Shensuan (gen. unknown)",
   "深算一号": "Shensuan 1"
 }

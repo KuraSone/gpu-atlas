@@ -758,6 +758,36 @@ test('on a phone the filters are even chips, two in a row', async ({ page }) => 
   await expect(second).toHaveClass(/active/)
 })
 
+for (const width of [320, 360, 390])
+  test('no name in the phone filters is cut, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    for (const lang of ['zh-CN', 'en'] as const) {
+      if (lang === 'en') await switchLanguage(page, lang)
+      for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+        await openPage(page, name)
+        // Every vendor has a memory size.
+        if (name === 'compute') await page.locator('.metrics button').last().click()
+        await page.locator('.filter-open').click()
+        const sheet = page.locator('.filter-sheet')
+        await sheet.waitFor()
+        await sheet.locator('.facet:not([open]) summary').evaluateAll((all) => {
+          for (const summary of all as HTMLElement[]) summary.click()
+        })
+        const closed = sheet.locator('.arch-head > [aria-expanded=false]')
+        // One by one, because each click starts from what the one before it has opened.
+        await expect(async () => {
+          while (await closed.count()) await closed.first().evaluate((e: HTMLElement) => e.click())
+        }).toPass({ timeout: 8000 })
+        const cut = await sheet
+          .locator('.option span')
+          .evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent))
+        expect(cut, [lang, name].join(' ')).toEqual([])
+        await page.goBack()
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+      }
+    }
+  })
+
 test('the filters are never wider than their panel', async ({ page }) => {
   for (const lang of ['zh-CN', 'en'] as const) {
     if (lang === 'en') await switchLanguage(page, lang)

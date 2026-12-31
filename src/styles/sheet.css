@@ -35,13 +35,16 @@
   font-size: var(--t-strong);
 }
 .filter-sheet .facet > div:has(> .option) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 .filter-sheet :is(.reported, .facet > div > .option) {
   position: relative;
+  /* Two in a row. A name that needs more room gets a row of its own instead of being cut. */
+  flex: 1 1 calc(50% - 0.25rem);
   width: auto;
+  min-width: max-content;
   min-height: 2.75rem;
   margin: 0;
   padding: 0 0.875rem;
@@ -74,14 +77,20 @@
 }
 /* All single cards, and any video output, lead a row of their own above their kinds. */
 .filter-sheet .scope-list .option:has(+ .single-form):not(.single-form) {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
 }
 .filter-sheet .scope-list .single-form::before,
 .filter-sheet .scope-list .single-form::after {
   content: none;
 }
-.filter-sheet :is(.arch-parent, .arch-children .option) {
+.filter-sheet .arch-parent {
   padding-inline: 0.75rem;
+}
+.filter-sheet .arch-children .option {
+  padding-inline: 0.375rem;
+}
+.filter-sheet .arch-children .option small {
+  min-width: 0;
 }
 .filter-sheet .picker-actions {
   border-top: 1px solid var(--line);

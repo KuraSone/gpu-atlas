@@ -24,8 +24,8 @@ export async function loadChinese() {
 export const chineseText = (text: string) => (explain && text.includes('{') ? explain(text) : text)
 
 const detailTerms = {
-  'MUSA（代次未公布）': 'MUSA (gen. undisclosed)',
-  'MetaX（代次未公布）': 'MetaX (gen. undisclosed)',
+  'MUSA（代次未公布）': 'MUSA (gen. unknown)',
+  'MetaX（代次未公布）': 'MetaX (gen. unknown)',
   整板合计: 'Board total',
   超级芯片: 'Superchip',
   游戏主机: 'Game console',
@@ -36,7 +36,7 @@ const detailTerms = {
   平湖: 'Pinghu',
   花港: 'Huagang',
   深算三号: 'Shensuan 3',
-  '深算（代次未公布）': 'Shensuan (gen. undisclosed)',
+  '深算（代次未公布）': 'Shensuan (gen. unknown)',
   深算一号: 'Shensuan 1',
   壁立仞: 'Biliren',
 }

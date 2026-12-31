@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
-import { withModules } from './server.mjs'
+import { read } from './data.mts'
+import { withModules } from './server.mts'
+import type { Score } from '../src/catalog/games'
 
 // Exercise the same generated reasons and model variants used in the UI.
 await withModules(async (load) => {
-  const { gpus, attributes, metrics, categories, unit } = await load('/src/catalog/data.ts')
+  const { gpus } = await load('/src/catalog/assemble.ts')
+  const { attributes, metrics, categories, unit } = await load('/src/catalog/data.ts')
   const { options, headings, formHints, matchesOption, archRelease } = await load('/src/catalog/filters.ts')
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
@@ -15,11 +18,11 @@ await withModules(async (load) => {
     '/src/catalog/gameArchitecture.ts',
   )
   const { gameValues, seriesOf } = await load('/src/catalog/gameFilters.ts')
-  const { default: display } = await load('/data/catalog/display.json')
-  const { default: benchmarks } = await load('/data/gaming/benchmarks.json')
-  for (const key of ['desktop', 'laptop']) assert.equal(devices[key], options.scope[key])
+  const display = read('catalog/display')
+  const benchmarks = read('gaming/benchmarks')
+  for (const key of ['desktop', 'laptop'] as const) assert.equal(devices[key], options.scope[key])
   const fields = { ...attributes, ...metrics, codename: '核心代号' }
-  const check = (text) => assert.doesNotMatch(text, /[\p{Script=Han}，。]/u)
+  const check = (text: string) => assert.doesNotMatch(text, /[\p{Script=Han}，。]/u)
   for (const label of [
     ...Object.values(fields),
     ...Object.values(categories),
@@ -60,7 +63,7 @@ await withModules(async (load) => {
       1,
       gpu.id,
     )
-    check(translate(gpu.gameRenderingReason))
+    check(translate(gpu.gameRenderingReason ?? ''))
     check(translate(gpu.videoOutput ?? '未核实'))
     check(translate(gpu.videoOutputSource ?? ''))
     check(modelName(gpu.name))
@@ -97,26 +100,30 @@ await withModules(async (load) => {
     const line = seriesOfArchitecture(arch)
     assert.ok(archRelease[arch], 'Missing release year for ' + arch)
     assert.ok(line.length, 'Missing product series for ' + arch)
-    assert.ok(gameVendorLabels[gameVendorOf(arch)], 'Missing vendor for ' + arch)
+    assert.ok(gameVendorLabels[gameVendorOf(arch) ?? ''], 'Missing vendor for ' + arch)
     assert.equal(new Set(line).size, line.length, 'Duplicate product series for ' + arch)
     line.forEach(check)
   }
-  assert.equal(gameValues.arch(scores.find((s) => s.name.startsWith('GTX 860M'))), '架构未核实')
+  const find = (wanted: (s: Score) => boolean) => {
+    const score = scores.find(wanted)
+    assert(score)
+    return score
+  }
+  assert.equal(gameValues.arch(find((s) => s.name.startsWith('GTX 860M'))), '架构未核实')
   for (const s of scores) {
     const memory = gameValues.memory(s)
     if (s.device === 'integrated' || s.device === 'soc' || s.model.sharedMemory) assert.equal(memory, '')
     else assert.match(memory, /^\d+(?:\.\d+)?(?: \/ \d+)* GB$/, s.id)
   }
-  const speedway = scores.filter((s) => s.test === 'speedway')
   for (const [name, expected] of Object.entries({
     'RX 7900 XTX': '24 GB',
     'RX 6700': '10 GB',
     'Intel Arc A770': '8 / 16 GB',
     'Intel Arc A750': '8 GB',
   })) {
-    assert.equal(gameValues.memory(speedway.find((s) => s.name === name)), expected)
+    assert.equal(gameValues.memory(find((s) => s.test === 'speedway' && s.name === name)), expected)
   }
-  assert.equal(gameValues.memory(scores.find((s) => s.name === 'RX 6750 GRE 12G')), '12 GB')
+  assert.equal(gameValues.memory(find((s) => s.name === 'RX 6750 GRE 12G')), '12 GB')
   const { chipList, configFields, sortKeys, fieldLabel, chipUnit } = await load('/src/catalog/chipCatalog.ts')
   for (const label of [...Object.values(configFields), ...Object.values(sortKeys)]) check(translate(label))
   for (const chip of chipList) {

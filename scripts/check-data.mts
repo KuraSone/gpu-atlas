@@ -1,9 +1,9 @@
-import { prepareCatalog, specFiles } from './catalog.mjs'
+import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { readMessages } from './messages.mjs'
+import { read, specFiles } from './data.mts'
+import { readMessages } from './messages.mts'
 
-const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'))
 const { metrics, attributes } = read('catalog/fields')
 const { visibleKeys, defaultMetric } = read('catalog/display')
 const vendors = read('catalog/vendors')
@@ -16,17 +16,17 @@ const tensorOverrides = read('sources/tensor-overrides')
 const computeCapabilities = read('catalog/computeCapabilities')
 const { tests, powerBands, powerLimits } = read('gaming/benchmarks')
 
-function source(url) {
+function source(url: string) {
   assert.equal(new URL(url).protocol, 'https:', url)
 }
-function linkId(id) {
+function linkId(id: string) {
   assert(Object.hasOwn(links, id), 'Unknown link ' + id)
   source(links[id])
 }
-function numbers(values) {
+function numbers(values: Record<string, number | undefined>) {
   for (const [field, value] of Object.entries(values)) {
     assert(Object.hasOwn(metrics, field), 'Unknown metric ' + field)
-    assert(Number.isFinite(value) && value > 0, 'Invalid ' + field + ' ' + value)
+    assert(value != null && Number.isFinite(value) && value > 0, 'Invalid ' + field + ' ' + value)
   }
 }
 assert(visibleKeys.includes(defaultMetric))
@@ -108,15 +108,15 @@ for (const row of Object.values(computeCapabilities)) {
   if (row.generationSource) source(row.generationSource)
   if (row.sparsePaper) {
     source(row.sparsePaper)
-    for (const [precision, key] of Object.entries(row.pairs))
-      assert(metrics[precision + '_sparse'] && metrics[key], precision)
+    for (const [precision, key] of Object.entries(row.pairs ?? {}))
+      assert(metrics[precision + '_sparse'] && key && metrics[key], precision)
   }
 }
 assert(Object.hasOwn(tests, read('gaming/benchmarks').crossPlatform))
 assert.equal(powerBands.length, powerLimits.length + 2)
 assert(powerLimits.every((x, i) => x > 0 && (!i || x > powerLimits[i - 1])))
 for (const groups of Object.values(read('gaming/memory'))) {
-  const seen = new Set()
+  const seen = new Set<string>()
   for (const group of groups) {
     assert(group.sources.length)
     group.sources.forEach(source)
@@ -141,7 +141,7 @@ assert(Object.hasOwn(tests, anomalyTest))
 // Enforce strict decoupling between silicon entities (chips.json / gpu-codenames.json) and product records.
 const siliconOnly = new Set(['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors'])
 for (const [id, spec] of specFiles().flatMap(([, entries]) => Object.entries(entries))) {
-  for (const layer of ['base', 'overrides']) {
+  for (const layer of ['base', 'overrides'] as const) {
     for (const key of Object.keys(spec[layer] ?? {}))
       assert(!siliconOnly.has(key), id + ' has silicon field ' + key)
   }
@@ -151,19 +151,19 @@ for (const [code, { fullPackage }] of Object.entries(read('sources/chips')))
   for (const id of fullPackage?.cards ?? []) assert(codenames[id]?.codes.includes(code), code + ' ' + id)
 // Explanations live in data/messages, in both languages. Data and code only refer to them.
 const messages = readMessages()
-const slots = (text) => [...new Set(text.match(/<\d>/g))].sort().join()
+const slots = (text: string) => [...new Set(text.match(/<\d>/g))].sort().join()
 for (const [id, { zh, en, ...rest }] of Object.entries(messages)) {
   assert(zh && en && !Object.keys(rest).length, id + ' needs zh and en only')
   assert.equal(slots(zh), slots(en), id + ' uses different arguments in each language')
   assert(!/[{}|]/.test(zh + en), id)
   assert.doesNotMatch(en, /[\p{Script=Han}，。]/u, id)
 }
-const textFiles = (folder, pattern) =>
-  readdirSync(folder, { recursive: true })
+const textFiles = (folder: string, pattern: RegExp) =>
+  readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => pattern.test(file))
     .map((file) => [folder + '/' + file.replaceAll('\\', '/'), readFileSync(folder + '/' + file, 'utf8')])
-const used = new Set()
-function useMessage(id, count, where) {
+const used = new Set<string>()
+function useMessage(id: string, count: number, where: string) {
   assert(Object.hasOwn(messages, id), where + ' unknown message ' + id)
   const { zh } = messages[id]
   assert.equal(count, slots(zh) ? slots(zh).split(',').length : 0, where + ' arguments of ' + id)

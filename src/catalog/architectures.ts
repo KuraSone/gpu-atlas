@@ -2,7 +2,7 @@ import data from '../../data/catalog/architectures.json'
 import type { ChipField } from './chipSpecs'
 import type { Vendor } from './vendors'
 
-type Architecture = {
+export type Architecture = {
   vendor: Vendor
   defaults?: Partial<Record<'cc' | 'tensor_gen', ChipField<string>>>
   ratios?: Record<string, number>

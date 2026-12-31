@@ -4,7 +4,7 @@ import type { SourceCategory } from './sourceCategories'
 
 type Reading<T> = [value: T, status: string, sourceIds: string[], formula?: string]
 type Base = [value: number | null, status: string, sourceIds?: string[]]
-type Specs = {
+export type Specs = {
   memoryType?: string
   sources?: string[]
   base?: Record<string, Base>

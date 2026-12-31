@@ -1,10 +1,16 @@
 // Guards a refactoring. The first run saves the structure and computed styles of every page state.
 // Later runs compare with it. `--reset` saves again.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { openPage, withBrowser } from './browser.mjs'
+import type { Browser, Page } from 'playwright-core'
+import { openPage, withBrowser } from './browser.mts'
+
+type Style = Record<string, string>
+// The end of the path to an element, its own text and its computed style.
+type Row = [name: string, text: string | null, style: Style]
+type View = [width: number, colorScheme: 'light' | 'dark', lang: string]
 
 const file = 'work/ui-snapshot.json'
-const views = [
+const views: View[] = [
   [1300, 'light', 'zh-CN'],
   [1020, 'dark', 'en'],
   [790, 'light', 'zh-CN'],
@@ -19,14 +25,14 @@ const properties =
   text-wrap opacity box-shadow overflow flex order gap align-items align-self justify-content justify-self
   z-index cursor content content-visibility vertical-align pointer-events`.split(/\s+/)
 
-const read = (page) =>
+const read = (page: Page) =>
   page.evaluate((keys) => {
-    const style = (e, pseudo) => {
+    const style = (e: Element, pseudo?: string) => {
       const s = getComputedStyle(e, pseudo)
       return Object.fromEntries(keys.map((k) => [k, s.getPropertyValue(k)]))
     }
-    const out = []
-    const walk = (e, path) => {
+    const out: Row[] = []
+    const walk = (e: Element, path: string) => {
       const name = path + '>' + [e.tagName.toLowerCase(), ...e.classList].join('.')
       out.push([name, e.childElementCount ? '' : e.textContent, style(e)])
       for (const pseudo of ['::before', '::after'])
@@ -41,13 +47,13 @@ const read = (page) =>
     return out
   }, properties)
 
-const result = {}
-async function visit(browser, url, [width, colorScheme, lang]) {
+const result: Record<string, Row[]> = {}
+async function visit(browser: Browser, url: string, [width, colorScheme, lang]: View) {
   const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme })
   await context.addInitScript((l) => localStorage.setItem('gpu-atlas.language', l), lang)
   const page = await context.newPage()
   page.setDefaultTimeout(8000)
-  const save = async (state) => {
+  const save = async (state: string) => {
     await page.mouse.move(0, 0)
     await page.waitForTimeout(400)
     result[width + ' ' + state] = await read(page)
@@ -81,7 +87,7 @@ async function visit(browser, url, [width, colorScheme, lang]) {
   await page.locator('.fs-switch button').last().click()
   await save('columns')
   await page.locator('.fs-exit').click()
-  for (const name of ['games', 'library', 'dies', 'compare']) {
+  for (const name of ['games', 'library', 'dies', 'compare'] as const) {
     await openPage(page, name)
     await save(name)
   }
@@ -96,9 +102,9 @@ if (!existsSync(file) || process.argv.includes('--reset')) {
   writeFileSync(file, JSON.stringify(result))
   console.log('Saved ' + Object.keys(result).length + ' states to ' + file)
 } else {
-  const before = JSON.parse(readFileSync(file, 'utf8'))
-  const changes = new Map()
-  const note = (text, state) => changes.set(text, [...(changes.get(text) ?? []), state])
+  const before: typeof result = JSON.parse(readFileSync(file, 'utf8'))
+  const changes = new Map<string, string[]>()
+  const note = (text: string, state: string) => changes.set(text, [...(changes.get(text) ?? []), state])
   for (const [state, rows] of Object.entries(before)) {
     const now = result[state] ?? []
     if (now.length !== rows.length) note(rows.length + ' elements became ' + now.length, state)

@@ -1,7 +1,7 @@
 import data from '../../data/sources/video-outputs.json'
 import { resolveSource } from './links'
 
-type Output = { output: string; defaultMode?: string; source: string }
+export type Output = { output: string; defaultMode?: string; source: string }
 type Rule = { forms?: string[]; category?: string; modded?: boolean; use: string }
 const overrides: Record<string, Output> = Object.fromEntries(
   Object.entries(data.overrides).map(([id, entry]) => [

@@ -5,7 +5,7 @@ import { writeSpec } from './specWriter'
 import type { SourceCategory } from './sourceCategories'
 
 // Readings that users posted from their own devices. Every record keeps its tool, its reading and its link.
-type Entry = {
+export type Entry = {
   value: number | string
   tools: string[]
   count: number

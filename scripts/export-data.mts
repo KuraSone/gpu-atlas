@@ -1,14 +1,16 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { catalogRows, csvText } from './catalogCsv.mjs'
-import { withModules } from './server.mjs'
+import { catalogRows, csvText } from './catalogCsv.mts'
+import { read } from './data.mts'
+import { withModules } from './server.mts'
 
 await withModules(async (load) => {
   const { chineseText, loadChinese } = await load('/src/i18n/index.ts')
   await loadChinese()
-  const { gpus, metrics, attributes } = await load('/src/catalog/data.ts')
+  const { gpus } = await load('/src/catalog/assemble.ts')
+  const { metrics, attributes } = await load('/src/catalog/data.ts')
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { headings, options, hardwareForm } = await load('/src/catalog/filters.ts')
-  const { default: display } = await load('/data/catalog/display.json')
+  const display = read('catalog/display')
   const fields = Object.entries({ ...metrics, ...attributes })
   const rows = [
     [
@@ -25,7 +27,7 @@ await withModules(async (load) => {
       '来源',
     ],
   ]
-  const summary = {}
+  const summary: Record<string, number> = {}
   for (const g of gpus) {
     for (const [key, label] of fields) {
       const { kind, reason, value, urls } = inspectField(g, key)

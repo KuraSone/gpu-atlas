@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { openPage, pages, withBrowser } from './browser.mjs'
+import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright-core'
+import { openPage, pages, withBrowser, type PageName } from './browser.mts'
 
-const errors = []
-async function open(browser, url, options) {
+const errors: string[] = []
+async function open(browser: Browser, url: string, options?: BrowserContextOptions) {
   const page = await (await browser.newContext(options)).newPage()
   page.setDefaultTimeout(8000)
   page.on('pageerror', (e) => errors.push(e.message))
@@ -10,14 +11,14 @@ async function open(browser, url, options) {
   await page.locator('.toolbar').waitFor()
   return page
 }
-const cards = (page) => page.locator('.ranking-row .name b').allTextContents()
-const settle = (page) => page.waitForTimeout(400)
-const switchLanguage = async (page, lang) => {
+const cards = (page: Page) => page.locator('.ranking-row .name b').allTextContents()
+const settle = (page: Page) => page.waitForTimeout(400)
+const switchLanguage = async (page: Page, lang: string) => {
   await page.locator('.language').click()
   await page.waitForFunction((l) => document.documentElement.lang === l, lang)
   await settle(page)
 }
-async function choose(page, queries, action) {
+async function choose(page: Page, queries: string[], action: string) {
   await page.locator('.tool.choose').click()
   for (const query of queries) {
     await page.locator('.share-panel input[type=search]').fill(query)
@@ -31,15 +32,23 @@ async function choose(page, queries, action) {
 }
 
 const controls = 'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter'
-const positions = (page) =>
+const positions = (page: Page) =>
   page.evaluate((selector) => {
-    const visible = [...document.querySelectorAll(selector)].map((e) => [e, e.getBoundingClientRect()])
+    const visible = [...document.querySelectorAll(selector)].map(
+      (e) => [e, e.getBoundingClientRect()] as const,
+    )
     return visible
       .filter(([, r]) => r.width && r.top < innerHeight)
       .map(([e, r]) => [e.classList[0] ?? e.tagName, Math.round(r.x / 2), Math.round(r.y / 2)].join(' '))
   }, controls)
 
-const checks = {
+async function boxOf(target: Locator) {
+  const box = await target.boundingBox()
+  assert(box, 'nothing to measure')
+  return box
+}
+
+const checks: Record<string, (browser: Browser, url: string) => Promise<void>> = {
   async 'the notice to AI crawlers is served but not shown'(browser, url) {
     const page = await open(browser, url)
     const notice = page.locator('#ai-notice')
@@ -52,7 +61,7 @@ const checks = {
     await Promise.all(
       widths.map(async (width) => {
         const page = await open(browser, url, { viewport: { width, height: 800 } })
-        for (const name of Object.keys(pages)) {
+        for (const name of Object.keys(pages) as PageName[]) {
           await openPage(page, name)
           await settle(page)
           const before = await positions(page)
@@ -86,7 +95,7 @@ const checks = {
         await openPage(page, 'games')
         if (lang === 'en') await switchLanguage(page, lang)
         const tests = page.locator('.metrics.tests button')
-        const box = (selector) => page.locator('.game-panel ' + selector).boundingBox()
+        const box = (selector: string) => boxOf(page.locator('.game-panel ' + selector))
         const place = async () => [(await box('.toolbar')).height, (await box('.metrics')).height]
         for (const width of [320, 390, 502, 600, 768, 1000, 1300]) {
           await page.setViewportSize({ width, height: 800 })
@@ -95,7 +104,7 @@ const checks = {
           await tests.last().click()
           await page.waitForFunction(() => {
             const [bar, active] = ['.tests', '.tests [aria-pressed=true]'].map((s) =>
-              document.querySelector(s).getBoundingClientRect(),
+              document.querySelector(s)!.getBoundingClientRect(),
             )
             return active.left >= bar.left && active.right <= bar.right
           })
@@ -105,7 +114,7 @@ const checks = {
             assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
           }
           const [title, variants] = [await box('.toolbar h2'), await box('.variants')]
-          const middle = (r) => r.y + r.height / 2
+          const middle = (r: { y: number; height: number }) => r.y + r.height / 2
           assert(Math.abs(middle(title) - middle(variants)) < 3, 'variants left the title at ' + width)
         }
       }),
@@ -113,13 +122,13 @@ const checks = {
   },
   async 'the metrics fill their rows'(browser, url) {
     const page = await open(browser, url)
-    for (const name of ['compute', 'dies']) {
+    for (const name of ['compute', 'dies'] as const) {
       await openPage(page, name)
       for (const width of [320, 390, 768, 1000, 1300]) {
         await page.setViewportSize({ width, height: 800 })
         const [left, right] = await page.locator('.metrics').evaluate((bar) => {
           const box = bar.getBoundingClientRect()
-          const cells = [bar.firstElementChild, bar.lastElementChild].map((e) => e.getBoundingClientRect())
+          const cells = [bar.firstElementChild, bar.lastElementChild].map((e) => e!.getBoundingClientRect())
           return [cells[0].left - box.left, box.right - cells[1].right]
         })
         assert(Math.abs(left - right) < 2, [name, width, left, right].join(' '))
@@ -127,25 +136,24 @@ const checks = {
     }
   },
   async 'the highlight slides to the picked metric, unless motion is reduced'(browser, url) {
-    for (const reducedMotion of ['no-preference', 'reduce']) {
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       const page = await open(browser, url, { reducedMotion })
       const slides = await page
         .locator('.metrics button')
         .last()
         .evaluate(async (button) => {
-          button.click()
+          button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
           await new Promise(requestAnimationFrame)
-          return button.getAnimations({ subtree: true }).filter((a) => a.effect.pseudoElement).length
+          return button
+            .getAnimations({ subtree: true })
+            .filter((a) => (a.effect as KeyframeEffect).pseudoElement).length
         })
       assert.equal(slides, reducedMotion === 'reduce' ? 0 : 1, reducedMotion)
     }
   },
   async 'the fullscreen rows have three widths, kept between visits'(browser, url) {
     const page = await open(browser, url, { viewport: { width: 1100, height: 800 } })
-    const rowWidth = async () => {
-      const box = await page.locator('.fs-entry').first().boundingBox()
-      return box.width
-    }
+    const rowWidth = async () => (await boxOf(page.locator('.fs-entry').first())).width
     await page.locator('.tool.expand').click()
     const choices = page.locator('.fs-widths button')
     const seen = []
@@ -174,7 +182,7 @@ const checks = {
   },
   async 'the theme follows the system until it is picked'(browser, url) {
     const page = await open(browser, url, { colorScheme: 'dark' })
-    const theme = (dark) =>
+    const theme = (dark: boolean) =>
       page.waitForFunction((d) => document.documentElement.classList.contains('dark') === d, dark)
     await theme(true)
     await page.emulateMedia({ colorScheme: 'light' })
@@ -185,7 +193,7 @@ const checks = {
   },
   async 'explanations show as text in both languages'(browser, url) {
     const page = await open(browser, url)
-    const explained = async (selector) => {
+    const explained = async (selector: string) => {
       const text = await page.locator(selector).first().innerText()
       assert.ok(text.length > 100, selector + ' is empty')
       assert.doesNotMatch(text, /\{[a-z]+\./)
@@ -197,7 +205,9 @@ const checks = {
       await openPage(page, 'compute')
       await page.locator('.ranking-row .name').first().click()
       await page.locator('.source-audit').first().waitFor()
-      await page.locator('.dialog details').evaluateAll((all) => all.forEach((d) => (d.open = true)))
+      await page
+        .locator('.dialog details')
+        .evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')))
       const card = await explained('.dialog')
       await openPage(page, 'dies')
       await page.locator('main .name').first().click()
@@ -211,7 +221,7 @@ const checks = {
     await page.locator('.ranking-row .name').first().click()
     await page.locator('.source-audit').first().waitFor()
     await page.keyboard.press('Escape')
-    for (const name of ['compute', 'games', 'library', 'dies']) {
+    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
       await openPage(page, name)
       await page.locator('.tool.share').click()
       await page.locator('.share-panel img').waitFor()
@@ -229,7 +239,7 @@ const ran = await withBrowser((browser, url) =>
         console.log('✓ ' + name)
       } catch (e) {
         failed = true
-        console.log('✗ ' + name + '\n' + e.message)
+        console.log('✗ ' + name + '\n' + (e as Error).message)
       }
     }),
   ),

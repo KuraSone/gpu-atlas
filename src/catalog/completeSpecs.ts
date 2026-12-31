@@ -13,7 +13,7 @@ import type { GPU } from './data'
 import { isNvidia } from './vendors'
 
 const { blackwell, ada, smTable, turing, gaPaper, ampere } = docs
-type BoardSpec = {
+export type BoardSpec = {
   productIds?: string[]
   match?: Record<string, string | number | undefined>
   source: string
@@ -51,7 +51,7 @@ function matches(g: GPU, match: BoardSpec['match']) {
   })
 }
 
-type Profile = {
+export type Profile = {
   cores: number
   smSource?: string
   fp64?: number

@@ -1,5 +1,5 @@
-import { catalogPlugin } from './scripts/catalog.mjs'
-import { messagesPlugin } from './scripts/messages.mjs'
+import { catalogPlugin } from './scripts/catalog.mts'
+import { messagesPlugin } from './scripts/messages.mts'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 

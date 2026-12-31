@@ -1,24 +1,25 @@
 import { spawn } from 'node:child_process'
 
 // The checks only read files, so they run side by side.
-const checks = {
+const checks: Record<string, string[]> = {
   format: [
     'prettier',
     '--check',
     'src/**/*.{ts,tsx,css}',
-    'scripts/**/*.mjs',
-    '*.{ts,mjs,html}',
+    'scripts/**/*.mts',
+    '*.{ts,mts,html}',
     'data/{messages,sources/specs}/**/*.json',
   ],
   lint: ['eslint', '.', '--max-warnings', '0'],
   types: ['tsc'],
-  data: ['scripts/check-data.mjs'],
-  specs: ['scripts/check-specs.mjs'],
-  filters: ['scripts/check-filters.mjs'],
-  i18n: ['scripts/check-i18n.mjs'],
-  styles: ['scripts/check-styles.mjs'],
+  'script types': ['tsc', '--project', 'scripts'],
+  data: ['scripts/check-data.mts'],
+  specs: ['scripts/check-specs.mts'],
+  filters: ['scripts/check-filters.mts'],
+  i18n: ['scripts/check-i18n.mts'],
+  styles: ['scripts/check-styles.mts'],
 }
-const bins = {
+const bins: Record<string, string> = {
   prettier: 'node_modules/prettier/bin/prettier.cjs',
   eslint: 'node_modules/eslint/bin/eslint.js',
   tsc: 'node_modules/typescript/bin/tsc',
@@ -26,7 +27,7 @@ const bins = {
 const results = await Promise.all(
   Object.entries(checks).map(
     ([name, [file, ...args]]) =>
-      new Promise((resolve) => {
+      new Promise<boolean>((resolve) => {
         const child = spawn(process.execPath, [bins[file] ?? file, ...args])
         let output = ''
         child.stdout.on('data', (chunk) => (output += chunk))

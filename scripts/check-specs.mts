@@ -1,18 +1,26 @@
 import assert from 'node:assert/strict'
-import { catalogRows } from './catalogCsv.mjs'
-import { withModules } from './server.mjs'
+import { catalogRows } from './catalogCsv.mts'
+import { read } from './data.mts'
+import { withModules } from './server.mts'
+import type { GPU } from '../src/catalog/assemble'
 
 await withModules(async (load) => {
   const { writeSpec, isOfficial } = await load('/src/catalog/specWriter.ts')
   const { classifySource, classifyUrl } = await load('/src/catalog/sourceCategories.ts')
-  const { gpus, metrics, attributes } = await load('/src/catalog/data.ts')
+  const { gpus } = await load('/src/catalog/assemble.ts')
+  const { metrics, attributes } = await load('/src/catalog/data.ts')
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { videoOutputFor } = await load('/src/catalog/videoOutputs.ts')
   const { resolveSource } = await load('/src/catalog/links.ts')
-  const { default: outputs } = await load('/data/sources/video-outputs.json')
-  const { default: mods } = await load('/data/sources/modded-gpus.json')
+  const outputs = read('sources/video-outputs')
+  const mods = read('sources/modded-gpus')
   const byId = new Map(gpus.map((g) => [g.id, g]))
-  const ids = new Set()
+  const card = (id: string) => {
+    const g = byId.get(id)
+    assert(g, 'Missing card ' + id)
+    return g
+  }
+  const ids = new Set<string>()
   for (const g of gpus) {
     assert(g.id && !ids.has(g.id), g.id)
     ids.add(g.id)
@@ -50,20 +58,20 @@ await withModules(async (load) => {
     }
   }
   for (const { baseId, to } of mods) {
-    const base = byId.get(baseId)
-    const card = byId.get(baseId + '-mod-' + to)
-    assert(card?.modded && !base.modded)
-    assert.equal(card.values.memory_gb, to)
-    assert.deepEqual(card.codenames, base.codenames)
+    const base = card(baseId)
+    const modified = card(baseId + '-mod-' + to)
+    assert(modified.modded && !base.modded)
+    assert.equal(modified.values.memory_gb, to)
+    assert.deepEqual(modified.codenames, base.codenames)
   }
   for (const [id, expected] of Object.entries(outputs.overrides)) {
-    assert.deepEqual(videoOutputFor(byId.get(id)), { ...expected, source: resolveSource(expected.source) })
+    assert.deepEqual(videoOutputFor(card(id)), { ...expected, source: resolveSource(expected.source) })
   }
   const sampleCard = { id: 'fixture', form: 'desktop', category: 'consumer' }
-  assert.equal(videoOutputFor(sampleCard).output, '有')
-  assert.equal(videoOutputFor({ ...sampleCard, modded: true }).output, '视改装而定')
+  assert.equal(videoOutputFor(sampleCard)?.output, '有')
+  assert.equal(videoOutputFor({ ...sampleCard, modded: true })?.output, '视改装而定')
   assert.equal(
-    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' }).output,
+    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' })?.output,
     '无',
   )
   const official = 'https://www.nvidia.com/example'
@@ -76,7 +84,17 @@ await withModules(async (load) => {
   assert(!isOfficial('https://example.org/www.amd.com/'))
   assert(isOfficial('https://download.intel.com/newsroom/example.pdf'))
   assert(!isOfficial('https://community.intel.com/t5/example'))
-  const sample = { id: 'fixture', values: {}, state: {}, evidence: {}, codenames: ['test'] }
+  const sample: GPU = {
+    ...gpus[0],
+    id: 'fixture',
+    values: {},
+    state: {},
+    evidence: {},
+    sourceCategories: {},
+    calculations: undefined,
+    attrs: undefined,
+    codenames: ['test'],
+  }
   const estimate = { value: 12, status: 'derived', sources: [official, official], formula: '6 × 2' }
   const listing = { value: 14, status: 'published', sources: [official] }
   const reading = { value: 13, status: 'measured', sources: [forum] }
@@ -84,19 +102,19 @@ await withModules(async (load) => {
   assert(!writeSpec(sample, 'fp32', estimate))
   assert(writeSpec(sample, 'fp32', estimate, 'official'))
   assert.deepEqual(sample.evidence.fp32, [official])
-  assert.equal(sample.calculations.fp32, estimate.formula)
+  assert.equal(sample.calculations?.fp32, estimate.formula)
   assert(writeSpec(sample, 'fp32', reading, 'measurement'))
-  assert.equal(sample.calculations.fp32, undefined)
+  assert.equal(sample.calculations?.fp32, undefined)
   assert.deepEqual(sample.evidence.fp32, [forum])
   assert(writeSpec(sample, 'fp32', listing, 'official'))
-  for (const policy of ['fill', 'replaceEstimate', 'official', 'recompute', 'measurement']) {
+  for (const policy of ['fill', 'replaceEstimate', 'official', 'recompute', 'measurement'] as const) {
     assert(!writeSpec(sample, 'fp32', reading, policy))
   }
   assert.equal(sample.values.fp32, listing.value)
   assert.equal(sample.state.fp32, 'published')
   assert.deepEqual(sample.evidence.fp32, [official])
   assert(writeSpec(sample, 'nvlink', { value: null, status: 'not_applicable', sources: [official] }))
-  for (const policy of ['fill', 'replaceEstimate', 'official', 'measurement'])
+  for (const policy of ['fill', 'replaceEstimate', 'official', 'measurement'] as const)
     assert(!writeSpec(sample, 'nvlink', estimate, policy))
   assert(!writeSpec({ ...sample, modded: true }, 'boost_mhz', reading, 'measurement'))
   assert.throws(() => writeSpec(sample, 'codename', { ...listing, value: 'other' }, 'override'))
@@ -123,11 +141,11 @@ await withModules(async (load) => {
   )
   assert.equal(classifySource({ status: 'not_applicable', urls: [official], value: null }), undefined)
   // Same-clock GeForce GPUs unify FP32 and TF32 values & official category; derived cards stay estimated.
-  const rtx4080s = byId.get('geforce-rtx-4080-super-desktop-16gb-gddr6x')
+  const rtx4080s = card('geforce-rtx-4080-super-desktop-16gb-gddr6x')
   assert.equal(rtx4080s.values.fp32, rtx4080s.values.tf32)
   assert.equal(rtx4080s.sourceCategories.fp32, 'official')
   assert.equal(rtx4080s.sourceCategories.tf32, 'official')
-  const rtx5060ti = byId.get('geforce-rtx-5060-ti-desktop-16gb-gddr7')
+  const rtx5060ti = card('geforce-rtx-5060-ti-desktop-16gb-gddr7')
   assert.equal(rtx5060ti.values.fp32, rtx5060ti.values.tf32)
   assert.equal(rtx5060ti.sourceCategories.fp32, 'estimated')
   assert.equal(rtx5060ti.sourceCategories.tf32, 'estimated')
@@ -137,17 +155,17 @@ await withModules(async (load) => {
     if (tf32 && fp16) assert(Math.abs(fp16 / tf32 - 2) < 0.03, g.id + ' FP16 and TF32 use different clocks')
   }
   // Cards where TF32 genuinely differs from FP32 remain distinct.
-  assert.notEqual(byId.get('a100-sxm-80gb-hbm2e').values.fp32, byId.get('a100-sxm-80gb-hbm2e').values.tf32)
+  assert.notEqual(card('a100-sxm-80gb-hbm2e').values.fp32, card('a100-sxm-80gb-hbm2e').values.tf32)
   assert.notEqual(
-    byId.get('rtx-5090-d-desktop-32gb-gddr7').values.fp32,
-    byId.get('rtx-5090-d-desktop-32gb-gddr7').values.tf32,
+    card('rtx-5090-d-desktop-32gb-gddr7').values.fp32,
+    card('rtx-5090-d-desktop-32gb-gddr7').values.tf32,
   )
   // BF16 and FP16 (FP32-acc) unify and propagate official category on RDNA 3/4, while CDNA 1 MI100 stays 2:1.
-  const rx9070xt = byId.get('radeon-rx-9070-xt-desktop-16gb-gddr6')
+  const rx9070xt = card('radeon-rx-9070-xt-desktop-16gb-gddr6')
   assert.equal(rx9070xt.values.fp16_acc32, rx9070xt.values.bf16_acc32)
   assert.equal(rx9070xt.sourceCategories.fp16_acc32, 'official')
   assert.equal(rx9070xt.sourceCategories.bf16_acc32, 'official')
-  const mi100 = byId.get('instinct-mi100-pcie-32gb-hbm2')
+  const mi100 = card('instinct-mi100-pcie-32gb-hbm2')
   assert.equal(mi100.values.fp16_acc32, 184.6)
   assert.equal(mi100.values.bf16_acc32, 92.3)
   for (const gpu of gpus) {
@@ -158,6 +176,6 @@ await withModules(async (load) => {
   // Cards without a published chip still export.
   const [head, ...rows] = await catalogRows(load)
   assert.equal(rows.length, gpus.length)
-  for (const row of rows) assert.equal(row.length, head.length, row[0])
+  for (const row of rows) assert.equal(row.length, head.length, String(row[0]))
   console.log('Specification priorities and evidence verified for', gpus.length, 'configurations.')
 })

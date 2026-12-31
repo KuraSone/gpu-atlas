@@ -1,35 +1,30 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import Ajv from 'ajv'
-import { normalizePath } from 'vite'
-import { withModules } from './server.mjs'
+import { Ajv } from 'ajv'
+import { normalizePath, type Plugin } from 'vite'
+import { read, readSchema, scoreFiles, specFiles } from './data.mts'
+import { withModules } from './server.mts'
+import type { GPU } from '../src/catalog/assemble'
+import type { Chart, Device } from '../src/catalog/games'
 
-const read = (name) => JSON.parse(readFileSync(resolve('data', name + '.json'), 'utf8'))
-// One file per architecture: specs/<vendor>/<architecture>.json.
-export const specFiles = () =>
-  readdirSync('data/sources/specs', { recursive: true })
-    .filter((file) => file.endsWith('.json'))
-    .map((file) => 'sources/specs/' + normalizePath(file).slice(0, -5))
-    .map((file) => [file, read(file)])
-function specFile(arch) {
+function specFile(arch: string) {
   return `sources/specs/${read('catalog/architectures')[arch].vendor}/${arch.replaceAll(' ', '-')}`
 }
-function validator(ajv, name) {
-  const validate = ajv.compile(read('schemas/' + name))
-  return (data, label = name) => {
+function validator(ajv: Ajv, name: string) {
+  const validate = ajv.compile(readSchema(name))
+  return (data: unknown, label = name) => {
     if (!validate(data)) throw Error(label + ': ' + ajv.errorsText(validate.errors))
   }
 }
-function checkProductRules(ids) {
-  const checkIds = (list, path) => {
+function checkProductRules(ids: Set<string>) {
+  const checkIds = (list: string[], path: string) => {
     assert(
       Array.isArray(list) && list.length && list.length === new Set(list).size,
       'Invalid product list ' + path,
     )
     for (const id of list) assert(ids.has(id), path + ' references unknown product ' + id)
   }
-  function walk(value, path) {
+  function walk(value: unknown, path: string) {
     if (!value || typeof value !== 'object') return
     for (const [key, child] of Object.entries(value)) {
       const location = path + '.' + key
@@ -53,14 +48,18 @@ function checkProductRules(ids) {
     'sources/rendering-overrides',
     'sources/tensor-overrides',
     'sources/product-notes',
-  ])
+  ] as const)
     walk(read(file), file)
   for (const [group, ids] of Object.entries(read('catalog/modelRules').groups)) checkIds(ids, group)
   checkIds(Object.keys(read('catalog/search').searchAliases), 'searchAliases')
   checkIds(Object.keys(read('catalog/audit').disputed), 'disputed')
 }
 
-function checkGameModels(models, games, gpus) {
+function checkGameModels(
+  models: ReturnType<typeof read<'sources/game-models'>>,
+  games: Chart[],
+  gpus: GPU[],
+) {
   const byId = new Map(gpus.map((g) => [g.id, g]))
   const { brands } = read('gaming/benchmarks')
   const memory = read('gaming/memory')
@@ -79,9 +78,10 @@ function checkGameModels(models, games, gpus) {
       for (const alias of [entry.compareAs, entry.powerGroup]) {
         if (alias) assert(Object.hasOwn(entries, alias) && alias !== id, where + ' invalid edition alias')
       }
-      if (entry.memoryRef)
+      const { memoryRef } = entry
+      if (memoryRef)
         assert(
-          memory[device]?.some((g) => Object.hasOwn(g.models, entry.memoryRef)),
+          memory[device]?.some((g) => Object.hasOwn(g.models, memoryRef)),
           where + ' missing memory',
         )
       for (const productId of entry.candidateIds ?? [])
@@ -102,7 +102,10 @@ function checkGameModels(models, games, gpus) {
     for (const groups of Object.values(scores)) {
       for (const [device, rows] of Object.entries(groups))
         for (const row of rows) {
-          assert(Object.hasOwn(models[device], row.modelId), 'Unknown benchmark model ' + row.modelId)
+          assert(
+            Object.hasOwn(models[device as Device], row.modelId),
+            'Unknown benchmark model ' + row.modelId,
+          )
         }
     }
 }
@@ -110,16 +113,13 @@ export async function prepareCatalog() {
   const ajv = new Ajv()
   const checkGpu = validator(ajv, 'gpu')
   const specs = specFiles()
-  const evidence = Object.assign({}, ...specs.map(([, entries]) => entries))
+  const evidence = Object.assign({}, ...specs.map(([, entries]) => entries)) as (typeof specs)[number][1]
   const links = read('sources/links')
-  const games = readdirSync('data/sources')
-    .filter((name) => name.startsWith('game-scores') && name.endsWith('.json'))
-    .map((file) => {
-      const chart = read('sources/' + file.slice(0, -5))
-      const prefix = 'game-scores-' + chart.source.charts.slice(0, 7) + '-'
-      assert(file.startsWith(prefix), file + ' must start with ' + prefix)
-      return chart
-    })
+  const games = scoreFiles().map(([file, chart]) => {
+    const prefix = 'game-scores-' + chart.source.charts.slice(0, 7) + '-'
+    assert(file.startsWith(prefix), file + ' must start with ' + prefix)
+    return chart
+  })
   const gameModels = read('sources/game-models')
   const products = read('sources/products')
   const chips = read('sources/chips')
@@ -139,7 +139,7 @@ export async function prepareCatalog() {
     assert(Object.hasOwn(chips, code), 'Unknown chip ' + code)
     // Every field has a value, a missing reason or a not-applicable mark, and only one of them.
     const own = Object.keys(row.fields).filter((key) => !['die', 'transistors'].includes(key))
-    for (const key of ['die', 'transistors'])
+    for (const key of ['die', 'transistors'] as const)
       assert.equal(
         [chips[code][key], row.fields[key], row.gaps[key]].filter(Boolean).length,
         1,
@@ -163,11 +163,11 @@ export async function prepareCatalog() {
   )
   const { metrics, attributes } = read('catalog/fields')
   const fields = new Set([...Object.keys(metrics), ...Object.keys(attributes), 'codename'])
-  const used = new Set()
+  const used = new Set<string>()
   const baseProducts = new Set(products.map((p) => p.id))
   for (const id of baseProducts)
     assert(evidence[id]?.base && evidence[id].sources, 'Missing base specs ' + id)
-  const register = (id, refs) => {
+  const register = (id: string, refs: string[]) => {
     for (const ref of refs) {
       assert(Object.hasOwn(links, ref), id + ' unknown source ' + ref)
       used.add(ref)
@@ -176,7 +176,7 @@ export async function prepareCatalog() {
   for (const [id, entry] of Object.entries(evidence)) {
     if (!baseProducts.has(id)) assert(!entry.base && !entry.sources && !entry.memoryType, id)
     register(id, entry.sources ?? [])
-    for (const stage of ['base', 'overrides']) {
+    for (const stage of ['base', 'overrides'] as const) {
       for (const [key, [value, status, refs]] of Object.entries(entry[stage] ?? {})) {
         assert(fields.has(key), id + ' unknown specification ' + key)
         if (stage === 'base') assert(Object.hasOwn(metrics, key), key)
@@ -191,8 +191,9 @@ export async function prepareCatalog() {
     register(chip, transistors.sources)
   }
   for (const [code, chip] of Object.entries(chips)) {
-    for (const key of ['cc', 'tensor_gen', 'process', 'die', 'transistors']) {
-      if (chip[key]?.sources) register(code + '.' + key, chip[key].sources)
+    for (const key of ['cc', 'tensor_gen', 'process', 'die', 'transistors'] as const) {
+      const field = chip[key]
+      if (field) register(code + '.' + key, field.sources)
     }
     if (chip.cache?.source) register(code + '.cache', [chip.cache.source])
     if (chip.noLinkSource) register(code + '.noLinkSource', [chip.noLinkSource])
@@ -215,7 +216,7 @@ export async function prepareCatalog() {
   for (const m of read('sources/modded-gpus')) {
     register(
       'modded-gpus.' + m.baseId,
-      [m.source, m.specSource, m.referenceSource, m.clockSource].filter(Boolean),
+      [m.source, m.specSource, m.referenceSource, m.clockSource].filter((ref) => ref != null),
     )
   }
   const tensorOverrides = read('sources/tensor-overrides')
@@ -233,9 +234,9 @@ export async function prepareCatalog() {
   assert.equal(new Set(Object.values(links)).size, Object.keys(links).length, 'Duplicate source URL')
   return withModules(async (load) => {
     const { gpus, sharedFp32Ids, dSeriesTf32Ids } = await load('/src/catalog/assemble.ts')
-    const { packListed, packDetails, restoreListed, attachDetails } = await load('/src/catalog/snapshot.ts')
-    const ids = new Set()
-    const baseIds = new Set()
+    const snapshot = await load('/src/catalog/snapshot.ts')
+    const ids = new Set<string>()
+    const baseIds = new Set<string>()
     for (const g of gpus) {
       checkGpu(g, g.id)
       assert(!ids.has(g.id), 'Duplicate GPU ' + g.id)
@@ -255,8 +256,9 @@ export async function prepareCatalog() {
     const homes = new Map(gpus.map((g) => [g.id, g.arch]))
     for (const [file, entries] of specs)
       for (const id of Object.keys(entries)) {
-        assert(homes.has(id), 'Unknown GPU ' + id)
-        assert.equal(file, specFile(homes.get(id)), id + ' is in the wrong file')
+        const arch = homes.get(id)
+        assert(arch, 'Unknown GPU ' + id)
+        assert.equal(file, specFile(arch), id + ' is in the wrong file')
       }
     for (const row of Object.values(read('catalog/boardRules')).flat())
       for (const id of row.productIds ?? []) assert(ids.has(id), 'Unknown board rule ' + id)
@@ -296,9 +298,10 @@ export async function prepareCatalog() {
       }
     }
     const columns = [...new Set([...read('catalog/display').visibleKeys, ...cardFields.shaders])]
-    const listed = JSON.stringify(packListed(gpus, columns))
-    const details = JSON.stringify(packDetails(gpus, columns))
-    const restored = restoreListed(JSON.parse(listed))
+    const listed = JSON.stringify(snapshot.packListed(gpus, columns))
+    const details = JSON.stringify(snapshot.packDetails(gpus, columns))
+    const restored = snapshot.restoreListed(JSON.parse(listed))
+    const attachDetails: typeof snapshot.attachDetails = snapshot.attachDetails
     attachDetails(restored, JSON.parse(details))
     assert.deepEqual(restored, JSON.parse(JSON.stringify(gpus)), 'Catalog snapshot changed data')
     return { listed, details, sharedFp32Ids: [...sharedFp32Ids], dSeriesTf32Ids: [...dSeriesTf32Ids] }
@@ -307,10 +310,10 @@ export async function prepareCatalog() {
 
 // Dev and maintenance scripts use the source modules directly for live edits.
 // Production replaces the assembly entry with the listed fields, and details.ts with everything else.
-export function catalogPlugin() {
-  let catalog
-  const parse = (json) => 'JSON.parse(' + JSON.stringify(json) + ')'
-  const set = (ids) => 'new Set(' + JSON.stringify(ids) + ')'
+export function catalogPlugin(): Plugin {
+  let catalog: ReturnType<typeof prepareCatalog> | undefined
+  const parse = (json: string) => 'JSON.parse(' + JSON.stringify(json) + ')'
+  const set = (ids: string[]) => 'new Set(' + JSON.stringify(ids) + ')'
   return {
     name: 'gpu-atlas-catalog',
     apply: 'build',

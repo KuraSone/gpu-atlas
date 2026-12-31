@@ -13,11 +13,14 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "ajv": "8.21.0",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "jiti": "2.7.0",
+    "playwright-core": "1.63.0",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
@@ -28,20 +31,23 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "dev": "vite",
     "build": "tsc && vite build",
-    "deploy": "node scripts/deploy-gh-pages.mjs",
+    "deploy": "node scripts/deploy-gh-pages.mts",
     "preview": "vite preview",
-    "check": "node scripts/check.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs",
-    "check:data": "node scripts/check-data.mjs",
-    "check:specs": "node scripts/check-specs.mjs",
-    "check:filters": "node scripts/check-filters.mjs",
-    "check:ui": "vite build && node scripts/ui/check.mjs",
-    "snapshot:ui": "vite build && node scripts/ui/snapshot.mjs",
-    "export:data": "node scripts/export-data.mjs",
+    "check": "node scripts/check.mts",
+    "check:i18n": "node scripts/check-i18n.mts",
+    "check:data": "node scripts/check-data.mts",
+    "check:specs": "node scripts/check-specs.mts",
+    "check:filters": "node scripts/check-filters.mts",
+    "check:ui": "vite build && node scripts/ui/check.mts",
+    "snapshot:ui": "vite build && node scripts/ui/snapshot.mts",
+    "export:data": "node scripts/export-data.mts",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mjs\" \"*.{ts,mjs,html}\" \"data/{messages,sources/specs}/**/*.json\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mjs\" \"*.{ts,mjs,html}\" \"data/{messages,sources/specs}/**/*.json\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mts\" \"*.{ts,mts,html}\" \"data/{messages,sources/specs}/**/*.json\""
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  }
 }

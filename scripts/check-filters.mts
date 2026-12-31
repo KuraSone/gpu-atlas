@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict'
-import { withModules } from './server.mjs'
+import { withModules } from './server.mts'
+import type { ListedGPU } from '../src/catalog/data'
+import type { Group } from '../src/catalog/filters'
+import type { Test } from '../src/catalog/games'
+import type { Shown } from '../src/catalog/shown'
 
 await withModules(async (load) => {
   const { gpus } = await load('/src/catalog/data.ts')
   const { groups, options, emptyFilters, matchesOption } = await load('/src/catalog/filters.ts')
   const { filterCatalog } = await load('/src/catalog/useCatalog.ts')
   const { choose, everything, hideFrom, keepShown, unchoose } = await load('/src/catalog/shown.ts')
-  const kept = (shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
+  const kept = (shown: Shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
   assert.equal(kept(everything), 'abc')
   assert.equal(kept(hideFrom(everything, 'a')), 'bc')
   assert.equal(kept(choose(hideFrom(everything, 'a'), false, ['b'])), 'c')
@@ -20,19 +24,6 @@ await withModules(async (load) => {
   assert(!inComputeLadder({ arch: 'Fermi', category: 'consumer', form: 'desktop', codenames: ['GF100'] }))
   assert(!inComputeLadder({ arch: 'Ampere', category: 'consumer', form: 'desktop', codenames: ['GA10F'] }))
   assert(inComputeLadder({ arch: 'Blackwell', category: 'consumer', form: 'desktop', codenames: ['GB202'] }))
-  assert(
-    !inGameLadder({
-      id: 'fixture',
-      test: 'unknown_test',
-      device: 'desktop',
-      brand: 'nvidia',
-      name: 'RTX 4090',
-      detail: '',
-      chip: '',
-      note: '',
-      score: 1000,
-    }),
-  )
   assert(inComputeLadder({ arch: 'RDNA 4', category: 'consumer', form: 'desktop', codenames: ['Navi 48'] }))
   assert(inComputeLadder({ arch: 'CDNA 4', category: 'datacenter', form: 'OAM', codenames: ['MI350'] }))
   assert(inComputeLadder({ arch: 'Xe HPC', category: 'datacenter', form: 'OAM', codenames: ['PVC'] }))
@@ -43,6 +34,7 @@ await withModules(async (load) => {
       !outsideComputeLadder('vendor', 'nvidia'),
   )
   const { scores, devicesIn, charts } = await load('/src/catalog/games.ts')
+  assert(inGameLadder(scores[0]) && !inGameLadder({ ...scores[0], test: 'unknown_test' as Test }))
   const { memoryOf } = await load('/src/catalog/gameMemory.ts')
   for (const score of scores) {
     const renamed = { ...score, name: 'renamed', gpu: score.gpu && { ...score.gpu, name: 'renamed' } }
@@ -78,7 +70,7 @@ await withModules(async (load) => {
     )
   }
   // Naming the maker narrows the list, and full product names find the short catalog name.
-  const search = (query) =>
+  const search = (query: string) =>
     filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false).rows
   const { vendorOf } = await load('/src/catalog/vendors.ts')
   for (const [query, vendor] of Object.entries({
@@ -123,7 +115,7 @@ await withModules(async (load) => {
     assert.deepEqual(rankHit.rows, [], 'Console must not appear in compute ladder: ' + query)
   }
   // Every console has one brand, and stays listed under its chip vendor.
-  const byVendor = (...vendor) =>
+  const byVendor = (...vendor: string[]) =>
     filterCatalog({ ...emptyFilters, scope: [], version: [], vendor }, 'fp32', false).rows
   const { vendors } = await load('/src/catalog/vendors.ts')
   const consoles = gpus.filter((g) => g.form === 'console').map((g) => g.id)
@@ -172,7 +164,7 @@ await withModules(async (load) => {
         const filters = { ...emptyFilters, scope: [], version: [], ...choice }
         const result = filterCatalog(filters, key, ranking)
         const candidates = gpus
-        const matches = (g, skip) =>
+        const matches = (g: ListedGPU, skip?: Group) =>
           groups.every(
             (k) => k === skip || !filters[k].length || filters[k].some((id) => matchesOption(g, k, id)),
           )

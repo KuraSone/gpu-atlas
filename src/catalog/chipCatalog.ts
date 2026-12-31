@@ -7,7 +7,7 @@ import { vendorOf } from './vendors'
 import { classifySource, type SourceCategory } from './sourceCategories'
 
 type Gap = { kind: string; reason: string }
-type ChipConfig = {
+export type ChipConfig = {
   basis: string
   note?: string
   fields: Record<string, ChipField<number>>

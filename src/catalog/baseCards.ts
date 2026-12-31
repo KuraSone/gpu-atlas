@@ -12,7 +12,7 @@ import type { RenderingStatus } from './rendering'
 import { classifySource, type SourceCategory } from './sourceCategories'
 import { writeSpec } from './specWriter'
 
-type Supplement = {
+export type Supplement = {
   source: string
   sourceCategory?: SourceCategory
   fields: Record<string, number>

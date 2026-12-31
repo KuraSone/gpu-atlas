@@ -14,7 +14,7 @@ type ChartSource = {
   url: string
   sourceCategory?: SourceCategory
 }
-type Chart = { source: ChartSource; scores: Record<string, Record<string, Result[]>> }
+export type Chart = { source: ChartSource; scores: Record<string, Record<string, Result[]>> }
 export const charts = Object.values(
   import.meta.glob<Chart>('../../data/sources/game-scores*.json', { eager: true, import: 'default' }),
 ).sort(

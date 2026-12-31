@@ -1,13 +1,17 @@
+import { read } from './data.mts'
+import type { Load } from './server.mts'
+
 // One row per card, with the value, status, source and explanation of every field.
-export async function catalogRows(load) {
+export async function catalogRows(load: Load) {
   const { chineseText, loadChinese } = await load('/src/i18n/index.ts')
   await loadChinese()
-  const { gpus, metrics, attributes, unit, categories } = await load('/src/catalog/data.ts')
+  const { gpus } = await load('/src/catalog/assemble.ts')
+  const { metrics, attributes, unit, categories } = await load('/src/catalog/data.ts')
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
   const { vendorLabels, vendorOf } = await load('/src/catalog/vendors.ts')
   const { hardwareForm, headings, options, videoStatus } = await load('/src/catalog/filters.ts')
-  const { default: display } = await load('/data/catalog/display.json')
+  const display = read('catalog/display')
   const fields = Object.entries({ ...attributes, ...metrics })
   const rows = [
     [
@@ -68,7 +72,7 @@ export async function catalogRows(load) {
   return rows.map((row) => row.map((cell) => (typeof cell === 'string' ? chineseText(cell) : cell)))
 }
 
-export function csvText(data) {
+export function csvText(data: (string | number)[][]) {
   return (
     '\ufeff' +
     data.map((r) => r.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n') +

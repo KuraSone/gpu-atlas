@@ -590,6 +590,27 @@ for (const name of ['games', 'library', 'dies'] as const)
     await expect(page.locator('.gone')).toHaveCount(0)
   })
 
+for (const width of [390, 1280, 1600])
+  test('a button leads back to the top, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    const button = page.getByRole('button', { name: '回到顶部' })
+    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+      await openPage(page, name)
+      await expect(button).toHaveCount(0)
+      const end = page.locator('main article').last()
+      // The end of the list stays clear of the button.
+      const clear = async () => {
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+        const [list, top] = [await boxOf(end), await boxOf(button)]
+        return list.y + list.height <= top.y
+      }
+      await expect.poll(clear, name).toBe(true)
+      await button.click()
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+      await expect(button).toHaveCount(0)
+    }
+  })
+
 test('the back button closes what is on top, then returns to the last page', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   const name = page.locator('.ranking-row .name').first()

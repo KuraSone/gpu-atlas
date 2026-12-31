@@ -1,0 +1,33 @@
+/* The way back to the top, beside the list where the window leaves room for it. */
+.first-screen {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100vh;
+  pointer-events: none;
+}
+.to-top {
+  --size: 2.75rem;
+  --edge: 1rem;
+  position: fixed;
+  right: max(var(--edge), (100vw - 75rem) / 2 - var(--size) - var(--edge));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 4px 14px #23395322;
+  color: var(--ink);
+  visibility: hidden;
+  opacity: 0;
+}
+.to-top.shown {
+  visibility: visible;
+  opacity: 1;
+}

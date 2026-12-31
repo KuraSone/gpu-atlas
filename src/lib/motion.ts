@@ -8,6 +8,8 @@ function play(target: Element | null | undefined, frames: Keyframe[], options?: 
   return reduced.matches ? undefined : target?.animate(frames, { duration: 260, easing, ...options })
 }
 
+export const scrollToTop = () => window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' })
+
 /** Slides the mark of the current item, a pseudo-element, over from the previous one. */
 export function useSlidingMark(
   row: RefObject<HTMLElement | null>,

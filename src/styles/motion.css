@@ -99,6 +99,16 @@ tr.gone {
   .picked-card {
     animation: open 0.2s ease-out;
   }
+  .to-top {
+    translate: 0 0.5rem;
+    transition:
+      opacity 0.2s,
+      translate 0.2s,
+      visibility 0.2s;
+  }
+  .to-top.shown {
+    translate: none;
+  }
   .tool.sort svg {
     animation: turn 0.25s ease-out;
   }

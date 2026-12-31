@@ -4,6 +4,7 @@ import { gpus, type ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
 import { usePicked } from './catalog/usePicked'
+import BackToTop from './components/BackToTop'
 import CatalogPage from './components/CatalogPage'
 import type { ChipView } from './components/ChipAtlas'
 import ComparePage from './components/ComparePage'
@@ -189,6 +190,7 @@ export default function App({ language }: { language: Language }) {
             />
           )}
         </main>
+        {!fullscreen && <BackToTop t={t} />}
         {modal && (
           <DialogLoader
             title={modal === 'info' ? t('数据说明') : nameOf(modal)}

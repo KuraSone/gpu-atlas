@@ -74,7 +74,8 @@ html {
   background: var(--background);
   color: var(--foreground);
   min-height: 100vh;
-  padding-bottom: 2rem;
+  /* The last row ends above the button that leads to the top. */
+  padding-bottom: 4.75rem;
 }
 /* Not on the root, whose size is the unit of every other one. */
 body,

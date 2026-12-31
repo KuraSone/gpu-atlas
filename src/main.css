@@ -19,6 +19,7 @@
 @import './styles/picker.css';
 @import './styles/sharing.css';
 @import './styles/fullscreen.css';
+@import './styles/top.css';
 @import './styles/motion.css';
 @source "./App.tsx";
 @source "./components";

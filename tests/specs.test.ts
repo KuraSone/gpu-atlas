@@ -1,26 +1,27 @@
 import assert from 'node:assert/strict'
-import { catalogRows } from './catalogCsv.mts'
-import { at } from '../src/lib/at.ts'
-import { read } from './data.mts'
-import { withModules } from './server.mts'
+import { test } from 'vitest'
+import { gpus } from '../src/catalog/assemble'
+import { inspectField } from '../src/catalog/audit'
+import { metrics, attributes } from '../src/catalog/data'
+import { resolveSource } from '../src/catalog/links'
+import { classifySource, classifyUrl } from '../src/catalog/sourceCategories'
+import { writeSpec, isOfficial } from '../src/catalog/specWriter'
+import { videoOutputFor } from '../src/catalog/videoOutputs'
+import { at } from '../src/lib/at'
 import type { GPU } from '../src/catalog/assemble'
+import { catalogRows } from '../scripts/catalogCsv.mts'
+import { read } from '../scripts/data.mts'
 
-await withModules(async (load) => {
-  const { writeSpec, isOfficial } = await load('/src/catalog/specWriter.ts')
-  const { classifySource, classifyUrl } = await load('/src/catalog/sourceCategories.ts')
-  const { gpus } = await load('/src/catalog/assemble.ts')
-  const { metrics, attributes } = await load('/src/catalog/data.ts')
-  const { inspectField } = await load('/src/catalog/audit.ts')
-  const { videoOutputFor } = await load('/src/catalog/videoOutputs.ts')
-  const { resolveSource } = await load('/src/catalog/links.ts')
-  const outputs = read('sources/video-outputs')
-  const mods = read('sources/modded-gpus')
-  const byId = new Map(gpus.map((g) => [g.id, g]))
-  const card = (id: string) => {
-    const g = byId.get(id)
-    assert(g, 'Missing card ' + id)
-    return g
-  }
+const outputs = read('sources/video-outputs')
+const mods = read('sources/modded-gpus')
+const byId = new Map(gpus.map((g) => [g.id, g]))
+const card = (id: string) => {
+  const g = byId.get(id)
+  assert(g, 'Missing card ' + id)
+  return g
+}
+
+test('every field has a source or a reason', () => {
   const ids = new Set<string>()
   for (const g of gpus) {
     assert(g.id && !ids.has(g.id), g.id)
@@ -58,6 +59,9 @@ await withModules(async (load) => {
       assert(reason.trim() && !/undefined|null/.test(reason), g.id + ' ' + key)
     }
   }
+})
+
+test('modified cards match their originals', () => {
   for (const { baseId, to } of mods) {
     const base = card(baseId)
     const modified = card(baseId + '-mod-' + to)
@@ -65,6 +69,9 @@ await withModules(async (load) => {
     assert.equal(modified.values.memory_gb, to)
     assert.deepEqual(modified.codenames, base.codenames)
   }
+})
+
+test('video outputs follow the rules and exceptions', () => {
   for (const [id, expected] of Object.entries(outputs.overrides)) {
     assert.deepEqual(videoOutputFor(card(id)), { ...expected, source: resolveSource(expected.source) })
   }
@@ -75,9 +82,12 @@ await withModules(async (load) => {
     videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' })?.output,
     '无',
   )
-  const official = 'https://www.nvidia.com/example'
-  const thirdParty = 'https://example.org/board'
-  const forum = 'https://forums.developer.nvidia.com/example'
+})
+const official = 'https://www.nvidia.com/example'
+const thirdParty = 'https://example.org/board'
+const forum = 'https://forums.developer.nvidia.com/example'
+
+test('only documents of the vendors themselves are official', () => {
   assert(isOfficial(official))
   assert(!isOfficial(forum))
   assert(isOfficial('https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html'))
@@ -85,6 +95,9 @@ await withModules(async (load) => {
   assert(!isOfficial('https://example.org/www.amd.com/'))
   assert(isOfficial('https://download.intel.com/newsroom/example.pdf'))
   assert(!isOfficial('https://community.intel.com/t5/example'))
+})
+
+test('better sources replace weaker ones, never the other way round', () => {
   const sample: GPU = {
     ...at(gpus, 0),
     id: 'fixture',
@@ -120,6 +133,9 @@ await withModules(async (load) => {
   assert(!writeSpec({ ...sample, modded: true }, 'boost_mhz', reading, 'measurement'))
   assert.throws(() => writeSpec(sample, 'codename', { ...listing, value: 'other' }, 'override'))
   assert.throws(() => writeSpec(sample, 'power_w', { ...listing, value: NaN }))
+})
+
+test('sources fall into their categories', () => {
   assert.equal(classifyUrl(official), 'official')
   assert.equal(classifyUrl('https://lenovopress.lenovo.com/lp1814'), 'official')
   assert.equal(classifyUrl('https://www.notebookcheck.net/example'), 'media')
@@ -141,6 +157,9 @@ await withModules(async (load) => {
     'estimated',
   )
   assert.equal(classifySource({ status: 'not_applicable', urls: [official], value: null }), undefined)
+})
+
+test('peaks at the same clock agree', () => {
   // Same-clock GeForce GPUs unify FP32 and TF32 values & official category; derived cards stay estimated.
   const rtx4080s = card('geforce-rtx-4080-super-desktop-16gb-gddr6x')
   assert.equal(rtx4080s.values.fp32, rtx4080s.values.tf32)
@@ -169,15 +188,20 @@ await withModules(async (load) => {
   const mi100 = card('instinct-mi100-pcie-32gb-hbm2')
   assert.equal(mi100.values.fp16_acc32, 184.6)
   assert.equal(mi100.values.bf16_acc32, 92.3)
+})
+
+test('sources and calculations match the listed fields', () => {
   for (const gpu of gpus) {
     assert.deepEqual(gpu.sources, [...new Set(Object.values(gpu.evidence).flat())], gpu.id)
     for (const key of Object.keys(gpu.calculations ?? {}))
       assert.equal(gpu.state[key], 'derived', gpu.id + ' ' + key)
   }
+})
+
+test('every card exports a full row', async () => {
   // Cards without a published chip still export.
-  const [head, ...rows] = await catalogRows(load)
+  const [head, ...rows] = await catalogRows((path) => import(path))
   assert(head)
   assert.equal(rows.length, gpus.length)
   for (const row of rows) assert.equal(row.length, head.length, String(row[0]))
-  console.log('Specification priorities and evidence verified for', gpus.length, 'configurations.')
 })

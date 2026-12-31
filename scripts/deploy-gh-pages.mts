@@ -28,7 +28,7 @@ function gitIdentity() {
 
 run(node, ['scripts/check.mts'])
 run(node, ['node_modules/vite/bin/vite.js', 'build'])
-run(node, ['scripts/ui/check.mts'])
+run(node, ['node_modules/@playwright/test/cli.js', 'test', '--trace', 'off'])
 writeFileSync('dist/.nojekyll', '')
 
 if (dryRun) {

@@ -1,8 +1,9 @@
 // Guards a refactoring. The first run saves the structure and computed styles of every page state.
 // Later runs compare with it. `--reset` saves again.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import type { Browser, Page } from 'playwright-core'
-import { openPage, withBrowser } from './browser.mts'
+import { chromium, type Browser, type Page } from '@playwright/test'
+import { preview } from 'vite'
+import { openPage } from '../tests/ui/site.ts'
 
 type Style = Record<string, string>
 // The end of the path to an element, its own text and its computed style.
@@ -97,9 +98,14 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
   }
 }
 
-if (!(await withBrowser((browser, url) => Promise.all(views.map((view) => visit(browser, url, view)))))) {
-  console.log('Playwright is not available.')
-  process.exit(1)
+const server = await preview({ preview: { port: 5291 }, logLevel: 'error' })
+const browser = await chromium.launch()
+try {
+  const url = server.resolvedUrls!.local[0]!
+  await Promise.all(views.map((view) => visit(browser, url, view)))
+} finally {
+  await browser.close()
+  await server.close()
 }
 if (!existsSync(file) || process.argv.includes('--reset')) {
   mkdirSync('work', { recursive: true })

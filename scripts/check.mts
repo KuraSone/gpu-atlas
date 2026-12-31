@@ -6,7 +6,7 @@ const checks: Record<string, [file: string, ...args: string[]]> = {
     'prettier',
     '--check',
     'src/**/*.{ts,tsx,css}',
-    'scripts/**/*.mts',
+    '{scripts,tests}/**/*.{ts,mts}',
     '*.{ts,mts,html}',
     'data/{messages,sources/specs}/**/*.json',
     'data/**/*.ts',
@@ -15,15 +15,16 @@ const checks: Record<string, [file: string, ...args: string[]]> = {
   types: ['tsc'],
   'script types': ['tsc', '--project', 'scripts'],
   data: ['scripts/check-data.mts'],
-  specs: ['scripts/check-specs.mts'],
-  filters: ['scripts/check-filters.mts'],
-  i18n: ['scripts/check-i18n.mts'],
+  tests: ['vitest', 'run', '--reporter', 'agent'],
+  unused: ['knip', '--no-progress'],
   styles: ['scripts/check-styles.mts'],
 }
 const bins: Record<string, string> = {
   prettier: 'node_modules/prettier/bin/prettier.cjs',
   eslint: 'node_modules/eslint/bin/eslint.js',
   tsc: 'node_modules/typescript/bin/tsc',
+  vitest: 'node_modules/vitest/vitest.mjs',
+  knip: 'node_modules/knip/bin/knip.js',
 }
 const results = await Promise.all(
   Object.entries(checks).map(

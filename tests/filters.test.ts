@@ -1,16 +1,20 @@
-import { at } from '../src/lib/at.ts'
 import assert from 'node:assert/strict'
-import { withModules } from './server.mts'
+import { test } from 'vitest'
+import { gpus } from '../src/catalog/data'
+import { groups, options, emptyFilters, matchesOption } from '../src/catalog/filters'
+import { memoryOf } from '../src/catalog/gameMemory'
+import { scores, devicesIn, charts } from '../src/catalog/games'
+import { inComputeLadder, inGameLadder, outsideComputeLadder } from '../src/catalog/ladders'
+import { choose, everything, hideFrom, keepShown, unchoose } from '../src/catalog/shown'
+import { filterCatalog } from '../src/catalog/useCatalog'
+import { vendorOf, vendors } from '../src/catalog/vendors'
+import { at } from '../src/lib/at'
 import type { ListedGPU } from '../src/catalog/data'
 import type { Group } from '../src/catalog/filters'
 import type { Test } from '../src/catalog/games'
 import type { Shown } from '../src/catalog/shown'
 
-await withModules(async (load) => {
-  const { gpus } = await load('/src/catalog/data.ts')
-  const { groups, options, emptyFilters, matchesOption } = await load('/src/catalog/filters.ts')
-  const { filterCatalog } = await load('/src/catalog/useCatalog.ts')
-  const { choose, everything, hideFrom, keepShown, unchoose } = await load('/src/catalog/shown.ts')
+test('hiding and choosing cards combine', () => {
   const kept = (shown: Shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
   assert.equal(kept(everything), 'abc')
   assert.equal(kept(hideFrom(everything, 'a')), 'bc')
@@ -20,7 +24,9 @@ await withModules(async (load) => {
   assert.equal(kept(hideFrom(chosen, 'a')), 'b')
   assert.equal(kept(choose(chosen, false, ['a'])), 'bc')
   assert.equal(kept(unchoose(unchoose(chosen, 'a'), 'b')), 'abc')
-  const { inComputeLadder, inGameLadder, outsideComputeLadder } = await load('/src/catalog/ladders.ts')
+})
+
+test('the compute ladder lists only its architectures', () => {
   assert(!inComputeLadder({ arch: 'Kepler', category: 'consumer', form: 'desktop', codenames: ['GK104'] }))
   assert(!inComputeLadder({ arch: 'Fermi', category: 'consumer', form: 'desktop', codenames: ['GF100'] }))
   assert(!inComputeLadder({ arch: 'Ampere', category: 'consumer', form: 'desktop', codenames: ['GA10F'] }))
@@ -34,15 +40,22 @@ await withModules(async (load) => {
       !outsideComputeLadder('vendor', 'intel') &&
       !outsideComputeLadder('vendor', 'nvidia'),
   )
-  const { scores, devicesIn, charts } = await load('/src/catalog/games.ts')
+})
+
+test('the gaming ladder skips unknown tests', () => {
   const [score] = scores
   assert(score && inGameLadder(score) && !inGameLadder({ ...score, test: 'unknown_test' as Test }))
-  const { memoryOf } = await load('/src/catalog/gameMemory.ts')
+})
+
+test('memory and models do not depend on names', () => {
   for (const score of scores) {
     const renamed = { ...score, name: 'renamed', gpu: score.gpu && { ...score.gpu, name: 'renamed' } }
     assert.equal(memoryOf(renamed), memoryOf(score), score.id)
     if (score.gpu) assert.equal(score.model.productId, score.gpu.id)
   }
+})
+
+test('the newest chart keeps every score', () => {
   const latest = at(charts, 0)
   for (const [test, devices] of Object.entries(latest.scores)) {
     for (const [device, rows] of Object.entries(devices)) {
@@ -61,6 +74,9 @@ await withModules(async (load) => {
   const desktop = scores.filter((s) => s.test === 'timespy' && s.device === 'desktop')
   assert.equal(desktop.filter((s) => s.name === 'RTX 4090').length, 1)
   assert(desktop.some((s) => s.source.url !== latest.source.url))
+})
+
+test('modified cards are found by any of their names', () => {
   const modified = gpus.filter((g) => g.modded).map((g) => g.id)
   assert(modified.length > 0)
   for (const query of ['改装版', '魔改', 'Modified']) {
@@ -71,10 +87,12 @@ await withModules(async (load) => {
       query,
     )
   }
-  // Naming the maker narrows the list, and full product names find the short catalog name.
-  const search = (query: string) =>
-    filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false).rows
-  const { vendorOf } = await load('/src/catalog/vendors.ts')
+})
+// Naming the maker narrows the list, and full product names find the short catalog name.
+const search = (query: string) =>
+  filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false).rows
+
+test('makers and full product names find their cards', () => {
   for (const [query, vendor] of Object.entries({
     NVIDIA: 'nvidia',
     AMD: 'amd',
@@ -97,6 +115,9 @@ await withModules(async (load) => {
     '摩尔线程 MTT S80': 'MTT S80',
   }))
     assert.deepEqual(search(query), search(short), query)
+})
+
+test('console nicknames find consoles, but not in the compute ladder', () => {
   for (const [query, expected] of Object.entries({
     PS5: ['playstation-5-console-16gb-gddr6', 'playstation-5-pro-console-16gb-gddr6'],
     'PS5 Pro': ['playstation-5-pro-console-16gb-gddr6'],
@@ -116,10 +137,12 @@ await withModules(async (load) => {
     const rankHit = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
     assert.deepEqual(rankHit.rows, [], 'Console must not appear in compute ladder: ' + query)
   }
+})
+
+test('every console has one brand and stays under its chip vendor', () => {
   // Every console has one brand, and stays listed under its chip vendor.
   const byVendor = (...vendor: string[]) =>
     filterCatalog({ ...emptyFilters, scope: [], version: [], vendor }, 'fp32', false).rows
-  const { vendors } = await load('/src/catalog/vendors.ts')
   const consoles = gpus.filter((g) => g.form === 'console').map((g) => g.id)
   const brands = ['playstation', 'xbox', 'nintendo']
   assert.deepEqual(
@@ -132,6 +155,9 @@ await withModules(async (load) => {
   )
   assert.equal(byVendor(...Object.keys(vendors)).length, gpus.length)
   for (const id of brands) assert(byVendor(id).length > 0 && outsideComputeLadder('vendor', id), id)
+})
+
+test('handhelds stay out of the compute ladder', () => {
   const handhelds = gpus.filter((g) => g.form === 'handheld').map((g) => g.id)
   assert(handhelds.length > 0)
   assert.deepEqual(
@@ -144,6 +170,9 @@ await withModules(async (load) => {
     const rank = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
     assert.deepEqual(rank.rows, [], 'Handheld must not appear in compute ladder: ' + query)
   }
+})
+
+test('facet counts match an independent count', () => {
   const cases = [
     {},
     { scope: ['single'], version: ['standard'] },
@@ -189,5 +218,4 @@ await withModules(async (load) => {
           assert.deepEqual(result.counts.get(group), expected)
         }
       }
-  console.log('Catalog rows and facet counts match in', cases.length * 6, 'scenarios.')
 })

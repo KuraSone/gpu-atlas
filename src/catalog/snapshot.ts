@@ -27,6 +27,7 @@ export function packListed(gpus: GPU[], columns: string[]) {
   }))
   return { columns, rows }
 }
+/** @public The catalog plugin writes the import. */
 export function restoreListed({ columns, rows }: ReturnType<typeof packListed>): ListedGPU[] {
   return rows.map(({ values, ...card }) => ({
     ...card,
@@ -59,7 +60,10 @@ export function packDetails(gpus: GPU[], omit: string[]) {
   return { columns, strings: [...ids.keys()], rows }
 }
 
-// Complete the listed cards in place, so every list and selection keeps pointing at the same objects.
+/**
+ * Complete the listed cards in place, so every list and selection keeps pointing at the same objects.
+ * @public The catalog plugin writes the import.
+ */
 export function attachDetails(
   gpus: ListedGPU[],
   { columns, strings, rows }: ReturnType<typeof packDetails>,

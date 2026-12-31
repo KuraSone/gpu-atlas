@@ -1,286 +1,250 @@
-import { at } from '../../src/lib/at.ts'
-import assert from 'node:assert/strict'
-import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright-core'
-import { openPage, pages, withBrowser, type PageName } from './browser.mts'
+import type { Locator, Page } from '@playwright/test'
+import { expect, openPage, pageNames, pages, test } from './site'
 
-const errors: string[] = []
-async function open(browser: Browser, url: string, options?: BrowserContextOptions) {
-  const page = await (await browser.newContext({ reducedMotion: 'reduce', ...options })).newPage()
-  page.setDefaultTimeout(8000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto(url)
-  await page.locator('.toolbar').waitFor()
-  return page
-}
-const cards = (page: Page) => page.locator('.ranking-row .name b').allTextContents()
-const settle = (page: Page) => page.waitForTimeout(400)
-const switchLanguage = async (page: Page, lang: string) => {
+const cards = (page: Page) => page.locator('.ranking-row .name b')
+async function switchLanguage(page: Page, lang: 'zh-CN' | 'en') {
   await page.locator('.language').click()
-  await page.waitForFunction((l) => document.documentElement.lang === l, lang)
-  await settle(page)
+  await expect(page.locator('html')).toHaveAttribute('lang', lang)
 }
-async function choose(page: Page, queries: string[], action: string) {
+async function choose(page: Page, queries: string[], action: '只看选中' | '隐藏选中') {
   await page.locator('.tool.choose').click()
   for (const query of queries) {
     await page.locator('.share-panel input[type=search]').fill(query)
     await page.locator('.picker-list .option').first().click()
   }
-  await page
-    .locator('.picker-actions .' + action)
-    .last()
-    .click()
-  await settle(page)
+  await page.getByRole('button', { name: action }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 }
-
-const controls = 'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter'
-const positions = (page: Page) =>
-  page.evaluate((selector) => {
-    const visible = [...document.querySelectorAll(selector)].map(
-      (e) => [e, e.getBoundingClientRect()] as const,
-    )
-    return visible
-      .filter(([, r]) => r.width && r.top < innerHeight)
-      .map(([e, r]) => [e.classList[0] ?? e.tagName, Math.round(r.x / 2), Math.round(r.y / 2)].join(' '))
-  }, controls)
-
 async function boxOf(target: Locator) {
   const box = await target.boundingBox()
-  assert(box, 'nothing to measure')
+  if (!box) throw Error('nothing to measure')
   return box
 }
 
-const checks: Record<string, (browser: Browser, url: string) => Promise<void>> = {
-  async 'the notice to AI crawlers is served but not shown'(browser, url) {
-    const page = await open(browser, url)
-    const notice = page.locator('#ai-notice')
-    assert.match(await (await page.request.get(url)).text(), /爬取本网站维护的数据是不道德的/)
-    assert.equal(await notice.count(), 1)
-    assert.equal(await notice.isVisible(), false)
-  },
-  async 'switching the language moves no control'(browser, url) {
-    const widths = [320, 360, 390, 430, 768, 800, 1000, 1300]
-    await Promise.all(
-      widths.map(async (width) => {
-        const page = await open(browser, url, { viewport: { width, height: 800 } })
-        for (const name of Object.keys(pages) as PageName[]) {
-          await openPage(page, name)
-          await settle(page)
-          const before = await positions(page)
-          await switchLanguage(page, 'en')
-          assert.deepEqual(await positions(page), before, name + ' at ' + width)
-          await switchLanguage(page, 'zh-CN')
-        }
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-        assert(overflow <= 0, 'sideways scrolling at ' + width)
-      }),
-    )
-  },
-  async 'a choice of cards lasts until it is cleared'(browser, url) {
-    const page = await open(browser, url, { viewport: { width: 1300, height: 900 } })
-    await choose(page, ['H100', '4090'], 'primary')
-    assert.equal((await cards(page)).length, 2)
-    await page.locator('.metrics button').last().click()
-    await page.reload()
-    await page.locator('.ranking-row').first().waitFor()
-    assert.equal((await cards(page)).length, 2)
-    await page.locator('.hidden-restore').click()
-    await settle(page)
-    const first = at(await cards(page), 0)
-    await choose(page, [first], 'tool')
-    assert.notEqual((await cards(page))[0], first)
-  },
-  async 'variants sit by the title, and picking a test moves nothing'(browser, url) {
-    await Promise.all(
-      ['zh-CN', 'en'].map(async (lang) => {
-        const page = await open(browser, url)
-        await openPage(page, 'games')
-        if (lang === 'en') await switchLanguage(page, lang)
-        const tests = page.locator('.metrics.tests button')
-        const box = (selector: string) => boxOf(page.locator('.game-panel ' + selector))
-        const place = async () => [(await box('.toolbar')).height, (await box('.metrics')).height]
-        for (const width of [320, 390, 502, 600, 768, 1000, 1300]) {
-          await page.setViewportSize({ width, height: 800 })
-          await tests.first().click()
-          const before = await place()
-          await tests.last().click()
-          await page.waitForFunction(() => {
-            const place = (s: string) => document.querySelector(s)!.getBoundingClientRect()
-            const [bar, active] = [place('.tests'), place('.tests [aria-pressed=true]')]
-            return active.left >= bar.left && active.right <= bar.right
-          })
-          for (const api of ['Vulkan', 'DX12']) {
-            await page.locator('.variants button', { hasText: api }).click()
-            assert.deepEqual(await place(), before, [api, lang, width].join(' '))
-            assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
-          }
-          const [title, variants] = [await box('.toolbar h2'), await box('.variants')]
-          const middle = (r: { y: number; height: number }) => r.y + r.height / 2
-          assert(Math.abs(middle(title) - middle(variants)) < 3, 'variants left the title at ' + width)
-        }
-      }),
-    )
-  },
-  async 'the metrics fill their rows'(browser, url) {
-    const page = await open(browser, url)
-    for (const name of ['compute', 'dies'] as const) {
-      await openPage(page, name)
-      for (const width of [320, 390, 768, 1000, 1300]) {
-        await page.setViewportSize({ width, height: 800 })
-        const { left, right } = await page.locator('.metrics').evaluate((bar) => {
-          const box = bar.getBoundingClientRect()
-          const first = bar.firstElementChild!.getBoundingClientRect()
-          const last = bar.lastElementChild!.getBoundingClientRect()
-          return { left: first.left - box.left, right: box.right - last.right }
-        })
-        assert(Math.abs(left - right) < 2, [name, width, left, right].join(' '))
+test('the notice to AI crawlers is served but not shown', async ({ page, request }) => {
+  expect(await (await request.get('/')).text()).toContain('爬取本网站维护的数据是不道德的')
+  await expect(page.locator('#ai-notice')).toHaveCount(1)
+  await expect(page.locator('#ai-notice')).toBeHidden()
+})
+
+test.describe('switching the language moves no control', () => {
+  const controls = 'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter'
+  const positions = (page: Page) =>
+    page.evaluate((selector) => {
+      const visible = [...document.querySelectorAll(selector)].map(
+        (e) => [e, e.getBoundingClientRect()] as const,
+      )
+      return visible
+        .filter(([, r]) => r.width && r.top < innerHeight)
+        .map(([e, r]) => [e.classList[0] ?? e.tagName, Math.round(r.x / 2), Math.round(r.y / 2)].join(' '))
+    }, controls)
+  for (const width of [320, 360, 390, 430, 768, 800, 1000, 1300])
+    test('at ' + width, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      for (const name of pageNames) {
+        await openPage(page, name)
+        const before = await positions(page)
+        await switchLanguage(page, 'en')
+        await expect.poll(() => positions(page), name).toEqual(before)
+        await switchLanguage(page, 'zh-CN')
       }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
+})
+
+test('a choice of cards lasts until it is cleared', async ({ page }) => {
+  await choose(page, ['H100', '4090'], '只看选中')
+  await expect(cards(page)).toHaveCount(2)
+  await page.locator('.metrics button').last().click()
+  await page.reload()
+  await expect(cards(page)).toHaveCount(2)
+  await page.locator('.hidden-restore').click()
+  await expect(cards(page).nth(2)).toBeVisible()
+  const first = await cards(page).first().innerText()
+  await choose(page, [first], '隐藏选中')
+  await expect(cards(page).first()).not.toHaveText(first)
+})
+
+for (const lang of ['zh-CN', 'en'] as const)
+  test('variants sit by the title, and picking a test moves nothing, ' + lang, async ({ page }) => {
+    await openPage(page, 'games')
+    if (lang === 'en') await switchLanguage(page, lang)
+    const tests = page.locator('.metrics.tests button')
+    const box = (selector: string) => boxOf(page.locator('.game-panel ' + selector))
+    const heights = async () => [(await box('.toolbar')).height, (await box('.metrics')).height]
+    const middle = (r: { y: number; height: number }) => r.y + r.height / 2
+    for (const width of [320, 390, 502, 600, 768, 1000, 1300]) {
+      await page.setViewportSize({ width, height: 800 })
+      await tests.first().click()
+      const before = await heights()
+      await tests.last().click()
+      await page.waitForFunction(() => {
+        const place = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+        const [bar, active] = [place('.tests'), place('.tests [aria-pressed=true]')]
+        return active.left >= bar.left && active.right <= bar.right
+      })
+      for (const api of ['Vulkan', 'DX12']) {
+        await page.locator('.variants button', { hasText: api }).click()
+        await expect(page.locator('.game-row.headings')).toContainText(api)
+        expect(await heights(), api + ' at ' + width).toEqual(before)
+      }
+      const distance = middle(await box('.toolbar h2')) - middle(await box('.variants'))
+      expect(Math.abs(distance), 'variants left the title at ' + width).toBeLessThan(3)
     }
-  },
-  async 'the highlight slides to the picked metric, unless motion is reduced'(browser, url) {
-    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-      const page = await open(browser, url, { reducedMotion })
-      const slides = await page
-        .locator('.metrics button')
-        .last()
-        .evaluate(async (button) => {
-          button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-          await new Promise(requestAnimationFrame)
-          return button
-            .getAnimations({ subtree: true })
-            .filter((a) => (a.effect as KeyframeEffect).pseudoElement).length
-        })
-      assert.equal(slides, reducedMotion === 'reduce' ? 0 : 1, reducedMotion)
+  })
+
+test('the metrics fill their rows', async ({ page }) => {
+  for (const name of ['compute', 'dies'] as const) {
+    await openPage(page, name)
+    for (const width of [320, 390, 768, 1000, 1300]) {
+      await page.setViewportSize({ width, height: 800 })
+      const uneven = await page.locator('.metrics').evaluate((bar) => {
+        const box = bar.getBoundingClientRect()
+        const first = bar.firstElementChild!.getBoundingClientRect()
+        const last = bar.lastElementChild!.getBoundingClientRect()
+        return Math.abs(first.left - box.left - (box.right - last.right))
+      })
+      expect(uneven, name + ' at ' + width).toBeLessThan(2)
     }
-  },
-  async 'the page moves only for readers who have not asked for less motion'(browser, url) {
-    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-      const page = await open(browser, url, { reducedMotion })
+  }
+})
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const)
+  test.describe('motion, ' + reducedMotion, () => {
+    test.use({ contextOptions: { reducedMotion } })
+    test('the page moves only for readers who have not asked for less', async ({ page }) => {
       // Clicks and counts within the page. A busy machine could otherwise count after the end.
       const moving = (selector?: string, index = 0) =>
         page.evaluate(
           async ([selector, index]) => {
             if (selector) document.querySelectorAll<HTMLElement>(selector)[index]!.click()
-            await new Promise(requestAnimationFrame)
+            // The first visit loads a page, so its tab can follow a little later.
+            const target = selector ? document.querySelectorAll(selector)[index]! : undefined
+            do await new Promise(requestAnimationFrame)
+            while (target?.matches('nav *') && !target.matches('[aria-current=page]'))
             // Colours may still fade. Only movement is left out.
             const moves = document.getAnimations().filter((a) => !(a instanceof CSSTransition))
-            const rows = moves.filter((a) => (a.effect as KeyframeEffect).target?.matches('.ranking-row'))
-            return { all: moves.length, rows: rows.length }
+            const effects = moves.map((a) => a.effect as KeyframeEffect)
+            return {
+              all: moves.length,
+              rows: effects.filter((e) => e.target?.matches('.ranking-row')).length,
+              // A new page is there at once, below its spinning fans.
+              content: effects.filter((e) => e.target?.matches('main > :last-child, main > :last-child *'))
+                .length,
+              highlights: effects.filter((e) => e.target?.matches('.choices *') && e.pseudoElement).length,
+            }
           },
           [selector, index] as const,
         )
-      await settle(page)
-      const seen = [
-        (await moving('.metrics button', 5)).all,
-        (await moving('.facet .option', 1)).rows,
-        (await moving('nav button', pages.library)).all,
-        (await moving('.info')).all,
-      ]
-      assert(
-        seen.every((count) => count > 0 === (reducedMotion !== 'reduce')),
-        reducedMotion + ' ' + seen.join(' '),
-      )
-      // Nothing keeps running once the page is at rest.
-      await page.waitForTimeout(2200)
-      assert.equal((await moving()).all, 0, 'an animation does not end')
-    }
-  },
-  async 'the fullscreen rows have three widths, kept between visits'(browser, url) {
-    const page = await open(browser, url, { viewport: { width: 1100, height: 800 } })
-    const rowWidth = async () => (await boxOf(page.locator('.fs-entry').first())).width
-    await page.locator('.tool.expand').click()
-    const choices = page.locator('.fs-widths button')
-    assert.equal(await choices.count(), 3)
-    await choices.first().click()
-    const narrowest = await rowWidth()
-    let narrower = 0
-    for (const choice of await choices.all()) {
-      await choice.click()
-      const width = await rowWidth()
-      assert(width - narrower > 100, narrower + ' ' + width)
-      narrower = width
-    }
-    await choices.first().click()
-    await page.reload()
-    await page.locator('.tool.expand').click()
-    assert.equal(await rowWidth(), narrowest)
-    await page.locator('.fs-switch button').last().click()
-    assert.equal(await choices.count(), 0)
-  },
-  async 'a gaming choice follows the test'(browser, url) {
-    const page = await open(browser, url, { viewport: { width: 390, height: 664 }, hasTouch: true })
+      const atRest = () => expect.poll(async () => (await moving()).all).toBe(0)
+      await atRest()
+      const metric = await moving('.metrics button', 5)
+      const seen = {
+        highlight: metric.highlights,
+        bars: metric.all - metric.highlights,
+        filteredRows: (await moving('.facet .option', 1)).rows,
+        dialog: (await moving('.info')).all,
+      }
+      await page.keyboard.press('Escape')
+      for (const name of ['games', 'compute', 'library'] as const)
+        expect((await moving('nav button', pages[name])).content, name).toBe(0)
+      for (const [what, count] of Object.entries(seen))
+        if (reducedMotion === 'reduce') expect(count, what).toBe(0)
+        else expect(count, what).toBeGreaterThan(0)
+      // Nothing keeps running.
+      await atRest()
+    })
+  })
+
+test('the fullscreen rows have three widths, kept between visits', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 })
+  const rowWidth = async () => (await boxOf(page.locator('.fs-entry').first())).width
+  await page.locator('.tool.expand').click()
+  const choices = page.locator('.fs-widths button')
+  await expect(choices).toHaveCount(3)
+  await choices.first().click()
+  const narrowest = await rowWidth()
+  let narrower = 0
+  for (const choice of await choices.all()) {
+    await choice.click()
+    const width = await rowWidth()
+    expect(width - narrower).toBeGreaterThan(100)
+    narrower = width
+  }
+  await choices.first().click()
+  await page.reload()
+  await page.locator('.tool.expand').click()
+  await expect.poll(rowWidth).toBe(narrowest)
+  await page.locator('.fs-switch button').last().click()
+  await expect(choices).toHaveCount(0)
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true })
+  test('a gaming choice follows the test', async ({ page }) => {
     await openPage(page, 'games')
-    await choose(page, ['4090', '9070 XT'], 'primary')
-    const chosen = await cards(page)
-    await page.locator('.metrics button', { hasText: /^Time Spy$/ }).click()
-    await settle(page)
-    assert.deepEqual((await cards(page)).sort(), chosen.sort())
+    await choose(page, ['4090', '9070 XT'], '只看选中')
+    await expect(cards(page)).toHaveCount(2)
+    const chosen = await cards(page).allInnerTexts()
+    await page.getByRole('button', { name: 'Time Spy', exact: true }).click()
+    await expect.poll(async () => (await cards(page).allInnerTexts()).sort()).toEqual(chosen.sort())
     await page.locator('.tool.expand').click()
-    assert.equal(await page.locator('.fs-entry').count(), 2)
-  },
-  async 'the theme follows the system until it is picked'(browser, url) {
-    const page = await open(browser, url, { colorScheme: 'dark' })
-    const theme = (dark: boolean) =>
-      page.waitForFunction((d) => document.documentElement.classList.contains('dark') === d, dark)
-    await theme(true)
+    await expect(page.locator('.fs-entry')).toHaveCount(2)
+  })
+})
+
+test.describe('in a dark system', () => {
+  test.use({ colorScheme: 'dark' })
+  test('the theme follows the system until it is picked', async ({ page }) => {
+    const root = page.locator('html')
+    await expect(root).toContainClass('dark')
     await page.emulateMedia({ colorScheme: 'light' })
-    await theme(false)
+    await expect(root).not.toContainClass('dark')
     await page.locator('.theme').click()
     await page.reload()
-    await theme(true)
-  },
-  async 'explanations show as text in both languages'(browser, url) {
-    const page = await open(browser, url)
-    const explained = async (selector: string) => {
-      const text = await page.locator(selector).first().innerText()
-      assert.ok(text.length > 100, selector + ' is empty')
-      assert.doesNotMatch(text, /\{[a-z]+\./)
+    await expect(root).toContainClass('dark')
+  })
+})
+
+for (const lang of ['zh-CN', 'en'] as const)
+  test('explanations show as text, ' + lang, async ({ page }) => {
+    const dialog = page.locator('.dialog')
+    async function explained() {
+      const text = await dialog.innerText()
+      expect(text.length).toBeGreaterThan(100)
+      expect(text).not.toMatch(/\{[a-z]+\./)
+      if (lang === 'en') expect(text).not.toMatch(/[，。]/)
       await page.keyboard.press('Escape')
-      return text
     }
-    for (const lang of ['zh-CN', 'en']) {
-      if (lang === 'en') await switchLanguage(page, lang)
-      await openPage(page, 'compute')
-      await page.locator('.ranking-row .name').first().click()
-      await page.locator('.source-audit').first().waitFor()
-      await page
-        .locator('.dialog details')
-        .evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')))
-      const card = await explained('.dialog')
-      await openPage(page, 'dies')
-      await page.locator('main .name').first().click()
-      await page.locator('.dialog .legend').first().waitFor()
-      const chip = await explained('.dialog')
-      if (lang === 'en') assert.doesNotMatch(card + chip, /[，。]/)
-    }
-  },
-  async 'dialogs and the share image open'(browser, url) {
-    const page = await open(browser, url, { viewport: { width: 1300, height: 900 } })
+    if (lang === 'en') await switchLanguage(page, lang)
     await page.locator('.ranking-row .name').first().click()
     await page.locator('.source-audit').first().waitFor()
-    await page.keyboard.press('Escape')
-    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
-      await openPage(page, name)
-      await page.locator('.tool.share').click()
-      await page.locator('.share-panel img').waitFor()
-      await page.keyboard.press('Escape')
-    }
-  },
-}
+    await dialog.locator('details').evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')))
+    await explained()
+    await openPage(page, 'dies')
+    await page.locator('main .name').first().click()
+    await dialog.locator('.legend').first().waitFor()
+    await explained()
+  })
 
-let failed = false
-const ran = await withBrowser((browser, url) =>
-  Promise.all(
-    Object.entries(checks).map(async ([name, check]) => {
-      try {
-        await check(browser, url)
-        console.log('✓ ' + name)
-      } catch (e) {
-        failed = true
-        console.log('✗ ' + name + '\n' + (e as Error).message)
-      }
-    }),
-  ),
-)
-if (!ran) console.log('Skipped the UI checks: Playwright is not available.')
-for (const message of errors) console.log('✗ page error: ' + message)
-if (failed || errors.length) process.exit(1)
+test('the share image can be cut, paged and saved', async ({ page }) => {
+  for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+    await openPage(page, name)
+    await page.locator('.tool.share').click()
+    await expect(page.locator('.share-panel img')).toBeVisible()
+    await page.keyboard.press('Escape')
+  }
+  await openPage(page, 'compute')
+  await page.locator('.tool.share').click()
+  const pane = page.locator('.share-pane')
+  await page.locator('.share-sizes button', { hasText: '20' }).click()
+  await page.getByRole('button', { name: '下一页' }).click()
+  await expect(page.locator('.share-pages')).toContainText('21–40')
+  await expect(pane).toHaveAttribute('aria-busy', 'false')
+  const [shown, room] = [await boxOf(pane.locator('img')), await boxOf(pane)]
+  expect(shown.y + shown.height, 'the image is cut off').toBeLessThanOrEqual(room.y + room.height)
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: '保存图片' }).click()
+  expect((await download).suggestedFilename()).toBe('GPU-Atlas-21-40.png')
+})

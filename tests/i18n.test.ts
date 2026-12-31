@@ -1,28 +1,33 @@
 import assert from 'node:assert/strict'
-import { read } from './data.mts'
-import { withModules } from './server.mts'
+import { test } from 'vitest'
+import { gpus } from '../src/catalog/assemble'
+import { inspectField } from '../src/catalog/audit'
+import { chipList, cellKeys, configFields, sortKeys, fieldLabel, chipUnit } from '../src/catalog/chipCatalog'
+import { attributes, metrics, categories, unit } from '../src/catalog/data'
+import { options, headings, formHints, matchesOption, archRelease } from '../src/catalog/filters'
+import {
+  pcSeries,
+  seriesOfArchitecture,
+  gameVendorOf,
+  gameVendorLabels,
+} from '../src/catalog/gameArchitecture'
+import { gameValues, seriesOf } from '../src/catalog/gameFilters'
+import { scores, devices, brands } from '../src/catalog/games'
+import { sourceCategoryLabels } from '../src/catalog/sourceCategories'
+import { chineseText, translate, modelName, loadChinese, loadEnglish } from '../src/i18n'
 import type { Score } from '../src/catalog/games'
+import { read } from '../scripts/data.mts'
 
 // Exercise the same generated reasons and model variants used in the UI.
-await withModules(async (load) => {
-  const { gpus } = await load('/src/catalog/assemble.ts')
-  const { attributes, metrics, categories, unit } = await load('/src/catalog/data.ts')
-  const { options, headings, formHints, matchesOption, archRelease } = await load('/src/catalog/filters.ts')
-  const { inspectField } = await load('/src/catalog/audit.ts')
-  const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
-  const { chineseText, translate, modelName, loadChinese, loadEnglish } = await load('/src/i18n/index.ts')
-  await loadEnglish()
-  await loadChinese()
-  const { scores, devices, brands } = await load('/src/catalog/games.ts')
-  const { pcSeries, seriesOfArchitecture, gameVendorOf, gameVendorLabels } = await load(
-    '/src/catalog/gameArchitecture.ts',
-  )
-  const { gameValues, seriesOf } = await load('/src/catalog/gameFilters.ts')
-  const display = read('catalog/display')
-  const benchmarks = read('gaming/benchmarks')
-  for (const key of ['desktop', 'laptop'] as const) assert.equal(devices[key], options.scope[key])
-  const fields = { ...attributes, ...metrics, codename: '核心代号' }
-  const check = (text: string) => assert.doesNotMatch(text, /[\p{Script=Han}，。]/u)
+await loadEnglish()
+await loadChinese()
+const display = read('catalog/display')
+const benchmarks = read('gaming/benchmarks')
+for (const key of ['desktop', 'laptop'] as const) assert.equal(devices[key], options.scope[key])
+const fields = { ...attributes, ...metrics, codename: '核心代号' }
+const check = (text: string) => assert.doesNotMatch(text, /[\p{Script=Han}，。]/u)
+
+test('labels have English texts', () => {
   for (const label of [
     ...Object.values(fields),
     ...Object.values(categories),
@@ -48,6 +53,9 @@ await withModules(async (load) => {
     headings.video,
   ])
     check(translate(label))
+})
+
+test('every card is explained in English', () => {
   for (const gpu of gpus) {
     if (['L40S', 'L40', 'A40', 'L20', 'RTX PRO 6000 Server'].includes(gpu.name)) {
       assert(matchesOption(gpu, 'scope', 'PCIe') && !matchesOption(gpu, 'scope', 'desktop'))
@@ -77,6 +85,9 @@ await withModules(async (load) => {
       if (typeof value === 'string') check(translate(value))
     }
   }
+})
+
+test('scores have English texts', () => {
   for (const s of scores)
     for (const text of [
       modelName(s.name),
@@ -94,6 +105,9 @@ await withModules(async (load) => {
     if (score.test === 'wildlifeextreme' || arch === '架构未核实') continue
     assert.ok(pcSeries[arch]?.length, 'Missing PC series for ' + arch)
   }
+})
+
+test('every architecture names its release, series and vendor', () => {
   // Every architecture offered by a filter must explain its release year and product series.
   for (const arch of new Set([...gpus.map((g) => g.arch), ...scores.map(gameValues.arch)])) {
     if (arch === '架构未核实') continue
@@ -104,6 +118,9 @@ await withModules(async (load) => {
     assert.equal(new Set(line).size, line.length, 'Duplicate product series for ' + arch)
     line.forEach(check)
   }
+})
+
+test('scores know their memory', () => {
   const find = (wanted: (s: Score) => boolean) => {
     const score = scores.find(wanted)
     assert(score)
@@ -124,9 +141,9 @@ await withModules(async (load) => {
     assert.equal(gameValues.memory(find((s) => s.test === 'speedway' && s.name === name)), expected)
   }
   assert.equal(gameValues.memory(find((s) => s.name === 'RX 6750 GRE 12G')), '12 GB')
-  const { chipList, cellKeys, configFields, sortKeys, fieldLabel, chipUnit } = await load(
-    '/src/catalog/chipCatalog.ts',
-  )
+})
+
+test('dies have English texts', () => {
   for (const label of [...Object.values(configFields), ...Object.values(sortKeys)]) check(translate(label))
   for (const chip of chipList) {
     for (const text of [chip.arch, chip.basis, chip.note]) check(translate(text ?? ''))
@@ -137,5 +154,4 @@ await withModules(async (load) => {
       check(translate(cell.reason ?? ''))
     }
   }
-  console.log('Checked English catalog translations for', gpus.length, 'configurations.')
 })

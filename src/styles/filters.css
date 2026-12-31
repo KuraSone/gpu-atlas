@@ -13,9 +13,6 @@
 .option:hover {
   background: var(--bg);
 }
-.option.active {
-  background: var(--rail);
-}
 /* Names keep to one line. */
 .option span {
   overflow: hidden;
@@ -40,7 +37,8 @@ input {
 }
 .option {
   width: 100%;
-  border-radius: var(--r-control);
+  /* Round ends would cut into the box at the start. The box alone tells what is picked. */
+  border-radius: var(--r-least);
   gap: 0.6875rem;
   padding: 0.5625rem 0.625rem;
   font-size: var(--t-text);
@@ -148,10 +146,6 @@ input {
   top: 50%;
   width: 0.5rem;
   border-top: 1px solid var(--line);
-}
-/* A fully picked vendor is highlighted once, not on every row below it. */
-.arch-head.active + .arch-children .option.active:not(:hover) {
-  background: none;
 }
 /* Fade everything but the tree line, so an option without results reads as empty at a glance. */
 .option.none:not(.active, :hover, :focus-within) :is(span, small, svg, [role='checkbox']) {

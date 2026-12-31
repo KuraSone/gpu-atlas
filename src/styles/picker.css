@@ -41,9 +41,6 @@
   content-visibility: auto;
   contain-intrinsic-height: auto 3.875rem;
 }
-.picker-list .option:has([data-state='checked']) {
-  background: var(--rail);
-}
 .picker-list .option small {
   display: block;
   margin-top: 0.1875rem;

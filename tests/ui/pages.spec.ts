@@ -774,6 +774,14 @@ test('a page that cannot be loaded says so, and loads again', async ({ page }) =
   await expect(page.locator('article .name').first()).toBeVisible()
 })
 
+test('the tick sits in the middle of its box', async ({ page }) => {
+  const box = page.locator('aside [role=checkbox][data-state=checked]').first()
+  const [outer, tick] = [await boxOf(box), await boxOf(box.locator('svg'))]
+  expect(tick.width).toBeLessThan(outer.width)
+  expect(Math.abs(tick.x + tick.width / 2 - outer.x - outer.width / 2)).toBeLessThan(0.6)
+  expect(Math.abs(tick.y + tick.height / 2 - outer.y - outer.height / 2)).toBeLessThan(0.6)
+})
+
 test('the shade fades out together with its dialog', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('header .info').click()

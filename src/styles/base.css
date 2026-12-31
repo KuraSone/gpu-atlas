@@ -167,6 +167,11 @@ svg.lucide {
   height: 1.0625rem;
   stroke-width: 1.8;
 }
+[role='checkbox'] svg.lucide {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  stroke-width: 3.2;
+}
 h2 {
   display: flex;
   align-items: center;

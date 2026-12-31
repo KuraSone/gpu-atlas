@@ -13,12 +13,8 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       )}
       {...props}
     >
-      <CheckboxPrimitive.Indicator className="flex items-center justify-center text-current">
-        {props.checked === 'indeterminate' ? (
-          <Minus className="size-3 stroke-[2.6]" />
-        ) : (
-          <Check className="size-3 stroke-[2.6]" />
-        )}
+      <CheckboxPrimitive.Indicator className="flex size-full items-center justify-center text-current">
+        {props.checked === 'indeterminate' ? <Minus /> : <Check />}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

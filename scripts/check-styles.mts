@@ -4,12 +4,22 @@ import postcss, { type AtRule, type Node } from 'postcss'
 // A rule has one home. Overriding it elsewhere at the same width makes a style hard to find and change.
 const homes = new Map<string, string>()
 const problems: string[] = []
+// The large radii grow for continuous corners. On a plain arc they would turn a row into a pill.
+const grown = new Map<string, string>()
+const continuous: string[] = []
 const dir = 'src/styles/'
 for (const file of readdirSync(dir)) {
   const sheet = postcss.parse(readFileSync(dir + file, 'utf8'))
   sheet.walkAtRules(/^(media|container)$/, ({ name, params }) => {
     if (/(min|max)-width/.test(params))
       problems.push(file + ': write @' + name + ' ' + params + ' with <= or >=')
+  })
+  sheet.walkRules((rule) => {
+    for (const { prop, value } of rule.nodes.filter((node) => node.type === 'decl')) {
+      if (prop === 'corner-shape') continuous.push(...rule.selectors)
+      if (prop === 'border-radius' && /--r-(panel|dialog|least|nested|row)/.test(value))
+        for (const selector of rule.selectors) grown.set(selector, file + ':' + rule.source?.start?.line)
+    }
   })
   // The few radii are named in base.css, so that all controls keep one shape.
   sheet.walkDecls('border-radius', ({ value, source }) => {
@@ -38,6 +48,9 @@ for (const file of readdirSync(dir)) {
   if (!readFileSync('src/main.css', 'utf8').includes('./styles/' + file))
     problems.push(file + ' is not imported')
 }
+for (const [selector, here] of grown)
+  if (!continuous.some((shape) => selector.endsWith(shape)))
+    problems.push(here + ': add ' + selector + ' to the continuous corners in controls.css')
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)

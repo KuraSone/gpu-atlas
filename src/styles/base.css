@@ -52,6 +52,8 @@ html {
   --r-panel: 22px;
   --r-dialog: 30px;
   --r-least: 12px;
+  --r-row: 10px;
+  --r-box: 5px;
   --r-nested: var(--r-least);
   --r-dot: 3px;
   --r-end: 7px;
@@ -142,7 +144,7 @@ html.dark {
 .wrap {
   width: min(75rem, 93%);
   margin: auto;
-  --sidebar: 14.875rem;
+  --sidebar: 15.75rem;
   --gutter: 1.25rem;
   --inset: 1.25rem;
 }
@@ -168,9 +170,9 @@ svg.lucide {
   stroke-width: 1.8;
 }
 [role='checkbox'] svg.lucide {
-  width: 0.6875rem;
-  height: 0.6875rem;
-  stroke-width: 3.2;
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke-width: 3.5;
 }
 h2 {
   display: flex;
@@ -270,7 +272,7 @@ a:focus-visible {
 }
 @media (width <= 60rem) {
   .wrap {
-    --sidebar: 12.375rem;
+    --sidebar: 13.75rem;
     --gutter: 0.75rem;
     --inset: 0.875rem;
   }

@@ -774,6 +774,28 @@ test('a page that cannot be loaded says so, and loads again', async ({ page }) =
   await expect(page.locator('article .name').first()).toBeVisible()
 })
 
+for (const width of [780, 1000, 1280])
+  test('no name in the sidebar is cut, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const lang of ['zh-CN', 'en'] as const) {
+      if (lang === 'en') await switchLanguage(page, 'en')
+      for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+        await openPage(page, name)
+        await page.evaluate(() =>
+          document.querySelectorAll('aside details').forEach((d) => d.setAttribute('open', '')),
+        )
+        const folded = page.locator('aside .arch-head [aria-expanded=false]')
+        while (await folded.count()) await folded.first().click()
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('aside .option span')]
+            .filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.scrollWidth > e.clientWidth)
+            .map((e) => e.textContent),
+        )
+        expect(cut, name + ' ' + lang).toEqual([])
+      }
+    }
+  })
+
 test('the tick sits in the middle of its box', async ({ page }) => {
   const box = page.locator('aside [role=checkbox][data-state=checked]').first()
   const [outer, tick] = [await boxOf(box), await boxOf(box.locator('svg'))]

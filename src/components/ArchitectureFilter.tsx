@@ -10,6 +10,8 @@ import { FilterOption } from './FilterPanel'
 import { Checkbox } from './ui/checkbox'
 
 type Translate = (text: string) => string
+// The vendor stands above its architectures, and the full name would not fit.
+const listedName = (arch: string) => arch.replace(/^.*（(代次未公布)）$/, '$1')
 export function ArchitectureOption({
   arch,
   t,
@@ -40,7 +42,7 @@ export function ArchitectureOption({
             checked={checked}
             onCheckedChange={pick}
           />
-          <span>{name}</span>
+          <span>{t(listedName(arch))}</span>
           <small>{count}</small>
         </label>
         <Popover.Trigger type="button" className="series-info" aria-label={name + ' · ' + caption}>

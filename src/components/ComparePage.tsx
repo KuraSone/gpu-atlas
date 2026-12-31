@@ -3,8 +3,8 @@ import { categories, type ListedGPU } from '../catalog/data'
 import type { ShareData } from '../lib/shareImage'
 import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
-import FlopsChoice from './FlopsChoice'
-import { chipName, metrics, textsFor, useMeasure, visibleKeys, type FlopsUnit } from './gpuDisplay'
+import UnitChoice, { type PickUnit } from './UnitChoice'
+import { chipName, metrics, textsFor, useMeasure, visibleKeys } from './gpuDisplay'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
 
@@ -21,7 +21,7 @@ export default function ComparePage({
   show,
   toggle,
   browse,
-  pickFlops,
+  pickUnit,
 }: {
   picked: ListedGPU[]
   title: string
@@ -29,7 +29,7 @@ export default function ComparePage({
   show: (g: ListedGPU) => void
   toggle: (g: ListedGPU) => void
   browse: () => void
-  pickFlops: (unit: FlopsUnit) => void
+  pickUnit: PickUnit
 }) {
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf } = useMeasure()
@@ -57,7 +57,7 @@ export default function ComparePage({
     <div>
       <article className="panel">
         <Toolbar t={t} title={t('对比清单')} count={picked.length} build={shareData}>
-          {picked.length > 0 && <FlopsChoice t={t} pick={pickFlops} />}
+          {picked.length > 0 && <UnitChoice shown={visibleKeys} t={t} pick={pickUnit} />}
         </Toolbar>
         {picked.length ? (
           <>

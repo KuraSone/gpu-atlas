@@ -1,4 +1,4 @@
-import { lazy, useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
+import { lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import display from '../data/catalog/display.json'
 import type { ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
@@ -11,11 +11,14 @@ import DialogLoader from './components/DialogLoader'
 import type { GameView } from './catalog/gameView'
 import {
   defaultMetric,
-  Flops,
-  isFlopsUnit,
+  defaultUnits,
+  Measure,
+  measureIn,
+  quantities,
   textsFor,
+  unitsOf,
   visibleKeys,
-  type FlopsUnit,
+  type Quantity,
 } from './components/gpuDisplay'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -43,16 +46,25 @@ function savedMetric() {
   return typeof saved === 'string' && visibleKeys.includes(saved) ? saved : defaultMetric
 }
 
-function savedFlops(): FlopsUnit {
-  const saved = load('visits', 'flops')
-  return isFlopsUnit(saved) ? saved : 'TFLOPS'
+function savedUnits() {
+  const units = { ...defaultUnits }
+  for (const quantity of quantities) {
+    const saved = load('visits', quantity)
+    if (typeof saved === 'string' && unitsOf(quantity).includes(saved)) units[quantity] = saved
+  }
+  return units
 }
 
 // Holds the state that outlives a page change. Each page lives in its own component.
 export default function App({ language }: { language: Language }) {
   const [page, setPage] = useState<number>(initialPage)
   const [metric, setMetric] = useState(savedMetric)
-  const [flops, pickFlops] = useState(savedFlops)
+  const [units, setUnits] = useState(savedUnits)
+  const measure = useMemo(() => measureIn(units), [units])
+  const pickUnit = (quantity: Quantity, unit: string) => {
+    setUnits((prev) => ({ ...prev, [quantity]: unit }))
+    save('visits', quantity, unit)
+  }
   const [asc, sort] = useState(false)
   const [modal, show] = useState<ListedGPU | 'info' | null>(null)
   const [gameView, setGameView] = useState<GameView>()
@@ -61,7 +73,6 @@ export default function App({ language }: { language: Language }) {
   // A refresh returns to the same page and metric. A new visit starts at the front.
   useEffect(() => save('tab', 'page', page), [page])
   useEffect(() => save('tab', 'metric', metric), [metric])
-  useEffect(() => save('visits', 'flops', flops), [flops])
   useEffect(warmPages, [])
 
   const main = useRef<HTMLElement>(null)
@@ -101,7 +112,7 @@ export default function App({ language }: { language: Language }) {
   }
   const shared = { english, show, compact, fullscreen }
   return (
-    <Flops value={flops}>
+    <Measure value={measure}>
       <div className={'app' + (dark ? ' dark' : '') + (fullscreen ? ' fullscreen-mode' : '')}>
         {!fullscreen && (
           <Header
@@ -146,7 +157,7 @@ export default function App({ language }: { language: Language }) {
               show={show}
               toggle={toggle}
               browse={() => setPage(sections.compute)}
-              pickFlops={pickFlops}
+              pickUnit={pickUnit}
             />
           ) : (
             <CatalogPage
@@ -164,7 +175,7 @@ export default function App({ language }: { language: Language }) {
               filtersOpen={filters.open}
               expandFilters={(open) => setFilters({ open, compact })}
               toggleFullscreen={toggleFullscreen}
-              pickFlops={pickFlops}
+              pickUnit={pickUnit}
             />
           )}
         </main>
@@ -178,6 +189,6 @@ export default function App({ language }: { language: Language }) {
           </DialogLoader>
         )}
       </div>
-    </Flops>
+    </Measure>
   )
 }

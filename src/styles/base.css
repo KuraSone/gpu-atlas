@@ -169,7 +169,7 @@ small {
 }
 /* Shared alignment and numeric spacing */
 article.panel {
-  container-type: inline-size;
+  container: ladder / inline-size;
 }
 em,
 table {

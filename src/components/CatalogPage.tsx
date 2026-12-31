@@ -11,10 +11,10 @@ import { useRowSlide } from '../lib/motion'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
-import FlopsChoice from './FlopsChoice'
+import UnitChoice, { type PickUnit } from './UnitChoice'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
-import { chipName, defaultMetric, isFlops, metrics, textsFor, useMeasure, type FlopsUnit } from './gpuDisplay'
+import { chipName, defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -39,7 +39,7 @@ export default function CatalogPage({
   expandFilters,
   fullscreen,
   toggleFullscreen,
-  pickFlops,
+  pickUnit,
 }: {
   page: number
   catalog: ReturnType<typeof useCatalog>
@@ -58,7 +58,7 @@ export default function CatalogPage({
   expandFilters: (open: boolean) => void
   fullscreen?: Stage
   toggleFullscreen: () => void
-  pickFlops: (unit: FlopsUnit) => void
+  pickUnit: PickUnit
 }) {
   const ranking = page === sections.compute
   const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
@@ -232,7 +232,7 @@ export default function CatalogPage({
           build={ranking ? shareLadder : shareLibrary}
           onFullscreen={ranking ? toggleFullscreen : undefined}
         >
-          {(!ranking || isFlops(metric)) && <FlopsChoice t={t} pick={pickFlops} />}
+          <UnitChoice shown={ranking ? [metric] : specs} t={t} pick={pickUnit} />
         </Toolbar>
         <Choices
           className="metrics"

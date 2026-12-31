@@ -12,38 +12,53 @@ type Translate = (text: string) => string
 const numbers = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
 export const formatCount = (n: number) => numbers.format(n)
 
-// The catalog records TFLOPS. Readers choose the unit that every page, dialog and image shows.
-export const flopsUnits = {
-  GFLOPS: { factor: 1000, digits: 3 },
-  TFLOPS: { factor: 1, digits: 3 },
-  PFLOPS: { factor: 0.001, digits: 6 },
+// Units a reader can choose, for every page, dialog and image. The catalog records those with a factor of 1.
+const scales = {
+  flops: {
+    GFLOPS: { factor: 1000, digits: 3 },
+    TFLOPS: { factor: 1, digits: 3 },
+    PFLOPS: { factor: 0.001, digits: 6 },
+  },
+  bandwidth: {
+    'GB/s': { factor: 1, digits: 3 },
+    'TB/s': { factor: 0.001, digits: 6 },
+  },
 }
-export type FlopsUnit = keyof typeof flopsUnits
-export const isFlopsUnit = (name: unknown): name is FlopsUnit =>
-  typeof name === 'string' && Object.hasOwn(flopsUnits, name)
-export const isFlops = (k: string) => Object.hasOwn(catalogMetrics, k) && unit(k) === 'TFLOPS'
-function measureIn(flops: FlopsUnit) {
-  const { factor, digits } = flopsUnits[flops]
-  const scaled = new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
-  const unitOf = (k: string) => (isFlops(k) ? flops : unit(k))
+export type Quantity = keyof typeof scales
+export type Units = Record<Quantity, string>
+export const quantities = Object.keys(scales) as Quantity[]
+export const unitsOf = (quantity: Quantity) => Object.keys(scales[quantity])
+export const defaultUnits: Units = { flops: 'TFLOPS', bandwidth: 'GB/s' }
+export function quantityOf(k: string): Quantity | undefined {
+  if (!Object.hasOwn(catalogMetrics, k)) return undefined
+  return k === 'bandwidth_GBps' ? 'bandwidth' : unit(k) === 'TFLOPS' ? 'flops' : undefined
+}
+/** Formats values and names units in the chosen units. */
+export function measureIn(units: Units) {
+  const formats = Object.fromEntries(
+    quantities.map((quantity) => {
+      const { factor, digits } = at<{ factor: number; digits: number }>(scales[quantity], units[quantity])
+      const scaled = new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
+      return [quantity, (value: number) => scaled.format(value * factor)]
+    }),
+  )
+  const unitOf = (k: string) => {
+    const quantity = quantityOf(k)
+    return quantity ? units[quantity] : unit(k)
+  }
   return {
+    units,
     unitOf,
     fmt(g: ListedGPU, k: string) {
       const value = g.values[k]
       if (value == null) return g.missing?.[k] ?? ''
-      return isFlops(k) ? scaled.format(value * factor) : formatCount(value)
+      return (formats[quantityOf(k) ?? ''] ?? formatCount)(value)
     },
     metricTitle: (t: Translate, k: string) => t(at(metrics, k)) + ' (' + unitOf(k) + ')',
   }
 }
-const measures = {
-  GFLOPS: measureIn('GFLOPS'),
-  TFLOPS: measureIn('TFLOPS'),
-  PFLOPS: measureIn('PFLOPS'),
-}
-export const Flops = createContext<FlopsUnit>('TFLOPS')
-/** Formats values and names units in the chosen unit. */
-export const useMeasure = () => measures[use(Flops)]
+export const Measure = createContext(measureIn(defaultUnits))
+export const useMeasure = () => use(Measure)
 // Transistors are recorded in billions. Chinese counts them in units of 100 million.
 export function localUnit(t: Translate, name: string) {
   const inChinese = name === '十亿' && t(name) === name

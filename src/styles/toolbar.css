@@ -95,9 +95,6 @@
   outline-offset: 2px;
 }
 /* The tests spread over one row. A narrower panel shows a grid, and a phone one sliding row. */
-.panel:has(> .metrics) {
-  container: ladder / inline-size;
-}
 .metrics.tests {
   justify-content: space-between;
 }
@@ -110,6 +107,14 @@
 }
 .toolbar .variants {
   margin: -1px auto -1px 6px;
+}
+.unit-choices {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+.unit-choices .variants {
+  margin-right: 0;
 }
 .app .variants button {
   flex: 1;
@@ -150,22 +155,37 @@
     flex-basis: 100%;
   }
   .toolbar h2 {
-    min-height: 30px;
+    min-height: 34px;
   }
   .toolbar .variants {
     margin-block: 0;
     padding: 2px;
   }
   .app .toolbar .variants button {
-    height: 26px;
+    height: 30px;
+  }
+  /* Two units do not fit beside the title, so they share the next row. */
+  .unit-choices:has(> :nth-child(2)) {
+    flex-basis: 100%;
+    gap: 8px;
+  }
+  .unit-choices > :nth-child(n):not(:only-child) {
+    flex: 3;
+    margin-inline: 0;
+  }
+  .unit-choices > :nth-child(2) {
+    flex-grow: 2;
   }
 }
 @container ladder (width <= 480px) {
-  .units button span {
-    display: none;
+  .app .toolbar .units button {
+    padding: 0 8px;
   }
-  .units button {
-    min-width: 28px;
+}
+@container ladder (width <= 340px) {
+  .app .toolbar .units button {
+    padding: 0 4px;
+    font-size: 11px;
   }
 }
 @container ladder (width <= 320px) {

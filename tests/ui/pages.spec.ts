@@ -109,8 +109,35 @@ for (const lang of ['zh-CN', 'en'] as const)
     }
   })
 
-test('the throughput unit applies everywhere and lasts', async ({ page }) => {
-  const pick = (unit: string) => page.locator('.units button[title=' + unit + ']').click()
+test('the units fit beside every title', async ({ page }) => {
+  await page.locator('.ranking-row .add').first().click()
+  for (const lang of ['zh-CN', 'en'] as const) {
+    if (lang === 'en') await switchLanguage(page, lang)
+    for (const name of ['compute', 'library', 'compare'] as const) {
+      await openPage(page, name)
+      for (const width of [320, 360, 390, 502, 768, 1000, 1300]) {
+        await page.setViewportSize({ width, height: 800 })
+        const [bar, title, units] = [
+          await boxOf(page.locator('.toolbar')),
+          await boxOf(page.locator('.toolbar h2')),
+          await boxOf(page.locator('.unit-choices')),
+        ]
+        const where = [lang, name, width].join(' ')
+        expect(units.x + units.width, where).toBeLessThanOrEqual(bar.x + bar.width)
+        // Buttons are easy to hit and show their whole name.
+        const buttons = await page
+          .locator('.units button')
+          .evaluateAll((all) => all.map((b) => [b.clientHeight >= 28, b.scrollWidth <= b.clientWidth]))
+        expect(new Set(buttons.flat()), where).toEqual(new Set([true]))
+        const middle = (r: { y: number; height: number }) => r.y + r.height / 2
+        if (name === 'compute') expect(Math.abs(middle(title) - middle(units)), where).toBeLessThan(4)
+      }
+    }
+  }
+})
+
+test('the chosen units apply everywhere and lasts', async ({ page }) => {
+  const pick = (unit: string) => page.locator('.units').getByRole('button', { name: unit }).click()
   const value = page.locator('.ranking-row .chart strong').first()
   const teraflops = Number((await value.innerText()).replace(',', ''))
   await pick('GFLOPS')
@@ -128,8 +155,14 @@ test('the throughput unit applies everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.specs thead')).toContainText('PFLOPS')
   await openPage(page, 'compare')
   await expect(page.locator('.ladder h3').first()).toContainText('PFLOPS')
-  // Other metrics have no unit to choose.
   await openPage(page, 'compute')
+  await page.locator('.metrics button', { hasText: '显存带宽' }).click()
+  await expect(page.locator('.units button')).toHaveText(['GB/s', 'TB/s'])
+  const gigabytes = Number((await value.innerText()).replace(',', ''))
+  await pick('TB/s')
+  await expect(value).toHaveText(String(gigabytes / 1000))
+  await expect(page.locator('.headings')).toContainText('TB/s')
+  // Memory has no unit to choose.
   await page.locator('.metrics button').last().click()
   await expect(page.locator('.units')).toHaveCount(0)
 })

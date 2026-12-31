@@ -28,15 +28,20 @@ const dense = display.share.dense
 const font = (size: number, bold = false) =>
   (bold ? '600 ' : '') + size + 'px Inter, Arial, "Microsoft YaHei", sans-serif'
 
-/** Up to a page of rows is one roomy column. More rows become compact and fill several columns. */
+/**
+ * One column from top to bottom. A long list gets compact rows, then smaller ones, as phones refuse to draw
+ * more than 16,384 pixels in height or 16.7 million in all. Another column is only for text too small to read.
+ */
 function layout(count: number, isTable: boolean) {
-  if (count <= dense.above) return { columns: 1, k: 1, column: 1200 - 2 * pad, rowHeight: 80 }
+  if (count <= dense.above) return { stacks: 1, compact: false, k: 1, column: 1200 - 2 * pad, rowHeight: 80 }
   const { width, height } = isTable ? dense.table : dense.ranking
-  // Phones refuse to draw a canvas of more than 16.7 million pixels, so very long lists get smaller.
-  const k = Math.min(1, Math.sqrt(dense.maxPixels / (count * width * height)))
-  const [column, rowHeight] = [Math.floor(width * k), Math.floor(height * k)]
-  const columns = Math.max(2, Math.round(Math.sqrt((count * rowHeight * dense.aspect) / column)))
-  return { columns, k, column, rowHeight }
+  const smallest = Math.min(1, Math.sqrt(dense.maxPixels / (count * width * height)))
+  const scale = (stacks: number) =>
+    Math.min(1, dense.maxHeight / (Math.ceil(count / stacks) * height), stacks > 1 ? smallest : 1)
+  const stacks = [1, 2].find((n) => scale(n) >= dense.minScale) ?? 3
+  const k = scale(stacks)
+  const column = stacks > 1 ? Math.floor(width * k) : width
+  return { stacks, compact: true, k, column, rowHeight: Math.floor(height * k) }
 }
 
 async function drawSiteCode(ctx: CanvasRenderingContext2D, site: URL, right: number, top: number) {
@@ -77,14 +82,24 @@ export async function renderImage(
     rows: paged ? s.rows.slice(start, start + size) : s.rows,
   }))
   const isTable = firstSection(data).labels.length > 2
-  const { columns: stacks, k, column, rowHeight } = layout(paged ? at(sections, 0).rows.length : 0, isTable)
+  const { stacks, compact, k, column, rowHeight } = layout(paged ? at(sections, 0).rows.length : 0, isTable)
   const width = 2 * pad + stacks * column + (stacks - 1) * gap
   const right = width - pad
   const present = new Set(sections.flatMap((s) => s.rows.map((row) => row.color ?? '')))
   const legend = Object.entries(data.groups ?? {}).filter(([id]) => present.has(id))
   const showLegend = legend.length > 1
+  const ctx = canvas.getContext('2d')!
+  ctx.font = font(22)
+  let [legendX, legendRow] = [pad, 0]
+  const legendItems = legend.map(([id, label]) => {
+    const room = 26 + ctx.measureText(label).width
+    if (legendX > pad && legendX + room > right) [legendX, legendRow] = [pad, legendRow + 1]
+    const item = { id, label, x: legendX, row: legendRow }
+    legendX += room + 30
+    return item
+  })
   // A single ranking names its metric under the title. Several rankings each get a heading.
-  const headerHeight = (paged && !isTable ? 172 : 124) + (showLegend ? 44 : 0)
+  const headerHeight = (paged && !isTable ? 172 : 124) + (showLegend ? 44 + legendRow * 34 : 0)
   const headingHeight = paged && !isTable ? 0 : 58
   canvas.width = width
   canvas.height =
@@ -93,7 +108,6 @@ export async function renderImage(
     (sections.length - 1) * 22 +
     32 +
     footerHeight
-  const ctx = canvas.getContext('2d')!
   const ink = dark ? '#ebf3f8' : '#192432'
   const muted = dark ? '#a2b3bf' : '#6a7789'
   const accent = dark ? '#5ce4ba' : '#007e62'
@@ -151,17 +165,18 @@ export async function renderImage(
   }
 
   rect(0, 0, width, canvas.height, page)
-  text(data.title, pad, 74, 760, 46, ink, true)
+  text(data.title, pad, 74, Math.min(760, right - pad), 46, ink, true)
   const range =
     paged && total > size ? start + 1 + '–' + (start + at(sections, 0).rows.length) + ' / ' + total : ''
   if (range) text(range, right, 76, 260, 24, muted, false, true)
-  if (paged && !isTable) text(at(firstSection(data).labels, 1), pad, 126, 900, 26, muted)
+  if (paged && !isTable)
+    text(at(firstSection(data).labels, 1), pad, 126, Math.min(900, right - pad), 26, muted)
   let y = headerHeight
   if (showLegend) {
-    let x = pad
-    for (const [id, label] of legend) {
-      rect(x, headerHeight - 46, 16, 16, colors[id] ?? accent, 5)
-      x += 26 + text(label, x + 26, headerHeight - 37, 240, 22, muted) + 30
+    for (const { id, label, x, row } of legendItems) {
+      const line = headerHeight - 37 - (legendRow - row) * 34
+      rect(x, line - 9, 16, 16, colors[id] ?? accent, 5)
+      text(label, x + 26, line, 240, 22, muted)
     }
   }
   /** One line per card, with the bar as a line below it. */
@@ -209,7 +224,7 @@ export async function renderImage(
     }
     y += headingHeight + perStack * rowHeight
   }
-  if (stacks > 1) drawDense(at(sections, 0))
+  if (compact) drawDense(at(sections, 0))
   else
     sections.forEach(({ labels, rows }, index) => {
       if (index) y += 22

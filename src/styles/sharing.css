@@ -51,9 +51,11 @@
 }
 .long .share-zoom {
   height: auto;
+}
+.share-zoom:disabled {
   cursor: auto;
 }
-/* A comparison has a chart per metric. It would be unreadable at the height of the dialog. */
+/* A long list or a comparison would be unreadable at the height of the dialog. */
 .share-pane.long {
   place-items: start center;
 }

@@ -41,6 +41,9 @@ export function useStillPage(parent: RefObject<HTMLElement | null>, page: number
   }, [parent, page])
 }
 
+// The copies that still fade from the last change are not part of the list.
+const listed = ':is(.ranking-row, tbody tr):not(.gone)'
+
 type Before = { places: Map<Element, number>; seen: Map<HTMLElement, DOMRect>; panel: DOMRect }
 type SlideProps = { list: RefObject<HTMLElement | null>; rows: unknown[] }
 
@@ -52,7 +55,7 @@ export class RowSlide extends Component<SlideProps> {
   override getSnapshotBeforeUpdate(last: SlideProps): Before | null {
     const panel = this.props.list.current
     if (reduced.matches || last.rows === this.props.rows || !panel) return null
-    const rows = [...panel.querySelectorAll<HTMLElement>('.ranking-row, tbody tr')]
+    const rows = [...panel.querySelectorAll<HTMLElement>(listed)]
     const seen = new Map<HTMLElement, DOMRect>()
     for (const row of rows) {
       const box = row.getBoundingClientRect()
@@ -68,7 +71,7 @@ export class RowSlide extends Component<SlideProps> {
     if (!before || !panel || ![...before.places.keys()].some((row) => row.isConnected)) return
     const frame = panel.getBoundingClientRect()
     const now: [HTMLElement, DOMRect][] = []
-    for (const row of panel.querySelectorAll<HTMLElement>('.ranking-row, tbody tr')) {
+    for (const row of panel.querySelectorAll<HTMLElement>(listed)) {
       // A row may still be on its way from the last change.
       for (const animation of row.getAnimations()) animation.cancel()
       // Bars grow when a page opens. A row that only moved up among the first ones has shown its bar before.
@@ -130,5 +133,6 @@ function fadeOut(row: HTMLElement, box: DOMRect, panel: HTMLElement, frame: DOMR
   if (columns.some(Boolean)) copy.style.gridTemplateColumns = columns.map((width) => width + 'px').join(' ')
   home.append(copy)
   const fade = play(copy, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' })
-  if (fade) fade.onfinish = () => copy.remove()
+  if (fade) fade.onfinish = fade.oncancel = () => copy.remove()
+  else copy.remove()
 }

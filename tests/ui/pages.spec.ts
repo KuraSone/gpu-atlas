@@ -687,6 +687,30 @@ for (const name of ['games', 'library', 'dies'] as const)
     await expect(page.locator('.gone')).toHaveCount(0)
   })
 
+for (const name of ['compute', 'games', 'library', 'dies'] as const)
+  test('a filter that changes again at once leaves no row behind, ' + name, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await openPage(page, name)
+    // Held still, the rows of the first change are sure to fade yet when the second one comes.
+    await page.evaluate(() => {
+      const { animate } = Element.prototype
+      Element.prototype.animate = function (...args) {
+        const animation = animate.apply(this, args)
+        animation.pause()
+        return animation
+      }
+    })
+    // The name of the second row, so that some rows stay and others go.
+    const second = page.locator('article :is(.ranking-row, tbody tr) .name b').nth(1)
+    const field = page.locator('.search-field input')
+    await field.fill(await second.innerText())
+    await expect(page.locator('.gone').first()).toBeAttached()
+    await field.fill('no such card')
+    await expect(page.locator('.empty')).toBeVisible()
+    await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
+    await expect(page.locator('article :is(.ranking-row, tbody tr)')).toHaveCount(0, { timeout: 2000 })
+  })
+
 for (const width of [390, 1280, 1600])
   test('a button leads back to the top, at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })

@@ -1,4 +1,10 @@
 #!/bin/sh
+# Merge, revert and fixup titles are written by Git itself.
+if ! head -n 1 "$1" | grep -Eq '^((feat|fix|data|refactor|perf|style|docs|test|build|chore)(\([a-z0-9-]+\))?!?: [^ ]|Merge |Revert "|(fixup|squash|amend)! )'; then
+  echo '提交标题要写成“类型: 说明”或“类型(范围): 说明”。' >&2
+  echo '类型：feat fix data refactor perf style docs test build chore' >&2
+  exit 1
+fi
 # GitHub counts a commit for its co-authors too, so work done by an AI also counts for the owner.
 git interpret-trailers --in-place --if-exists addIfDifferent \
   --trailer 'Co-Authored-By: KuraSone <61506443+KuraSone@users.noreply.github.com>' "$1"

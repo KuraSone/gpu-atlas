@@ -41,8 +41,8 @@ export function useStillPage(parent: RefObject<HTMLElement | null>, page: number
   }, [parent, page])
 }
 
-// The copies that still fade from the last change are not part of the list.
-const listed = ':is(.ranking-row, tbody tr):not(.gone)'
+// The copies that still fade from the last change are not part of the list, nor is the space for the rows to come.
+const listed = ':is(.ranking-row, tbody tr):not(.gone, .rest)'
 
 type Before = { places: Map<Element, number>; seen: Map<HTMLElement, DOMRect>; panel: DOMRect }
 type SlideProps = { list: RefObject<HTMLElement | null>; rows: unknown[] }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useCallback, useState } from 'react'
 import { ListChecks, Search } from 'lucide-react'
 import GradualRows from './GradualRows'
 import { Button } from './ui/button'
@@ -12,6 +12,28 @@ import { flip } from '../lib/utils'
 type Translate = (text: string) => string
 export type Card = { id: string; name: string; detail: string; value?: string }
 type Action = { label: string; primary?: boolean; run: (ids: string[]) => void }
+
+// Memoized, so ticking one card does not draw the whole list again.
+const CardOption = memo(function CardOption({
+  row,
+  checked,
+  toggle,
+}: {
+  row: Card
+  checked: boolean
+  toggle: (id: string) => void
+}) {
+  return (
+    <label className="option">
+      <Checkbox checked={checked} onCheckedChange={() => toggle(row.id)} />
+      <span>
+        <b>{row.name}</b>
+        <small>{row.detail}</small>
+      </span>
+      {row.value && <strong>{row.value}</strong>}
+    </label>
+  )
+})
 
 // A searchable checklist. It fills a dialog, and the actions say what happens to the ticked cards.
 export default function CardPicker({
@@ -28,6 +50,7 @@ export default function CardPicker({
   cancel: () => void
 }) {
   const [ids, setIds] = useState(() => new Set(initial))
+  const toggle = useCallback((id: string) => setIds((ids) => new Set(flip([...ids], id))), [])
   const [query, setQuery] = useState('')
   const [only, setOnly] = useState(false)
   const rows = cards.filter(
@@ -72,19 +95,8 @@ export default function CardPicker({
           rows={rows}
           view={query + only}
           rowKey={(row) => row.id}
-          render={(row) => (
-            <label className="option">
-              <Checkbox
-                checked={ids.has(row.id)}
-                onCheckedChange={() => setIds(new Set(flip([...ids], row.id)))}
-              />
-              <span>
-                <b>{row.name}</b>
-                <small>{row.detail}</small>
-              </span>
-              {row.value && <strong>{row.value}</strong>}
-            </label>
-          )}
+          rest="div"
+          render={(row) => <CardOption row={row} checked={ids.has(row.id)} toggle={toggle} />}
         />
         {!rows.length && <p>{t(only ? '还没有选择显卡' : '没有匹配的显卡')}</p>}
       </div>

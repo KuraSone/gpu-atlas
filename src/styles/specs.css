@@ -24,7 +24,7 @@
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
-.specs tbody tr {
+.specs tbody tr:not(.rest) {
   content-visibility: auto;
   min-height: 4.375rem;
   contain-intrinsic-height: auto 4.375rem;

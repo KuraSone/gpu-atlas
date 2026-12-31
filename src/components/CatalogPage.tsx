@@ -210,6 +210,7 @@ export default function CatalogPage({
         </TableHeader>
         <TableBody>
           <GradualRows
+            rest="tr"
             rows={rows}
             view={view}
             rowKey={(g) => g.id}
@@ -230,6 +231,7 @@ export default function CatalogPage({
         <span>{t('操作')}</span>
       </div>
       <GradualRows
+        rest="div"
         rows={ranked}
         view={view}
         rowKey={({ g }) => g.id}

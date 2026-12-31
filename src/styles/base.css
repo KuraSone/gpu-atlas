@@ -17,8 +17,7 @@ html {
   scrollbar-gutter: stable;
   scroll-padding-top: 4.75rem;
 }
-:root,
-.app {
+:root {
   /* Atlas Emerald preset (default) */
   --background: #f5f7f9;
   --foreground: #192432;
@@ -71,9 +70,6 @@ html {
   --pale: var(--accent);
   --rail: var(--secondary);
   color: var(--foreground);
-  min-height: 100vh;
-  /* The last row ends above the button that leads to the top. */
-  padding-bottom: 4.75rem;
 }
 /* Not on the root, whose size is the unit of every other one. The background of the body fills the window. */
 body,
@@ -85,12 +81,16 @@ body,
     'Microsoft YaHei',
     sans-serif;
 }
-/* .app carries the bottom space. Padding here would show below the dialog overlay. */
-:root {
-  padding-bottom: 0;
+/* The bottom space is here, because it would show below the overlay of a dialog on the root. */
+.app {
+  min-height: 100vh;
+  /* The last row ends above the button that leads to the top. */
+  padding-bottom: 4.75rem;
+  /* An open dialog switches pointer events off on the body. Restating the value here keeps that change
+     from restyling every row of a long list. The overlay covers the page anyway. */
+  pointer-events: auto;
 }
-html.dark,
-.app.dark {
+html.dark {
   --background: #10151a;
   --foreground: #ebf3f8;
   --card-surface: #182129;
@@ -114,16 +114,14 @@ html.dark,
 }
 /* Wishes of the reader, set in their system. */
 @media (prefers-reduced-transparency: reduce) {
-  :root,
-  .app {
+  :root {
     --glass: var(--card);
     --shade: 55%;
     --blur: none;
   }
 }
 @media (prefers-contrast: more) {
-  :root,
-  .app {
+  :root {
     --foreground: #000000;
     --muted-foreground: #3b4756;
     --primary: #005541;
@@ -132,8 +130,7 @@ html.dark,
     --input: #5f6b78;
     --glass: var(--card);
   }
-  html.dark,
-  .app.dark {
+  html.dark {
     --foreground: #ffffff;
     --muted-foreground: #d5e0e8;
     --primary: #8ff5d5;
@@ -260,11 +257,6 @@ summary:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
-}
-/* An open dialog switches pointer events off on the body. Restating the value here keeps that change
-   from restyling every row of a long list. The overlay covers the page anyway. */
-.app {
-  pointer-events: auto;
 }
 @supports not (scrollbar-gutter: stable) {
   html {

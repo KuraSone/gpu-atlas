@@ -31,7 +31,6 @@ import { useStillPage } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
 import { openChipAtlas, openGameLadder, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
-import { useTheme } from './lib/theme'
 import { useCompact } from './lib/useCompact'
 import { useFilters } from './lib/useFilters'
 import { useFullscreen } from './lib/useFullscreen'
@@ -87,7 +86,6 @@ export default function App({ language }: { language: Language }) {
   const compact = useCompact()
   const [filtersOpen, expandFilters] = useFilters(compact)
 
-  const { theme, dark, nextTheme } = useTheme()
   const { english, englishRow, switchLanguage } = useLanguage(language)
   const { t, nameOf, subtitle } = textsFor(english)
   const title = t(at(display.titles, page))
@@ -118,7 +116,7 @@ export default function App({ language }: { language: Language }) {
   const shared = { english, show, compact, fullscreen }
   return (
     <Measure value={measure}>
-      <div className={'app' + (dark ? ' dark' : '') + (fullscreen ? ' fullscreen-mode' : '')}>
+      <div className={'app' + (fullscreen ? ' fullscreen-mode' : '')}>
         {!fullscreen && (
           <Header
             t={t}
@@ -130,8 +128,6 @@ export default function App({ language }: { language: Language }) {
             clearPicked={clear}
             showInfo={() => show('info')}
             switchLanguage={switchLanguage}
-            theme={theme}
-            nextTheme={nextTheme}
           />
         )}
         <main ref={main} className={fullscreen ? undefined : 'wrap'}>

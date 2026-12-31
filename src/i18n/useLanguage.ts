@@ -5,7 +5,7 @@ import { loadEnglish, preference, type Language } from '.'
 const firstBatch = 30
 
 function findFirstInView() {
-  const rows = document.querySelectorAll('.ranking-row, .specs tbody tr')
+  const rows = document.querySelectorAll('.ranking-row, .specs tbody tr:not(.rest)')
   let from = 0
   let to = rows.length
   while (from < to) {

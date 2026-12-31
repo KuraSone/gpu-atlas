@@ -1,0 +1,153 @@
+import type { CDPSession, Page } from '@playwright/test'
+import { expect, openPage, test, type PageName } from './site'
+
+// Clicks one button of every kind, on every page and in whatever opens, on a processor four times slower than this one.
+// Nobody has to list a new button here. The time runs until the next picture is on the screen.
+const budget = 350
+const slowdown = 4
+/** What this fixed piece of work took, slowed down, on the machine the budget was set on. */
+const usualWork = 87
+
+type Kind = { key: string; name: string }
+/** The top one of these holds the buttons that can be reached. */
+const scopes = ['[role=dialog]:not(.leaving)', '.fs', '.app']
+
+const kinds = (page: Page) =>
+  page.evaluate((scopes) => {
+    const scope = scopes.map((s) => [...document.querySelectorAll(s)].at(-1)).find(Boolean)!
+    const found = new Map<string, { key: string; name: string; all: Element[] }>()
+    for (const e of scope.querySelectorAll<HTMLElement>('button, summary, input:not([type=hidden])')) {
+      if (
+        !e.checkVisibility({ visibilityProperty: true }) ||
+        e.matches(':disabled, [data-slot=dialog-close]')
+      )
+        continue
+      // Its own classes tell the kind. Those of Tailwind only tell the looks.
+      const own = [...e.classList].filter(
+        (c) => /^[a-z]+(-[a-z]+)?$/.test(c) && !/^(inline|flex|peer|on|active)/.test(c),
+      )
+      const region = e.closest(
+        'header, aside, .toolbar, .item, tr, li, section, .facet, [class*=metric], [class*=choices]',
+      )
+      const key = [e.tagName, own.join('.'), region?.tagName, region?.classList[0]].join(' ')
+      const name =
+        e.getAttribute('aria-label') ||
+        e.title ||
+        e.innerText.trim() ||
+        e.getAttribute('placeholder') ||
+        own.join('.')
+      const kind = found.get(key) ?? { key, name, all: [] }
+      kind.all.push(e)
+      // The first of a group is often the current one, which does nothing.
+      if (kind.all.length <= 2) kind.name = name
+      found.set(key, kind)
+    }
+    for (const e of document.querySelectorAll<HTMLElement>('[data-kind]')) delete e.dataset.kind
+    for (const [key, { all }] of found) (all[1] ?? all[0]!).setAttribute('data-kind', key)
+    return [...found.values()].map(({ key, name }) => ({ key, name: name.replace(/\s+/g, ' ').slice(0, 24) }))
+  }, scopes) as Promise<Kind[]>
+
+/** Pages and dialogs come in small steps, and move into their place. */
+const settle = (page: Page) =>
+  page.evaluate(async () => {
+    await new Promise((done) => setTimeout(done, 100))
+    const moves = document.getAnimations().filter((a) => {
+      const { target } = a.effect as KeyframeEffect
+      // Animations of rows out of sight stand still, and a fan may turn for long.
+      return (
+        a.playState === 'running' &&
+        target?.checkVisibility({ contentVisibilityAuto: true }) &&
+        !target.closest('header, svg')
+      )
+    })
+    await Promise.race([
+      Promise.allSettled(moves.map((a) => a.finished)),
+      new Promise((done) => setTimeout(done, 600)),
+    ])
+    await new Promise((done) => requestIdleCallback(done, { timeout: 1000 }))
+  })
+
+const work = () => {
+  const start = performance.now()
+  let sum = 0
+  for (let i = 0; i < 1e7; i++) sum += Math.sqrt(i)
+  return sum && performance.now() - start
+}
+
+/** Milliseconds from the click to the picture that follows it. */
+async function timeOf(page: Page, cpu: CDPSession, key: string) {
+  await cpu.send('Emulation.setCPUThrottlingRate', { rate: slowdown })
+  const time = await page.evaluate((key) => {
+    const target = document.querySelector<HTMLElement>('[data-kind="' + key + '"]')!
+    return new Promise<number>((done) => {
+      const start = performance.now()
+      if (target instanceof HTMLInputElement && target.type !== 'checkbox') {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(target, '4')
+        target.dispatchEvent(new Event('input', { bubbles: true }))
+      } else target.click()
+      requestAnimationFrame(() => requestAnimationFrame(() => done(performance.now() - start)))
+    })
+  }, key)
+  await cpu.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  return time
+}
+const opened = (page: Page) =>
+  page.evaluate((scopes) => scopes.findIndex((s) => document.querySelector(s)), scopes)
+
+for (const width of [390, 1280])
+  for (const name of ['compute', 'games', 'library', 'dies', 'compare'] as PageName[])
+    test(`every button answers in time, ${name}, at ${width}`, async ({ page }) => {
+      test.setTimeout(120_000)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.setViewportSize({ width, height: 844 })
+      const cpu = await page.context().newCDPSession(page)
+      await cpu.send('Emulation.setCPUThrottlingRate', { rate: slowdown })
+      const limit = budget * Math.max(1, (await page.evaluate(work)) / usualWork)
+      await cpu.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+
+      const fresh = async () => {
+        await page.evaluate(() => {
+          localStorage.clear()
+          sessionStorage.clear()
+        })
+        await page.goto('about:blank')
+        await page.goto('/')
+        await page.locator('.toolbar').waitFor()
+        if (name === 'compare')
+          for (const i of [0, 1]) await page.locator('.ranking-row .add:not(.hide-btn)').nth(i).click()
+        await openPage(page, name)
+      }
+      const slow: string[] = []
+      let clicks = 0
+      /** Reaches a button through the ones that lead to it, and times the last click. */
+      const attempt = async (path: Kind[]) => {
+        await fresh()
+        let time = 0
+        for (const { key } of path) {
+          await settle(page)
+          if (!(await kinds(page)).some((k) => k.key === key)) return 0
+          time = await timeOf(page, cpu, key)
+        }
+        return time
+      }
+      const check = async (path: Kind[]) => {
+        clicks++
+        // Something else may have kept the machine busy, so only a button that is slow every time counts.
+        const times: number[] = []
+        do times.push(await attempt(path))
+        while (times.at(-1)! > limit && times.length < 3)
+        const best = Math.round(Math.min(...times))
+        if (best > limit) slow.push(path.map((kind) => kind.name).join(' → ') + ': ' + best + ' ms')
+      }
+      await fresh()
+      await settle(page)
+      for (const kind of await kinds(page)) {
+        await check([kind])
+        await settle(page)
+        // Every page has the same header, so its dialog is looked at once.
+        if ((await opened(page)) === 2 || (kind.key.includes('HEADER') && name !== 'compute')) continue
+        for (const inner of await kinds(page)) await check([kind, inner])
+      }
+      expect(clicks).toBeGreaterThan(5)
+      expect(slow).toEqual([])
+    })

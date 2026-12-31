@@ -232,6 +232,7 @@ export default function ChipAtlas({
               </TableHeader>
               <TableBody>
                 <GradualRows
+                  rest="tr"
                   rows={rows}
                   view={JSON.stringify(view)}
                   rowKey={(c) => c.code}

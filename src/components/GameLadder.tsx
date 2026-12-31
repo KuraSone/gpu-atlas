@@ -215,6 +215,7 @@ export default function GameLadder({
               <span>{t('隐藏')}</span>
             </div>
             <GradualRows
+              rest="div"
               rows={rows}
               view={listView}
               rowKey={(s) => s.id}

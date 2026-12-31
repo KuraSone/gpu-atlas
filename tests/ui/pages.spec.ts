@@ -258,7 +258,12 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
   await expect(page.locator('.share-pages')).toContainText('21–40')
   await expect(pane).toHaveAttribute('aria-busy', 'false')
   const [shown, room] = [await boxOf(pane.locator('img')), await boxOf(pane)]
-  expect(shown.y + shown.height, 'the image is cut off').toBeLessThanOrEqual(room.y + room.height)
+  expect(shown.width, 'the preview fills the width').toBeGreaterThan(room.width * 0.85)
+  await pane.hover()
+  await page.mouse.wheel(0, 9999)
+  await expect
+    .poll(() => pane.evaluate((e) => e.scrollTop > 100 && e.scrollTop + e.clientHeight >= e.scrollHeight - 1))
+    .toBe(true)
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: '保存图片' }).click()
   expect((await download).suggestedFilename()).toBe('GPU-Atlas-21-40.png')

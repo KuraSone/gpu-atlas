@@ -72,7 +72,7 @@ function selectedData(source: ShareData, ids: Set<string>): ShareData {
   return { ...source, sections }
 }
 
-type Shot = { url: string; file: File; tall: boolean; of: unknown[] }
+type Shot = { url: string; file: File; of: unknown[] }
 
 function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; close: () => void }) {
   const source = prepared.data
@@ -97,8 +97,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
       const name = 'GPU-Atlas-' + (start + 1) + '-' + Math.min(total, start + size) + '.png'
       const file = new File([blob], name, { type: 'image/png' })
       pane.current?.scrollTo(0, 0)
-      const tall = !paged || Math.min(total - start, size) > defaultSize
-      setShot({ url: URL.createObjectURL(file), file, tall, of: [data, start, size] })
+      setShot({ url: URL.createObjectURL(file), file, of: [data, start, size] })
     }
     generate().catch(() => {
       if (!cancelled) setError('图片生成失败')
@@ -106,7 +105,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
     return () => {
       cancelled = true
     }
-  }, [data, start, size, total, paged, prepared])
+  }, [data, start, size, total, prepared])
   useEffect(() => () => void (shot && URL.revokeObjectURL(shot.url)), [shot])
   // The last image stays in view until the next one is drawn, so the dialog does not flicker.
   const ready = shot && [data, start, size].every((part, i) => part === shot.of[i]) ? shot : undefined
@@ -224,15 +223,10 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
           />
         ) : (
           <div className="share-body">
-            <div
-              ref={pane}
-              className={'share-pane' + (paged && zoomed ? ' zoomed' : shot?.tall ? ' long' : '')}
-              aria-busy={!ready && !error}
-            >
+            <div ref={pane} className={'share-pane' + (zoomed ? ' zoomed' : '')} aria-busy={!ready && !error}>
               {shot ? (
                 <button
                   className="share-zoom"
-                  disabled={!paged}
                   aria-label={t('放大预览')}
                   aria-pressed={zoomed}
                   onClick={() => setZoomed(!zoomed)}

@@ -8,59 +8,39 @@
   grid-template: 'pane settings' 1fr 'pane buttons' auto / minmax(0, 1fr) 264px;
   min-height: 0;
 }
-/* A fixed size, so that nothing moves when the image changes its shape. */
+/* A fixed size, so that nothing moves when the image changes its shape. The image fills the width and scrolls. */
 .share-pane {
   grid-area: pane;
-  display: grid;
-  place-items: center;
   height: min(620px, 86dvh - 60px);
   padding: 20px;
   overflow: auto;
   background: var(--bg);
 }
+.share-pane p {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
 .share-pane img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  min-height: 0;
+  width: 100%;
   border-radius: 10px;
   box-shadow: 0 6px 24px #0f1e2a24;
   transition: opacity 0.15s;
 }
-/* The button only carries the click. The image is laid out as if it were not there. */
 .share-zoom {
-  display: grid;
-  place-items: center;
-  max-width: 100%;
-  height: 100%;
-  min-height: 0;
+  display: block;
+  width: 100%;
   cursor: zoom-in;
 }
 /* At full size, for reading the small print of a long list. */
-.share-pane.zoomed {
-  place-items: start;
-}
 .zoomed .share-zoom {
-  max-width: none;
-  height: auto;
+  width: max-content;
   cursor: zoom-out;
 }
 .share-pane.zoomed img {
+  width: auto;
   max-width: none;
-  max-height: none;
-}
-.long .share-zoom {
-  height: auto;
-}
-.share-zoom:disabled {
-  cursor: auto;
-}
-/* A long list or a comparison would be unreadable at the height of the dialog. */
-.share-pane.long {
-  place-items: start center;
-}
-.share-pane.long img {
-  max-height: none;
 }
 .share-pane[aria-busy='true'] img {
   opacity: 0.55;

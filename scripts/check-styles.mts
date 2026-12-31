@@ -7,6 +7,8 @@ const problems: string[] = []
 // The large radii grow for continuous corners. On a plain arc they would turn a row into a pill.
 const grown = new Map<string, string>()
 const continuous: string[] = []
+// A new size next to these makes shapes that should match differ. What a panel or dialog holds has --r-nested.
+const radii = 'control panel dialog least box nested dot end bar'.split(' ')
 const dir = 'src/styles/'
 for (const file of readdirSync(dir)) {
   const sheet = postcss.parse(readFileSync(dir + file, 'utf8'))
@@ -17,13 +19,19 @@ for (const file of readdirSync(dir)) {
   sheet.walkRules((rule) => {
     for (const { prop, value } of rule.nodes.filter((node) => node.type === 'decl')) {
       if (prop === 'corner-shape') continuous.push(...rule.selectors)
-      if (prop === 'border-radius' && /--r-(panel|dialog|least|nested|row)/.test(value))
+      if (prop === 'border-radius' && /--r-(panel|dialog|least|nested)/.test(value))
         for (const selector of rule.selectors) grown.set(selector, file + ':' + rule.source?.start?.line)
     }
   })
   // The few radii are named in base.css, so that all controls keep one shape.
   sheet.walkDecls('border-radius', ({ value, source }) => {
     if (/\dpx/.test(value)) problems.push(file + ':' + source?.start?.line + ': use a --r-* radius')
+  })
+  sheet.walkDecls(/^--r-/, ({ prop, source }) => {
+    if (!radii.includes(prop.slice(4)))
+      problems.push(
+        file + ':' + source?.start?.line + ': ' + prop + ' is one radius too many, use --r-nested',
+      )
   })
   sheet.walkDecls(/^font(-size)?$/, ({ value, source }) => {
     if (/[1-9]\d*(\.\d+)?(px|rem|em|vw)/.test(value))

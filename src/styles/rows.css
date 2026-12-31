@@ -261,8 +261,14 @@ sup {
   }
 }
 @media (width <= 22rem) {
+  /* A name can take three lines here. */
+  .row.ranking-row {
+    height: 7rem;
+    grid-template-rows: 4.5rem 1.25rem;
+    contain-intrinsic-height: auto 7rem;
+  }
   .ranking-row .name b {
-    font-size: var(--t-note);
+    -webkit-line-clamp: 3;
   }
 }
 @media (hover: none), (any-pointer: coarse), (width <= 47.5rem) {

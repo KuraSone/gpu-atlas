@@ -38,7 +38,7 @@ input {
 .option {
   width: 100%;
   /* The box alone tells what is picked. */
-  border-radius: var(--r-row);
+  border-radius: var(--r-nested);
   gap: 0.6875rem;
   padding: 0.5625rem 0.625rem;
   font-size: var(--t-text);

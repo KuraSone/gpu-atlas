@@ -52,7 +52,6 @@ html {
   --r-panel: 22px;
   --r-dialog: 30px;
   --r-least: 12px;
-  --r-row: 10px;
   --r-box: 5px;
   --r-nested: var(--r-least);
   --r-dot: 3px;

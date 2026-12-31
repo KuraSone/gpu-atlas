@@ -163,6 +163,14 @@ header nav [data-slot='badge'] {
   header {
     background: var(--bg);
   }
+  /* Safari skips what is lower than 10px. See src/lib/theme.ts. */
+  .status-tint {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 0.75rem;
+    z-index: 6;
+    background: var(--bg);
+  }
   header .wrap {
     height: auto;
     flex-wrap: wrap;

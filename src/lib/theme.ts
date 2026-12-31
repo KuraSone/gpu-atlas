@@ -31,6 +31,15 @@ function paint() {
       ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--background').trim())
     requestAnimationFrame(() => root.classList.remove('still'))
   })
+  tintStatusBar()
+}
+/** Safari on iPhones colours the status bar like the element at the top, and keeps the colour while that element
+    stays the same. Another one in its place for a moment makes it look again. */
+function tintStatusBar() {
+  const strip = document.createElement('div')
+  strip.className = 'status-tint'
+  document.body.append(strip)
+  setTimeout(() => strip.remove(), 300)
 }
 system.addEventListener('change', paint)
 paint()

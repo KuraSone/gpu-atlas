@@ -1131,6 +1131,24 @@ test.describe('on a phone', () => {
 
 test.describe('in a dark system', () => {
   test.use({ colorScheme: 'dark' })
+  test('a new theme puts a new element at the top, for the status bar of Safari', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const [before, during] = await page.evaluate(() => {
+      const top = () => {
+        const e = document.elementFromPoint(innerWidth / 2, 4)!.closest('.status-tint, header')!
+        return { name: e.className, colour: getComputedStyle(e).backgroundColor }
+      }
+      const before = top()
+      document.querySelector<HTMLElement>('.theme')!.click()
+      return [before, top()]
+    })
+    expect(during!.name).toBe('status-tint')
+    expect(during!.colour).not.toBe(before!.colour)
+    await expect(page.locator('.status-tint')).toHaveCount(0)
+    expect(await page.locator('header').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(
+      during!.colour,
+    )
+  })
   test('the theme follows the system until it is picked', async ({ page }) => {
     const root = page.locator('html')
     await expect(root).toContainClass('dark')

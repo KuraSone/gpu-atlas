@@ -1,4 +1,4 @@
-import { lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import display from '../data/catalog/display.json'
 import { gpus } from './catalog/data'
 import { sections } from './catalog/sections'
@@ -23,20 +23,21 @@ import {
 } from './components/gpuDisplay'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import { onDemand } from './components/onDemand'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
 import { show } from './lib/dialog'
 import { useStillPage } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
-import { openChipAtlas, openGameLadder, warmPages } from './lib/pages'
+import { chipAtlasPage, gameLadderPage, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useCompact } from './lib/useCompact'
 import { useFilters } from './lib/useFilters'
 import { useFullscreen } from './lib/useFullscreen'
 
-const GameLadder = lazy(openGameLadder)
-const ChipAtlas = lazy(openChipAtlas)
+const GameLadder = onDemand(gameLadderPage)
+const ChipAtlas = onDemand(chipAtlasPage)
 
 function savedMetric() {
   const saved = load('tab', 'metric')

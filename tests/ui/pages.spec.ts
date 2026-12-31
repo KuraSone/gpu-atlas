@@ -714,6 +714,66 @@ for (const name of ['compute', 'games', 'library', 'dies'] as const)
     await expect(page.locator('article :is(.ranking-row, tbody tr)')).toHaveCount(0, { timeout: 2000 })
   })
 
+test('hover styles are for a mouse, because an iPhone may take a tap for a hover', async ({ page }) => {
+  const forFingers = await page.evaluate(() => {
+    const found: string[] = []
+    const visit = (rules: CSSRuleList, mouse: boolean) => {
+      for (const rule of rules) {
+        const selector = rule instanceof CSSStyleRule ? rule.selectorText.replace(/:not\([^()]*\)/g, '') : ''
+        if (!mouse && selector.includes(':hover')) found.push(selector)
+        if (rule instanceof CSSGroupingRule)
+          visit(
+            rule.cssRules,
+            mouse || (rule instanceof CSSMediaRule && rule.conditionText.includes('hover: hover')),
+          )
+      }
+    }
+    for (const sheet of document.styleSheets) visit(sheet.cssRules, false)
+    return found
+  })
+  expect(forFingers).toEqual([])
+})
+
+test('a tap opens a page even when the browser sends no click', async ({ page }) => {
+  const tab = page.locator('nav button').nth(pages.dies)
+  await tab.dispatchEvent('pointerup', { pointerType: 'touch', bubbles: true })
+  await expect(tab).toHaveAttribute('aria-current', 'page')
+})
+
+for (const [name, file] of [
+  ['games', 'GameLadder'],
+  ['dies', 'ChipAtlas'],
+] as const)
+  test('a page opens at once while its code still loads, ' + name, async ({ page }) => {
+    let arrive = () => {}
+    const held = new Promise<void>((done) => (arrive = done))
+    await page.route(`**/${file}-*.js`, async (route) => {
+      await held
+      await route.continue()
+    })
+    await page.reload()
+    const tab = page.locator('nav button').nth(pages[name])
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-current', 'page', { timeout: 1000 })
+    await expect(page.locator('.page-loading')).toBeVisible()
+    arrive()
+    await expect(page.locator('article .name').first()).toBeVisible()
+    await expect(page.locator('.page-loading')).toHaveCount(0)
+  })
+
+test('a page that cannot be loaded says so, and loads again', async ({ page }) => {
+  // The one automatic reload is used up.
+  await page.evaluate(() => sessionStorage.setItem('reloaded', String(Date.now())))
+  await page.route('**/ChipAtlas-*.js', (route) => route.abort())
+  await page.reload()
+  await page.locator('nav button').nth(pages.dies).click()
+  const again = page.getByRole('button', { name: '重新加载' })
+  await expect(again).toBeVisible()
+  await page.unroute('**/ChipAtlas-*.js')
+  await again.click()
+  await expect(page.locator('article .name').first()).toBeVisible()
+})
+
 test('the shade fades out together with its dialog', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('header .info').click()

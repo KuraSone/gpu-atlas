@@ -61,6 +61,8 @@ export default function Header({
               aria-current={page === i ? 'page' : undefined}
               className={page === i ? 'on' : ''}
               onClick={() => go(i)}
+              // An iPhone may take the first tap for a hover and send no click. Opening a page twice does no harm.
+              onPointerUp={(e) => e.pointerType === 'touch' && page !== i && go(i)}
             >
               <span>{t(at(names, i))}</span>
               {i === sections.compare && pickedCount > 0 && (

@@ -111,6 +111,21 @@ const checks = {
       }),
     )
   },
+  async 'the metrics fill their rows'(browser, url) {
+    const page = await open(browser, url)
+    for (const name of ['compute', 'dies']) {
+      await openPage(page, name)
+      for (const width of [320, 390, 768, 1000, 1300]) {
+        await page.setViewportSize({ width, height: 800 })
+        const [left, right] = await page.locator('.metrics').evaluate((bar) => {
+          const box = bar.getBoundingClientRect()
+          const cells = [bar.firstElementChild, bar.lastElementChild].map((e) => e.getBoundingClientRect())
+          return [cells[0].left - box.left, box.right - cells[1].right]
+        })
+        assert(Math.abs(left - right) < 2, [name, width, left, right].join(' '))
+      }
+    }
+  },
   async 'the fullscreen rows have three widths, kept between visits'(browser, url) {
     const page = await open(browser, url, { viewport: { width: 1100, height: 800 } })
     const rowWidth = async () => {

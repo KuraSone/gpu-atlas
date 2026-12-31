@@ -56,6 +56,12 @@
   color: var(--muted);
   white-space: nowrap;
 }
+/* Six metrics fill one row, or two rows of three. Equal cells keep their place in both languages. */
+.metrics:not(.tests) {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  justify-content: space-between;
+}
 .metrics:not(.tests) button {
   min-width: calc(5.6em + 26px);
 }
@@ -72,8 +78,8 @@
   outline-offset: 2px;
 }
 /* The tests spread over one row. A narrower panel shows a grid, and a phone one sliding row. */
-.game-panel {
-  container: game-panel / inline-size;
+.panel:has(> .metrics) {
+  container: ladder / inline-size;
 }
 .metrics.tests {
   position: relative;
@@ -102,7 +108,17 @@
   background: var(--card);
   color: var(--green);
 }
-@container game-panel (max-width: 860px) {
+@container ladder (max-width: 720px) {
+  .metrics:not(.tests) {
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: stretch;
+  }
+  .metrics:not(.tests) button {
+    min-width: 0;
+    padding: 0 4px;
+  }
+}
+@container ladder (max-width: 860px) {
   .metrics.tests {
     display: grid;
     justify-content: stretch;
@@ -113,7 +129,7 @@
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */
-@container game-panel (max-width: 700px) {
+@container ladder (max-width: 700px) {
   .toolbar .toolbar-actions {
     flex-basis: 100%;
   }
@@ -128,7 +144,7 @@
     height: 26px;
   }
 }
-@container game-panel (max-width: 320px) {
+@container ladder (max-width: 320px) {
   .toolbar .variants {
     margin-left: 0;
   }
@@ -139,7 +155,7 @@
     column-gap: 4px;
   }
 }
-@container game-panel (max-width: 480px) {
+@container ladder (max-width: 480px) {
   .metrics.tests {
     display: flex;
     flex-wrap: nowrap;

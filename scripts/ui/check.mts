@@ -158,7 +158,8 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
       const moving = () =>
         page.evaluate(async () => {
           await new Promise(requestAnimationFrame)
-          return document.getAnimations().length
+          // Colours may still fade. Only movement is left out.
+          return document.getAnimations().filter((a) => !(a instanceof CSSTransition)).length
         })
       const seen: number[] = []
       await settle(page)

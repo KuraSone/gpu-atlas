@@ -40,3 +40,32 @@ export function useRise(parent: RefObject<HTMLElement | null>, value: number) {
     ])
   }, [parent, value])
 }
+
+// The rows that fill a screen. motion.css counts on the same number.
+const watched = 24
+
+/** Lets the rows of a list slide to their new places when a filter, the order or the metric changes. */
+export function useRowSlide(list: RefObject<HTMLElement | null>, rows: unknown[]) {
+  const places = useRef(new Map<Element, number>())
+  useLayoutEffect(() => {
+    const before = places.current
+    const found = [...(list.current?.querySelectorAll('.ranking-row, tbody tr') ?? [])]
+    places.current = new Map(found.map((row, place) => [row, place]))
+    const visible = found.slice(0, watched)
+    // Another page or test brings a list of its own, which has its own entrance.
+    if (reduced.matches || !visible.some((row) => before.has(row))) return
+    const height = visible[0]!.getBoundingClientRect().height
+    visible.forEach((row, place) => {
+      const old = before.get(row)
+      if (old === place) return
+      if (old === undefined) return play(row, [{ opacity: 0 }, { opacity: 1 }])
+      // A short way is enough to show the direction. Rows that cross the screen would only blur it.
+      const steps = Math.max(-2, Math.min(2, old - place))
+      const opacity = steps === old - place ? 1 : 0.3
+      play(row, [
+        { transform: `translateY(${steps * height}px)`, opacity },
+        { transform: 'none', opacity: 1 },
+      ])
+    })
+  }, [list, rows])
+}

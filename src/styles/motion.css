@@ -67,7 +67,8 @@
     animation-fill-mode: backwards;
   }
   header nav [data-slot='badge'],
-  .add.active svg {
+  .add.active svg,
+  [data-slot='checkbox'] svg {
     animation: pop 0.28s ease-out;
   }
   .hidden-bar,
@@ -95,7 +96,22 @@
   .filter .mob {
     transition: transform 0.2s;
   }
-  .facet {
+  .option {
+    transition: background-color 0.15s;
+  }
+  /* A folded panel keeps its layout but no height, so that it can unfold from there. */
+  aside.panel .options {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    transition:
+      height 0.25s ease-out,
+      margin 0.25s ease-out,
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  .facet,
+  aside {
     interpolate-size: allow-keywords;
   }
   .facet::details-content {
@@ -109,5 +125,22 @@
   }
   .facet[open]::details-content {
     height: auto;
+  }
+}
+/* The button folds the filters on a wide screen and unfolds them on a phone. */
+@media (prefers-reduced-motion: no-preference) and (width >= 761px) {
+  aside.panel.open .options {
+    height: 0;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (width <= 760px) {
+  aside.panel:not(.open) .options {
+    height: 0;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
   }
 }

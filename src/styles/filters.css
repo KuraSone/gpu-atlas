@@ -196,6 +196,7 @@ input {
   min-width: 36px;
 }
 .version-switch {
+  --highlight: var(--solid);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
@@ -210,7 +211,6 @@ input {
   font-size: 13px;
 }
 .version-switch button[aria-pressed='true'] {
-  background: var(--solid);
   color: white;
 }
 @media (pointer: coarse) {

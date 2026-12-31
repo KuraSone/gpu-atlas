@@ -6,12 +6,15 @@ const current = '[aria-pressed=true]'
 /** A row of buttons with one pressed. Its highlight slides over from the previous one. */
 export default function Choices<Id extends string>({
   className,
+  label,
   options,
   value,
   pick,
 }: {
   className: string
-  options: { id: Id; label: string }[]
+  // Names the group for screen readers.
+  label?: string
+  options: { id: Id; label: string; title?: string }[]
   value: Id
   pick: (id: Id) => void
 }) {
@@ -24,9 +27,9 @@ export default function Choices<Id extends string>({
   }, [value])
   useSlidingMark(bar, current, '::before', value)
   return (
-    <div className={'choices ' + className} ref={bar}>
-      {options.map(({ id, label }) => (
-        <button key={id} aria-pressed={id === value} onClick={() => id !== value && pick(id)}>
+    <div className={'choices ' + className} ref={bar} role={label && 'group'} aria-label={label}>
+      {options.map(({ id, label, title }) => (
+        <button key={id} title={title} aria-pressed={id === value} onClick={() => id !== value && pick(id)}>
           {label}
         </button>
       ))}

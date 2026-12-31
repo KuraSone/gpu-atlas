@@ -74,7 +74,7 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
   await page.locator('.tool.choose').click()
   await page.locator('.picker-list .option').nth(1).click()
   await save('picker')
-  await page.locator('.share-actions .primary').click()
+  await page.locator('.picker-actions .primary').click()
   await save('chosen')
   await page.locator('.hidden-restore').click()
   await page.locator('.row-actions .add').first().click()

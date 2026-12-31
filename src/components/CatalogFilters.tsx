@@ -1,6 +1,7 @@
 import { groups, headings, isSingle, isDisplayMode, formHints } from '../catalog/filters'
 import type { useCatalog } from '../catalog/useCatalog'
 import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
+import Choices from './Choices'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import { outsideComputeLadder } from '../catalog/ladders'
 
@@ -44,18 +45,17 @@ export default function CatalogFilters({
         if (group === 'version')
           return (
             <div key={group}>
-              <div className="version-switch" role="group" aria-label={t(headings.version)}>
-                {items.map(({ id, title, count }) => (
-                  <button
-                    key={id}
-                    aria-pressed={version === id}
-                    title={title + ' (' + count + ')'}
-                    onClick={() => select('version', id)}
-                  >
-                    {title}
-                  </button>
-                ))}
-              </div>
+              <Choices
+                className="version-switch"
+                label={t(headings.version)}
+                options={items.map(({ id, title, count }) => ({
+                  id,
+                  label: title,
+                  title: title + ' (' + count + ')',
+                }))}
+                value={version}
+                pick={(id) => select('version', id)}
+              />
             </div>
           )
         if (group === 'arch') {

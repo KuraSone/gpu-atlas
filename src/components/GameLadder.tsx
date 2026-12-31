@@ -1,7 +1,7 @@
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { ExternalLink, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
@@ -11,6 +11,7 @@ import { sections } from '../catalog/sections'
 import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { modelName } from '../i18n'
+import { useRowSlide } from '../lib/motion'
 import { save } from '../lib/stored'
 import Choices from './Choices'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
@@ -71,6 +72,8 @@ export default function GameLadder({
     if (!rankOf.has(s.score)) rankOf.set(s.score, i + 1)
   })
   const rows = view.asc ? ranked.toReversed() : ranked
+  const list = useRef<HTMLElement>(null)
+  useRowSlide(list, rows)
   // Memory and architecture. A power limit is added, because one laptop chip is ranked once per limit.
   const summary = (s: Score) =>
     [t(gameValues.memory(s)), t(gameValues.arch(s)), s.detail].filter(Boolean).join(' · ')
@@ -162,7 +165,7 @@ export default function GameLadder({
         open={open}
         expand={expand}
       />
-      <article className="panel game-panel">
+      <article className="panel game-panel" ref={list}>
         <Toolbar
           t={t}
           title={t('3DMark 排名')}

@@ -1,4 +1,5 @@
 import { at } from '../lib/at'
+import { useRef } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, unit, type ListedGPU } from '../catalog/data'
@@ -6,6 +7,7 @@ import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
 import { maxPicked } from '../catalog/usePicked'
 import type { ShareData } from '../lib/shareImage'
+import { useRowSlide } from '../lib/motion'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
@@ -58,6 +60,8 @@ export default function CatalogPage({
   const ranking = page === sections.compute
   const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
+  const list = useRef<HTMLElement>(null)
+  useRowSlide(list, rows)
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
@@ -213,7 +217,7 @@ export default function CatalogPage({
         open={filtersOpen}
         expand={expandFilters}
       />
-      <article className="panel">
+      <article className="panel" ref={list}>
         <Toolbar
           t={t}
           title={t(ranking ? '算力排名' : '硬件规格')}

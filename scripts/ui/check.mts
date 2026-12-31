@@ -26,7 +26,7 @@ async function choose(page: Page, queries: string[], action: string) {
     await page.locator('.picker-list .option').first().click()
   }
   await page
-    .locator('.share-actions .' + action)
+    .locator('.picker-actions .' + action)
     .last()
     .click()
   await settle(page)
@@ -155,27 +155,33 @@ const checks: Record<string, (browser: Browser, url: string) => Promise<void>> =
   async 'the page moves only for readers who have not asked for less motion'(browser, url) {
     for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       const page = await open(browser, url, { reducedMotion })
-      const moving = () =>
-        page.evaluate(async () => {
-          await new Promise(requestAnimationFrame)
-          // Colours may still fade. Only movement is left out.
-          return document.getAnimations().filter((a) => !(a instanceof CSSTransition)).length
-        })
-      const seen: number[] = []
+      // Clicks and counts within the page. A busy machine could otherwise count after the end.
+      const moving = (selector?: string, index = 0) =>
+        page.evaluate(
+          async ([selector, index]) => {
+            if (selector) document.querySelectorAll<HTMLElement>(selector)[index]!.click()
+            await new Promise(requestAnimationFrame)
+            // Colours may still fade. Only movement is left out.
+            const moves = document.getAnimations().filter((a) => !(a instanceof CSSTransition))
+            const rows = moves.filter((a) => (a.effect as KeyframeEffect).target?.matches('.ranking-row'))
+            return { all: moves.length, rows: rows.length }
+          },
+          [selector, index] as const,
+        )
       await settle(page)
-      await page.locator('.metrics button').last().click()
-      seen.push(await moving())
-      await openPage(page, 'library')
-      seen.push(await moving())
-      await page.locator('.info').click()
-      seen.push(await moving())
+      const seen = [
+        (await moving('.metrics button', 5)).all,
+        (await moving('.facet .option', 1)).rows,
+        (await moving('nav button', pages.library)).all,
+        (await moving('.info')).all,
+      ]
       assert(
         seen.every((count) => count > 0 === (reducedMotion !== 'reduce')),
         reducedMotion + ' ' + seen.join(' '),
       )
       // Nothing keeps running once the page is at rest.
       await page.waitForTimeout(2200)
-      assert.equal(await moving(), 0, 'an animation does not end')
+      assert.equal((await moving()).all, 0, 'an animation does not end')
     }
   },
   async 'the fullscreen rows have three widths, kept between visits'(browser, url) {

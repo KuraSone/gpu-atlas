@@ -1,0 +1,108 @@
+{
+  "vendorLabels": {
+    "nvidia": {
+      "clusters": "GPC",
+      "units": "SM",
+      "shaders": "CUDA 核心",
+      "rt": "RT 核心",
+      "tensor": "Tensor 核心"
+    },
+    "amd": {
+      "clusters": "着色器引擎",
+      "units": "计算单元（CU）",
+      "shaders": "流处理器",
+      "rt": "光线加速器",
+      "tensor": "AI 加速器 / 矩阵核心",
+      "l3": "Infinity Cache"
+    },
+    "intel": {
+      "clusters": "渲染切片",
+      "units": "Xe 核心",
+      "shaders": "矢量引擎",
+      "rt": "光线追踪单元",
+      "tensor": "XMX 引擎"
+    },
+    "huawei": {
+      "units": "AI Core"
+    },
+    "moorethreads": {
+      "shaders": "MUSA 核心",
+      "tensor": "Tensor 核心"
+    }
+  },
+  "fields": {
+    "clusters": "单元集群",
+    "units": "计算单元",
+    "shaders": "着色器",
+    "tmu": "纹理单元",
+    "rop": "ROP",
+    "rt": "光追单元",
+    "tensor": "AI 单元",
+    "bus_bits": "显存位宽",
+    "l2": "L2 缓存",
+    "l3": "末级缓存"
+  },
+  "units": {
+    "bus_bits": "bit",
+    "l2": "MiB",
+    "l3": "MiB",
+    "density": "MTr/mm²"
+  },
+  "sortKeys": {
+    "transistors": "晶体管数",
+    "die": "核心面积",
+    "density": "晶体管密度",
+    "shaders": "着色器",
+    "bus_bits": "显存位宽",
+    "l2": "L2 缓存"
+  },
+  "cardFields": {
+    "shaders": [
+      "cuda_cores",
+      "stream_processors",
+      "xve",
+      "musa_cores"
+    ],
+    "units": [
+      "sm",
+      "compute_units",
+      "xe_cores",
+      "ai_cores"
+    ],
+    "rt": [
+      "rt",
+      "ray_accelerators",
+      "rt_units"
+    ],
+    "tensor": [
+      "tensor",
+      "ai_accelerators",
+      "xmx"
+    ],
+    "bus_bits": [
+      "bus_bits"
+    ],
+    "l2": [
+      "l2"
+    ],
+    "l3": [
+      "infinity_cache"
+    ]
+  },
+  "basis": {
+    "vendor": "{chips.vendor-documents-full-die-configuration}",
+    "card": "{chips.vendor-not-document-full-die}",
+    "reference": "{chips.no-vendor-figures-full-die}"
+  },
+  "missing": {
+    "config": "{chips.full-die-specifications-gpu-not}",
+    "density": "{chips.die-size-or-transistor-count}"
+  },
+  "missingLabels": {
+    "unpublished": "未公布",
+    "conflict": "资料矛盾",
+    "partial": "资料不全",
+    "notfound": "未查到",
+    "density": "无法计算"
+  }
+}

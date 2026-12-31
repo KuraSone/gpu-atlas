@@ -1,0 +1,75 @@
+{
+  "labels": {
+    "supported": "支持游戏渲染",
+    "conditional": "需特定环境",
+    "unsupported": "不支持游戏渲染",
+    "unknown": "未核实"
+  },
+  "graphicsApiGuide": "https://docs.nvidia.com/vgpu/latest/grid-vgpu-user-guide/grid-vgpu-introduction.html",
+  "legacy": [
+    "Maxwell",
+    "Pascal",
+    "Volta"
+  ],
+  "modified": {
+    "status": "unknown",
+    "reason": "{rendering.firmware-drivers-can-vary-check}"
+  },
+  "compute": {
+    "status": "unsupported",
+    "reason": "{rendering.nvidia-states-gpu-not-support}",
+    "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/solutions/resources/documents1/Tech-Brief-Virtual-GPU-Positioning.pdf#page=10"
+  },
+  "vgpu": {
+    "status": "conditional",
+    "reason": "{rendering.rendering-requires-compatible-graphics-vgpu}",
+    "source": "https://docs.nvidia.com/vgpu/gpus-supported-by-vgpu.html"
+  },
+  "consumer": {
+    "status": "supported",
+    "reason": "{rendering.based-geforce-or-titan-graphics}",
+    "source": "https://www.nvidia.com/en-us/drivers/details/252938/"
+  },
+  "console": {
+    "status": "supported",
+    "reason": "{rendering.dedicated-console-graphics-hardware-native}"
+  },
+  "amdConsumer": {
+    "status": "supported",
+    "reason": "{rendering.classified-amd-radeon-graphics-driver}",
+    "source": "https://www.amd.com/en/products/graphics/desktops/radeon.html"
+  },
+  "workstation": {
+    "status": "supported",
+    "reason": "{shared.professional-graphics-drivers-support-3d}",
+    "source": "https://developer.nvidia.com/vulkan-driver"
+  },
+  "legacySource": "https://www.nvidia.com/en-us/drivers/details/194240/",
+  "unknown": {
+    "status": "unknown",
+    "reason": "{rendering.compatible-graphics-driver-or-virtual}"
+  },
+  "patterns": {
+    "consumer": "^(RTX |GTX |GT |TITAN |MX\\d|\\d{3}M)",
+    "workstation": "^(Quadro |RTX |T\\d|NVS )"
+  },
+  "early": {
+    "status": "supported",
+    "reason": "{rendering.classified-geforce-quadro-nvs-families}",
+    "source": "https://developer.nvidia.com/cuda/gpus/legacy"
+  },
+  "earlyArchitectures": [
+    "Kepler",
+    "Fermi",
+    "Tesla"
+  ],
+  "grid": {
+    "status": "conditional",
+    "reason": "{rendering.board-made-graphics-virtualization-needs}",
+    "source": "https://www.nvidia.com/content/cloud-computing/pdf/nvidia-grid-datasheet-k1-k2.pdf"
+  },
+  "handheld": {
+    "status": "supported",
+    "reason": "{rendering.processors-integrated-gpu-runs-pc}"
+  }
+}

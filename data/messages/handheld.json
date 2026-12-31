@@ -1,0 +1,70 @@
+{
+  "published": {
+    "zh": "取自掌机厂商的规格页、新闻稿或商店页。",
+    "en": "From the handheld maker's spec page, press release or store."
+  },
+  "reference": {
+    "zh": "掌机厂商的官方资料没有查到这一项，采用第三方资料记录。",
+    "en": "Not found in the maker's own material, so a third-party source is used."
+  },
+  "gaps.msrp": {
+    "zh": "只查到众筹价，不算首发建议价。",
+    "en": "Only crowdfunding prices were found, which are not launch prices."
+  },
+  "gaps.release": {
+    "zh": "只查到预计发货时间，或几处资料的上市时间不一致，没有确认的上市日期。",
+    "en": "Only an estimated shipping date was found, or sources disagree, so there is no confirmed launch date."
+  },
+  "gaps.mem_rate": {
+    "zh": "查到的资料只写内存类型，没有写速率。",
+    "en": "Sources give the memory type but not its speed."
+  },
+  "gaps.bandwidth_GBps": {
+    "zh": "查到的资料没有写内存速率，无法换算带宽。",
+    "en": "Sources do not give the memory speed, so bandwidth cannot be calculated."
+  },
+  "gaps.die": {
+    "zh": "查到的资料没有给出这颗核心的具体面积。",
+    "en": "No source found gives an exact area for this die."
+  },
+  "gaps.l2": {
+    "zh": "查到的资料没有列出图形核心的 L2 缓存。",
+    "en": "No source found lists the GPU L2 cache."
+  },
+  "gaps.fp64": {
+    "zh": "没有查到这一架构的双精度比例，不套用其他架构的数值。",
+    "en": "No double-precision ratio was found for this architecture, and ratios of other architectures are not used."
+  },
+  "gaps.tf32": {
+    "zh": "Intel 没有列出该架构的 TF32 吞吐，不按其他架构推算。",
+    "en": "Intel does not list TF32 throughput for this architecture, and other architectures are not used to estimate it."
+  },
+  "gaps.default": {
+    "zh": "查到的资料没有列出这一项。",
+    "en": "No source found lists this item."
+  },
+  "gpu-built-into-processor-not": {
+    "zh": "图形核心集成在处理器内，不通过 PCIe 插槽连接。",
+    "en": "The GPU is built into the processor and does not use a PCIe slot."
+  },
+  "handheld-one-gpu-no-gpu": {
+    "zh": "掌机只有一颗图形核心，没有 GPU 间互联。",
+    "en": "A handheld has one GPU and no GPU-to-GPU link."
+  },
+  "processor-spec-pages-list-only": {
+    "zh": "处理器规格页只标图形核心的最高频率，没有单列基础、游戏或典型频率。",
+    "en": "Processor spec pages list only the peak graphics clock, with no base, game or typical clock."
+  },
+  "processor-no-infinity-cache-gpu": {
+    "zh": "这颗处理器没有为图形核心配置 Infinity Cache。",
+    "en": "This processor has no Infinity Cache for its GPU."
+  },
+  "power-row-records-processor-power": {
+    "zh": "功耗一栏记录处理器的功耗上限，整机功耗不单独收录。",
+    "en": "The power row records the processor power limit. Whole-system power is not listed separately."
+  },
+  "power": {
+    "zh": "掌机按处理器的可设功耗上限记录，包含处理器核心，不是图形核心单独的功耗。",
+    "en": "Handheld power is the configurable limit of the whole processor, including the CPU cores, not of the GPU alone."
+  }
+}

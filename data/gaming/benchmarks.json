@@ -1,0 +1,108 @@
+{
+  "tests": {
+    "speedway": "Speed Way",
+    "timespy": "Time Spy",
+    "timespyextreme": "Time Spy Extreme",
+    "portroyal": "Port Royal",
+    "steelnomad": "Steel Nomad (DX12)",
+    "steelnomadvulkan": "Steel Nomad (Vulkan)",
+    "firestrike": "Fire Strike",
+    "wildlifeextreme": "Wild Life Extreme"
+  },
+  "devices": {
+    "integrated": "核显",
+    "soc": "SoC"
+  },
+  "brands": {
+    "nvidia": "NVIDIA",
+    "amd": "AMD",
+    "intel": "Intel",
+    "moorethreads": "Moore Threads",
+    "qualcomm": "高通",
+    "apple": "苹果",
+    "mediatek": "联发科",
+    "samsung": "三星",
+    "huawei": "华为",
+    "google": "谷歌"
+  },
+  "powerBands": [
+    "≤ 60 W",
+    "61–100 W",
+    "101–140 W",
+    "> 140 W",
+    "未标注功耗"
+  ],
+  "powerLimits": [
+    60,
+    100,
+    140
+  ],
+  "series": [
+    {
+      "pattern": "^Intel Iris",
+      "label": "Intel Iris"
+    },
+    {
+      "pattern": "TITAN",
+      "flags": "i",
+      "label": "TITAN"
+    },
+    {
+      "pattern": "^(Quadro|RTX (A|\\d000))",
+      "label": "Quadro / RTX Pro"
+    },
+    {
+      "pattern": "^RTX ([2345])\\d{3}",
+      "label": "RTX {1}0"
+    },
+    {
+      "pattern": "^GTX (16|10)",
+      "label": "GTX {1}"
+    },
+    {
+      "pattern": "^GTX (\\d)",
+      "label": "GTX {1}00"
+    },
+    {
+      "pattern": "^(GT |MX|GeForce)",
+      "label": "GT / MX / GeForce M"
+    },
+    {
+      "pattern": "^RX (\\d)\\d{3}",
+      "label": "RX {1}000"
+    },
+    {
+      "pattern": "^RX (\\d)\\d{2}",
+      "label": "RX {1}00"
+    },
+    {
+      "pattern": "^Intel Arc",
+      "label": "Intel Arc"
+    },
+    {
+      "pattern": "^Radeon Pro",
+      "label": "Radeon Pro"
+    },
+    {
+      "pattern": "Vega|Radeon VII",
+      "label": "Vega / Radeon VII"
+    },
+    {
+      "pattern": "^(R7|R9|HD )",
+      "label": "Radeon HD / R7 / R9"
+    }
+  ],
+  "socSeries": "^(Adreno|Mali|Immortalis|Apple|Xclipse|Maleoon|PowerVR)",
+  "integrated": {
+    "amd": "Radeon / RDNA",
+    "iris": "Intel Iris",
+    "other": "Intel HD / UHD",
+    "irisAlias": "Iris"
+  },
+  "crossPlatform": "wildlifeextreme",
+  "headings": {
+    "series": "产品系列",
+    "power": "笔记本显卡功耗"
+  },
+  "anomalyTest": "portroyal"
+}

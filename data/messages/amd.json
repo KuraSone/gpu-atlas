@@ -1,0 +1,438 @@
+{
+  "public-rx-9070-xt-test": {
+    "zh": "RX 9070 XT 的公开实测约为 FP32 的 1/62，Wikipedia 也按 1/64 列出，以 FP32 ÷ 64 换算。",
+    "en": "A public RX 9070 XT test measured about 1/62 of FP32, and Wikipedia lists 1/64, so FP32 ÷ 64."
+  },
+  "fp32-times-2-ratio-amd": {
+    "zh": "按 AMD 同架构消费级显卡列出的比例，以 FP32 × 2 换算。",
+    "en": "FP32 × 2, the ratio AMD lists for consumer cards of this architecture."
+  },
+  "equal-dense-fp16-matrix-peak": {
+    "zh": "按 AMD 同架构专业卡的矩阵峰值比例，INT8 与稠密 FP16 矩阵峰值相同。",
+    "en": "Equal to the dense FP16 matrix peak, the ratio AMD lists for professional cards of this architecture."
+  },
+  "dense-fp16-matrix-peak-times": {
+    "zh": "按 AMD 同架构专业卡的矩阵峰值比例，以稠密 FP16 矩阵峰值 × 2 换算 INT4。",
+    "en": "Dense FP16 matrix peak × 2, the INT4 ratio AMD lists for professional cards of this architecture."
+  },
+  "amd-lists-only-sparse-peak": {
+    "zh": "AMD 只列稀疏峰值，稠密值按稀疏峰值 ÷ 2 换算。",
+    "en": "AMD lists only the sparse peak. Dense is half of it."
+  },
+  "amd-developer-documentation-gives-rdna": {
+    "zh": "AMD 开发文档写明 RDNA 3 的 BF16 矩阵每周期运算量与 FP16 相同，按 FP16 峰值记录。",
+    "en": "AMD developer documentation gives RDNA 3 the same matrix rate per clock for BF16 and FP16. Recorded from the FP16 peak."
+  },
+  "amd-developer-documentation-gives-rdna-4": {
+    "zh": "AMD 开发文档写明 RDNA 4 的 BF16 矩阵每周期运算量与 FP16 相同，按 FP16 峰值记录。",
+    "en": "AMD developer documentation gives RDNA 4 the same matrix rate per clock for BF16 and FP16. Recorded from the FP16 peak."
+  },
+  "rdna-4-sparse-matrix-instructions": {
+    "zh": "RDNA 4 的稀疏矩阵指令同时支持 FP16 和 BF16，稠密运算量相同，按稀疏 FP16 峰值记录。",
+    "en": "RDNA 4 sparse matrix instructions cover both FP16 and BF16, and their dense rates match. Recorded from the sparse FP16 peak."
+  },
+  "derive.memRate": {
+    "zh": "由带宽（GB/s）× 8 ÷ 位宽（bit）换算每引脚有效速率，标称带宽可能已取整。",
+    "en": "Effective rate per pin from bandwidth (GB/s) × 8 ÷ bus width (bit). The listed bandwidth may be rounded."
+  },
+  "derive.busWidth": {
+    "zh": "由带宽（GB/s）× 8 ÷ 每引脚速率（Gbps）换算显存位宽。",
+    "en": "Bus width from bandwidth (GB/s) × 8 ÷ rate per pin (Gbps)."
+  },
+  "architecture-no-ai-accelerators-or": {
+    "zh": "该架构没有 AI 加速器或矩阵核心，不提供这一精度的矩阵峰值。",
+    "en": "This architecture has no AI accelerators or matrix cores, so it has no matrix peak at this precision."
+  },
+  "architecture-no-ray-accelerators": {
+    "zh": "该架构没有光线加速器。",
+    "en": "This architecture has no ray accelerators."
+  },
+  "architecture-no-infinity-cache": {
+    "zh": "该架构没有 Infinity Cache。",
+    "en": "This architecture has no Infinity Cache."
+  },
+  "architecture-no-packed-fp16-faster": {
+    "zh": "该架构的 FP16 没有高于 FP32 的打包运算，AMD 未单列。",
+    "en": "This architecture has no packed FP16 faster than FP32, and AMD does not list it."
+  },
+  "model-no-infinity-fabric-bridge": {
+    "zh": "该型号不提供 GPU 间的 Infinity Fabric 桥接。",
+    "en": "This model has no Infinity Fabric bridge between GPUs."
+  },
+  "amd-introduced-game-clock-rdna": {
+    "zh": "AMD 从 RDNA 架构开始才标注游戏频率。",
+    "en": "AMD introduced the game clock with RDNA."
+  },
+  "compute-accelerators-no-game-clock": {
+    "zh": "计算加速器没有游戏频率。",
+    "en": "Compute accelerators have no game clock."
+  },
+  "ai-accelerators-architecture-not-offer": {
+    "zh": "该架构的 AI 加速器不提供这一精度的矩阵运算。",
+    "en": "The AI accelerators of this architecture do not offer matrix operations at this precision."
+  },
+  "ai-accelerators-architecture-not-support": {
+    "zh": "该架构的 AI 加速器不支持 FP8、FP6 或 FP4。",
+    "en": "The AI accelerators of this architecture do not support FP8, FP6 or FP4."
+  },
+  "ai-accelerators-architecture-not-support-fp6": {
+    "zh": "该架构的 AI 加速器不支持 FP6 或 FP4。",
+    "en": "The AI accelerators of this architecture do not support FP6 or FP4."
+  },
+  "matrix-cores-architecture-not-support": {
+    "zh": "该架构的矩阵核心不支持这一精度。",
+    "en": "The matrix cores of this architecture do not support this precision."
+  },
+  "amd-not-published-int4-peak": {
+    "zh": "AMD 没有为该架构公布 INT4 峰值。",
+    "en": "AMD has not published an INT4 peak for this architecture."
+  },
+  "matrix-cores-architecture-no-tf32": {
+    "zh": "该架构的矩阵核心不提供 TF32 或 INT4 峰值。",
+    "en": "The matrix cores of this architecture have no TF32 or INT4 peak."
+  },
+  "matrix-cores-architecture-not-support-fp64": {
+    "zh": "该架构的矩阵核心不支持 FP64。",
+    "en": "The matrix cores of this architecture do not support FP64."
+  },
+  "architecture-no-structured-sparsity-acceleration": {
+    "zh": "该架构没有结构化稀疏加速。",
+    "en": "This architecture has no structured sparsity acceleration."
+  },
+  "cards-architecture-carry-single-maximum": {
+    "zh": "该架构的显卡只标一个最高核心频率，没有单独的基础频率。",
+    "en": "Cards of this architecture carry a single maximum GPU clock, with no separate base clock."
+  },
+  "amd-not-state-game-clock": {
+    "zh": "AMD 不为专业显卡标注游戏频率。",
+    "en": "AMD does not state a game clock for professional cards."
+  },
+  "vega-10-no-gpu-gpu": {
+    "zh": "Vega 10 没有 GPU 间的 Infinity Fabric 桥接。",
+    "en": "Vega 10 has no GPU-to-GPU Infinity Fabric bridge."
+  },
+  "gpu-gpu-infinity-fabric-bridge": {
+    "zh": "Radeon VII 没有开放 GPU 间的 Infinity Fabric 桥接。",
+    "en": "The GPU-to-GPU Infinity Fabric bridge is not available on Radeon VII."
+  },
+  "dotProduct": {
+    "zh": "INT8（DP4A）只收录 AMD 单独列出点积峰值的 Vega 20 加速卡。",
+    "en": "INT8 (DP4A) is recorded only for the Vega 20 accelerators whose dot-product peak AMD lists."
+  },
+  "gaps.default": {
+    "zh": "AMD 官方规格表没有列出这一项。",
+    "en": "The AMD specification table does not list this item."
+  },
+  "gaps.fp64": {
+    "zh": "AMD 没有为该型号列出双精度峰值，也没有同架构的官方双精度资料可供换算。",
+    "en": "AMD lists no double-precision peak for this model, and no official figure for the architecture to convert from."
+  },
+  "gaps.fp16_vector": {
+    "zh": "AMD 官方规格表没有列出该型号的 FP16 向量峰值。",
+    "en": "The AMD specification table does not list the FP16 vector peak of this model."
+  },
+  "gaps.bf16_acc32": {
+    "zh": "AMD 官方规格表没有列出 BF16 峰值，不用 FP16 数值代替。",
+    "en": "The AMD specification table does not list a BF16 peak, and FP16 is not used in its place."
+  },
+  "gaps.int8": {
+    "zh": "AMD 官方规格表没有列出该型号的整数矩阵峰值。",
+    "en": "The AMD specification table does not list the integer matrix peak of this model."
+  },
+  "gaps.stream_processors": {
+    "zh": "AMD 官方规格表没有列出该型号的流处理器数。",
+    "en": "The AMD specification table does not list the stream processor count of this model."
+  },
+  "gaps.compute_units": {
+    "zh": "AMD 官方规格表没有列出该型号的计算单元数。",
+    "en": "The AMD specification table does not list the compute unit count of this model."
+  },
+  "gaps.ai_accelerators": {
+    "zh": "AMD 官方规格表没有列出该型号的 AI 加速器或矩阵核心数。",
+    "en": "The AMD specification table does not list the AI accelerator or matrix core count of this model."
+  },
+  "gaps.base_mhz": {
+    "zh": "AMD 官方规格表没有列出该型号的基础频率。",
+    "en": "The AMD specification table does not list the base clock of this model."
+  },
+  "gaps.boost_mhz": {
+    "zh": "AMD 官方规格表没有列出该型号的加速频率。",
+    "en": "The AMD specification table does not list the boost clock of this model."
+  },
+  "gaps.game_mhz": {
+    "zh": "AMD 官方规格表没有列出该型号的游戏频率。",
+    "en": "The AMD specification table does not list the game clock of this model."
+  },
+  "gaps.bus_bits": {
+    "zh": "AMD 官方规格表没有列出该型号的显存位宽。",
+    "en": "The AMD specification table does not list the memory bus width of this model."
+  },
+  "gaps.mem_rate": {
+    "zh": "AMD 官方规格表没有列出该型号的显存速率，也缺少可换算的位宽。",
+    "en": "The AMD specification table does not list the memory rate of this model, and there is no bus width to convert from."
+  },
+  "gaps.bandwidth_GBps": {
+    "zh": "AMD 官方规格表没有列出该型号的显存带宽。",
+    "en": "The AMD specification table does not list the memory bandwidth of this model."
+  },
+  "gaps.power_w": {
+    "zh": "AMD 官方规格表没有列出该型号的功耗。",
+    "en": "The AMD specification table does not list the board power of this model."
+  },
+  "gaps.transistors": {
+    "zh": "AMD 官方规格表没有列出这颗核心的晶体管数。",
+    "en": "The AMD specification table does not list the transistor count of this chip."
+  },
+  "gaps.die": {
+    "zh": "AMD 官方规格表不列核心面积，第三方资料也没有一致的数值。",
+    "en": "The AMD table lists no die area, and third-party sources do not agree on one."
+  },
+  "gaps.l2": {
+    "zh": "AMD 的 ROCm 硬件规格页没有收录该型号的 L2 缓存。",
+    "en": "The AMD ROCm hardware page does not list the L2 cache of this model."
+  },
+  "gaps.infinity_cache": {
+    "zh": "AMD 官方规格表没有列出该型号的 Infinity Cache 容量。",
+    "en": "The AMD specification table does not list the Infinity Cache size of this model."
+  },
+  "gaps.infinity_fabric": {
+    "zh": "AMD 官方规格表没有列出该型号的 Infinity Fabric 链路数和带宽。",
+    "en": "The AMD specification table does not list the Infinity Fabric links or bandwidth of this model."
+  },
+  "gaps.pcie": {
+    "zh": "AMD 官方规格表没有列出该型号的 PCIe 版本，也没有找到明确的第三方记录。",
+    "en": "The AMD specification table does not list the PCIe version of this model, and no clear third-party record was found."
+  },
+  "gaps.lanes": {
+    "zh": "AMD 官方规格表没有列出该型号的 PCIe 通道数，也没有找到明确的第三方记录。",
+    "en": "The AMD specification table does not list the PCIe lane count of this model, and no clear third-party record was found."
+  },
+  "gaps.release": {
+    "zh": "AMD 官方规格表没有列出该型号的上市日期，也没有找到明确的第三方记录。",
+    "en": "The AMD specification table does not list the release date of this model, and no clear third-party record was found."
+  },
+  "gaps.msrp": {
+    "zh": "AMD 没有公布该型号的零售建议价，也没有找到明确的第三方记录。",
+    "en": "AMD has not published a retail price for this model, and no clear third-party record was found."
+  },
+  "laptop-gpus-amd-lists-game": {
+    "zh": "AMD 对笔记本显卡只列游戏频率，不列加速频率。",
+    "en": "For laptop GPUs AMD lists the game clock but no boost clock."
+  },
+  "laptop-gpus-amd-lists-game-clock": {
+    "zh": "AMD 对笔记本显卡只列游戏频率，不列基础频率。",
+    "en": "For laptop GPUs AMD lists the game clock but no base clock."
+  },
+  "amd-not-publish-retail-prices": {
+    "zh": "AMD 不公布数据中心加速器的零售建议价。",
+    "en": "AMD does not publish retail prices for data center accelerators."
+  },
+  "amd-table-professional-cards-lists": {
+    "zh": "AMD 的专业显卡规格表没有列出核心频率。",
+    "en": "The AMD table for professional cards lists no core clocks."
+  },
+  "die-page-total-covers-every": {
+    "zh": "核心页的合计面积包含全部缓存裸片。这款卡只启用其中一部分，不能套用，也没有查到单独的数值。",
+    "en": "The die page total covers every cache die. This card uses only some of them, so that figure does not apply, and no separate value was found."
+  },
+  "gpu-packages-several-dies-sources": {
+    "zh": "该 GPU 由多颗裸片封装而成，现有资料的单片面积、裸片合计与封装面积口径不一，暂不收录。",
+    "en": "This GPU packages several dies. Sources mix single-die, total-die and package areas, so none is recorded."
+  },
+  "amd-product-page-not-state": {
+    "zh": "AMD 产品页没有公布 MI455X 的功耗。",
+    "en": "The AMD product page does not state the power of the MI455X."
+  },
+  "amd-product-page-lists-only": {
+    "zh": "AMD 产品页只列 256 个工作组处理器，没有列流处理器数。",
+    "en": "The AMD product page lists only 256 work group processors, not stream processors."
+  },
+  "amd-product-page-lists-only-256": {
+    "zh": "AMD 产品页只列 256 个工作组处理器，没有列计算单元数。",
+    "en": "The AMD product page lists only 256 work group processors, not compute units."
+  },
+  "amd-product-page-states-12": {
+    "zh": "AMD 产品页只写 12 组 HBM4，没有列显存位宽。",
+    "en": "The AMD product page states 12 stacks of HBM4 but no bus width."
+  },
+  "model-connects-over-ualoe-amd": {
+    "zh": "该型号用 UALoE 互联，AMD 没有列 Infinity Fabric 带宽。",
+    "en": "This model connects over UALoE, and AMD lists no Infinity Fabric bandwidth."
+  },
+  "amd-product-page-lists-no": {
+    "zh": "AMD 产品页没有为 PCIe 版列出 Infinity Fabric 链路。",
+    "en": "The AMD product page lists no Infinity Fabric links for the PCIe version."
+  },
+  "amd-not-announced-separate-price": {
+    "zh": "AMD 没有为该低功耗版单独公布建议价。",
+    "en": "AMD has not announced a separate price for this low-power version."
+  },
+  "only-one-third-party-source": {
+    "zh": "只有一处第三方资料列出基础频率（<1>），没有第二处印证，暂不收录。",
+    "en": "Only one third-party source lists a base clock (<1>). It is left out without a second source."
+  },
+  "third-party-base-clocks-disagree": {
+    "zh": "第三方资料的基础频率不一致（<1>，<2>），暂不收录。",
+    "en": "Third-party base clocks disagree (<1>, <2>), so none is used."
+  },
+  "neither-amd-nor-third-party": {
+    "zh": "AMD 和查过的第三方规格库都没有列出该型号的基础频率。",
+    "en": "Neither AMD nor the third-party databases checked list a base clock for this model."
+  },
+  "no-third-party-boost-clock": {
+    "zh": "没有找到第三方资料列出加速频率。按 AMD 的 FP32 峰值换算约 <1> MHz，缺少第二处印证，暂不收录。",
+    "en": "No third-party boost clock was found. The AMD FP32 peak implies about <1> MHz, which has no second source, so it is left out."
+  },
+  "third-party-base-clocks-disagree-so": {
+    "zh": "第三方资料的基础频率不一致（<1>，<2>，<3>），暂不收录。",
+    "en": "Third-party base clocks disagree (<1>, <2>, <3>), so none is used."
+  },
+  "third-party-boost-clock-not": {
+    "zh": "第三方资料的加速频率（<1>，<2>，<3>）与按 AMD 的 FP32 峰值换算的 <4> MHz 不符，暂不收录。",
+    "en": "The third-party boost clock (<1>, <2>, <3>) does not match the <4> MHz implied by the AMD FP32 peak, so it is left out."
+  },
+  "third-party-sources-list-single": {
+    "zh": "第三方资料只列出一个核心频率（1243 MHz），没有区分基础频率。",
+    "en": "Third-party sources list a single GPU clock (1243 MHz) and no separate base clock."
+  },
+  "third-party-gpu-clocks-disagree": {
+    "zh": "第三方资料的核心频率不一致（<1>，<2>），暂不收录。",
+    "en": "Third-party GPU clocks disagree (<1>, <2>), so none is used."
+  },
+  "only-one-third-party-source-lists": {
+    "zh": "只有一处第三方资料列出核心频率（<1>），没有第二处印证，暂不收录。",
+    "en": "Only one third-party source lists a GPU clock (<1>). It is left out without a second source."
+  },
+  "third-party-boost-clocks-disagree": {
+    "zh": "第三方资料的加速频率不一致（<1>，<2>），暂不收录。",
+    "en": "Third-party boost clocks disagree (<1>, <2>), so none is used."
+  },
+  "third-party-boost-clock-not-match": {
+    "zh": "第三方资料的加速频率（<1>，<2>）与按 AMD 的 FP32 峰值换算的 <3> MHz 不符，暂不收录。",
+    "en": "The third-party boost clock (<1>, <2>) does not match the <3> MHz implied by the AMD FP32 peak, so it is left out."
+  },
+  "third-party-boost-clock-not-match-mhz": {
+    "zh": "第三方资料的加速频率（<1>）与按 AMD 的 FP32 峰值换算的 <2> MHz 不符，暂不收录。",
+    "en": "The third-party boost clock (<1>) does not match the <2> MHz implied by the AMD FP32 peak, so it is left out."
+  },
+  "sources-checked-not-list-enabled": {
+    "zh": "查过的资料没有列出该型号实际启用的 L2 容量，同核心的其他型号可能裁减程度不同，不套用。",
+    "en": "The sources checked do not list the enabled L2 for this model. Other models on the same die may be cut differently, so theirs is not used."
+  },
+  "technical-city-gives-512-kb": {
+    "zh": "Technical City 按 512 个流处理器的版本写为 512 KB，与 AMD 列出的 640 个流处理器版本不符，暂不收录。",
+    "en": "Technical City gives 512 KB for a version with 512 stream processors. AMD lists 640, so it is left out."
+  },
+  "cdna-whitepaper-says-each-compute": {
+    "zh": "CDNA 白皮书只说明每个计算单元带矩阵核心引擎，没有给出矩阵核心总数。",
+    "en": "The CDNA whitepaper says each compute unit has a Matrix Core Engine but gives no total count."
+  },
+  "amd-whitepapers-rocm-tables-list": {
+    "zh": "AMD 的白皮书和 ROCm 峰值表只列 FP16 矩阵峰值，没有向量一栏，不能用 FP32 向量值代替。",
+    "en": "The AMD whitepapers and ROCm tables list only matrix FP16, without a vector row. The FP32 vector figure is not a substitute."
+  },
+  "amd-lists-sparse-peaks-fp8": {
+    "zh": "AMD 为 MI350 系列的 FP8、FP16、BF16 和 INT8 列出稀疏峰值，FP4 只列稠密峰值。",
+    "en": "AMD lists sparse peaks for FP8, FP16, BF16 and INT8 on the MI350 series, but only a dense peak for FP4."
+  },
+  "amd-product-page-lists-only-dense": {
+    "zh": "AMD 产品页只列出稠密 FP4 峰值，没有说明稀疏加速。",
+    "en": "The AMD product page lists only the dense FP4 peak and says nothing about sparsity."
+  },
+  "amd-product-page-lists-only-dense-fp8": {
+    "zh": "AMD 产品页只列出稠密 FP8 峰值，没有说明稀疏加速。",
+    "en": "The AMD product page lists only the dense FP8 peak and says nothing about sparsity."
+  },
+  "amd-product-page-not-list": {
+    "zh": "AMD 产品页没有列出 MI455X 的矩阵核心数。",
+    "en": "The AMD product page does not list the MI455X matrix core count."
+  },
+  "amd-product-page-not-list-mi455x": {
+    "zh": "AMD 产品页没有列出 MI455X 的片上缓存容量。",
+    "en": "The AMD product page does not list the MI455X on-chip cache size."
+  },
+  "amd-product-page-not-list-mi455x-memory": {
+    "zh": "AMD 产品页没有列出 MI455X 的显存速率，也没有列可换算的位宽。",
+    "en": "The AMD product page does not list the MI455X memory data rate, or a bus width to derive it from."
+  },
+  "amd-product-page-not-list-mi455x-pcie": {
+    "zh": "AMD 产品页没有列出 MI455X 的 PCIe 通道数。",
+    "en": "The AMD product page does not list the MI455X PCIe lane count."
+  },
+  "amd-product-page-not-list-mi455x-pcie-version": {
+    "zh": "AMD 产品页没有列出 MI455X 的 PCIe 版本。",
+    "en": "The AMD product page does not list the MI455X PCIe version."
+  },
+  "amd-product-page-not-list-mi455x-base": {
+    "zh": "AMD 产品页没有列出 MI455X 的基础频率。",
+    "en": "The AMD product page does not list the MI455X base clock."
+  },
+  "global-amd-specification-table-omits": {
+    "zh": "AMD 全球规格表没有收录这款中国市场型号，第三方规格库也没有列出游戏频率。",
+    "en": "The global AMD specification table omits this China model, and third-party databases list no game clock."
+  },
+  "third-party-launch-dates-disagree": {
+    "zh": "第三方资料的发布日期不一致（Wikipedia 写 2017 年 3 月，Notebookcheck 写 2019 年 9 月），暂不收录。",
+    "en": "Third-party launch dates disagree (Wikipedia March 2017, Notebookcheck September 2019), so it is left out."
+  },
+  "third-party-sources-give-only": {
+    "zh": "第三方资料只写 2026 年，没有具体月份，AMD 规格表也没有列出日期。",
+    "en": "Third-party sources give only the year 2026, and the AMD table has no date."
+  },
+  "amd-table-lists-model-without": {
+    "zh": "AMD 规格表列出该型号但没有上市日期，也没有找到发布公告或第三方记录。",
+    "en": "The AMD table lists this model without a launch date, and no announcement or third-party record was found."
+  },
+  "third-party-power-figures-disagree": {
+    "zh": "第三方资料的功耗不一致（Wikipedia 35 W，Notebookcheck 50 W），暂不收录。",
+    "en": "Third-party power figures disagree (Wikipedia 35 W, Notebookcheck 50 W), so it is left out."
+  },
+  "third-party-sources-give-only-50": {
+    "zh": "第三方资料只有桌面版的 50 W，没有找到笔记本版的功耗。",
+    "en": "Third-party sources give only 50 W for the desktop version. No laptop figure was found."
+  },
+  "sold-mainly-system-builders-amd": {
+    "zh": "该型号主要供整机厂商，AMD 没有公布零售建议价，第三方规格库也没有列出。",
+    "en": "Sold mainly to system builders. AMD published no retail price, and third-party databases list none."
+  },
+  "amd-announced-no-suggested-price": {
+    "zh": "AMD 发布时没有公布建议价，查过的发布报道和第三方规格库也没有列出。",
+    "en": "AMD announced no suggested price, and the launch coverage and third-party databases checked list none."
+  },
+  "techpowerup-gives-2-499-same": {
+    "zh": "TechPowerUp 写的 2499 美元与 32 GB 版相同，无法确认是否为 48 GB 版的价格，暂不收录。",
+    "en": "TechPowerUp gives $2,499, the same as the 32 GB version. It could not be confirmed for the 48 GB version, so it is left out."
+  },
+  "wikipedia-gives-79-same-rx": {
+    "zh": "Wikipedia 写的 79 美元与 RX 550 相同，没有发布资料印证，暂不收录。",
+    "en": "Wikipedia gives $79, the same as the RX 550, with no launch material to confirm it, so it is left out."
+  },
+  "amd-table-lists-model-without-gpu": {
+    "zh": "AMD 规格表收录该型号但没有给出核心频率，第三方规格库也没有游戏频率。",
+    "en": "The AMD table lists this model without GPU clocks, and third-party databases have no game clock."
+  },
+  "published": {
+    "zh": "现有字段引用 AMD 资料，可按链接核对具体规格。",
+    "en": "Taken from AMD documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "AMD 官方资料没有列出，采用第三方资料记录。",
+    "en": "Not listed in AMD documents; taken from a third-party source."
+  },
+  "cdna-compute-only-architecture-without": {
+    "zh": "CDNA 是纯计算架构，没有图形渲染输出。",
+    "en": "CDNA is a compute-only architecture without graphics rendering."
+  },
+  "server-accelerator-opengl-support-listed": {
+    "zh": "服务器加速卡，AMD 规格表列出 OpenGL 支持。需匹配服务器平台、驱动和虚拟化环境。",
+    "en": "Server accelerator with OpenGL support listed by AMD. It needs a matching server platform, driver and virtualization setup."
+  },
+  "agreed": {
+    "zh": "AMD 没有直接列出，两处以上第三方资料的数值一致。",
+    "en": "Not listed by AMD. Two or more third-party sources agree."
+  },
+  "agreedPeak": {
+    "zh": "AMD 没有直接列出，第三方频率与按 AMD FP32 峰值换算的结果吻合。",
+    "en": "Not listed by AMD. The third-party clock matches the one implied by the AMD FP32 peak."
+  }
+}

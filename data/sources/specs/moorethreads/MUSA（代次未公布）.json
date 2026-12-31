@@ -1,0 +1,42 @@
+{
+  "mtt-s6000-oam-144gb-hbm3e": {
+    "memoryType": "HBM3e",
+    "sources": ["17173-s6000"],
+    "base": {
+      "memory_gb": [144, "reference"],
+      "bandwidth_GBps": [4320, "reference"],
+      "fp16_acc32": [1200, "reference"],
+      "bf16_acc32": [1200, "reference"]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bandwidth_GBps": "media",
+      "fp16_acc32": "media",
+      "bf16_acc32": "media"
+    }
+  },
+  "mtt-t1000-pcie-192gb": {
+    "sources": ["c114-t1000"],
+    "base": {
+      "memory_gb": [192, "reference"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "reference", ["c114-t1000"]],
+      "fp4_acc32": [875, "derived", ["awtmt-mdc2026"], "{specs.28-pflops-32-card-system}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "pcie": "media",
+      "fp4_acc32": "estimated"
+    }
+  },
+  "mtt-x500-desktop-192gb": {
+    "sources": ["eogee-mdc2026"],
+    "base": {
+      "memory_gb": [192, "reference"]
+    },
+    "sourceCategories": {
+      "memory_gb": "media"
+    }
+  }
+}

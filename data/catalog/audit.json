@@ -1,0 +1,934 @@
+{
+  "scope": {
+    "fp32": "{audit.scope.fp32}",
+    "fp64": "{audit.scope.fp64}",
+    "memory_type": "{audit.scope.memory_type}",
+    "memory_gb": "{audit.scope.memory_gb}",
+    "bandwidth_GBps": "{audit.scope.bandwidth_GBps}",
+    "cuda_cores": "{audit.scope.cuda_cores}",
+    "bus_bits": "{audit.scope.bus_bits}",
+    "mem_rate": "{audit.scope.mem_rate}",
+    "base_mhz": "{audit.scope.base_mhz}",
+    "boost_mhz": "{audit.scope.boost_mhz}",
+    "power_w": "{audit.scope.power_w}",
+    "sm": "{audit.scope.sm}",
+    "tensor": "{audit.scope.tensor}",
+    "rt": "{audit.scope.rt}",
+    "l2": "{audit.scope.l2}",
+    "nvlink": "{audit.scope.nvlink}",
+    "msrp": "{audit.scope.msrp}",
+    "release": "{audit.scope.release}",
+    "cc": "{audit.scope.cc}",
+    "pcie": "{audit.scope.pcie}",
+    "lanes": "{audit.scope.lanes}",
+    "ai_tops": "{audit.scope.ai_tops}",
+    "tensor_gen": "{audit.scope.tensor_gen}",
+    "vendor_tensor": "{audit.scope.vendor_tensor}",
+    "system_power": "{audit.scope.system_power}",
+    "int8_dp4a": "{audit.scope.int8_dp4a}",
+    "shader_mhz": "{audit.scope.shader_mhz}"
+  },
+  "disputed": {
+    "quadro-p6000-desktop-24gb-gddr5x": "fp32",
+    "quadro-p4000-desktop-8gb-gddr5": "bandwidth_GBps"
+  },
+  "exceptions": [
+    {
+      "productIds": [
+        "geforce-rtx-3080-desktop-12gb-gddr6x"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.nvidia-gave-no-recommended-price}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3060-ti-desktop-8gb-gddr6",
+        "geforce-rtx-3060-ti-desktop-8gb-gddr6x"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.nvidia-gave-no-separate-price}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3060-desktop-8gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.nvidia-gave-no-recommended-price-when}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-2060-desktop-12gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.techspot-confirms-12-gb-version}"
+    },
+    {
+      "productIds": [
+        "geforce-gtx-1630-desktop-4gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.only-press-report-140-150}"
+    },
+    {
+      "productIds": [
+        "gtx-1050-3gb-desktop-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.hothardware-confirms-nvidia-gave-no}"
+    },
+    {
+      "productIds": [
+        "gtx-1080-11gbps-desktop-8gb-gddr5x"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.computerbase-confirms-nvidia-set-no}"
+    },
+    {
+      "productIds": [
+        "gtx-1060-6gb-9gbps-desktop-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.computerbase-confirms-nvidia-set-no}"
+    },
+    {
+      "productIds": [
+        "rtx-4090-d-desktop-24gb-gddr6x"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.sold-only-china-12-999}"
+    },
+    {
+      "productIds": [
+        "rtx-5090-d-desktop-32gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.sold-only-china-16-499}"
+    },
+    {
+      "productIds": [
+        "rtx-5090-d-v2-desktop-24gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.sold-only-china-16-499}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.cg-channel-confirms-nvidia-announced}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5000-blackwell-desktop-48gb-gddr7",
+        "rtx-pro-5000-blackwell-desktop-72gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.cg-channel-confirms-nvidia-announced-no}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.cg-channel-confirms-nvidia-announced-no}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.notebookcheck-confirms-nvidia-gave-no}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.product-page-appeared-september-14}"
+    },
+    {
+      "productIds": [
+        "rtx-a4500-desktop-20gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.toms-hardware-confirms-card-supplied}"
+    },
+    {
+      "productIds": [
+        "t1000-desktop-4gb-gddr6",
+        "t1000-desktop-8gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.launch-material-pny-nvidia-lists}"
+    },
+    {
+      "productIds": [
+        "t600-desktop-4gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.launch-material-pny-nvidia-lists}"
+    },
+    {
+      "productIds": [
+        "t400-desktop-2gb-gddr6",
+        "t400-desktop-4gb-gddr6"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.launch-material-pny-nvidia-lists}"
+    },
+    {
+      "productIds": [
+        "quadro-k620-desktop-2gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.develop3d-records-only-euro-pound}"
+    },
+    {
+      "productIds": [
+        "quadro-k2200-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.develop3d-records-only-euro-pound}"
+    },
+    {
+      "productIds": [
+        "quadro-k1200-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.only-retail-prices-were-found}"
+    },
+    {
+      "productIds": [
+        "quadro-p620-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.techgage-lists-199-without-saying}"
+    },
+    {
+      "productIds": [
+        "quadro-gp100-desktop-16gb-hbm2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.cg-channel-confirms-no-price}"
+    },
+    {
+      "productIds": [
+        "gb300-dgx-station-superchip-252gb-hbm3e"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{audit.system-makers-set-their-own}"
+    },
+    {
+      "productIds": [
+        "b200-hgx-180gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.third-party-1830-mhz-gives}"
+    },
+    {
+      "productIds": [
+        "b200-hgx-180gb-hbm3e"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.third-party-table-lists-126}"
+    },
+    {
+      "productIds": [
+        "b300-hgx-288gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz",
+        "l2"
+      ],
+      "reason": "{audit.nvidia-architecture-article-lists-neither}"
+    },
+    {
+      "productIds": [
+        "gb200-superchip-372gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz",
+        "l2",
+        "cuda_cores",
+        "sm",
+        "tensor"
+      ],
+      "reason": "{audit.nvidia-publishes-only-module-throughput}"
+    },
+    {
+      "productIds": [
+        "gb300-superchip-558gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz",
+        "l2",
+        "cuda_cores",
+        "sm",
+        "tensor"
+      ],
+      "reason": "{audit.nvidia-architecture-article-gives-160}"
+    },
+    {
+      "productIds": [
+        "gb300-dgx-station-superchip-252gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz",
+        "l2",
+        "cuda_cores",
+        "sm",
+        "tensor",
+        "bus_bits",
+        "mem_rate"
+      ],
+      "reason": "{audit.nvidia-datasheet-lists-252-gb}"
+    },
+    {
+      "productIds": [
+        "gb200-superchip-372gb-hbm3e"
+      ],
+      "fields": [
+        "system_power"
+      ],
+      "reason": "{audit.nvidia-publishes-power-one-gpu}"
+    },
+    {
+      "productIds": [
+        "gb300-superchip-558gb-hbm3e"
+      ],
+      "fields": [
+        "system_power"
+      ],
+      "reason": "{audit.nvidia-publishes-power-one-gpu}"
+    },
+    {
+      "productIds": [
+        "gh200-superchip-96gb-hbm3",
+        "gh200-superchip-144gb-hbm3e"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.nvidia-datasheet-lists-no-gpu}"
+    },
+    {
+      "productIds": [
+        "h20-hgx-96gb-hbm3"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.single-device-record-shows-maximum}"
+    },
+    {
+      "productIds": [
+        "h20-hgx-96gb-hbm3"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.reuters-reported-only-small-batches}"
+    },
+    {
+      "productIds": [
+        "l20-pcie-48gb-gddr6"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.reports-february-2024-still-said}"
+    },
+    {
+      "productIds": [
+        "l2-pcie-24gb-gddr6"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.reports-february-2024-still-said}"
+    },
+    {
+      "productIds": [
+        "l20-pcie-48gb-gddr6"
+      ],
+      "fields": [
+        "int4",
+        "int4_sparse"
+      ],
+      "reason": "{audit.nvidia-lists-different-int4-ratios}"
+    },
+    {
+      "productIds": [
+        "l2-pcie-24gb-gddr6"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.listed-24-1-tflops-would}"
+    },
+    {
+      "productIds": [
+        "h800-sxm-80gb-hbm3"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{audit.third-party-1755-mhz-gives}"
+    },
+    {
+      "productIds": [
+        "h800-nvl-pcie-94gb-hbm3"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.lenovo-material-says-only-product}"
+    },
+    {
+      "productIds": [
+        "h100-nvl-pcie-94gb-hbm3"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.nvidia-announced-march-2023-second}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.third-party-pages-copy-clocks}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.nvidia-says-only-server-makers}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4500-server-pcie-32gb-gddr7"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.neither-nvidia-nor-lenovo-table}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4500-server-pcie-32gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.announced-gtc-march-2026-no}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.neither-notebookcheck-nor-nvidia-product}"
+    },
+    {
+      "productIds": [
+        "845m-laptop-2gb-gddr5",
+        "845m-laptop-2gb-ddr3"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.third-party-tables-cover-only}"
+    },
+    {
+      "productIds": [
+        "845m-laptop-2gb-gddr5",
+        "845m-laptop-2gb-ddr3"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.third-party-tables-cover-only-gm108}"
+    },
+    {
+      "productIds": [
+        "gtx-850m-laptop-2gb-gddr5",
+        "gtx-850m-laptop-4gb-gddr5",
+        "gtx-850m-laptop-2gb-ddr3",
+        "gtx-850m-laptop-4gb-ddr3"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{audit.every-device-reading-shows-902}"
+    },
+    {
+      "productIds": [
+        "gtx-860m-laptop-2gb-gddr5",
+        "gtx-860m-laptop-4gb-gddr5"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{audit.device-readings-top-out-1020}"
+    },
+    {
+      "productIds": [
+        "gtx-960m-laptop-2gb-gddr5"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{audit.device-readings-2-gb-version}"
+    },
+    {
+      "productIds": [
+        "gtx-965m-laptop-2gb-gddr5",
+        "gtx-965m-laptop-4gb-gddr5"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.1-mb-third-party-tables}"
+    },
+    {
+      "productIds": [
+        "gtx-980-laptop-8gb-gddr5"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.sources-give-1064-or-1126}"
+    },
+    {
+      "productIds": [
+        "quadro-m3000m-laptop-4gb-gddr5"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{audit.neither-notebookcheck-nor-other-tables}"
+    },
+    {
+      "productIds": [
+        "quadro-k2200m-laptop-2gb-gddr5"
+      ],
+      "fields": [
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.third-party-667-mhz-gives}"
+    },
+    {
+      "productIds": [
+        "quadro-k2200m-laptop-2gb-gddr5"
+      ],
+      "fields": [
+        "lanes"
+      ],
+      "reason": "{audit.no-table-or-device-reading}"
+    },
+    {
+      "productIds": [
+        "920mx-laptop-2gb-ddr3"
+      ],
+      "fields": [
+        "lanes"
+      ],
+      "reason": "{audit.third-party-table-lists-x8}"
+    },
+    {
+      "productIds": [
+        "quadro-k620m-laptop-2gb-ddr3"
+      ],
+      "fields": [
+        "lanes"
+      ],
+      "reason": "{audit.sources-same-gm108-die-give}"
+    },
+    {
+      "productIds": [
+        "rtx-3050-laptop-6gb-gddr6"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-january-2023-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-a2000-laptop-4gb-gddr6"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-announcement-date-april-12}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-500-laptop-6gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-1000-laptop-8gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-2000-laptop-8gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-3000-laptop-12gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4000-laptop-16gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5000-laptop-24gb-gddr7"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.only-march-2025-announcement-date}"
+    },
+    {
+      "productIds": [
+        "rtx-2070-super-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "rtx-2070-super-max-q-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "rtx-2080-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "rtx-2080-max-q-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "rtx-2080-super-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "rtx-2080-super-max-q-laptop-8gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.some-dual-gpu-laptops-used}"
+    },
+    {
+      "productIds": [
+        "t4-pcie-16gb-gddr6"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.nvidia-lenovo-tables-not-mention}"
+    },
+    {
+      "productIds": [
+        "nintendo-switch-2-console-12gb-lpddr5x"
+      ],
+      "fields": [
+        "base_mhz"
+      ],
+      "reason": "{audit.testing-shows-only-1007-mhz}"
+    },
+    {
+      "productIds": [
+        "nintendo-switch-console-4gb-lpddr4"
+      ],
+      "fields": [
+        "base_mhz"
+      ],
+      "reason": "{audit.console-switches-between-fixed-docked}"
+    },
+    {
+      "productIds": [
+        "nintendo-switch-2-console-12gb-lpddr5x"
+      ],
+      "fields": [
+        "tf32",
+        "fp16_acc32",
+        "bf16_acc32",
+        "int8",
+        "int4",
+        "tf32_sparse",
+        "fp16_sparse",
+        "bf16_sparse",
+        "int8_sparse",
+        "int4_sparse",
+        "ai_tops",
+        "fp64",
+        "l2"
+      ],
+      "reason": "{audit.nintendo-nvidia-published-no-figures}"
+    },
+    {
+      "productIds": [
+        "nintendo-switch-console-4gb-lpddr4"
+      ],
+      "fields": [
+        "fp64"
+      ],
+      "reason": "{audit.no-double-precision-data-exists}"
+    },
+    {
+      "productIds": [
+        "gtx-750-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.l2-figures-third-party-tables}"
+    },
+    {
+      "productIds": [
+        "quadro-rtx-3000-laptop-6gb-gddr6"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.third-party-table-lists-4}"
+    },
+    {
+      "productIds": [
+        "quadro-rtx-3000-max-q-laptop-6gb-gddr6"
+      ],
+      "fields": [
+        "l2"
+      ],
+      "reason": "{audit.third-party-table-lists-4}"
+    },
+    {
+      "productIds": [
+        "tesla-v100-fhhl-pcie-16gb-hbm2"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.no-nvidia-specification-sheet-was}"
+    },
+    {
+      "productIds": [
+        "titan-v-ceo-edition-desktop-32gb-hbm2"
+      ],
+      "fields": [
+        "nvlink"
+      ],
+      "reason": "{audit.only-regular-titan-v-confirmed}"
+    },
+    {
+      "productIds": [
+        "a800-40gb-active-desktop-40gb-hbm2"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.third-party-date-november-2022}"
+    },
+    {
+      "productIds": [
+        "rtx-4000-ada-generation-desktop-20gb-gddr6"
+      ],
+      "fields": [
+        "vendor_tensor",
+        "ai_tops"
+      ],
+      "reason": "{audit.nvidia-product-page-lists-427}"
+    },
+    {
+      "productIds": [
+        "a100-sxm-80gb-hbm2e"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{audit.nvidia-projected-shipments-within-quarter}"
+    },
+    {
+      "productIds": [
+        "quadro-p520-laptop-4gb-gddr5"
+      ],
+      "fields": [
+        "bus_bits",
+        "mem_rate",
+        "base_mhz",
+        "boost_mhz"
+      ],
+      "reason": "{audit.available-clock-bus-width-figures}"
+    },
+    {
+      "productIds": [
+        "gtx-950-oem-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "power_w",
+        "release"
+      ],
+      "reason": "{audit.937-1203-mhz-oem-record}"
+    },
+    {
+      "productIds": [
+        "gtx-960-oem-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{audit.4-gb-gm206-listing-1201}"
+    },
+    {
+      "productIds": [
+        "gtx-960-oem-desktop-4gb-gddr5",
+        "gtx-960-oem-desktop-3gb-gddr5"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{audit.3-gb-192-bit-gm204}"
+    }
+  ],
+  "models": {
+    "gtx16": "^GTX 16",
+    "noLink": "^(RTX 30(50|60|70|80)|RTX 2060|RTX 2070$)",
+    "mx": "^MX"
+  },
+  "mx570Source": "MX570-GPU",
+  "conflictingIds": [
+    "rtx-3060-oem-desktop-6gb-gddr6"
+  ]
+}

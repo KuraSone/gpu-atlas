@@ -1,0 +1,118 @@
+import { groups, headings, isSingle, isDisplayMode, formHints } from '../catalog/filters'
+import type { useCatalog } from '../catalog/useCatalog'
+import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
+import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import { outsideComputeLadder } from '../catalog/ladders'
+
+export default function CatalogFilters({
+  ranking,
+  catalog,
+  t,
+  compact,
+  open,
+  expand,
+}: {
+  ranking: boolean
+  catalog: ReturnType<typeof useCatalog>
+  t: (text: string) => string
+  compact: boolean
+  open: boolean
+  expand: (open: boolean) => void
+}) {
+  const { filters, filterCount, reset, search, counts, version, select, update } = catalog
+  if (!counts) return null
+  return (
+    <FilterPanel
+      id="filter-options"
+      t={t}
+      compact={compact}
+      open={open}
+      expand={expand}
+      count={filterCount}
+      reset={reset}
+      query={filters.query}
+      search={search}
+      placeholder={t('搜索型号或核心代号')}
+    >
+      {groups.map((group) => {
+        const selected = filters[group]
+        const items = counts
+          .get(group)!
+          .filter(({ id }) => !ranking || selected.includes(id) || !outsideComputeLadder(group, id))
+          .map((item) => ({ ...item, title: t(item.title) }))
+        if (group === 'vendor' && items.length < 2) return null
+        if (group === 'version')
+          return (
+            <div key={group}>
+              <div className="version-switch" role="group" aria-label={t(headings.version)}>
+                {items.map(({ id, title, count }) => (
+                  <button
+                    key={id}
+                    aria-pressed={version === id}
+                    title={title + ' (' + count + ')'}
+                    onClick={() => select('version', id)}
+                  >
+                    {title}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        if (group === 'arch') {
+          const totals = new Map(items.map(({ id, count }) => [id, count]))
+          return (
+            <Facet key={group} title={t(headings[group])} count={selected.length}>
+              <ArchitectureGroups
+                ids={[...totals.keys()]}
+                selected={selected}
+                change={(arch) => update((prev) => ({ ...prev, arch }))}
+                count={(id) => totals.get(id)!}
+                render={(id) => (
+                  <ArchitectureOption
+                    key={id}
+                    arch={id}
+                    t={t}
+                    checked={selected.includes(id)}
+                    pick={() => select(group, id)}
+                    count={totals.get(id)!}
+                  />
+                )}
+              />
+            </Facet>
+          )
+        }
+        return (
+          <Facet
+            key={group}
+            title={t(headings[group])}
+            count={selected.length}
+            className={
+              group === 'memory'
+                ? 'capacity-list'
+                : group === 'scope' || group === 'video'
+                  ? 'scope-list'
+                  : undefined
+            }
+          >
+            {items.map(({ id, title, count }) => (
+              <FilterOption
+                key={id}
+                label={title}
+                count={count}
+                checked={selected.includes(id)}
+                pick={() => select(group, id)}
+                dot={group === 'category' ? id : undefined}
+                title={group === 'scope' && formHints[id] ? t(formHints[id]) : undefined}
+                className={
+                  (group === 'scope' && isSingle(id)) || (group === 'video' && isDisplayMode(id))
+                    ? 'single-form'
+                    : undefined
+                }
+              />
+            ))}
+          </Facet>
+        )
+      })}
+    </FilterPanel>
+  )
+}

@@ -1,0 +1,182 @@
+{
+  "peaks.Tesla.formula": {
+    "zh": "按 CUDA 核心数 × 着色器频率 × 3 换算。NVIDIA 对该架构按每周期一次乘加和一次乘法计三次浮点运算，只算乘加时为这个数值的三分之二。",
+    "en": "CUDA cores × shader clock × 3. NVIDIA rates this architecture at three operations per clock, one multiply-add plus one multiply. Counting only the multiply-add gives two thirds of this value."
+  },
+  "peaks.Fermi.formula": {
+    "zh": "按 CUDA 核心数 × 着色器频率 × 2 换算。",
+    "en": "CUDA cores × shader clock × 2."
+  },
+  "peaks.Kepler.formula": {
+    "zh": "按 CUDA 核心数 × Boost 频率 × 2 换算。",
+    "en": "CUDA cores × boost clock × 2."
+  },
+  "baseFormula": {
+    "zh": "按 CUDA 核心数 × 核心频率 × 2 换算。资料没有列出该型号的 Boost 频率，支持 Boost 时实际峰值会更高。",
+    "en": "CUDA cores × core clock × 2. The sources list no boost clock for this model. If it supports boost, the real peak is higher."
+  },
+  "professional-desktop-cards-chip-run": {
+    "zh": "这颗核心的专业桌面卡为 1:2，资料没有写明移动版是否相同。",
+    "en": "Professional desktop cards with this chip run at 1:2. The sources do not say whether the mobile version does too."
+  },
+  "nvidia-line-card-not-list": {
+    "zh": "NVIDIA 产品线表没有列出这款卡的双精度，不能套用 K6000 的比例。",
+    "en": "The NVIDIA line card does not list double precision for this card, and the K6000 ratio cannot be assumed."
+  },
+  "reasons.boost_mhz": {
+    "zh": "该架构没有 GPU Boost。核心频率和着色器频率分别列出。",
+    "en": "This architecture has no GPU Boost. The core and shader clocks are listed separately."
+  },
+  "reasons.fp64": {
+    "zh": "该核心没有双精度运算单元，双精度从 GT200 开始支持。",
+    "en": "This chip has no double-precision units. Support starts with GT200."
+  },
+  "reasons.l2": {
+    "zh": "该架构的 L2 只缓存纹理，没有通用 L2。",
+    "en": "The L2 of this architecture caches textures only. There is no general L2."
+  },
+  "reasons.shader_mhz": {
+    "zh": "该架构的着色器与核心同频，没有单独的着色器频率。",
+    "en": "Shaders run at the core clock on this architecture, so there is no separate shader clock."
+  },
+  "reasons.nvlink": {
+    "zh": "该架构早于首批支持 NVLink 的 Pascal GPU。",
+    "en": "This architecture predates the first Pascal GPUs with NVLink."
+  },
+  "reasons.oemPrice": {
+    "zh": "OEM 版只随整机供应，没有零售建议价。",
+    "en": "OEM cards ship only inside prebuilt systems and have no retail price."
+  },
+  "reasons.noBoost": {
+    "zh": "该型号不支持 GPU Boost，规格只有一个核心频率。",
+    "en": "This model does not support GPU Boost and has a single core clock."
+  },
+  "reasons.noTeslaBoost": {
+    "zh": "Tesla 产品从 K40 开始提供 GPU Boost，该型号只有固定的核心频率。",
+    "en": "Tesla products gained GPU Boost with the K40. This model has a fixed core clock."
+  },
+  "checked.Kepler": {
+    "zh": "已查 GeForce 600、700 系规格页、产品线表、GTX 680 白皮书和发布新闻。",
+    "en": "Checked the GeForce 600 and 700 series specification pages, line cards, the GTX 680 whitepaper and launch news."
+  },
+  "checked.Fermi": {
+    "zh": "已查 GeForce 产品线表、Fermi 白皮书、GTX 680 白皮书的对比表和发布新闻，规格页已下线。",
+    "en": "Checked GeForce line cards, the Fermi whitepaper, the comparison table in the GTX 680 whitepaper and launch news. The specification pages are offline."
+  },
+  "checked.Tesla": {
+    "zh": "已查 GeForce 产品线表、单卡规格表以及 G80、GT200 技术简报，规格页已下线。",
+    "en": "Checked GeForce line cards, single-card data sheets and the G80 and GT200 technical briefs. The specification pages are offline."
+  },
+  "checked.laptop": {
+    "zh": "已查 NVIDIA 旧版 CUDA 名录和发布新闻，GeForce 笔记本规格页已下线。",
+    "en": "Checked the legacy NVIDIA CUDA list and launch news. The GeForce notebook specification pages are offline."
+  },
+  "checked.workstation": {
+    "zh": "已查 Quadro 与 NVS 的产品线表、对照表、规格书和发布新闻。",
+    "en": "Checked Quadro and NVS line cards, comparison tables, data sheets and launch news."
+  },
+  "checked.datacenter": {
+    "zh": "已查 Tesla 与 GRID 的板卡规格书、产品资料和发布新闻。",
+    "en": "Checked Tesla and GRID board specifications, product literature and launch news."
+  },
+  "gaps.boost_mhz": {
+    "zh": "这些资料只列出核心频率。",
+    "en": "These sources list only the core clock."
+  },
+  "gaps.l2": {
+    "zh": "资料只给出完整核心的 L2。该型号的位宽经过裁剪，ROP 却没有按比例减少，不能按位宽换算。",
+    "en": "The sources give the L2 of the full chip only. This model has a cut-down bus but its ROPs were not cut in proportion, so the L2 cannot be scaled."
+  },
+  "gaps.l2Chip": {
+    "zh": "资料没有列出这颗核心的 L2。",
+    "en": "The sources do not list the L2 of this chip."
+  },
+  "gaps.l2Multiple": {
+    "zh": "同名型号使用多种核心，L2 不能统一记录。",
+    "en": "This model uses more than one chip, so a single L2 value cannot be recorded."
+  },
+  "gaps.mobileBoost": {
+    "zh": "NVIDIA 只写明支持 Boost，没有给出频率。",
+    "en": "NVIDIA states only that boost is supported and gives no clock."
+  },
+  "gaps.l2NoBus": {
+    "zh": "该型号的显存位宽没有核实，无法换算 L2。",
+    "en": "The bus width of this model is unverified, so its L2 cannot be computed."
+  },
+  "gk210-used-only-tesla-k80": {
+    "zh": "GK210 只用于 Tesla K80，NVIDIA 白皮书写的 71 亿对应 GK110，没有单独列出 GK210。",
+    "en": "GK210 is used only in the Tesla K80. The 7.1 billion in the NVIDIA whitepaper refers to GK110, and GK210 is not listed separately."
+  },
+  "third-party-source-gives-256": {
+    "zh": "第三方资料把位宽写成 256 bit，但 GK106 最多支持 192 bit，暂不收录位宽和带宽。",
+    "en": "A third-party source gives a 256-bit bus, but GK106 supports at most 192 bits, so the bus width and bandwidth are not recorded."
+  },
+  "nvidia-line-card-lists-only": {
+    "zh": "NVIDIA 产品线表只列出 DDR3 版的核心数和显存，没有频率、带宽、位宽和功耗。",
+    "en": "The NVIDIA line card lists only the cores and memory of the DDR3 version, not its clocks, bandwidth, bus width or power."
+  },
+  "launch-price-records-lower-end": {
+    "zh": "首发建议价按公布区间的下限记录。",
+    "en": "The launch price records the lower end of the published range."
+  },
+  "published-launch-price-another-version": {
+    "zh": "公布的首发价对应同名型号的另一个版本，不能套用。",
+    "en": "The published launch price is for another version of this model and cannot be reused."
+  },
+  "model-used-65-nm-g94": {
+    "zh": "同名型号先后使用 65 nm 的 G94 和 55 nm 的 G94B，制程不能统一记录。",
+    "en": "This model used the 65 nm G94 and later the 55 nm G94B, so a single process cannot be recorded."
+  },
+  "model-used-65-nm-g92": {
+    "zh": "同名型号先后使用 65 nm 的 G92 和 55 nm 的 G92B，制程不能统一记录。",
+    "en": "This model used the 65 nm G92 and later the 55 nm G92B, so a single process cannot be recorded."
+  },
+  "model-used-65-nm-gt200": {
+    "zh": "同名型号先后使用 65 nm 的 GT200 和 55 nm 的 GT200B，制程不能统一记录。",
+    "en": "This model used the 65 nm GT200 and later the 55 nm GT200B, so a single process cannot be recorded."
+  },
+  "model-used-two-chips-different": {
+    "zh": "同名型号使用两种核心，面积或晶体管数不同，不能统一记录。",
+    "en": "This model used two chips with different areas or transistor counts, so a single value cannot be recorded."
+  },
+  "third-parties-give-only-retail": {
+    "zh": "第三方只有带零头的零售报价，不是首发建议价。",
+    "en": "Third parties give only a retail quote with cents, not the launch price."
+  },
+  "14-499-given-third-parties": {
+    "zh": "第三方写的 14,499 美元对应装有两块 Quadro 7000 的 Quadro Plex 7000，不是单卡价格。",
+    "en": "The $14,499 given by third parties is for the Quadro Plex 7000, which holds two Quadro 7000 cards."
+  },
+  "server-modules-ship-only-inside": {
+    "zh": "服务器模组只随整机供应，NVIDIA 不公布单卡价格。",
+    "en": "Server modules ship only inside systems, and NVIDIA does not publish card prices."
+  },
+  "nvidia-announced-only-q2-2010": {
+    "zh": "NVIDIA 只预告 2010 年第二季度上市，第三方写的 2011 年 7 月与此矛盾，没有收录。",
+    "en": "NVIDIA announced only a Q2 2010 launch. The July 2011 date from third parties contradicts it, so none is recorded."
+  },
+  "boost-clocks-third-parties-give": {
+    "zh": "第三方列出的 Boost 频率算出的 FP32 低于 NVIDIA 产品线表，没有收录。",
+    "en": "The boost clocks from third parties give a lower FP32 than the NVIDIA line card, so none is recorded."
+  },
+  "third-party-sources-give-values": {
+    "zh": "第三方资料给出 25 至 45 W 的多种数值，没有收录。",
+    "en": "Third-party sources give values from 25 to 45 W, so none is recorded."
+  },
+  "only-third-party-estimates-exist": {
+    "zh": "只有第三方估计值，没有收录。",
+    "en": "Only third-party estimates exist, so none is recorded."
+  },
+  "third-party-sources-list-gddr5": {
+    "zh": "第三方资料的显存类型为 GDDR5，带宽却只相当于 DDR3 的速率，互相矛盾，没有收录。",
+    "en": "Third-party sources list GDDR5 memory but a bandwidth that matches DDR3 rates, so none is recorded."
+  },
+  "third-party-data-lists-only": {
+    "zh": "第三方资料只列出 400 MHz 核心频率，没有着色器频率，FP32 无法换算。",
+    "en": "Third-party data lists only the 400 MHz core clock. Without the shader clock FP32 cannot be computed."
+  },
+  "partition.formula": {
+    "zh": "按完整核心的 L2 × 该型号位宽 ÷ 完整位宽换算。每个显存控制器对应固定容量的 L2。",
+    "en": "Full-chip L2 × bus width of this model ÷ full bus width. Each memory controller has a fixed amount of L2."
+  }
+}

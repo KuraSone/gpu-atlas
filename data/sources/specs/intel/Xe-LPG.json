@@ -1,0 +1,136 @@
+{
+  "msi-claw-a1m-ultra-5-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["en-wikipedia-org-908b315924"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "reference", ["en-wikipedia-org-908b315924"]],
+      "mem_rate": [6.4, "reference", ["en-wikipedia-org-908b315924"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["en-wikipedia-org-908b315924"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["intel-com-4816c60d3d"]],
+      "xve": [128, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "xe_cores": [8, "published", ["intel-com-4816c60d3d"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "rt_units": [
+        8,
+        "derived",
+        ["intel-com-84d7f22f4c", "intel-com-4816c60d3d"],
+        "{shared.xe-lpg-keeps-xe-hpg}"
+      ],
+      "int8_dp4a": [18, "published", ["intel-com-4816c60d3d"]],
+      "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "release": ["2024-03-15", "reference", ["en-wikipedia-org-908b315924"]],
+      "msrp": [699.99, "reference", ["en-wikipedia-org-908b315924"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "estimated",
+      "bus_bits": "estimated",
+      "mem_rate": "estimated",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "estimated",
+      "int8_dp4a": "official",
+      "l2": "media",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "msi-claw-a1m-ultra-7-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["storage-asset-msi-com-a9a30cafb5"],
+    "base": {
+      "memory_gb": [16, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "reference", ["en-wikipedia-org-908b315924"]],
+      "mem_rate": [6.4, "published", ["storage-asset-msi-com-a9a30cafb5"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["storage-asset-msi-com-a9a30cafb5", "en-wikipedia-org-908b315924"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2250, "published", ["intel-com-b409fbfcdc"]],
+      "xve": [128, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "xe_cores": [8, "published", ["intel-com-b409fbfcdc"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "rt_units": [
+        8,
+        "derived",
+        ["intel-com-84d7f22f4c", "intel-com-b409fbfcdc"],
+        "{shared.xe-lpg-keeps-xe-hpg}"
+      ],
+      "int8_dp4a": [18, "published", ["intel-com-b409fbfcdc"]],
+      "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "release": ["2024-03-08", "reference", ["en-wikipedia-org-908b315924"]],
+      "msrp": [749.99, "reference", ["en-wikipedia-org-908b315924"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "estimated",
+      "int8_dp4a": "official",
+      "l2": "media",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "onexplayer-x1-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-8580b2d2fd"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "reference", ["en-wikipedia-org-908b315924"]],
+      "mem_rate": [7.467, "reference", ["liliputing-com-8580b2d2fd"]],
+      "bandwidth_GBps": [
+        119.5,
+        "derived",
+        ["liliputing-com-8580b2d2fd", "en-wikipedia-org-908b315924"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2250, "published", ["intel-com-b409fbfcdc"]],
+      "xve": [128, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "xe_cores": [8, "published", ["intel-com-b409fbfcdc"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-5334f5d805"]],
+      "rt_units": [
+        8,
+        "derived",
+        ["intel-com-84d7f22f4c", "intel-com-b409fbfcdc"],
+        "{shared.xe-lpg-keeps-xe-hpg}"
+      ],
+      "int8_dp4a": [18, "published", ["intel-com-b409fbfcdc"]],
+      "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "estimated",
+      "int8_dp4a": "official",
+      "l2": "media"
+    }
+  }
+}

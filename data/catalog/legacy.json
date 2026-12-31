@@ -1,0 +1,899 @@
+{
+  "peaks": {
+    "Tesla": {
+      "clock": "shader_mhz",
+      "perClock": 3,
+      "formula": "{legacy.peaks.Tesla.formula}",
+      "noL2": true
+    },
+    "Fermi": {
+      "clock": "shader_mhz",
+      "perClock": 2,
+      "formula": "{legacy.peaks.Fermi.formula}"
+    },
+    "Kepler": {
+      "clock": "boost_mhz",
+      "perClock": 2,
+      "formula": "{legacy.peaks.Kepler.formula}",
+      "fallbackClock": "base_mhz"
+    }
+  },
+  "baseFormula": "{legacy.baseFormula}",
+  "fp64": [
+    {
+      "chips": [
+        "GT200",
+        "GT200B"
+      ],
+      "divisor": 12,
+      "source": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf"
+    },
+    {
+      "chips": [
+        "GF100",
+        "GF110"
+      ],
+      "category": "consumer",
+      "divisor": 8,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    },
+    {
+      "chips": [
+        "GF100",
+        "GF110"
+      ],
+      "form": "laptop",
+      "reason": "{legacy.professional-desktop-cards-chip-run}"
+    },
+    {
+      "chips": [
+        "GF100",
+        "GF110"
+      ],
+      "divisor": 2,
+      "source": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf"
+    },
+    {
+      "chips": [
+        "GF104",
+        "GF106",
+        "GF108",
+        "GF114",
+        "GF116",
+        "GF117",
+        "GF119"
+      ],
+      "divisor": 12,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    },
+    {
+      "chips": [
+        "GK104",
+        "GK106",
+        "GK107",
+        "GK208"
+      ],
+      "divisor": 24,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    },
+    {
+      "chips": [
+        "GK110"
+      ],
+      "divisor": 24,
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "productIds": [
+        "gtx-780-desktop-3gb-gddr5",
+        "gtx-780-desktop-6gb-gddr5",
+        "gtx-780-ti-desktop-3gb-gddr5"
+      ]
+    },
+    {
+      "chips": [
+        "GK110"
+      ],
+      "reason": "{legacy.nvidia-line-card-not-list}",
+      "productIds": [
+        "quadro-k5200-desktop-8gb-gddr5"
+      ]
+    },
+    {
+      "chips": [
+        "GK110",
+        "GK210"
+      ],
+      "divisor": 3,
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf"
+    }
+  ],
+  "noFp64": {
+    "capabilities": [
+      "1.0",
+      "1.1",
+      "1.2"
+    ],
+    "source": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf"
+  },
+  "noL2Source": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf",
+  "boostSource": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf",
+  "reasons": {
+    "boost_mhz": "{legacy.reasons.boost_mhz}",
+    "fp64": "{legacy.reasons.fp64}",
+    "l2": "{legacy.reasons.l2}",
+    "shader_mhz": "{legacy.reasons.shader_mhz}",
+    "nvlink": "{legacy.reasons.nvlink}",
+    "oemPrice": "{legacy.reasons.oemPrice}",
+    "noBoost": "{legacy.reasons.noBoost}",
+    "noTeslaBoost": "{legacy.reasons.noTeslaBoost}"
+  },
+  "checked": {
+    "Kepler": "{legacy.checked.Kepler}",
+    "Fermi": "{legacy.checked.Fermi}",
+    "Tesla": "{legacy.checked.Tesla}",
+    "laptop": "{legacy.checked.laptop}",
+    "workstation": "{legacy.checked.workstation}",
+    "datacenter": "{legacy.checked.datacenter}"
+  },
+  "gaps": {
+    "boost_mhz": "{legacy.gaps.boost_mhz}",
+    "l2": "{legacy.gaps.l2}",
+    "l2Chip": "{legacy.gaps.l2Chip}",
+    "l2Multiple": "{legacy.gaps.l2Multiple}",
+    "mobileBoost": "{legacy.gaps.mobileBoost}",
+    "l2NoBus": "{legacy.gaps.l2NoBus}"
+  },
+  "findings": [
+    {
+      "chips": [
+        "GK210"
+      ],
+      "field": "transistors",
+      "reason": "{legacy.gk210-used-only-tesla-k80}"
+    }
+  ],
+  "configurations": [
+    {
+      "productIds": [
+        "gtx-750-ti-oem-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "bus_bits",
+        "bandwidth_GBps"
+      ],
+      "reason": "{legacy.third-party-source-gives-256}"
+    },
+    {
+      "productIds": [
+        "gt-730-desktop-2gb-ddr3-v2"
+      ],
+      "fields": [
+        "base_mhz",
+        "mem_rate",
+        "bandwidth_GBps",
+        "bus_bits",
+        "fp32",
+        "fp64",
+        "power_w"
+      ],
+      "reason": "{legacy.nvidia-line-card-lists-only}"
+    },
+    {
+      "productIds": [
+        "8600-gts-desktop-0-25gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "8600-gt-desktop-0-25gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "8500-gt-desktop-0-25gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "8800-gts-512-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "9800-gtx-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "9600-gt-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "gt-740-desktop-1gb-gddr5",
+        "gt-740-desktop-2gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "gt-730-desktop-1gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "gt-720-desktop-1gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "gt-710-desktop-1gb-ddr3",
+        "gt-710-desktop-2gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.launch-price-records-lower-end}"
+    },
+    {
+      "productIds": [
+        "8400-gs-desktop-0-5gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8400-gs-desktop-0-5gb-ddr2-v2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8400-gs-desktop-0-5gb-ddr2-v3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8500-gt-desktop-0-5gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8500-gt-desktop-1gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8600-gt-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8600-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8600-gts-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-0-125gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-0-25gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-0-5gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9400-gt-desktop-0-125gb-ddr2-v2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9600-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9800-gt-desktop-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "8600-gt-desktop-0-25gb-ddr2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gts-450-desktop-1gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gt-640-desktop-1gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gtx-650-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gtx-650-desktop-1gb-gddr5-v2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gtx-650-ti-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gt-710-desktop-1gb-ddr3-v2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gt-730-desktop-1gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gtx-770-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gtx-780-desktop-6gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "gt-730-desktop-2gb-ddr3-v2"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.published-launch-price-another-version}"
+    },
+    {
+      "productIds": [
+        "9600-gt-desktop-0-5gb-gddr3",
+        "9600-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "process"
+      ],
+      "reason": "{legacy.model-used-65-nm-g94}"
+    },
+    {
+      "productIds": [
+        "9800-gt-desktop-0-5gb-gddr3",
+        "9800-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "process"
+      ],
+      "reason": "{legacy.model-used-65-nm-g92}"
+    },
+    {
+      "productIds": [
+        "gtx-260-desktop-0-875gb-gddr3"
+      ],
+      "fields": [
+        "process"
+      ],
+      "reason": "{legacy.model-used-65-nm-gt200}"
+    },
+    {
+      "productIds": [
+        "9600-gt-desktop-0-5gb-gddr3",
+        "9600-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "die",
+        "transistors"
+      ],
+      "reason": "{legacy.model-used-two-chips-different}"
+    },
+    {
+      "productIds": [
+        "9800-gt-desktop-0-5gb-gddr3",
+        "9800-gt-desktop-1gb-gddr3"
+      ],
+      "fields": [
+        "die",
+        "transistors"
+      ],
+      "reason": "{legacy.model-used-two-chips-different}"
+    },
+    {
+      "productIds": [
+        "gtx-260-desktop-0-875gb-gddr3"
+      ],
+      "fields": [
+        "die",
+        "transistors"
+      ],
+      "reason": "{legacy.model-used-two-chips-different}"
+    },
+    {
+      "productIds": [
+        "gtx-660-desktop-2gb-gddr5"
+      ],
+      "fields": [
+        "die",
+        "transistors"
+      ],
+      "reason": "{legacy.model-used-two-chips-different}"
+    },
+    {
+      "productIds": [
+        "quadro-k420-desktop-1gb-ddr3",
+        "quadro-k420-desktop-2gb-ddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.third-parties-give-only-retail}"
+    },
+    {
+      "productIds": [
+        "quadro-k4200-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.third-parties-give-only-retail}"
+    },
+    {
+      "productIds": [
+        "quadro-k5200-desktop-8gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.third-parties-give-only-retail}"
+    },
+    {
+      "productIds": [
+        "quadro-nvs-420-x2-multi-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.third-parties-give-only-retail}"
+    },
+    {
+      "productIds": [
+        "quadro-nvs-450-x2-multi-0-5gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.third-parties-give-only-retail}"
+    },
+    {
+      "productIds": [
+        "quadro-7000-desktop-6gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.14-499-given-third-parties}"
+    },
+    {
+      "productIds": [
+        "tesla-m1060-pcie-4gb-gddr3"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.server-modules-ship-only-inside}"
+    },
+    {
+      "productIds": [
+        "tesla-m2050-pcie-3gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.server-modules-ship-only-inside}"
+    },
+    {
+      "productIds": [
+        "tesla-m2070-pcie-6gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.server-modules-ship-only-inside}"
+    },
+    {
+      "productIds": [
+        "tesla-m2075-pcie-6gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.server-modules-ship-only-inside}"
+    },
+    {
+      "productIds": [
+        "tesla-m2090-pcie-6gb-gddr5"
+      ],
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{legacy.server-modules-ship-only-inside}"
+    },
+    {
+      "productIds": [
+        "tesla-c2050-pcie-3gb-gddr5"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{legacy.nvidia-announced-only-q2-2010}"
+    },
+    {
+      "productIds": [
+        "tesla-c2070-pcie-6gb-gddr5"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{legacy.nvidia-announced-only-q2-2010}"
+    },
+    {
+      "productIds": [
+        "quadro-k4200-desktop-4gb-gddr5"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{legacy.boost-clocks-third-parties-give}"
+    },
+    {
+      "productIds": [
+        "quadro-k5200-desktop-8gb-gddr5"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{legacy.boost-clocks-third-parties-give}"
+    },
+    {
+      "productIds": [
+        "gt-740m-laptop-2gb-ddr3",
+        "gt-740m-laptop-2gb-ddr3-v2",
+        "gt-740m-laptop-2gb-gddr5"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{legacy.third-party-sources-give-values}"
+    },
+    {
+      "productIds": [
+        "gt-720m-laptop-2gb-ddr3",
+        "gt-720m-laptop-2gb-ddr3-v2"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{legacy.only-third-party-estimates-exist}"
+    },
+    {
+      "productIds": [
+        "gt-735m-laptop-2gb-ddr3"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{legacy.only-third-party-estimates-exist}"
+    },
+    {
+      "productIds": [
+        "gtx-470m-laptop-1-5gb-gddr5"
+      ],
+      "fields": [
+        "power_w"
+      ],
+      "reason": "{legacy.only-third-party-estimates-exist}"
+    },
+    {
+      "productIds": [
+        "grid-k340-x4-multi-4gb-gddr5"
+      ],
+      "fields": [
+        "mem_rate",
+        "bandwidth_GBps"
+      ],
+      "reason": "{legacy.third-party-sources-list-gddr5}"
+    },
+    {
+      "productIds": [
+        "quadro-nvs-130m-laptop-0-25gb-ddr2"
+      ],
+      "fields": [
+        "shader_mhz",
+        "fp32"
+      ],
+      "reason": "{legacy.third-party-data-lists-only}"
+    }
+  ],
+  "noBoost": [
+    {
+      "productIds": [
+        "gt-630-desktop-2gb-ddr3",
+        "gt-630-oem-desktop-1gb-ddr3",
+        "gt-630-oem-desktop-2gb-ddr3",
+        "gt-635-oem-desktop-1gb-ddr3",
+        "gt-640-desktop-2gb-ddr3",
+        "gt-640-desktop-1gb-gddr5",
+        "gt-640-oem-desktop-2gb-ddr3",
+        "gt-640-oem-desktop-4gb-ddr3",
+        "gt-640-oem-desktop-1gb-gddr5",
+        "gtx-645-oem-desktop-1gb-gddr5",
+        "gtx-650-desktop-1gb-gddr5",
+        "gtx-650-desktop-2gb-gddr5",
+        "gtx-650-desktop-1gb-gddr5-v2",
+        "gtx-650-ti-desktop-1gb-gddr5",
+        "gtx-650-ti-desktop-2gb-gddr5",
+        "gt-710-oem-desktop-1gb-ddr3",
+        "gt-710-desktop-1gb-ddr3",
+        "gt-710-desktop-2gb-ddr3",
+        "gt-720-oem-desktop-1gb-ddr3",
+        "gt-720-desktop-1gb-ddr3",
+        "gt-730-oem-desktop-1gb-gddr5",
+        "gt-730-desktop-1gb-gddr5",
+        "gt-740-oem-desktop-1gb-gddr5",
+        "gt-740-desktop-1gb-gddr5",
+        "gt-740-desktop-2gb-ddr3",
+        "gt-730-desktop-2gb-ddr3-v2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "reason": "noBoost"
+    },
+    {
+      "productIds": [
+        "quadro-410-desktop-0-5gb-ddr3",
+        "quadro-k600-desktop-1gb-ddr3",
+        "quadro-k2000-desktop-2gb-gddr5",
+        "quadro-k2000d-desktop-2gb-gddr5",
+        "quadro-k4000-desktop-3gb-gddr5",
+        "quadro-k5000-desktop-4gb-gddr5",
+        "nvs-510-desktop-2gb-ddr3"
+      ],
+      "source": "https://at-web1.www.anandtech.com/print/6813/nvidia-launches-quadro-k4000-k2000-k2000d-k600",
+      "reason": "noBoost"
+    },
+    {
+      "productIds": [
+        "grid-k1-x4-multi-16gb-ddr3",
+        "grid-k2-x2-multi-8gb-gddr5",
+        "grid-k340-x4-multi-4gb-gddr5",
+        "grid-k520-x2-multi-8gb-gddr5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "reason": "noBoost"
+    },
+    {
+      "productIds": [
+        "tesla-k10-x2-multi-8gb-gddr5",
+        "tesla-k20-pcie-5gb-gddr5",
+        "tesla-k20x-pcie-6gb-gddr5"
+      ],
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/gpu-boost-tesla-k40-app-note.pdf",
+      "reason": "noTeslaBoost"
+    }
+  ],
+  "partition": {
+    "architectures": [
+      "Fermi",
+      "Kepler"
+    ],
+    "chips": [
+      "GF108"
+    ],
+    "source": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf",
+    "formula": "{legacy.partition.formula}",
+    "excludedIds": [
+      "gt-635m-laptop-2gb-ddr3",
+      "gt-635m-laptop-1-5gb-ddr3"
+    ]
+  },
+  "mobileBoostIds": [
+    "830m-laptop-2gb-ddr3",
+    "840m-laptop-2gb-ddr3",
+    "840m-laptop-4gb-ddr3",
+    "845m-laptop-2gb-gddr5",
+    "845m-laptop-2gb-ddr3",
+    "930m-laptop-2gb-ddr3",
+    "940m-laptop-2gb-ddr3",
+    "940mx-laptop-2gb-ddr3",
+    "940mx-laptop-2gb-gddr5",
+    "920mx-laptop-2gb-ddr3",
+    "930mx-laptop-2gb-ddr3",
+    "710m-laptop-1gb-ddr3",
+    "710m-laptop-2gb-ddr3",
+    "710m-laptop-1gb-ddr3-v2",
+    "gt-720m-laptop-2gb-ddr3",
+    "gt-720m-laptop-2gb-ddr3-v2",
+    "gt-730m-laptop-2gb-ddr3",
+    "gt-735m-laptop-2gb-ddr3",
+    "gt-740m-laptop-2gb-ddr3",
+    "gt-740m-laptop-2gb-ddr3-v2",
+    "gt-740m-laptop-2gb-gddr5",
+    "gt-745m-laptop-2gb-ddr3",
+    "gt-745m-laptop-2gb-gddr5",
+    "gt-750m-laptop-2gb-ddr3",
+    "gt-750m-laptop-2gb-gddr5",
+    "gt-755m-laptop-2gb-gddr5",
+    "gtx-760m-laptop-2gb-gddr5",
+    "gtx-765m-laptop-2gb-gddr5",
+    "gtx-770m-laptop-3gb-gddr5",
+    "gtx-780m-laptop-4gb-gddr5",
+    "810m-laptop-1gb-ddr3",
+    "820m-laptop-2gb-ddr3",
+    "825m-laptop-2gb-ddr3",
+    "920m-laptop-4gb-ddr3"
+  ]
+}

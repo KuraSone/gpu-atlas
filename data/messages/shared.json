@@ -1,0 +1,58 @@
+{
+  "fp32-over-16-double-precision": {
+    "zh": "按 AMD 同架构专业卡列出的双精度比例，以 FP32 ÷ 16 换算。",
+    "en": "FP32 ÷ 16, the double-precision ratio AMD lists for professional cards of this architecture."
+  },
+  "entry-covers-graphics-card-or": {
+    "zh": "当前条目按显卡或加速卡统计，模组和整机功耗另列。",
+    "en": "This entry covers a graphics card or accelerator. Module and system power are separate."
+  },
+  "professional-graphics-drivers-support-3d": {
+    "zh": "专业图形驱动提供 3D 渲染能力，不保证针对特定游戏优化。",
+    "en": "Professional graphics drivers support 3D rendering. Game-specific optimization is not guaranteed."
+  },
+  "sources-checked-not-list-transistor": {
+    "zh": "查到的资料没有列出晶体管数。",
+    "en": "The sources checked do not list the transistor count."
+  },
+  "no-official-release-date-was": {
+    "zh": "没有找到该型号的官方上市日期。",
+    "en": "No official release date was found for this model."
+  },
+  "intel-not-published-transistor-count": {
+    "zh": "Intel 没有公布这颗核心的晶体管数，也没有找到可核对的第三方数值。",
+    "en": "Intel has not published the transistor count of this chip, and no verifiable third-party value was found."
+  },
+  "compute-units-times-64": {
+    "zh": "计算单元数 × 64。",
+    "en": "Compute units × 64."
+  },
+  "one-ray-accelerator-compute-unit": {
+    "zh": "该架构每个计算单元有 1 个光线加速器，按计算单元数换算。",
+    "en": "One ray accelerator per compute unit on this architecture."
+  },
+  "two-memory-channels-listed-processors": {
+    "zh": "按同核心处理器列出的双通道内存换算，每通道 64 位。",
+    "en": "Two memory channels, as listed for processors on the same die, at 64 bits each."
+  },
+  "int8-peak-over-512-operations": {
+    "zh": "按 INT8 峰值 ÷（每个 XMX 引擎每周期 512 次 × 最高频率）换算。",
+    "en": "INT8 peak ÷ (512 operations per XMX engine per clock × peak clock)."
+  },
+  "xe-lpg-keeps-xe-hpg": {
+    "zh": "Xe LPG 沿用 Xe HPG 的结构，每个 Xe 核心有 1 个光线追踪单元，按 Xe 核心数换算。",
+    "en": "Xe LPG keeps the Xe HPG layout with one ray tracing unit per Xe core."
+  },
+  "xe-cores-times-8-vector": {
+    "zh": "Xe 核心数 × 每个核心 8 个矢量引擎。",
+    "en": "Xe cores × 8 vector engines per core."
+  },
+  "two-ai-accelerators-compute-unit": {
+    "zh": "该架构每个计算单元有 2 个 AI 加速器，按计算单元数换算。",
+    "en": "Two AI accelerators per compute unit on this architecture."
+  },
+  "same-gpu-configuration-lcd-model": {
+    "zh": "图形核心配置与 LCD 版相同，沿用 LCD 版处理器的 L2。",
+    "en": "Same GPU configuration as the LCD model, so its L2 applies."
+  }
+}

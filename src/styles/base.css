@@ -1,0 +1,219 @@
+/* Keep anchored rows clear of the sticky header. */
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: 76px;
+}
+:root,
+.app {
+  /* Atlas Emerald preset (default) */
+  --background: #f5f7f9;
+  --foreground: #192432;
+  --card-surface: #ffffff;
+  --card-foreground: #192432;
+  --popover: #ffffff;
+  --popover-foreground: #192432;
+  --primary: #007e62;
+  --primary-foreground: #ffffff;
+  --secondary: #eff3f6;
+  --secondary-foreground: #192432;
+  --muted-surface: #eff3f6;
+  --muted-foreground: #6a7789;
+  --accent: #e4f7f0;
+  --accent-foreground: #007e62;
+  --destructive: #dc2626;
+  --border: #e3e8ec;
+  --input: #d7dfe5;
+  --ring: #007e62;
+  /* Filled buttons keep one green in both themes, dark enough for white text. */
+  --solid: #007d60;
+  --radius: 0.75rem;
+  /* Legacy aliases mapped to shadcn tokens */
+  --bg: var(--background);
+  --card: var(--card-surface);
+  --line: var(--border);
+  --ink: var(--foreground);
+  --muted: var(--muted-foreground);
+  --green: var(--primary);
+  --pale: var(--accent);
+  --rail: var(--secondary);
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    14px/1.5 Inter,
+    Arial,
+    'Microsoft YaHei',
+    sans-serif;
+  min-height: 100vh;
+  padding-bottom: 32px;
+}
+/* .app carries the bottom space. Padding here would show below the dialog overlay. */
+:root {
+  padding-bottom: 0;
+}
+html.dark,
+.app.dark {
+  --background: #10151a;
+  --foreground: #ebf3f8;
+  --card-surface: #182129;
+  --card-foreground: #ebf3f8;
+  --popover: #182129;
+  --popover-foreground: #ebf3f8;
+  --primary: #5ce4ba;
+  --primary-foreground: #0c1f1a;
+  --secondary: #26313a;
+  --secondary-foreground: #ebf3f8;
+  --muted-surface: #26313a;
+  --muted-foreground: #a2b3bf;
+  --accent: #1b423a;
+  --accent-foreground: #5ce4ba;
+  --destructive: #f87171;
+  --border: #303a44;
+  --input: #36424e;
+  --ring: #5ce4ba;
+  color-scheme: dark;
+}
+.wrap {
+  width: min(1200px, 93%);
+  margin: auto;
+  --sidebar: 238px;
+  --gutter: 20px;
+  --inset: 20px;
+}
+button,
+a,
+label {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover,
+a:hover {
+  color: var(--green);
+}
+/* The tick would vanish in the green box. */
+[role='checkbox']:hover {
+  color: var(--primary-foreground);
+}
+svg.lucide {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  gap: 10px;
+}
+em {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--rail);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-style: normal;
+}
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 3px 8px #23395304;
+  overflow: hidden;
+}
+h3 {
+  font-weight: 650;
+  margin: 0 0 9px 3px;
+}
+tr:hover {
+  background: var(--bg);
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--bg);
+}
+html.still * {
+  transition: none !important;
+}
+.primary {
+  background: var(--solid);
+  color: white;
+}
+.primary:hover {
+  background: #07624f;
+  color: white;
+}
+small {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* Shared alignment and numeric spacing */
+article.panel {
+  container-type: inline-size;
+}
+em,
+table {
+  font-variant-numeric: tabular-nums;
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+/* An open dialog switches pointer events off on the body. Restating the value here keeps that change
+   from restyling every row of a long list. The overlay covers the page anyway. */
+.app {
+  pointer-events: auto;
+}
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+@media (max-width: 960px) {
+  .wrap {
+    --sidebar: 198px;
+    --gutter: 12px;
+    --inset: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+  .wrap {
+    width: 94%;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  html {
+    scroll-padding-top: 102px;
+  }
+}
+@media (max-width: 380px) {
+  article.panel {
+    --inset: 10px;
+  }
+}

@@ -1,0 +1,2611 @@
+{
+  "playstation-5-console-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-db0051ff39"],
+    "base": {
+      "fp32": [10.28, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [448, "reference"],
+      "bus_bits": [256, "reference"],
+      "boost_mhz": [2233, "reference"],
+      "msrp": [499, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-11-12", "reference", ["en-wikipedia-org-db0051ff39"]],
+      "l2": [4, "reference", ["en-wikipedia-org-8701bc254d"]],
+      "compute_units": [36, "reference", ["techpowerup-com-10b3bdd5ac"]],
+      "stream_processors": [2304, "reference", ["techpowerup-com-10b3bdd5ac"]],
+      "mem_rate": [14, "reference", ["techpowerup-com-10b3bdd5ac"]],
+      "ray_accelerators": [
+        36,
+        "derived",
+        ["amd-com-f3bcec0d1c", "techpowerup-com-10b3bdd5ac"],
+        "{specs.rdna-2-one-ray-accelerator}"
+      ],
+      "fp16_vector": [
+        20.56,
+        "derived",
+        ["amd-com-f3bcec0d1c", "en-wikipedia-org-db0051ff39"],
+        "{specs.rdna-2-twice-many-vector}"
+      ],
+      "fp64": [
+        0.6425,
+        "derived",
+        ["amd-com-d489a97f61", "en-wikipedia-org-db0051ff39"],
+        "{shared.fp32-over-16-double-precision}"
+      ]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "boost_mhz": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "l2": "estimated",
+      "compute_units": "media",
+      "stream_processors": "media",
+      "mem_rate": "media",
+      "ray_accelerators": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated"
+    }
+  },
+  "xbox-series-s-console-10gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-1843d768be"],
+    "base": {
+      "fp32": [4.006, "reference"],
+      "memory_gb": [10, "reference"],
+      "bandwidth_GBps": [224, "reference"],
+      "bus_bits": [128, "reference"],
+      "boost_mhz": [1565, "reference"],
+      "msrp": [299, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-11-10", "reference", ["en-wikipedia-org-1843d768be"]],
+      "l2": [2, "reference", ["en-wikipedia-org-8701bc254d"]],
+      "compute_units": [20, "reference", ["notebookcheck-net-b91620a2ba"]],
+      "stream_processors": [1280, "reference", ["techpowerup-com-03e83234d4"]],
+      "mem_rate": [14, "reference", ["techpowerup-com-03e83234d4"]],
+      "ray_accelerators": [
+        20,
+        "derived",
+        ["amd-com-f3bcec0d1c", "notebookcheck-net-b91620a2ba"],
+        "{specs.rdna-2-one-ray-accelerator}"
+      ],
+      "fp16_vector": [
+        8.012,
+        "derived",
+        ["amd-com-f3bcec0d1c", "en-wikipedia-org-1843d768be"],
+        "{specs.rdna-2-twice-many-vector}"
+      ],
+      "fp64": [
+        0.2504,
+        "derived",
+        ["amd-com-d489a97f61", "en-wikipedia-org-1843d768be"],
+        "{shared.fp32-over-16-double-precision}"
+      ]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "boost_mhz": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "l2": "estimated",
+      "compute_units": "media",
+      "stream_processors": "media",
+      "mem_rate": "media",
+      "ray_accelerators": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated"
+    }
+  },
+  "xbox-series-x-console-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-1843d768be"],
+    "base": {
+      "fp32": [12.15, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [560, "reference"],
+      "bus_bits": [320, "reference"],
+      "boost_mhz": [1825, "reference"],
+      "msrp": [499, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-11-10", "reference", ["en-wikipedia-org-1843d768be"]],
+      "l2": [5, "published", ["hc32-hotchips-org-a4b89599d5"]],
+      "compute_units": [52, "reference", ["hc32-hotchips-org-a4b89599d5"]],
+      "stream_processors": [3328, "reference", ["hc32-hotchips-org-a4b89599d5"]],
+      "mem_rate": [14, "reference", ["hc32-hotchips-org-a4b89599d5"]],
+      "ray_accelerators": [
+        52,
+        "derived",
+        ["amd-com-f3bcec0d1c", "hc32-hotchips-org-a4b89599d5"],
+        "{specs.rdna-2-one-ray-accelerator}"
+      ],
+      "fp16_vector": [
+        24.3,
+        "derived",
+        ["hc32-hotchips-org-a4b89599d5", "en-wikipedia-org-1843d768be"],
+        "{specs.rdna-2-twice-many-vector}"
+      ],
+      "fp64": [
+        0.7594,
+        "derived",
+        ["amd-com-d489a97f61", "en-wikipedia-org-1843d768be"],
+        "{shared.fp32-over-16-double-precision}"
+      ]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "boost_mhz": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "l2": "official",
+      "compute_units": "official",
+      "stream_processors": "official",
+      "mem_rate": "official",
+      "ray_accelerators": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated"
+    }
+  },
+  "radeon-rx-6950-xt-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [23.65, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [576, "reference"],
+      "bus_bits": [256, "reference"],
+      "mem_rate": [18, "reference"],
+      "boost_mhz": [2310, "reference"],
+      "power_w": [335, "reference"],
+      "msrp": [1099, "reference"]
+    },
+    "overrides": {
+      "release": ["2022-05-10", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [5120, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [80, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [80, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1890, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2310, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2100, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [23.65, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [335, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [18, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [256, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [576, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [47.31, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Navi 21|4}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "base_mhz": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6900-xt-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [23.04, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [512, "reference"],
+      "bus_bits": [256, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2250, "reference"],
+      "power_w": [300, "reference"],
+      "msrp": [999, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-12-08", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [5120, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [80, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [80, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2250, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2015, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [23.04, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [300, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [256, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [512, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [46.08, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1825, "reference", ["en-wikipedia-org-97552bec36", "technical-city-a62b528e7b"]],
+      "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Navi 21|4}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6800-xt-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [20.74, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [512, "reference"],
+      "bus_bits": [256, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2250, "reference"],
+      "power_w": [300, "reference"],
+      "msrp": [649, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-11-18", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [4608, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [72, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [72, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2250, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2015, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [20.74, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [300, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [256, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [512, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [41.47, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1825, "reference", ["en-wikipedia-org-97552bec36", "technical-city-7ad34042d1"]],
+      "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Navi 21|4}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6800-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [16.17, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [512, "reference"],
+      "bus_bits": [256, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2105, "reference"],
+      "power_w": [250, "reference"],
+      "msrp": [579, "reference"]
+    },
+    "overrides": {
+      "release": ["2020-11-18", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [3840, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [60, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [60, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2105, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [1815, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [16.17, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [250, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [256, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [512, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [32.33, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1700, "reference", ["en-wikipedia-org-97552bec36", "technical-city-6e7ed21dbb"]],
+      "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Navi 21|4}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6750-xt-desktop-12gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [13.31, "reference"],
+      "memory_gb": [12, "reference"],
+      "bandwidth_GBps": [432, "reference"],
+      "bus_bits": [192, "reference"],
+      "mem_rate": [18, "reference"],
+      "boost_mhz": [2600, "reference"],
+      "power_w": [250, "reference"],
+      "msrp": [549, "reference"]
+    },
+    "overrides": {
+      "release": ["2022-05-10", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [2560, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [40, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [40, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2150, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2600, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2495, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [13.31, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [250, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [96, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [18, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [192, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [432, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [26.62, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [12, "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [3, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 22|3}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "base_mhz": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6750-gre-desktop-12gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [13.21, "reference"],
+      "memory_gb": [12, "reference"],
+      "bandwidth_GBps": [384, "reference"],
+      "bus_bits": [192, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2581, "reference"],
+      "power_w": [230, "reference"],
+      "msrp": [289, "reference"]
+    },
+    "overrides": {
+      "release": ["2023-10-18", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "base_mhz": [2321, "reference", ["en-wikipedia-org-97552bec36", "technical-city-883fed19c0"]],
+      "l2": [3, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 22|3}"],
+      "stream_processors": [2560, "reference", ["technical-city-883fed19c0"]],
+      "compute_units": [
+        40,
+        "derived",
+        ["technical-city-883fed19c0"],
+        "{specs.stream-processors-over-64-count}"
+      ],
+      "ray_accelerators": [40, "reference", ["technical-city-883fed19c0"]],
+      "infinity_cache": [96, "reference", ["technical-city-883fed19c0"]]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "mem_rate": "estimated",
+      "boost_mhz": "estimated",
+      "power_w": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "base_mhz": "estimated",
+      "l2": "estimated",
+      "stream_processors": "estimated",
+      "compute_units": "estimated",
+      "ray_accelerators": "estimated",
+      "infinity_cache": "estimated"
+    }
+  },
+  "radeon-rx-6750-gre-desktop-10gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [11.24, "reference"],
+      "memory_gb": [10, "reference"],
+      "bandwidth_GBps": [320, "reference"],
+      "bus_bits": [160, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2439, "reference"],
+      "power_w": [170, "reference"],
+      "msrp": [269, "reference"]
+    },
+    "overrides": {
+      "release": ["2023-10-18", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "base_mhz": [1941, "reference", ["en-wikipedia-org-97552bec36", "technical-city-46bfacf435"]],
+      "l2": [3, "reference", ["technical-city-46bfacf435"]],
+      "stream_processors": [2304, "reference", ["technical-city-46bfacf435"]],
+      "compute_units": [
+        36,
+        "derived",
+        ["technical-city-46bfacf435"],
+        "{specs.stream-processors-over-64-count}"
+      ],
+      "ray_accelerators": [36, "reference", ["technical-city-46bfacf435"]],
+      "infinity_cache": [80, "reference", ["technical-city-46bfacf435"]]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "mem_rate": "estimated",
+      "boost_mhz": "estimated",
+      "power_w": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "base_mhz": "estimated",
+      "l2": "estimated",
+      "stream_processors": "estimated",
+      "compute_units": "estimated",
+      "ray_accelerators": "estimated",
+      "infinity_cache": "estimated"
+    }
+  },
+  "radeon-rx-6700-xt-desktop-12gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [13.21, "reference"],
+      "memory_gb": [12, "reference"],
+      "bandwidth_GBps": [384, "reference"],
+      "bus_bits": [192, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2581, "reference"],
+      "power_w": [230, "reference"],
+      "msrp": [479, "reference"]
+    },
+    "overrides": {
+      "release": ["2021-03-18", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [2560, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [40, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [40, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2321, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2581, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2424, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [13.21, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [230, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [96, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [192, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [384, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [26.43, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [12, "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [3, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 22|3}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "base_mhz": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6700-desktop-10gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [11.29, "reference"],
+      "memory_gb": [10, "reference"],
+      "bandwidth_GBps": [320, "reference"],
+      "bus_bits": [160, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2450, "reference"],
+      "power_w": [175, "reference"],
+      "msrp": [369, "reference"]
+    },
+    "overrides": {
+      "release": ["2021-06-09", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [2304, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [36, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [36, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1941, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2450, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2174, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [11.29, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [175, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [80, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [160, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [320, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [22.58, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [10, "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [3, "reference", ["technical-city-5de26d5b0c"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "base_mhz": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6650-xt-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [10.79, "reference"],
+      "memory_gb": [8, "reference"],
+      "bandwidth_GBps": [280, "reference"],
+      "bus_bits": [128, "reference"],
+      "mem_rate": [17.5, "reference"],
+      "boost_mhz": [2635, "reference"],
+      "power_w": [180, "reference"],
+      "msrp": [399, "reference"]
+    },
+    "overrides": {
+      "release": ["2022-05-10", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [2048, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2055, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2635, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2410, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [10.79, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [180, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [17.5, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [280, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [21.59, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [8, "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "base_mhz": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6600-xt-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [10.6, "reference"],
+      "memory_gb": [8, "reference"],
+      "bandwidth_GBps": [256, "reference"],
+      "bus_bits": [128, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2589, "reference"],
+      "power_w": [160, "reference"],
+      "msrp": [379, "reference"]
+    },
+    "overrides": {
+      "release": ["2021-08-11", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [2048, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2589, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2359, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [10.6, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [160, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [256, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [21.21, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [8, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1968, "reference", ["en-wikipedia-org-97552bec36", "technical-city-9b4086606f"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6600-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [8.93, "reference"],
+      "memory_gb": [8, "reference"],
+      "bandwidth_GBps": [224, "reference"],
+      "bus_bits": [128, "reference"],
+      "mem_rate": [14, "reference"],
+      "boost_mhz": [2491, "reference"],
+      "power_w": [132, "reference"],
+      "msrp": [329, "reference"]
+    },
+    "overrides": {
+      "release": ["2021-10-13", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [1792, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [28, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [28, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2491, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2044, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [8.93, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [132, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [32, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [14, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [224, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [17.86, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [8, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1626, "reference", ["en-wikipedia-org-97552bec36", "technical-city-c6fd2e3462"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6500-xt-desktop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [5.77, "reference"],
+      "memory_gb": [4, "reference"],
+      "bandwidth_GBps": [144, "reference"],
+      "bus_bits": [64, "reference"],
+      "mem_rate": [18, "reference"],
+      "boost_mhz": [2815, "reference"],
+      "power_w": [107, "reference"],
+      "msrp": [199, "reference"]
+    },
+    "overrides": {
+      "release": ["2022-01-19", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [1024, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2815, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2610, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [5.77, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [107, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [18, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [64, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [144, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [11.53, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [4, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2310, "reference", ["en-wikipedia-org-97552bec36", "techspot-com-581d1f7a09"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "media",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6400-desktop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-97552bec36"],
+    "base": {
+      "fp32": [3.57, "reference"],
+      "memory_gb": [4, "reference"],
+      "bandwidth_GBps": [128, "reference"],
+      "bus_bits": [64, "reference"],
+      "mem_rate": [16, "reference"],
+      "boost_mhz": [2321, "reference"],
+      "power_w": [53, "reference"],
+      "msrp": [159, "reference"]
+    },
+    "overrides": {
+      "release": ["2022-01-19", "published", ["amd-com-f3bcec0d1c"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "stream_processors": [768, "published", ["amd-com-f3bcec0d1c"]],
+      "compute_units": [12, "published", ["amd-com-f3bcec0d1c"]],
+      "ray_accelerators": [12, "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2321, "published", ["amd-com-f3bcec0d1c"]],
+      "game_mhz": [2039, "published", ["amd-com-f3bcec0d1c"]],
+      "fp32": [3.57, "published", ["amd-com-f3bcec0d1c"]],
+      "power_w": [53, "published", ["amd-com-f3bcec0d1c"]],
+      "infinity_cache": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "mem_rate": [16, "published", ["amd-com-f3bcec0d1c"]],
+      "bus_bits": [64, "published", ["amd-com-f3bcec0d1c"]],
+      "bandwidth_GBps": [128, "published", ["amd-com-f3bcec0d1c"]],
+      "fp16_vector": [7.13, "published", ["amd-com-f3bcec0d1c"]],
+      "memory_gb": [4, "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1923, "reference", ["en-wikipedia-org-97552bec36", "technical-city-6c1504e874"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "infinity_cache": "official",
+      "fp16_vector": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6500-xt-8gb-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "ray_accelerators": [16, "published"],
+      "boost_mhz": [2815, "published"],
+      "game_mhz": [2650, "published"],
+      "fp32": [5.77, "published"],
+      "power_w": [113, "published"],
+      "infinity_cache": [16, "published"],
+      "mem_rate": [18, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [144, "published"],
+      "fp16_vector": [11.53, "published"],
+      "msrp": [219, "reference", ["en-wikipedia-org-97552bec36"]]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-19", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6850m-xt-laptop-12gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [12, "published"],
+      "stream_processors": [2560, "published"],
+      "compute_units": [40, "published"],
+      "ray_accelerators": [40, "published"],
+      "game_mhz": [2463, "published"],
+      "fp32": [13.3, "published"],
+      "power_w": [165, "published"],
+      "infinity_cache": [96, "published"],
+      "mem_rate": [18, "published"],
+      "bus_bits": [192, "published"],
+      "bandwidth_GBps": [432, "published"],
+      "fp16_vector": [26.6, "published"]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [3, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 22|3}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6800m-laptop-12gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [12, "published"],
+      "stream_processors": [2560, "published"],
+      "compute_units": [40, "published"],
+      "ray_accelerators": [40, "published"],
+      "game_mhz": [2300, "published"],
+      "fp32": [11.78, "published"],
+      "power_w": [145, "published"],
+      "infinity_cache": [96, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [192, "published"],
+      "bandwidth_GBps": [384, "published"],
+      "fp16_vector": [23.55, "published"]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2021-05-31", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2116, "reference", ["notebookcheck-net-07da29d131", "technical-city-81ebe034b7"]],
+      "l2": [3, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 22|3}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "media",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6700m-laptop-10gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [10, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "ray_accelerators": [36, "published"],
+      "game_mhz": [2300, "published"],
+      "fp32": [10.6, "published"],
+      "power_w": [135, "published"],
+      "infinity_cache": [80, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [160, "published"],
+      "bandwidth_GBps": [320, "published"],
+      "fp16_vector": [21.2, "published"]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2021-05-31", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [3, "reference", ["technical-city-a4d6e04ff2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6650m-xt-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2048, "published"],
+      "compute_units": [32, "published"],
+      "ray_accelerators": [32, "published"],
+      "game_mhz": [2162, "published"],
+      "fp32": [9.97, "published"],
+      "power_w": [120, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "fp16_vector": [19.94, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6650m-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "game_mhz": [2222, "published"],
+      "fp32": [8.85, "published"],
+      "power_w": [120, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "fp16_vector": [17.7, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6600m-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "game_mhz": [2177, "published"],
+      "fp32": [8.77, "published"],
+      "power_w": [100, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [17.55, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2021-05-31", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6550m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "ray_accelerators": [16, "published"],
+      "game_mhz": [2560, "published"],
+      "fp32": [5.8, "published"],
+      "power_w": [80, "published"],
+      "infinity_cache": [16, "published"],
+      "mem_rate": [18, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [144, "published"],
+      "fp16_vector": [11.6, "published"]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2023-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2000, "reference", ["notebookcheck-net-679f7becaa", "technical-city-0fbce31c9e"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "media",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6500m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "ray_accelerators": [16, "published"],
+      "game_mhz": [2191, "published"],
+      "fp32": [4.98, "published"],
+      "power_w": [50, "published"],
+      "infinity_cache": [16, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [128, "published"],
+      "fp16_vector": [9.97, "published"]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2433, "reference", ["technical-city-dcd45cc897", "amd-com-f3bcec0d1c"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6450m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [768, "published"],
+      "compute_units": [12, "published"],
+      "ray_accelerators": [12, "published"],
+      "game_mhz": [2220, "published"],
+      "fp32": [3.78, "published"],
+      "power_w": [50, "published"],
+      "infinity_cache": [16, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [128, "published"],
+      "fp16_vector": [7.6, "published"]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2023-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [2000, "reference", ["notebookcheck-net-9225e38951", "technical-city-047757a9d8"]],
+      "boost_mhz": [2460, "reference", ["technical-city-047757a9d8", "amd-com-f3bcec0d1c"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "media",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6300m-laptop-2gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "stream_processors": [768, "published"],
+      "compute_units": [12, "published"],
+      "ray_accelerators": [12, "published"],
+      "game_mhz": [1512, "published"],
+      "fp32": [3.13, "published"],
+      "power_w": [25, "published"],
+      "infinity_cache": [8, "published"],
+      "bandwidth_GBps": [64, "published"],
+      "fp16_vector": [6.27, "published"],
+      "bus_bits": [32, "reference", ["en-wikipedia-org-97552bec36"]]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [1, "reference", ["technical-city-0028aac066"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "bus_bits": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6800s-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2048, "published"],
+      "compute_units": [32, "published"],
+      "ray_accelerators": [32, "published"],
+      "game_mhz": [1975, "published"],
+      "fp32": [9.22, "published"],
+      "power_w": [100, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "fp16_vector": [18.43, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2250, "reference", ["technical-city-2ba46db183", "amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6700s-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "game_mhz": [1890, "published"],
+      "fp32": [7.92, "published"],
+      "power_w": [80, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [15.84, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2210, "reference", ["technical-city-feb950eecf", "amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6600s-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "game_mhz": [1881, "published"],
+      "fp32": [7.81, "published"],
+      "power_w": [80, "published"],
+      "infinity_cache": [32, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [15.63, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2022-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-6550s-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "ray_accelerators": [16, "published"],
+      "game_mhz": [2170, "published"],
+      "fp32": [4.9, "published"],
+      "power_w": [50, "published"],
+      "infinity_cache": [16, "published"],
+      "mem_rate": [16, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [128, "published"],
+      "fp16_vector": [9.9, "published"]
+    },
+    "overrides": {
+      "lanes": ["4", "reference", ["en-wikipedia-org-97552bec36"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-97552bec36"]],
+      "release": ["2023-01-04", "published", ["amd-com-f3bcec0d1c"]],
+      "boost_mhz": [2433, "reference", ["technical-city-0e0ca4ccb6", "amd-com-f3bcec0d1c"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w6800-desktop-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "stream_processors": [3840, "published"],
+      "compute_units": [60, "published"],
+      "ray_accelerators": [60, "published"],
+      "fp32": [17.8, "published"],
+      "fp16_vector": [35.7, "published"],
+      "fp64": [1.11, "published"],
+      "power_w": [250, "published"],
+      "infinity_cache": [128, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "l2": [4, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "msrp": [2249, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2021-06-08", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [2075, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-acc25d3f07"]],
+      "boost_mhz": [
+        2320,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-acc25d3f07", "amd-com-d489a97f61"]
+      ]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official"
+    }
+  },
+  "radeon-pro-w6600-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "fp32": [10.4, "published"],
+      "fp16_vector": [20.8, "published"],
+      "power_w": [130, "published"],
+      "infinity_cache": [32, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "msrp": [649, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2021-06-08", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [2331, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-ab3343ad90"]],
+      "boost_mhz": [
+        2903,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-ab3343ad90", "amd-com-d489a97f61"]
+      ],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w6400-desktop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [768, "published"],
+      "compute_units": [12, "published"],
+      "ray_accelerators": [12, "published"],
+      "fp32": [3.5, "published"],
+      "fp16_vector": [7.07, "published"],
+      "power_w": [50, "published"],
+      "infinity_cache": [16, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [128, "published"],
+      "msrp": [229, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2022-01-19", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["4", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [
+        2331,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-728278ce9d", "amd-com-d489a97f61"]
+      ],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w6600m-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "ray_accelerators": [28, "published"],
+      "fp32": [10.4, "published"],
+      "fp16_vector": [20.8, "published"],
+      "power_w": [90, "published"],
+      "infinity_cache": [32, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"]
+    },
+    "overrides": {
+      "release": ["2021-06-08", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1224, "reference", ["techpowerup-com-1cacddd22b", "technical-city-819d99cfae"]],
+      "boost_mhz": [2900, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 23|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "media",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w6500m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "ray_accelerators": [16, "published"],
+      "fp32": [5.3, "published"],
+      "fp16_vector": [10.6, "published"],
+      "power_w": [50, "published"],
+      "infinity_cache": [16, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [128, "published"]
+    },
+    "overrides": {
+      "release": ["2022-01-19", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["4", "published", ["amd-com-d489a97f61"]],
+      "l2": [1, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 24|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w6300m-laptop-2gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "stream_processors": [768, "published"],
+      "compute_units": [12, "published"],
+      "ray_accelerators": [12, "published"],
+      "fp32": [3.4, "published"],
+      "fp16_vector": [6.75, "published"],
+      "power_w": [25, "published"],
+      "infinity_cache": [8, "published"],
+      "bus_bits": [32, "published"],
+      "bandwidth_GBps": [64, "published"]
+    },
+    "overrides": {
+      "release": ["2022-01-19", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["4", "published", ["amd-com-d489a97f61"]],
+      "l2": [1, "reference", ["technical-city-4278f51609"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-v620-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "stream_processors": [4608, "published"],
+      "compute_units": [72, "published"],
+      "ray_accelerators": [72, "published"],
+      "boost_mhz": [2200, "published"],
+      "fp32": [20.28, "published"],
+      "fp16_vector": [40.55, "published"],
+      "power_w": [300, "published"],
+      "infinity_cache": [128, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [512, "published"],
+      "l2": [4, "published", ["rocm-docs-amd-com-7086b3a908"]]
+    },
+    "overrides": {
+      "release": ["2023-09-01", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1825, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-2353541ad8"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "ray_accelerators": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "power_w": "official",
+      "infinity_cache": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated"
+    }
+  },
+  "steam-deck-lcd-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["en-wikipedia-org-391a089c45"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "reference", ["chipsandcheese-com-2e72eb776e"]],
+      "mem_rate": [5.5, "reference", ["en-wikipedia-org-391a089c45"]],
+      "bandwidth_GBps": [88, "reference", ["en-wikipedia-org-391a089c45"]],
+      "boost_mhz": [1600, "published", ["steamdeck-com-fb195b6fb2"]],
+      "compute_units": [8, "published", ["steamdeck-com-fb195b6fb2"]],
+      "stream_processors": [512, "derived", ["steamdeck-com-fb195b6fb2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        8,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [1.6, "published", ["steamdeck-com-fb195b6fb2"]],
+      "fp16_vector": [
+        3.2,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.1,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [1, "reference", ["chipsandcheese-com-2e72eb776e"]],
+      "power_w": [15, "published", ["steamdeck-com-fb195b6fb2"]],
+      "release": ["2022-02-25", "reference", ["en-wikipedia-org-391a089c45"]],
+      "msrp": [399, "reference", ["en-wikipedia-org-391a089c45"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "estimated",
+      "bus_bits": "media",
+      "mem_rate": "estimated",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "official",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "media",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "steam-deck-oled-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["steamdeck-com-fb195b6fb2"],
+    "base": {
+      "memory_gb": [16, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "published", ["steamdeck-com-fb195b6fb2"]],
+      "mem_rate": [6.4, "published", ["steamdeck-com-fb195b6fb2"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["steamdeck-com-fb195b6fb2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1600, "published", ["steamdeck-com-fb195b6fb2"]],
+      "compute_units": [8, "published", ["steamdeck-com-fb195b6fb2"]],
+      "stream_processors": [512, "derived", ["steamdeck-com-fb195b6fb2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        8,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [1.6, "published", ["steamdeck-com-fb195b6fb2"]],
+      "fp16_vector": [
+        3.2,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.1,
+        "derived",
+        ["steamdeck-com-fb195b6fb2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [1, "derived", ["chipsandcheese-com-2e72eb776e"], "{shared.same-gpu-configuration-lcd-model}"],
+      "power_w": [15, "published", ["steamdeck-com-fb195b6fb2"]],
+      "release": ["2023-11-16", "reference", ["en-wikipedia-org-391a089c45"]],
+      "msrp": [549, "reference", ["engadget-com-a3113f3a44"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "official",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "media"
+    }
+  },
+  "rog-xbox-ally-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["rog-asus-com-404bddce6d"],
+    "base": {
+      "memory_gb": [16, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "reference", ["en-wikipedia-org-ef11ef1c4e"]],
+      "mem_rate": [6.4, "published", ["rog-asus-com-404bddce6d"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["rog-asus-com-404bddce6d", "en-wikipedia-org-ef11ef1c4e"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1800, "published", ["amd-com-19a3bc6b4b"]],
+      "compute_units": [8, "published", ["amd-com-19a3bc6b4b"]],
+      "stream_processors": [512, "derived", ["amd-com-19a3bc6b4b"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        8,
+        "derived",
+        ["amd-com-19a3bc6b4b", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [1.843, "derived", ["amd-com-19a3bc6b4b"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        3.686,
+        "derived",
+        ["amd-com-19a3bc6b4b", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.1152,
+        "derived",
+        ["amd-com-19a3bc6b4b", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "power_w": [20, "published", ["amd-com-19a3bc6b4b"]],
+      "release": ["2025-10-16", "reference", ["en-wikipedia-org-ef11ef1c4e"]],
+      "msrp": [599.99, "reference", ["en-wikipedia-org-ef11ef1c4e"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "legion-go-s-z2-go-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["psref-lenovo-com-076d281c7e"],
+    "base": {
+      "memory_gb": [16, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "published", ["psref-lenovo-com-076d281c7e"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["psref-lenovo-com-076d281c7e", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-3228bd5bfd"]],
+      "compute_units": [12, "published", ["amd-com-3228bd5bfd"]],
+      "stream_processors": [768, "derived", ["amd-com-3228bd5bfd"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-3228bd5bfd", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-3228bd5bfd"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-3228bd5bfd", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-3228bd5bfd", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [30, "published", ["amd-com-3228bd5bfd"]],
+      "release": ["2025-05-25", "reference", ["engadget-com-9e2a56b2fe"]],
+      "msrp": [549.99, "reference", ["engadget-com-9e2a56b2fe"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "official",
+      "release": "media",
+      "msrp": "media"
+    }
+  },
+  "ayn-loki-max-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-806b463519"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-806b463519"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-806b463519", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "published", ["amd-com-eb3dc7d2e2"]],
+      "release": ["2023-06", "reference", ["liliputing-com-806b463519"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "official",
+      "release": "media"
+    }
+  },
+  "gpd-win-4-6800u-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-931750012d"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-931750012d"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-931750012d", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [35, "reference", ["liliputing-com-931750012d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "media"
+    }
+  },
+  "gpd-win-max-2-6800u-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-a9c39a06b2"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-a9c39a06b2"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-a9c39a06b2", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "reference", ["liliputing-com-a9c39a06b2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "media"
+    }
+  },
+  "ayaneo-air-plus-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-8d628aa913"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-8d628aa913"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-8d628aa913", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "reference", ["liliputing-com-8d628aa913"]],
+      "msrp": [979, "reference", ["liliputing-com-8d628aa913"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "ayaneo-2-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-3f6c1dc8e6"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-3f6c1dc8e6"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-3f6c1dc8e6", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "published", ["amd-com-eb3dc7d2e2"]],
+      "release": ["2022-12", "reference", ["en-wikipedia-org-b7c408a18b"]],
+      "msrp": [1099, "reference", ["en-wikipedia-org-b7c408a18b"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "ayaneo-geek-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-3f6c1dc8e6"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-3f6c1dc8e6"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-3f6c1dc8e6", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "published", ["amd-com-eb3dc7d2e2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "official"
+    }
+  },
+  "onexplayer-2-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-dd45e42997"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-dd45e42997"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-dd45e42997", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "reference", ["liliputing-com-dd45e42997"]],
+      "msrp": [1249, "reference", ["liliputing-com-dd45e42997"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "aokzoe-a1-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-61537a89c1"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-eb3dc7d2e2"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [6.4, "reference", ["liliputing-com-61537a89c1"]],
+      "bandwidth_GBps": [
+        102.4,
+        "derived",
+        ["liliputing-com-61537a89c1", "amd-com-eb3dc7d2e2"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2200, "published", ["amd-com-eb3dc7d2e2"]],
+      "compute_units": [12, "published", ["amd-com-eb3dc7d2e2"]],
+      "stream_processors": [768, "derived", ["amd-com-eb3dc7d2e2"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        12,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [3.379, "derived", ["amd-com-eb3dc7d2e2"], "{specs.stream-processors-times-2-times}"],
+      "fp16_vector": [
+        6.758,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-f3bcec0d1c"],
+        "{specs.fp16-vector-throughput-twice-fp32}"
+      ],
+      "fp64": [
+        0.2112,
+        "derived",
+        ["amd-com-eb3dc7d2e2", "amd-com-d489a97f61"],
+        "{specs.fp32-over-16-double-precision}"
+      ],
+      "l2": [2, "reference", ["technical-city-bcb227d84b"]],
+      "power_w": [28, "reference", ["liliputing-com-61537a89c1"]],
+      "msrp": [1099, "reference", ["liliputing-com-61537a89c1"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "l2": "estimated",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "playstation-5-pro-console-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["en-wikipedia-org-db0051ff39"],
+    "base": {
+      "fp32": [16.7, "reference"],
+      "memory_gb": [16, "reference"],
+      "bandwidth_GBps": [576, "reference"],
+      "bus_bits": [256, "reference"],
+      "msrp": [699, "reference"]
+    },
+    "overrides": {
+      "release": ["2024-11-07", "reference", ["en-wikipedia-org-db0051ff39"]],
+      "compute_units": [60, "reference", ["en-wikipedia-org-db0051ff39"]],
+      "stream_processors": [3840, "reference", ["en-wikipedia-org-db0051ff39"]],
+      "mem_rate": [18, "reference", ["en-wikipedia-org-db0051ff39"]],
+      "ray_accelerators": [
+        60,
+        "derived",
+        ["amd-com-f3bcec0d1c", "en-wikipedia-org-db0051ff39"],
+        "{specs.rdna-2-one-ray-accelerator}"
+      ],
+      "fp16_vector": [
+        33.4,
+        "derived",
+        ["amd-com-f3bcec0d1c", "en-wikipedia-org-db0051ff39"],
+        "{specs.rdna-2-twice-many-vector}"
+      ],
+      "fp64": [
+        1.04375,
+        "derived",
+        ["amd-com-d489a97f61", "en-wikipedia-org-db0051ff39"],
+        "{shared.fp32-over-16-double-precision}"
+      ]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "memory_gb": "estimated",
+      "bandwidth_GBps": "estimated",
+      "bus_bits": "estimated",
+      "msrp": "estimated",
+      "release": "estimated",
+      "compute_units": "estimated",
+      "stream_processors": "estimated",
+      "mem_rate": "estimated",
+      "ray_accelerators": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated"
+    }
+  }
+}

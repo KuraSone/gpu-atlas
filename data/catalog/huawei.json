@@ -1,0 +1,48 @@
+{
+  "unsupported": [
+    {
+      "architectures": [
+        "Ascend 310",
+        "Ascend 310P",
+        "Ascend 910",
+        "Ascend 910B"
+      ],
+      "fields": "^(fp8_|fp6_|fp4_)",
+      "reason": "{huawei.huawei-supports-fp8-fp4-ascend}"
+    },
+    {
+      "architectures": [
+        "Ascend 950",
+        "Ascend 910B",
+        "Ascend 910",
+        "Ascend 310P",
+        "Ascend 310"
+      ],
+      "fields": "^(base_mhz|boost_mhz)$",
+      "reason": "{huawei.huawei-not-publish-ai-core}"
+    }
+  ],
+  "dotProduct": "{huawei.dotProduct}",
+  "gaps": {
+    "default": "{huawei.gaps.default}",
+    "tf32": "{huawei.gaps.tf32}",
+    "bf16_acc32": "{huawei.gaps.bf16_acc32}",
+    "power_w": "{huawei.gaps.power_w}",
+    "process": "{huawei.gaps.process}",
+    "msrp": "{huawei.gaps.msrp}",
+    "release": "{shared.no-official-release-date-was}"
+  },
+  "groups": [],
+  "findings": [],
+  "published": "{huawei.published}",
+  "reference": "{huawei.reference}",
+  "mirrored": "{huawei.mirrored}",
+  "rendering": [
+    {
+      "architecturePrefix": "Ascend",
+      "status": "unsupported",
+      "reason": "{huawei.ascend-ai-compute-processor-without}",
+      "source": "https://www.hiascend.com/hardware/processor"
+    }
+  ]
+}

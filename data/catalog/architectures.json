@@ -1,0 +1,176 @@
+{
+  "Blackwell Ultra": {
+    "vendor": "nvidia"
+  },
+  "Blackwell": {
+    "vendor": "nvidia",
+    "ratios": {
+      "tf32": 1,
+      "fp16_acc32": 2,
+      "bf16_acc32": 2,
+      "int8": 8,
+      "fp8_acc32": 4,
+      "fp4_acc32": 16
+    },
+    "sameClock": true
+  },
+  "Hopper": {
+    "vendor": "nvidia"
+  },
+  "Ada Lovelace": {
+    "vendor": "nvidia",
+    "ratios": {
+      "tf32": 1,
+      "fp16_acc32": 2,
+      "bf16_acc32": 2,
+      "int8": 8,
+      "fp8_acc32": 4,
+      "int4": 16
+    },
+    "sameClock": true,
+    "modifiedSparse": true,
+    "modifiedFP64": 64,
+    "defaults": {
+      "cc": {
+        "value": "8.9",
+        "status": "published",
+        "sources": [
+          "https://developer.nvidia.com/cuda-gpus"
+        ]
+      }
+    }
+  },
+  "Ampere": {
+    "vendor": "nvidia",
+    "ratios": {
+      "tf32": 1,
+      "fp16_acc32": 2,
+      "bf16_acc32": 2,
+      "int8": 8,
+      "int4": 16
+    },
+    "sameClock": true,
+    "modifiedSparse": true,
+    "modifiedFP64": 64
+  },
+  "Turing": {
+    "vendor": "nvidia",
+    "ratios": {
+      "fp16_acc32": 4,
+      "int8": 16,
+      "int4": 32
+    },
+    "modifiedFP64": 32
+  },
+  "Volta": {
+    "vendor": "nvidia"
+  },
+  "Pascal": {
+    "vendor": "nvidia"
+  },
+  "Maxwell": {
+    "vendor": "nvidia"
+  },
+  "Kepler": {
+    "vendor": "nvidia"
+  },
+  "Fermi": {
+    "vendor": "nvidia"
+  },
+  "Tesla": {
+    "vendor": "nvidia"
+  },
+  "CDNA 5": {
+    "vendor": "amd"
+  },
+  "CDNA 4": {
+    "vendor": "amd"
+  },
+  "CDNA 3": {
+    "vendor": "amd"
+  },
+  "CDNA 2": {
+    "vendor": "amd"
+  },
+  "CDNA 1": {
+    "vendor": "amd"
+  },
+  "RDNA 4": {
+    "vendor": "amd"
+  },
+  "RDNA 3.5": {
+    "vendor": "amd"
+  },
+  "RDNA 3": {
+    "vendor": "amd"
+  },
+  "RDNA 2": {
+    "vendor": "amd"
+  },
+  "RDNA 1": {
+    "vendor": "amd"
+  },
+  "GCN 5": {
+    "vendor": "amd"
+  },
+  "GCN 4": {
+    "vendor": "amd"
+  },
+  "GCN 3": {
+    "vendor": "amd"
+  },
+  "Xe3 LPG": {
+    "vendor": "intel"
+  },
+  "Xe2 HPG": {
+    "vendor": "intel"
+  },
+  "Xe2 LPG": {
+    "vendor": "intel"
+  },
+  "Xe HPC": {
+    "vendor": "intel"
+  },
+  "Xe HPG": {
+    "vendor": "intel"
+  },
+  "Xe LPG": {
+    "vendor": "intel"
+  },
+  "Xe LP": {
+    "vendor": "intel"
+  },
+  "Ascend 950": {
+    "vendor": "huawei"
+  },
+  "Ascend 910B": {
+    "vendor": "huawei"
+  },
+  "Ascend 910": {
+    "vendor": "huawei"
+  },
+  "Ascend 310P": {
+    "vendor": "huawei"
+  },
+  "Ascend 310": {
+    "vendor": "huawei"
+  },
+  "MUSA（代次未公布）": {
+    "vendor": "moorethreads"
+  },
+  "花港": {
+    "vendor": "moorethreads"
+  },
+  "平湖": {
+    "vendor": "moorethreads"
+  },
+  "曲院": {
+    "vendor": "moorethreads"
+  },
+  "春晓": {
+    "vendor": "moorethreads"
+  },
+  "苏堤": {
+    "vendor": "moorethreads"
+  }
+}

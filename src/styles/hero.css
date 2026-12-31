@@ -1,0 +1,98 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  padding: 36px 0 35px;
+  overflow: hidden;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url('../assets/dot-grid.svg') repeat,
+    radial-gradient(ellipse at 78% 70%, #65e1b72b, transparent 50%);
+  mask-image: linear-gradient(90deg, transparent 30%, black 80%, transparent);
+}
+.gpu {
+  position: absolute;
+  right: 2%;
+  top: 0;
+  width: 465px;
+  height: 100%;
+  filter: drop-shadow(0 8px 7px #163e3626);
+  z-index: -1;
+}
+h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.9px;
+}
+.hero p {
+  margin-top: 7px;
+  color: var(--muted);
+}
+.hero b {
+  color: var(--green);
+}
+@media (min-width: 761px) {
+  .gpu {
+    height: 90%;
+    top: 4%;
+  }
+  .hero-topic:before {
+    content: ' · ';
+  }
+}
+@media (max-width: 960px) {
+  .gpu {
+    right: -5%;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  :lang(en) .hero p {
+    max-width: 52%;
+  }
+  :lang(en) .hero h1 {
+    font-size: 25px;
+    line-height: 48px;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .gpu {
+    width: 48%;
+    right: 0;
+  }
+  .hero p {
+    max-width: 51%;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 21px 0;
+  }
+  .gpu {
+    width: 44%;
+    top: -6%;
+    right: 0;
+  }
+  .hero p {
+    font-size: 12px;
+    min-height: 36px;
+    max-width: 63%;
+    text-wrap: pretty;
+  }
+  /* One line of the same height in both languages, so the banner keeps its size. */
+  .hero h1 {
+    font-size: clamp(18px, 5.6vw, 22px);
+    line-height: 33px;
+    white-space: nowrap;
+  }
+  .hero p span {
+    display: block;
+  }
+  :lang(en) .hero h1 {
+    font-size: clamp(15px, 4.7vw, 19px);
+    letter-spacing: -0.5px;
+  }
+}

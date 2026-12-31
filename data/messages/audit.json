@@ -1,0 +1,754 @@
+{
+  "scope.fp32": {
+    "zh": "需要该版本的单精度峰值，核心数和时钟只能用于计算理论值。",
+    "en": "This variant needs a published FP32 peak. Core count and clock give only a theoretical estimate."
+  },
+  "scope.fp64": {
+    "zh": "需要常规双精度峰值，不能用 FP64 Tensor Core 吞吐量替代。",
+    "en": "Standard FP64 throughput is required. FP64 Tensor Core throughput is a separate metric."
+  },
+  "scope.memory_type": {
+    "zh": "容量不能确定显存颗粒类型。",
+    "en": "Capacity alone does not identify the memory type."
+  },
+  "scope.memory_gb": {
+    "zh": "不能用整系列的最大显存代表当前配置。",
+    "en": "The maximum capacity for a series may differ from this configuration."
+  },
+  "scope.bandwidth_GBps": {
+    "zh": "需要该显存版本的带宽，位宽与速率相乘是换算值。",
+    "en": "Bandwidth must match the memory variant. Bus width times data rate gives a calculated value."
+  },
+  "scope.cuda_cores": {
+    "zh": "需要该配置实际启用的 CUDA 核心数，完整芯片规格可能更高。",
+    "en": "The active CUDA core count may be lower than the full chip count."
+  },
+  "scope.bus_bits": {
+    "zh": "需要该版本启用的显存总线位宽，不能由容量确定。",
+    "en": "Capacity does not determine the active memory bus width."
+  },
+  "scope.mem_rate": {
+    "zh": "需要每引脚有效速率，显存时钟或总带宽均不是该指标。",
+    "en": "Effective data rate per pin is required. Memory clock and total bandwidth measure different things."
+  },
+  "scope.base_mhz": {
+    "zh": "需要默认基础频率，不能使用 Boost 上限。",
+    "en": "The default base clock is required. Boost is an upper limit."
+  },
+  "scope.boost_mhz": {
+    "zh": "需要该功耗档的 Boost 频率，不能用基础频率代替。",
+    "en": "The boost clock must match this power profile. Base clock alone is insufficient."
+  },
+  "scope.power_w": {
+    "zh": "需要对应版型的显卡功耗，整机电源建议值不可代用。",
+    "en": "Board power is required. Recommended system PSU wattage is a separate rating."
+  },
+  "scope.sm": {
+    "zh": "需要实际启用的 SM 数，未按 CUDA 核心数反推。",
+    "en": "The active SM count is missing and has not been inferred from CUDA cores."
+  },
+  "scope.tensor": {
+    "zh": "需要启用的 Tensor 核心数，不能用 AI TOPS 代表数量。",
+    "en": "AI TOPS does not specify the active Tensor Core count."
+  },
+  "scope.rt": {
+    "zh": "需要启用的 RT 核心数，不能用光追算力代替。",
+    "en": "Ray tracing throughput does not specify the active RT core count."
+  },
+  "scope.l2": {
+    "zh": "需要实际启用的 L2 容量，完整芯片与裁剪型号可能不同。",
+    "en": "Enabled L2 capacity may differ from the full chip specification."
+  },
+  "scope.nvlink": {
+    "zh": "需确认该卡支持 NVLink 并给出双向带宽，PCIe 和 CPU 互连带宽不可代替。",
+    "en": "NVLink support and bidirectional bandwidth need confirmation. PCIe and CPU links are separate."
+  },
+  "scope.msrp": {
+    "zh": "需要该配置的美元首发建议价，零售价和整机售价不适用。",
+    "en": "The launch MSRP in USD is missing. Retail and system prices are excluded."
+  },
+  "scope.release": {
+    "zh": "需要实际上市日期，发布会日期和驱动发布日期不等于开售日期。",
+    "en": "The on-sale date is missing. Announcements and driver releases may have different dates."
+  },
+  "scope.cc": {
+    "zh": "需在 CUDA 名录中匹配该版本，架构名称不能单独证明计算能力。",
+    "en": "Compute capability needs a matching CUDA listing. Architecture alone is insufficient."
+  },
+  "scope.pcie": {
+    "zh": "需要对应板卡的 PCIe 代际，主机插槽规格不能代替。",
+    "en": "The board's PCIe generation may differ from the host slot."
+  },
+  "scope.lanes": {
+    "zh": "需要电气通道数，物理插槽长度不能证明实际通道数。",
+    "en": "Physical slot length does not establish the electrical lane count."
+  },
+  "scope.ai_tops": {
+    "zh": "未匹配到该版本单列的 AI TOPS，不用任意精度峰值补填。",
+    "en": "No separate AI TOPS rating was found for this variant. Precision-specific peaks are excluded."
+  },
+  "scope.tensor_gen": {
+    "zh": "需要该型号的 Tensor Core 代际，CUDA 计算能力不等于核心代数。",
+    "en": "CUDA compute capability alone does not establish the Tensor Core generation."
+  },
+  "scope.vendor_tensor": {
+    "zh": "暂未找到该配置可直接引用的 Tensor 标称值，不用推算结果代替。",
+    "en": "No direct vendor Tensor rating verified for this configuration. Estimates are excluded."
+  },
+  "scope.system_power": {
+    "zh": "需要整个模组或系统的功耗，单 GPU 功耗不能直接代用。",
+    "en": "Module or system power is required. A single GPU rating is insufficient."
+  },
+  "scope.int8_dp4a": {
+    "zh": "只记录明确列出的 DP4A 整数吞吐量，与 Tensor INT8 分开。",
+    "en": "Only explicit DP4A integer throughput is recorded here. Tensor INT8 is separate."
+  },
+  "scope.shader_mhz": {
+    "zh": "需要着色器频率，核心频率不能代替。",
+    "en": "Requires the shader clock. The core clock is not a substitute."
+  },
+  "noTensorAI": {
+    "zh": "本栏统计 Tensor Core 的 AI 峰值，此型号没有 Tensor Core。普通 CUDA 或 DP4A 运算另计。",
+    "en": "This model has no Tensor Cores for this AI peak metric. CUDA and DP4A throughput are separate."
+  },
+  "noLink": {
+    "zh": "此配置不提供 GPU 间 NVLink，PCIe、SLI 和 CPU 互联不计入带宽。",
+    "en": "No GPU-to-GPU NVLink on this configuration. PCIe, SLI and CPU links are excluded."
+  },
+  "consoleClock": {
+    "zh": "主机只公布图形核心的最高频率，没有基础频率或游戏频率。",
+    "en": "The console maker publishes only the peak GPU clock, with no base or game clock."
+  },
+  "consoleNoCache": {
+    "zh": "主机芯片没有配置 Infinity Cache。",
+    "en": "The console chip has no Infinity Cache."
+  },
+  "consolePower": {
+    "zh": "主机厂商只公布整机或电源功耗，没有单列图形核心的功耗。",
+    "en": "The console maker publishes only system or power supply figures, not GPU power."
+  },
+  "consoleNoPcie": {
+    "zh": "游戏主机采用定制集成 SoC 封装，不通过标准独立 PCIe 插槽连接。",
+    "en": "Game consoles use a custom integrated SoC package rather than a discrete PCIe slot."
+  },
+  "consoleNoLink": {
+    "zh": "游戏主机不支持 GPU 间 NVLink 互联。",
+    "en": "Game consoles do not support GPU-to-GPU NVLink."
+  },
+  "consoleSoCDie": {
+    "zh": "游戏主机采用 CPU 与 GPU 集成 SoC 封装，整颗芯片面积与晶体管数包含 CPU 等非 GPU 模块。",
+    "en": "Game consoles use an integrated CPU+GPU SoC; total die area and transistor count include non-GPU blocks."
+  },
+  "noInt4": {
+    "zh": "CUDA 计算能力表 36 未列出该代 Tensor Core 的 INT4 输入支持。FP4 是浮点格式。",
+    "en": "CUDA compute capability table 36 does not list INT4 Tensor inputs for this generation. FP4 is floating point."
+  },
+  "geforceNoLink": {
+    "zh": "该代 GeForce 未提供 NVLink 显卡互连。",
+    "en": "This GeForce generation lacks NVLink."
+  },
+  "maxwellNoLink": {
+    "zh": "Maxwell 早于首批支持 NVLink 的 Pascal GPU。",
+    "en": "Maxwell predates the first Pascal GPUs with NVLink."
+  },
+  "noConnector": {
+    "zh": "该型号没有 NVLink 接口，传统 SLI 带宽不能填入此栏。",
+    "en": "This model has no NVLink interface. Legacy SLI bandwidth does not apply."
+  },
+  "dp4a": {
+    "zh": "本库将这一列限定为 Pascal 的 DP4A 指标。",
+    "en": "This catalog reserves the DP4A field for Pascal."
+  },
+  "laptopPrice": {
+    "zh": "本项只比较独立显卡首发价，笔记本整机价格不适用。",
+    "en": "Laptop system prices are excluded from standalone card launch prices."
+  },
+  "gp100": {
+    "zh": "GP100 的计算能力为 6.0，DP4A 需要 6.1 或更高。",
+    "en": "GP100 has compute capability 6.0. DP4A requires 6.1 or later."
+  },
+  "noRT": {
+    "zh": "该系列没有独立 RT 核心。",
+    "en": "This series has no dedicated RT cores."
+  },
+  "sparseAndTF32": {
+    "zh": "该代不支持此项所需的 Ampere 或更新一代 Tensor Core 功能。",
+    "en": "This feature requires Ampere or newer Tensor Cores."
+  },
+  "noFP8": {
+    "zh": "该代早于 FP8 Tensor Core。",
+    "en": "This generation predates FP8 Tensor Cores."
+  },
+  "noFP4": {
+    "zh": "此架构没有对应的 FP4 或 FP6 Tensor Core 路径。",
+    "en": "This architecture lacks the required FP4 or FP6 Tensor Core support."
+  },
+  "voltaInteger": {
+    "zh": "Volta Tensor Core 不提供此整数精度。",
+    "en": "Volta Tensor Cores do not support this integer precision."
+  },
+  "notApplicable": {
+    "zh": "此配置在源数据中标为不适用，不以零参与排名。",
+    "en": "The source marks this field as inapplicable. It is excluded from rankings."
+  },
+  "voltaAI": {
+    "zh": "Volta 没有 AI TOPS 口径，NVIDIA 按 FP16 Tensor TFLOPS 标称，见 Tensor 标称算力一栏。",
+    "en": "Volta has no AI TOPS rating. NVIDIA rates it in FP16 Tensor TFLOPS, shown in the Tensor rating field."
+  },
+  "mx570": {
+    "zh": "Notebookcheck 提到 2 GB 版理论上具备相关核心，尚未核实该配置启用的单元数和吞吐。",
+    "en": "Notebookcheck mentions possible support on the 2 GB model. Enabled units and throughput remain unverified for this configuration."
+  },
+  "gm108": {
+    "zh": "GM108 的第三方表格存在相互矛盾的面积和晶体管数，缺少对应裸片的原厂资料。",
+    "en": "Third-party GM108 die sizes and transistor counts conflict. A matching official die specification is missing."
+  },
+  "multiDie": {
+    "zh": "该 GPU 使用多裸片封装，现有记录未区分单片面积、裸片合计与封装面积。",
+    "en": "This multi-die GPU lacks separate figures for individual dies, total die area and package area."
+  },
+  "rtx3060Process": {
+    "zh": "GA106 与 GA104 的型号映射存在冲突，尚未核实该 OEM 板卡的芯片资料。",
+    "en": "Conflicting GA106 and GA104 mappings leave the OEM chip unverified."
+  },
+  "h800": {
+    "zh": "联想 LP1814 的 94 GB NVL 列将核心数和主要算力标为 TBD，不能套用 80 GB PCIe 版。",
+    "en": "Lenovo LP1814 marks core counts and key peaks TBD for the 94 GB NVL. The 80 GB PCIe figures do not apply."
+  },
+  "pro5500": {
+    "zh": "该版的 2376 AI TOPS 是稀疏 FP4 峰值，无法据此确定其他精度或累加方式下的吞吐。",
+    "en": "The 2376 AI TOPS rating covers sparse FP4 only. Other precisions and accumulation modes cannot be inferred."
+  },
+  "restrictedAI": {
+    "zh": "D 系列的 AI 吞吐限制与标准版不同，现有资料不足以确认该精度的独立峰值。",
+    "en": "D models have different AI throughput limits. This precision lacks a verified peak."
+  },
+  "oemTensor": {
+    "zh": "该 OEM 版的启用核心或频率与零售版不同，缺少对应配置的 Tensor 分项规格。",
+    "en": "This OEM variant differs in active cores or clocks from retail cards and lacks matching Tensor specifications."
+  },
+  "combinedFP64": {
+    "zh": "现有平台资料合并列出 FP64 与 FP64 Tensor Core，无法确认该配置的常规 FP64 峰值。",
+    "en": "Platform specifications combine FP64 and FP64 Tensor figures. Standard FP64 is unconfirmed."
+  },
+  "noBus": {
+    "zh": "缺少该版每引脚有效速率及显存位宽，不能从总带宽单独确定。",
+    "en": "Bus width and effective per-pin rate are missing. Total bandwidth alone is insufficient."
+  },
+  "derivedBandwidth": {
+    "zh": "带宽本身是推算值，不能作为独立证据反推显存速率。",
+    "en": "Estimated bandwidth cannot independently establish memory speed."
+  },
+  "noCores": {
+    "zh": "该配置缺少启用的 CUDA 核心总数及 SM 数量，不能使用完整芯片的上限。",
+    "en": "Active CUDA core and SM counts are missing. Full chip limits may differ."
+  },
+  "chipConflict": {
+    "zh": "该条目标为 GA106，面积及晶体管数却与 GA104 资料相同。现有记录相互冲突，不能确认为该 OEM 版参数。",
+    "en": "This entry lists GA106 but the area and transistor count match GA104. The OEM specifications remain unverified."
+  },
+  "multipleChips": {
+    "zh": "同名型号有多种芯片记录，缺少逐个版本对应的官方说明。",
+    "en": "Several chips share this model name. Official variant mappings are missing."
+  },
+  "unknownChip": {
+    "zh": "现有芯片映射来自设备记录或第三方表，缺少该型号与代号的 NVIDIA 直接对应。",
+    "en": "The mapping is based on device records or third-party tables. A direct NVIDIA mapping is missing."
+  },
+  "ambiguousDie": {
+    "zh": "同名型号用过几种核心，不能填单一数值。",
+    "en": "Cards of this name use several dies, so no single value applies."
+  },
+  "sparse": {
+    "zh": "需要明确注明结构化稀疏的峰值，不把稠密值直接乘二。",
+    "en": "An explicit structured sparsity peak is required. Dense throughput is not automatically doubled."
+  },
+  "accumulation": {
+    "zh": "需要稠密峰值及 FP32 累加口径。未区分累加精度的 Tensor 峰值和稀疏峰值不能直接采用。",
+    "en": "Dense throughput with FP32 accumulation is required. Sparse peaks or unspecified accumulation are insufficient."
+  },
+  "dense": {
+    "zh": "需要该精度的稠密 Tensor 峰值，厂商综合 AI TOPS 和稀疏峰值不可直接代替。",
+    "en": "This precision requires a dense Tensor peak. Aggregate AI TOPS and sparse peaks are excluded."
+  },
+  "missing": {
+    "zh": "缺少与当前配置一一对应的公开规格。",
+    "en": "No public specification matches this configuration exactly."
+  },
+  "sxmPower": {
+    "zh": "原 SXM2 模组额定上限，不含转接板和风扇。",
+    "en": "Original SXM2 module limit, excluding adapter and fans."
+  },
+  "mobilePower": {
+    "zh": "移动版 GPU 额定功耗上限，改装卡功率限制未核实。",
+    "en": "Laptop GPU power limit. The modified card limit remains unverified."
+  },
+  "sxmBandwidth": {
+    "zh": "沿用 SXM2 模组的 HBM2 标称带宽。",
+    "en": "Rated HBM2 bandwidth of the original SXM2 module."
+  },
+  "a2000Bandwidth": {
+    "zh": "参考研华 60 W、8 GB 模组，实际颗粒速率待核。",
+    "en": "Based on the Advantech 60 W, 8 GB module. Actual memory speed is unverified."
+  },
+  "mobileBandwidth": {
+    "zh": "沿用移动版的显存带宽，改装版颗粒速率待核。",
+    "en": "Based on laptop bandwidth. Memory speed after modification is unverified."
+  },
+  "modifiedSparse": {
+    "zh": "参考原型的结构化稀疏峰值，缺少直接列值时按稠密峰值的两倍估算。",
+    "en": "Based on the original sparse peak or twice the dense peak when no sparse figure is available."
+  },
+  "modified": {
+    "zh": "参考原卡峰值，改装卡未实测。",
+    "en": "Original card peak. The modified card has not been tested."
+  },
+  "multiBoard": {
+    "zh": "由单颗 GPU 的规格合计，厂商没有在所引资料中直接列出此整板值。",
+    "en": "Sum of individual GPU specifications. The source lacks a board total."
+  },
+  "rack": {
+    "zh": "按 NVL72 机柜规格换算成双 GPU 模组，未找到相同口径的直接列值。",
+    "en": "Scaled from NVL72 rack specifications to a dual-GPU module. No equivalent direct figure was found."
+  },
+  "fp32": {
+    "zh": "由 CUDA 核心数和频率计算，时钟档位会影响结果。",
+    "en": "Calculated from CUDA cores and clock speed. Results vary with the clock profile."
+  },
+  "bandwidth": {
+    "zh": "由显存速率和位宽换算，缺少对应版本直接列出的带宽。",
+    "en": "Calculated from memory speed and bus width. No direct figure was found for this variant."
+  },
+  "consumer": {
+    "zh": "按同架构吞吐比例或标称峰值换算，引用的规格只能支持输入参数。",
+    "en": "Estimated from architecture ratios or rated peaks. Sources support only the input parameters."
+  },
+  "workstation": {
+    "zh": "由稀疏峰值及同代 Tensor 吞吐比例换算，未取得独立分项列值。",
+    "en": "Estimated from sparse peaks and same-generation Tensor ratios. No separate figure was found."
+  },
+  "derived": {
+    "zh": "由厂商峰值换算，未确认同一配置、精度和稠密口径的直接列值。",
+    "en": "Converted from vendor peaks. No direct dense figure was verified for this configuration and precision."
+  },
+  "modifiedMissing": {
+    "zh": "改装版不是 NVIDIA 出厂配置，需该样卡的实测或改装记录。",
+    "en": "This modification requires measurements or records for the specific card."
+  },
+  "sameClock": {
+    "zh": "按相同核心频率记录，稠密 TF32 与 FP32 峰值相同。",
+    "en": "Dense TF32 and FP32 have the same peak throughput at the same core clock."
+  },
+  "technicalCity": {
+    "zh": "Technical City 型号规格表，上市时间与价格按该站记录，实际板卡可能有差异。",
+    "en": "Technical City model specifications, including reported sale dates and prices where applicable. Individual boards may vary."
+  },
+  "deviceQuery": {
+    "zh": "来自 CUDA deviceQuery 设备记录，最高时钟为驱动报告值，缓存按 MiB 换算。",
+    "en": "CUDA deviceQuery record. Maximum clocks are driver-reported and cache sizes are converted to MiB."
+  },
+  "research": {
+    "zh": "来自第三方研究资料中的 GPU 缓存规格。",
+    "en": "GPU cache size reported in third-party research."
+  },
+  "notebook": {
+    "zh": "Notebookcheck 移动版规格，笔记本厂商可调整频率与功耗。",
+    "en": "Notebookcheck laptop specifications. Clock and power settings can vary by manufacturer."
+  },
+  "pcie": {
+    "zh": "来自第三方规格表的 PCIe 版本与通道数。",
+    "en": "PCIe generation and lane count come from a third-party specification table."
+  },
+  "wiki": {
+    "zh": "来自第三方型号规格表，具体板卡或笔记本配置可能有差异。",
+    "en": "Third-party specifications. Individual boards and laptop configurations may vary."
+  },
+  "sunway": {
+    "zh": "采用 Sunway 的 A800 40GB Active 列，稠密和稀疏值分别记录。",
+    "en": "Based on Sunway's A800 40GB Active column. Dense and sparse figures are separate."
+  },
+  "originalCard": {
+    "zh": "沿用原型的芯片记录，改装卡实际核心仍需核实。",
+    "en": "Original chip mapping. The modified card still needs verification."
+  },
+  "modification": {
+    "zh": "非 NVIDIA 出厂配置，原卡规格不能证明改装后的数据。",
+    "en": "This aftermarket configuration cannot be verified from the original specifications alone."
+  },
+  "unverifiedMatch": {
+    "zh": "型号与芯片的对应关系仍需核实。",
+    "en": "The model-to-chip mapping still needs verification."
+  },
+  "memoryType": {
+    "zh": "沿用显存容量出处，显存类型仍需单独核对。",
+    "en": "The capacity source is reused. Memory type needs separate verification."
+  },
+  "multipleSources": {
+    "zh": "原记录关联多份资料，尚未定位到唯一的官方列值。",
+    "en": "Several sources are linked. A unique official figure has yet to be identified."
+  },
+  "accumulationUnknown": {
+    "zh": "已有厂商峰值来源，仍需逐项确认是否明确指定 FP32 累加。",
+    "en": "The vendor peak is sourced. Explicit FP32 accumulation still needs verification."
+  },
+  "official": {
+    "zh": "现有字段引用 NVIDIA 资料，可按链接核对具体规格。",
+    "en": "See the linked NVIDIA specification for this field."
+  },
+  "partner": {
+    "zh": "有设备厂商记录，尚未对应到 NVIDIA 的同版规格。",
+    "en": "The system vendor record lacks a matching NVIDIA specification."
+  },
+  "external": {
+    "zh": "资料由外站托管，尚未核验 NVIDIA 原始链接。",
+    "en": "The data is externally hosted. The original NVIDIA link remains unverified."
+  },
+  "laptop": {
+    "zh": "移动版的时钟与功耗因整机散热配置而异。",
+    "en": "Laptop clocks and power vary with system cooling."
+  },
+  "nvidia-gave-no-recommended-price": {
+    "zh": "12 GB 版首发时 NVIDIA 没有公布建议价，媒体后来提到的 799 美元未经 NVIDIA 确认。",
+    "en": "NVIDIA gave no recommended price when the 12 GB version launched. The $799 later reported by the press was not confirmed by NVIDIA."
+  },
+  "nvidia-gave-no-separate-price": {
+    "zh": "NVIDIA 公布 GDDR6X 版时没有给出单独的建议价，媒体表格里的 399 美元是 GDDR6 版的价格。",
+    "en": "NVIDIA gave no separate price when it announced the GDDR6X version. The $399 in press tables is the price of the GDDR6 version."
+  },
+  "nvidia-gave-no-recommended-price-when": {
+    "zh": "NVIDIA 公布 8 GB 版时没有给出建议价，媒体当时也标为待定。",
+    "en": "NVIDIA gave no recommended price when it announced the 8 GB version, and the press listed it as to be determined."
+  },
+  "techspot-confirms-12-gb-version": {
+    "zh": "TechSpot 确认 12 GB 版没有官方建议价，也没有 Founders Edition。",
+    "en": "TechSpot confirms that the 12 GB version had no official price and no Founders Edition."
+  },
+  "only-press-report-140-150": {
+    "zh": "只有媒体传出的 140 至 150 美元，NVIDIA 没有公布建议价。",
+    "en": "Only a press report of $140 to $150 exists. NVIDIA published no recommended price."
+  },
+  "hothardware-confirms-nvidia-gave-no": {
+    "zh": "HotHardware 确认 NVIDIA 发布时没有提到价格。",
+    "en": "HotHardware confirms that NVIDIA gave no price at launch."
+  },
+  "computerbase-confirms-nvidia-set-no": {
+    "zh": "ComputerBase 确认 NVIDIA 没有给高频显存版建议价，只有各品牌的零售价。",
+    "en": "ComputerBase confirms that NVIDIA set no price for the faster-memory version. Only retail prices of partner cards exist."
+  },
+  "sold-only-china-12-999": {
+    "zh": "只在中国发售，定价 12,999 元人民币，没有美元建议价。",
+    "en": "Sold only in China at 12,999 yuan, with no recommended price in US dollars."
+  },
+  "sold-only-china-16-499": {
+    "zh": "只在中国发售，定价 16,499 元人民币。媒体写的 2,299 美元是换算值，不是官方建议价。",
+    "en": "Sold only in China at 16,499 yuan. The $2,299 in the press is a conversion, not an official price."
+  },
+  "cg-channel-confirms-nvidia-announced": {
+    "zh": "CG Channel 确认 NVIDIA 没有公布 RTX PRO Blackwell 的建议价，8,565 美元是经销商标价。",
+    "en": "CG Channel confirms that NVIDIA announced no prices for RTX PRO Blackwell. The $8,565 figure is a reseller listing."
+  },
+  "cg-channel-confirms-nvidia-announced-no": {
+    "zh": "CG Channel 确认 NVIDIA 没有公布 RTX PRO Blackwell 的建议价，市面价格来自经销商。",
+    "en": "CG Channel confirms that NVIDIA announced no prices for RTX PRO Blackwell. Market prices come from resellers."
+  },
+  "notebookcheck-confirms-nvidia-gave-no": {
+    "zh": "Notebookcheck 确认 NVIDIA 没有给出价格，媒体标题里的 17,999 美元未能核实。",
+    "en": "Notebookcheck confirms that NVIDIA gave no price. The $17,999 in one press headline could not be verified."
+  },
+  "product-page-appeared-september-14": {
+    "zh": "2026 年 9 月 14 日产品页出现时标为即将推出，没有开售日期。",
+    "en": "The product page appeared on September 14, 2026, marked as coming soon, with no sales date."
+  },
+  "toms-hardware-confirms-card-supplied": {
+    "zh": "Tom's Hardware 确认该卡由整机厂商供货，发布时没有公布价格。",
+    "en": "Tom's Hardware confirms that the card is supplied through system makers and had no announced price."
+  },
+  "launch-material-pny-nvidia-lists": {
+    "zh": "PNY 和 NVIDIA 的发布资料都没有写价格。",
+    "en": "Launch material from PNY and NVIDIA lists no price."
+  },
+  "develop3d-records-only-euro-pound": {
+    "zh": "DEVELOP3D 只记录了欧元和英镑的首发价，没有美元建议价。",
+    "en": "DEVELOP3D records only euro and pound launch prices, with no US dollar price."
+  },
+  "only-retail-prices-were-found": {
+    "zh": "只查到零售价，没有首发建议价。",
+    "en": "Only retail prices were found, with no launch price."
+  },
+  "techgage-lists-199-without-saying": {
+    "zh": "Techgage 列出的 199 美元没有注明是首发价还是当时售价。",
+    "en": "Techgage lists $199 without saying whether it is the launch price or a current price."
+  },
+  "cg-channel-confirms-no-price": {
+    "zh": "CG Channel 确认发布时没有公布价格，媒体的 5,000 至 7,000 美元都是猜测。",
+    "en": "CG Channel confirms that no price was announced. The $5,000 to $7,000 in the press is a guess."
+  },
+  "system-makers-set-their-own": {
+    "zh": "整机由各品牌自行定价，NVIDIA 没有公布建议价。",
+    "en": "System makers set their own prices. NVIDIA published none."
+  },
+  "third-party-1830-mhz-gives": {
+    "zh": "第三方的 1830 MHz 按核心数只有 69 TFLOPS，与官方 75 TFLOPS 不符，列出的 120 MHz 是最低频率，不是基础频率。",
+    "en": "The third-party 1830 MHz gives only 69 TFLOPS with this core count, short of the official 75 TFLOPS, and the listed 120 MHz is the minimum clock, not the base clock."
+  },
+  "third-party-table-lists-126": {
+    "zh": "第三方写 126 MB，GB200 的设备读数是 136 MB，两者不一致。",
+    "en": "A third-party table lists 126 MB while a device reading on the GB200 shows 136 MB."
+  },
+  "nvidia-architecture-article-lists-neither": {
+    "zh": "NVIDIA 的架构文章没有列频率和 L2，也没有公开的设备读数。",
+    "en": "The NVIDIA architecture article lists neither clocks nor L2, and no public device readings were found."
+  },
+  "nvidia-publishes-only-module-throughput": {
+    "zh": "NVIDIA 只公布整组算力，没有写每颗 GPU 启用的核心数和频率。L2 只有一份 136 MB 的设备读数，与第三方的 126 MB 不符。",
+    "en": "NVIDIA publishes only module throughput, not the enabled cores or clocks per GPU. The only L2 device reading, 136 MB, differs from the 126 MB in a third-party table."
+  },
+  "nvidia-architecture-article-gives-160": {
+    "zh": "NVIDIA 架构文章只写完整芯片的 160 个 SM、20480 个核心，没有写出货版启用多少，也没有频率和 L2。",
+    "en": "The NVIDIA architecture article gives 160 SMs and 20,480 cores for the full chip only, not the enabled count of shipping parts, clocks or L2."
+  },
+  "nvidia-datasheet-lists-252-gb": {
+    "zh": "NVIDIA 数据表只列显存 252 GB、7.1 TB/s 和算力，没有核心数、频率、位宽和 L2。",
+    "en": "The NVIDIA datasheet lists 252 GB of memory, 7.1 TB/s and throughput, but not core counts, clocks, bus width or L2."
+  },
+  "nvidia-publishes-power-one-gpu": {
+    "zh": "NVIDIA 只公布单颗 GPU 和整柜功耗，没有列出这个双 GPU 模组的功耗。",
+    "en": "NVIDIA publishes power for one GPU and for the rack, not for this dual-GPU module."
+  },
+  "nvidia-datasheet-lists-no-gpu": {
+    "zh": "NVIDIA 数据表没有列 GPU 频率，公开的设备记录只有核心数和显存容量。",
+    "en": "The NVIDIA datasheet lists no GPU clocks, and public device records show only core count and memory size."
+  },
+  "single-device-record-shows-maximum": {
+    "zh": "只有一份设备记录写最高 1980 MHz，按核心数算出 39.5 TFLOPS，与公布的 44 TFLOPS 不符。",
+    "en": "A single device record shows a maximum of 1980 MHz, which gives 39.5 TFLOPS with this core count instead of the listed 44 TFLOPS."
+  },
+  "reuters-reported-only-small-batches": {
+    "zh": "路透社 2024 年 2 月只报道小批量到货，NVIDIA 没有公布上市日期。",
+    "en": "Reuters reported only small batches arriving in February 2024. NVIDIA published no sales date."
+  },
+  "reports-february-2024-still-said": {
+    "zh": "2024 年 2 月的报道仍写即将推出，此后没有查到开售日期。",
+    "en": "Reports in February 2024 still said coming soon, and no sales date was found after that."
+  },
+  "nvidia-lists-different-int4-ratios": {
+    "zh": "官方给同代 L4 和 L40S 的 INT4 比例不同，不能确定 L20 适用哪一种。",
+    "en": "NVIDIA lists different INT4 ratios for the L4 and L40S of the same generation, so the ratio for the L20 is unclear."
+  },
+  "listed-24-1-tflops-would": {
+    "zh": "按公布的 24.1 TFLOPS 和现有核心数反推需要 3.4 GHz，核心数或算力有一项存疑，没有可靠频率。",
+    "en": "The listed 24.1 TFLOPS would need 3.4 GHz with the recorded core count, so one of them is doubtful and no reliable clock exists."
+  },
+  "third-party-1755-mhz-gives": {
+    "zh": "第三方的 1755 MHz 只有 59.3 TFLOPS，与官方 67 TFLOPS 不符。",
+    "en": "The third-party 1755 MHz gives only 59.3 TFLOPS, not the official 67 TFLOPS."
+  },
+  "lenovo-material-says-only-product": {
+    "zh": "联想资料只写已停售，没有上市日期。",
+    "en": "Lenovo material says only that the product is withdrawn, with no launch date."
+  },
+  "nvidia-announced-march-2023-second": {
+    "zh": "NVIDIA 在 2023 年 3 月发布，只写下半年供货，没有具体日期。",
+    "en": "NVIDIA announced it in March 2023 for the second half of the year, with no exact date."
+  },
+  "third-party-pages-copy-clocks": {
+    "zh": "第三方页面照抄了工作站版的频率和带宽，与 NVIDIA 服务器版的数据不符。",
+    "en": "Third-party pages copy the clocks and bandwidth of the workstation version, which do not match the NVIDIA server data."
+  },
+  "nvidia-says-only-server-makers": {
+    "zh": "NVIDIA 只写 2025 年内由各服务器厂商供货，没有具体日期。",
+    "en": "NVIDIA says only that server makers would ship it during 2025, with no exact date."
+  },
+  "neither-nvidia-nor-lenovo-table": {
+    "zh": "NVIDIA 和联想的规格表都没有列频率。",
+    "en": "Neither the NVIDIA nor the Lenovo table lists clocks."
+  },
+  "announced-gtc-march-2026-no": {
+    "zh": "2026 年 3 月 GTC 发布，没有查到开售日期。",
+    "en": "Announced at GTC in March 2026. No sales date was found."
+  },
+  "neither-notebookcheck-nor-nvidia-product": {
+    "zh": "Notebookcheck 和 NVIDIA 产品页都没有列频率。",
+    "en": "Neither Notebookcheck nor the NVIDIA product page lists clocks."
+  },
+  "third-party-tables-cover-only": {
+    "zh": "第三方只有 GDDR5 版的频率。按 FP32 反推，本版约为 863 MHz，没有资料可以印证。",
+    "en": "Third-party tables cover only the GDDR5 version. The FP32 figure implies about 863 MHz here, with nothing to confirm it."
+  },
+  "third-party-tables-cover-only-gm108": {
+    "zh": "第三方表格只对应 GM108 的 GDDR5 版。",
+    "en": "Third-party tables cover only the GM108 version with GDDR5."
+  },
+  "every-device-reading-shows-902": {
+    "zh": "设备读数都是 902 MHz，其中写明带宽的确认为 DDR3。它比资料里 DDR3 版 936 MHz 的基础频率还低，两者矛盾。",
+    "en": "Every device reading shows 902 MHz, and those with bandwidth confirm DDR3. This is below the 936 MHz base clock listed for the DDR3 version, so the sources conflict."
+  },
+  "device-readings-top-out-1020": {
+    "zh": "设备读数最高 1020 MHz，比资料里 1029 MHz 的基础频率还低，两者矛盾。",
+    "en": "Device readings top out at 1020 MHz, below the listed 1029 MHz base clock, so the sources conflict."
+  },
+  "device-readings-2-gb-version": {
+    "zh": "2 GB 版的设备读数有 1176 和 1098 MHz 两组，各有多份记录，不能确定默认值。",
+    "en": "Device readings of the 2 GB version fall into two groups, 1176 and 1098 MHz, each with several records, so the default is unclear."
+  },
+  "1-mb-third-party-tables": {
+    "zh": "第三方的 1 MB 对应 GM206 版，没有 GM204 版的数据。",
+    "en": "The 1 MB in third-party tables belongs to the GM206 version. No figure exists for the GM204 version."
+  },
+  "sources-give-1064-or-1126": {
+    "zh": "基础频率有 1064 和 1126 MHz 两种，Boost 读数有 1178、1216、1266 MHz，来源互相矛盾。",
+    "en": "Sources give 1064 or 1126 MHz for the base clock, and 1178, 1216 or 1266 MHz for boost."
+  },
+  "neither-notebookcheck-nor-other-tables": {
+    "zh": "Notebookcheck 和其他规格表都没有写 Boost 频率。",
+    "en": "Neither Notebookcheck nor other tables list a boost clock."
+  },
+  "third-party-667-mhz-gives": {
+    "zh": "第三方的 667 MHz 只有 0.85 TFLOPS，与官方 1.4 TFLOPS 不符。",
+    "en": "The third-party 667 MHz gives only 0.85 TFLOPS, not the official 1.4 TFLOPS."
+  },
+  "no-table-or-device-reading": {
+    "zh": "没有查到规格表或设备读数。",
+    "en": "No table or device reading was found."
+  },
+  "third-party-table-lists-x8": {
+    "zh": "第三方写 x8，设备读数是 x4，两者矛盾。",
+    "en": "A third-party table lists x8 while a device reading shows x4."
+  },
+  "sources-same-gm108-die-give": {
+    "zh": "同核心 GM108 的资料有 x4、x8、x16 三种写法，没有本型号的读数。",
+    "en": "Sources for the same GM108 die give x4, x8 or x16, and no reading exists for this model."
+  },
+  "only-january-2023-announcement-date": {
+    "zh": "6 GB 版只有 2023 年 1 月的发布日期，没有开售日期。",
+    "en": "Only the January 2023 announcement date is known for the 6 GB version."
+  },
+  "only-announcement-date-april-12": {
+    "zh": "只有 2021 年 4 月 12 日的发布日期，没有开售日期。",
+    "en": "Only the announcement date of April 12, 2021 is known."
+  },
+  "only-march-2025-announcement-date": {
+    "zh": "只有 2025 年 3 月的发布日期，没有首款整机的开售日期。",
+    "en": "Only the March 2025 announcement date is known, not the first system on sale."
+  },
+  "some-dual-gpu-laptops-used": {
+    "zh": "有双卡笔记本用过 TU104，桌面版也支持 NVLink，没有资料说明本型号是否引出接口。",
+    "en": "Some dual-GPU laptops used TU104 and the desktop cards support NVLink. No source says whether this model exposes the link."
+  },
+  "nvidia-lenovo-tables-not-mention": {
+    "zh": "NVIDIA 和联想的规格表都没有提到 NVLink，也没有写明不支持。",
+    "en": "The NVIDIA and Lenovo tables do not mention NVLink, nor do they rule it out."
+  },
+  "testing-shows-only-1007-mhz": {
+    "zh": "实测只有主机模式 1007 MHz 和掌机模式 561 MHz 两档，没有基础频率。",
+    "en": "Testing shows only 1007 MHz docked and 561 MHz handheld, with no base clock."
+  },
+  "console-switches-between-fixed-docked": {
+    "zh": "主机按底座和掌机模式切换固定频率，没有基础频率。",
+    "en": "The console switches between fixed docked and handheld clocks and has no base clock."
+  },
+  "nintendo-nvidia-published-no-figures": {
+    "zh": "任天堂和 NVIDIA 没有公布这颗定制芯片的数据，不能套用独立显卡的比例。",
+    "en": "Nintendo and NVIDIA published no figures for this custom chip, and discrete GPU ratios may not apply."
+  },
+  "no-double-precision-data-exists": {
+    "zh": "没有这颗芯片的双精度资料。",
+    "en": "No double-precision data exists for this chip."
+  },
+  "l2-figures-third-party-tables": {
+    "zh": "第三方表格的 L2 只对应 GM107 版，没有 GM206 版的数据。",
+    "en": "L2 figures in third-party tables cover only the GM107 version, not the GM206 version."
+  },
+  "third-party-table-lists-4": {
+    "zh": "第三方写 4 MB，但同一页把位宽也写成完整核心的 256 bit，本型号只有 192 bit，不能采用。",
+    "en": "A third-party table lists 4 MB, but the same page also gives the 256-bit bus of the full die. This model has 192 bits, so the figure is not used."
+  },
+  "no-nvidia-specification-sheet-was": {
+    "zh": "没有查到这款半高卡的 NVIDIA 规格表。",
+    "en": "No NVIDIA specification sheet was found for this half-height card."
+  },
+  "only-regular-titan-v-confirmed": {
+    "zh": "只有普通版 TITAN V 确认不支持 NVLink，没有这款纪念版的资料。",
+    "en": "Only the regular TITAN V is confirmed to lack NVLink. Nothing covers this limited edition."
+  },
+  "third-party-date-november-2022": {
+    "zh": "第三方的 2022 年 11 月是 A800 PCIe 加速卡的日期，不是这款工作站卡的。",
+    "en": "The third-party date of November 2022 belongs to the A800 PCIe accelerator, not this workstation card."
+  },
+  "nvidia-product-page-lists-427": {
+    "zh": "NVIDIA 产品页列出 427.6 TFLOPS，规格表列出 327.6 TFLOPS，暂不换算。",
+    "en": "The NVIDIA product page lists 427.6 TFLOPS and the datasheet lists 327.6 TFLOPS. No conversion was made."
+  },
+  "nvidia-projected-shipments-within-quarter": {
+    "zh": "NVIDIA 在发布 80 GB 版时仅预计当季发货，未给出具体首发日。",
+    "en": "NVIDIA projected shipments within the quarter for the 80 GB version without giving an exact date."
+  },
+  "available-clock-bus-width-figures": {
+    "zh": "现有移动版时钟和位宽资料对应 2 GB、18 W，无法确认此 4 GB、25 W 版本。",
+    "en": "Available clock and bus width figures cover a 2 GB, 18 W model. The 4 GB, 25 W variant is unverified."
+  },
+  "937-1203-mhz-oem-record": {
+    "zh": "匹配到 937 / 1203 MHz 的 OEM 记录为 4 GB，本条是 2 GB。零售版仅有 768 个核心，也不能代用。",
+    "en": "The 937 / 1203 MHz OEM record is for 4 GB. This version has 2 GB and the retail card has only 768 cores."
+  },
+  "4-gb-gm206-listing-1201": {
+    "zh": "匹配 GM206、4 GB 和 1201 MHz 的资料只给出建议电源功率，不能作为显卡功耗。",
+    "en": "The 4 GB GM206 listing at 1201 MHz only specifies recommended PSU wattage."
+  },
+  "3-gb-192-bit-gm204": {
+    "zh": "GM204、3 GB、192 位 OEM 版的功耗栏为空，不能套用 GM206 零售版的 120 W。",
+    "en": "The 3 GB, 192-bit GM204 OEM board lacks a rating. The retail GM206 rating of 120 W does not apply."
+  },
+  "graceNoPcie": {
+    "zh": "GPU 通过 NVLink-C2C 连接 Grace CPU，PCIe 接口属于 CPU 和主板。",
+    "en": "The GPU connects to the Grace CPU over NVLink-C2C. PCIe belongs to the CPU and board."
+  },
+  "vendorOnly": {
+    "zh": "<1> 显卡专用的指标，不适用于其他厂商。",
+    "en": "<1>-only metric; it does not apply to other vendors."
+  },
+  "superchipPower": {
+    "zh": "该条目是 CPU 与 GPU 组合，不能把<1>填成单 GPU 功耗。",
+    "en": "This CPU and GPU module has a combined rating of <1>, which cannot be assigned to one GPU."
+  },
+  "noTensor": {
+    "zh": "<1> 的该系列没有 Tensor Core。普通指令吞吐量不计入此项。",
+    "en": "<1> models in this series lack Tensor Cores. Standard instruction throughput is excluded."
+  },
+  "serverRating": {
+    "zh": "服务器版规格页列出 <1>，未明确区分稠密与稀疏口径，不能沿用工作站版的比例。",
+    "en": "The server specification lists <1> without distinguishing dense and sparse throughput. Workstation ratios may differ."
+  },
+  "dieEvidence": {
+    "zh": "需要 <1> 的芯片资料，不能套用同架构另一颗裸片的数据。",
+    "en": "Chip data is needed for <1>. Other dies in the same architecture may differ."
+  },
+  "dieList": {
+    "zh": "各核心分别为 <1>。",
+    "en": "Per die: <1>."
+  },
+  "oemPower": {
+    "zh": "未匹配到 <1>、<2>、<3> 核心 OEM 板卡的功耗表，零售版功耗不可代用。",
+    "en": "No matching power specification was found for the <1>, <2>, <3>-core OEM board. Retail ratings may differ."
+  },
+  "superchipCores": {
+    "zh": "未核实 <1> 版本的启用核心总数，不能从单颗完整芯片或整柜配置推定。",
+    "en": "Active core count is unverified for the <1> variant. Full chip or rack totals cannot establish it."
+  },
+  "chipMatch": {
+    "zh": "按 <1> 匹配芯片参数。",
+    "en": "Matched <1> to chip specifications."
+  },
+  "wikiChip": {
+    "zh": "根据 <1> 匹配第三方芯片表，仅用于核对裸片参数。",
+    "en": "Matched <1> against a third-party chip table for die specifications only."
+  },
+  "hgx": {
+    "zh": "使用 HGX 八卡总量折算单卡。",
+    "en": "Calculated per GPU from the eight-GPU HGX total."
+  },
+  "hgxDense": {
+    "zh": "使用 HGX 八卡总量折算单卡，并将稀疏峰值换算成稠密值。",
+    "en": "Calculated per GPU from the eight-GPU HGX total, converting sparse throughput to dense throughput."
+  }
+}

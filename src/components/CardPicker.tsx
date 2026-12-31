@@ -1,0 +1,161 @@
+import { useState } from 'react'
+import { ListChecks, Search } from 'lucide-react'
+import GradualRows from './GradualRows'
+import { Button } from './ui/button'
+import { Checkbox } from './ui/checkbox'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
+import { Input } from './ui/input'
+import { compactText } from '../catalog/search'
+import type { Shown } from '../catalog/shown'
+import { flip } from '../lib/utils'
+
+type Translate = (text: string) => string
+export type Card = { id: string; name: string; detail: string; value?: string }
+type Action = { label: string; primary?: boolean; run: (ids: string[]) => void }
+
+// A searchable checklist. It fills a dialog, and the actions say what happens to the ticked cards.
+export default function CardPicker({
+  rows: cards,
+  initial,
+  t,
+  actions,
+  cancel,
+}: {
+  rows: Card[]
+  initial: string[]
+  t: Translate
+  actions: Action[]
+  cancel: () => void
+}) {
+  const [ids, setIds] = useState(() => new Set(initial))
+  const [query, setQuery] = useState('')
+  const [only, setOnly] = useState(false)
+  const rows = cards.filter(
+    (row) => (!only || ids.has(row.id)) && compactText(row.name + row.detail).includes(compactText(query)),
+  )
+  return (
+    <>
+      <div className="relative mx-5 mt-3">
+        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="search"
+          value={query}
+          aria-label={t('搜索显卡型号')}
+          placeholder={t('搜索显卡型号')}
+          className="h-9 pl-8"
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+      <div className="picker-tools">
+        <label>
+          <Checkbox checked={only} onCheckedChange={() => setOnly(!only)} />
+          {t('仅看已选')}
+        </label>
+        <button
+          disabled={!rows.length || only}
+          onClick={() => setIds(new Set([...ids, ...rows.map((r) => r.id)]))}
+        >
+          {t('全选')}
+        </button>
+        <button
+          disabled={!ids.size}
+          onClick={() => {
+            setIds(new Set())
+            setOnly(false)
+          }}
+        >
+          {t('清空选择')}
+        </button>
+      </div>
+      <div className="dialog-body picker-list">
+        <GradualRows
+          rows={rows}
+          view={query + only}
+          rowKey={(row) => row.id}
+          render={(row) => (
+            <label className="option">
+              <Checkbox
+                checked={ids.has(row.id)}
+                onCheckedChange={() => setIds(new Set(flip([...ids], row.id)))}
+              />
+              <span>
+                <b>{row.name}</b>
+                <small>{row.detail}</small>
+              </span>
+              {row.value && <strong>{row.value}</strong>}
+            </label>
+          )}
+        />
+        {!rows.length && <p>{t(only ? '还没有选择显卡' : '没有匹配的显卡')}</p>}
+      </div>
+      <div className="share-actions">
+        <span aria-live="polite">
+          {t('已选')} {ids.size}
+        </span>
+        <Button variant="outline" className="tool" onClick={cancel}>
+          {t('取消')}
+        </Button>
+        {actions.map(({ label, primary, run }) => (
+          <Button
+            key={label}
+            variant={primary ? 'default' : 'outline'}
+            disabled={!ids.size}
+            className={primary ? 'primary' : 'tool'}
+            onClick={() => run([...ids])}
+          >
+            {t(label)}
+          </Button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export type Choice = {
+  // Every card the filters allow, including hidden ones.
+  cards: () => Card[]
+  shown: Shown
+  apply: (only: boolean, ids: string[]) => void
+}
+
+export function ChooseCards({ t, cards, shown, apply }: Choice & { t: Translate }) {
+  const [rows, setRows] = useState<Card[]>()
+  const close = () => setRows(undefined)
+  const run = (only: boolean) => (ids: string[]) => {
+    apply(only, ids)
+    close()
+  }
+  return (
+    <>
+      <Button
+        variant="outline"
+        className="tool choose"
+        title={t('选择要显示或隐藏的显卡')}
+        aria-pressed={shown.only}
+        onClick={() => setRows(cards())}
+      >
+        <ListChecks />
+        {t('选卡')}
+      </Button>
+      {rows && (
+        <Dialog open onOpenChange={(open) => !open && close()}>
+          <DialogContent className="dialog share-panel p-0" closeLabel={t('关闭')}>
+            <DialogHeader>
+              <DialogTitle>{t('选择显卡')}</DialogTitle>
+            </DialogHeader>
+            <CardPicker
+              rows={rows}
+              initial={shown.only ? shown.ids : []}
+              t={t}
+              cancel={close}
+              actions={[
+                { label: '隐藏选中', run: run(false) },
+                { label: '只看选中', primary: true, run: run(true) },
+              ]}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
+    </>
+  )
+}

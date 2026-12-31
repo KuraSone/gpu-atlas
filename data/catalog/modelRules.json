@@ -1,0 +1,258 @@
+{
+  "patterns": {
+    "rtx": "^(RTX |Quadro RTX |TITAN RTX)",
+    "founders": " FE$"
+  },
+  "names": {
+    "quadro": "Quadro",
+    "quadroRtx": "Quadro RTX",
+    "professional": "RTX "
+  },
+  "groups": {
+    "mx570": [
+      "mx570-laptop-2gb-gddr6",
+      "mx570-laptop-4gb-gddr6"
+    ],
+    "h800": [
+      "h800-nvl-pcie-94gb-hbm3"
+    ],
+    "pro5500": [
+      "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+    ],
+    "server": [
+      "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7",
+      "rtx-pro-4500-server-pcie-32gb-gddr7"
+    ],
+    "restricted": [
+      "rtx-4090-d-desktop-24gb-gddr6x",
+      "rtx-5090-d-desktop-32gb-gddr7",
+      "rtx-5090-d-v2-desktop-24gb-gddr7",
+      "rtx-4090-d-desktop-24gb-gddr6x-mod-48"
+    ],
+    "combinedFP64": [
+      "b300-hgx-288gb-hbm3e",
+      "b200-hgx-180gb-hbm3e",
+      "gb300-superchip-558gb-hbm3e",
+      "gb300-dgx-station-superchip-252gb-hbm3e"
+    ],
+    "rack": [
+      "gb300-superchip-558gb-hbm3e"
+    ],
+    "hgx": [
+      "b300-hgx-288gb-hbm3e",
+      "b200-hgx-180gb-hbm3e"
+    ],
+    "workstation": [
+      "rtx-a5000-desktop-24gb-gddr6",
+      "rtx-a4000-desktop-16gb-gddr6"
+    ],
+    "modifiedWorkstation": [
+      "rtx-a2000-desktop-6gb-gddr6",
+      "rtx-a2000-desktop-12gb-gddr6",
+      "rtx-a2000-laptop-4gb-gddr6",
+      "rtx-a2000-laptop-8gb-gddr6",
+      "rtx-a2000-laptop-8gb-gddr6-mod-8"
+    ],
+    "oem": [
+      "gtx-745-oem-desktop-4gb-ddr3",
+      "gtx-950-oem-desktop-2gb-gddr5",
+      "gtx-960-oem-desktop-4gb-gddr5",
+      "gtx-960-oem-desktop-3gb-gddr5",
+      "rtx-3050-oem-desktop-8gb-gddr6",
+      "rtx-3060-oem-desktop-6gb-gddr6",
+      "8400-oem-desktop-0-25gb-ddr2",
+      "8600-gs-oem-desktop-0-5gb-ddr2",
+      "9300-se-oem-desktop-0-25gb-ddr2",
+      "9300-ge-oem-desktop-0-25gb-ddr2",
+      "9300-gs-oem-desktop-0-5gb-ddr2",
+      "9300-gs-oem-desktop-0-25gb-ddr2",
+      "9500-gs-oem-desktop-0-5gb-ddr2",
+      "9500-gs-oem-desktop-0-5gb-ddr2-v2",
+      "9600-gs-oem-desktop-0-75gb-ddr2",
+      "g100-oem-desktop-0-25gb-ddr2",
+      "gt-120-oem-desktop-0-5gb-ddr2",
+      "gt-130-oem-desktop-0-5gb-ddr2",
+      "gt-140-oem-desktop-1gb-gddr3",
+      "gts-150-oem-desktop-1gb-gddr3",
+      "205-oem-desktop-0-5gb-ddr2",
+      "210-oem-desktop-1gb-ddr2",
+      "g210-oem-desktop-0-5gb-ddr2",
+      "g210-oem-desktop-0-125gb-ddr2",
+      "g210-oem-desktop-0-25gb-ddr2",
+      "g210-oem-desktop-0-5gb-ddr2-v2",
+      "g210-oem-desktop-0-5gb-ddr3",
+      "g210-oem-desktop-1gb-ddr3",
+      "gt-220-oem-desktop-0-5gb-gddr3",
+      "gt-220-oem-desktop-1gb-gddr3",
+      "gt-230-oem-desktop-1-5gb-ddr2",
+      "gts-240-oem-desktop-1gb-gddr3",
+      "gtx-260-oem-desktop-1-75gb-gddr3",
+      "310-oem-desktop-0-5gb-ddr2",
+      "315-oem-desktop-1gb-ddr3",
+      "315-oem-desktop-0-25gb-ddr2",
+      "315-oem-desktop-0-5gb-ddr3",
+      "315-oem-desktop-0-5gb-ddr3-v2",
+      "gt-320-oem-desktop-1gb-gddr3",
+      "gt-330-oem-desktop-0-5gb-gddr3",
+      "gt-330-oem-desktop-1gb-gddr3",
+      "gt-330-oem-desktop-0-25gb-ddr2",
+      "gt-330-oem-desktop-0-5gb-ddr2",
+      "gt-330-oem-desktop-0-75gb-ddr2",
+      "gt-330-oem-desktop-2gb-ddr2",
+      "gt-340-oem-desktop-1gb-gddr3",
+      "405-oem-desktop-0-5gb-ddr3",
+      "405-oem-desktop-1gb-ddr3",
+      "405-oem-desktop-1gb-ddr2",
+      "405-oem-desktop-0-5gb-ddr3-v2",
+      "405-oem-desktop-1gb-ddr3-v2",
+      "gt-415-oem-desktop-0-5gb-ddr3",
+      "gt-415-oem-desktop-1gb-ddr3",
+      "gt-420-oem-desktop-1gb-ddr3",
+      "gt-430-oem-desktop-2gb-ddr3",
+      "gt-440-oem-desktop-1-5gb-ddr3",
+      "gts-450-oem-desktop-0-5gb-gddr5",
+      "gts-450-oem-desktop-1-5gb-gddr5",
+      "gtx-460-oem-desktop-1gb-gddr5",
+      "505-oem-desktop-0-5gb-ddr3",
+      "505-oem-desktop-1gb-ddr3",
+      "505-oem-desktop-1gb-ddr3-v2",
+      "510-oem-desktop-1gb-ddr3",
+      "510-oem-desktop-2gb-ddr3",
+      "gt-520-oem-desktop-1gb-ddr3",
+      "gt-520-oem-desktop-1gb-ddr3-v2",
+      "gt-520-oem-desktop-2gb-ddr3",
+      "gt-530-oem-desktop-1gb-ddr3",
+      "gt-530-oem-desktop-2gb-ddr3",
+      "gt-545-oem-desktop-1gb-gddr5",
+      "gtx-555-oem-desktop-1gb-gddr5",
+      "gtx-560-oem-desktop-1-25gb-gddr5",
+      "gtx-560-ti-oem-desktop-1gb-gddr5",
+      "gtx-560-ti-oem-desktop-1-25gb-gddr5",
+      "605-oem-desktop-0-5gb-ddr3",
+      "605-oem-desktop-1gb-ddr3",
+      "gt-610-oem-desktop-1gb-ddr3",
+      "gt-610-oem-desktop-2gb-ddr3",
+      "615-oem-desktop-1gb-ddr3",
+      "gt-620-oem-desktop-0-5gb-ddr3",
+      "gt-620-oem-desktop-1gb-ddr3",
+      "gt-625-oem-desktop-1gb-ddr3",
+      "gt-630-oem-desktop-1gb-ddr3",
+      "gt-630-oem-desktop-2gb-ddr3",
+      "gt-635-oem-desktop-1gb-ddr3",
+      "gt-640-oem-desktop-2gb-ddr3",
+      "gt-640-oem-desktop-4gb-ddr3",
+      "gt-640-oem-desktop-1gb-gddr5",
+      "gt-640-oem-desktop-1-5gb-ddr3",
+      "gt-645-oem-desktop-1gb-gddr5",
+      "gt-645-oem-desktop-1-5gb-gddr5",
+      "gtx-645-oem-desktop-1gb-gddr5",
+      "gtx-660-oem-desktop-1-5gb-gddr5",
+      "gtx-660-oem-desktop-3gb-gddr5",
+      "gtx-660-oem-desktop-2gb-gddr5",
+      "gt-705-oem-desktop-1gb-ddr3",
+      "gt-710-oem-desktop-1gb-ddr3",
+      "gt-720-oem-desktop-1gb-ddr3",
+      "gt-730-oem-desktop-1gb-gddr5",
+      "gt-740-oem-desktop-1gb-gddr5",
+      "gtx-750-ti-oem-desktop-2gb-gddr5",
+      "gtx-760-oem-desktop-1-5gb-gddr5",
+      "gtx-760-oem-desktop-3gb-gddr5",
+      "gtx-760-ti-oem-desktop-2gb-gddr5"
+    ],
+    "china": [
+      "a800-pcie-80gb-hbm2e",
+      "a800-sxm-80gb-hbm2e",
+      "h800-sxm-80gb-hbm3",
+      "h800-pcie-80gb-hbm2e",
+      "h800-nvl-pcie-94gb-hbm3",
+      "h20-hgx-96gb-hbm3",
+      "l20-pcie-48gb-gddr6",
+      "l2-pcie-24gb-gddr6"
+    ],
+    "mobile2050": [
+      "rtx-2050-laptop-4gb-gddr6"
+    ],
+    "titanXp": [
+      "titan-xp-desktop-12gb-gddr5x"
+    ],
+    "a800": [
+      "a800-40gb-active-desktop-40gb-hbm2",
+      "a800-pcie-80gb-hbm2e",
+      "a800-sxm-80gb-hbm2e"
+    ],
+    "mx150": [
+      "mx150-10w-laptop-2gb-gddr5",
+      "mx150-10w-laptop-4gb-gddr5",
+      "mx150-25w-laptop-2gb-gddr5",
+      "mx150-25w-laptop-4gb-gddr5"
+    ],
+    "proAmpere": [
+      "rtx-a5500-desktop-24gb-gddr6",
+      "rtx-a5000-desktop-24gb-gddr6",
+      "rtx-a4500-desktop-20gb-gddr6",
+      "rtx-a2000-desktop-6gb-gddr6",
+      "rtx-a2000-desktop-12gb-gddr6",
+      "rtx-a1000-desktop-8gb-gddr6",
+      "rtx-a500-laptop-4gb-gddr6",
+      "rtx-a1000-laptop-4gb-gddr6",
+      "rtx-a1000-laptop-6gb-gddr6",
+      "rtx-a2000-laptop-4gb-gddr6",
+      "rtx-a3000-laptop-6gb-gddr6",
+      "rtx-a3000-laptop-12gb-gddr6",
+      "rtx-a4500-laptop-16gb-gddr6",
+      "rtx-a5000-laptop-16gb-gddr6",
+      "rtx-a5500-laptop-16gb-gddr6",
+      "rtx-a2000-laptop-8gb-gddr6",
+      "rtx-a2000-laptop-8gb-gddr6-mod-8"
+    ],
+    "proAmpereStandard": [
+      "rtx-a5500-desktop-24gb-gddr6",
+      "rtx-a5000-desktop-24gb-gddr6",
+      "rtx-a4500-desktop-20gb-gddr6",
+      "rtx-a1000-desktop-8gb-gddr6",
+      "rtx-a500-laptop-4gb-gddr6",
+      "rtx-a1000-laptop-4gb-gddr6",
+      "rtx-a1000-laptop-6gb-gddr6",
+      "rtx-a4500-laptop-16gb-gddr6",
+      "rtx-a5000-laptop-16gb-gddr6",
+      "rtx-a5500-laptop-16gb-gddr6"
+    ],
+    "proAda": [
+      "rtx-5000-ada-generation-desktop-32gb-gddr6",
+      "rtx-4000-ada-generation-desktop-20gb-gddr6",
+      "rtx-4000-sff-ada-generation-desktop-20gb-gddr6",
+      "rtx-2000-ada-generation-desktop-16gb-gddr6",
+      "quadro-rtx-4000-desktop-8gb-gddr6",
+      "quadro-rtx-5000-desktop-16gb-gddr6",
+      "quadro-rtx-3000-laptop-6gb-gddr6",
+      "quadro-rtx-3000-max-q-laptop-6gb-gddr6",
+      "quadro-rtx-4000-laptop-8gb-gddr6",
+      "quadro-rtx-4000-max-q-laptop-8gb-gddr6",
+      "quadro-rtx-5000-laptop-16gb-gddr6",
+      "quadro-rtx-5000-max-q-laptop-16gb-gddr6",
+      "rtx-2000-ada-laptop-8gb-gddr6",
+      "rtx-3000-ada-laptop-8gb-gddr6",
+      "rtx-3500-ada-laptop-12gb-gddr6",
+      "rtx-4000-ada-laptop-12gb-gddr6",
+      "rtx-5000-ada-laptop-16gb-gddr6"
+    ],
+    "superPrice": [
+      "geforce-gtx-1650-super-desktop-4gb-gddr6"
+    ],
+    "quadroM": [
+      "quadro-m3000m-laptop-4gb-gddr5",
+      "quadro-m4000m-laptop-4gb-gddr5",
+      "quadro-m5000m-laptop-8gb-gddr5"
+    ],
+    "quadroM620": [
+      "quadro-m620-laptop-2gb-gddr5"
+    ],
+    "quadroK": [
+      "quadro-k2200m-laptop-2gb-gddr5"
+    ],
+    "rtx4060": [
+      "geforce-rtx-4060-ti-desktop-16gb-gddr6",
+      "geforce-rtx-4060-ti-desktop-8gb-gddr6"
+    ]
+  }
+}

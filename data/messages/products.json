@@ -1,0 +1,646 @@
+{
+  "only-price-chinese-yuan-was": {
+    "zh": "只查到人民币定价（7999 元起），没有美元建议价。",
+    "en": "Only a price in Chinese yuan was found (from CNY 7,999), with no US dollar price."
+  },
+  "msi-did-not-publish-us": {
+    "zh": "微星没有公布美国建议价，只查到零售商标价。",
+    "en": "MSI did not publish a US price. Only retailer listings were found."
+  },
+  "sources-disagree-msi-us-store": {
+    "zh": "资料不一致：微星美国商店标 1799.99 美元，Newegg 标 1699 美元，另有报道写 1500 美元。",
+    "en": "Sources disagree. The MSI US store lists $1,799.99, Newegg lists $1,699, and one report says $1,500."
+  },
+  "acer-said-only-prices-vary": {
+    "zh": "宏碁发布时只说价格因地区而异，没有公布美元建议价。",
+    "en": "Acer said only that prices vary by region and gave no US dollar price."
+  },
+  "report-gives-two-starting-prices": {
+    "zh": "报道内的起价前后不一（1439 和 1459 美元），暂不收录。",
+    "en": "The report gives two starting prices, $1,439 and $1,459, so neither is used."
+  },
+  "only-starting-price-whole-range": {
+    "zh": "只查到全系列的零售起价，没有对应这一配置的价格。",
+    "en": "Only a starting price for the whole range was found, not for this configuration."
+  },
+  "retail-prices-were-found-only": {
+    "zh": "零售价只查到换用其他处理器的版本，这一配置只有众筹价或后来的调整价。",
+    "en": "Retail prices were found only for versions with another processor. This configuration has only crowdfunding or later revised prices."
+  },
+  "only-crowdfunding-or-pre-order": {
+    "zh": "只查到众筹或预售价，没有首发建议价。",
+    "en": "Only crowdfunding or pre-order prices were found, with no launch price."
+  },
+  "maker-not-publish-power-limit": {
+    "zh": "厂商没有公布掌机的功耗上限。处理器 115 W 的最大睿频功耗不适用于掌机。",
+    "en": "The maker does not publish a power limit for the handheld. The 115 W turbo limit of the processor does not apply to it."
+  },
+  "no-power-limit-was-found": {
+    "zh": "没有查到这款掌机的功耗上限。处理器最高可设到 54 W，不能直接当作掌机的数值。",
+    "en": "No power limit was found for this handheld. The processor allows up to 54 W, which does not describe the handheld."
+  },
+  "acer-not-publish-power-limit": {
+    "zh": "宏碁没有公布这款掌机的功耗上限。",
+    "en": "Acer does not publish a power limit for this handheld."
+  },
+  "no-power-limit-was-found-handheld": {
+    "zh": "没有查到这款掌机的功耗上限。",
+    "en": "No power limit was found for this handheld."
+  },
+  "press-release-only-gives-february": {
+    "zh": "官方新闻稿只写 2025 年 2 月上市，与现有日期不一致，后来的开售新闻页拒绝读取。",
+    "en": "The press release only gives February 2025, which conflicts with the current date. The later launch news page refused access."
+  },
+  "nvidia-news-only-gives-second": {
+    "zh": "官方新闻只写 2025 年 7 月下半月上市，与现有日期不一致。",
+    "en": "NVIDIA news only gives the second half of July 2025, which conflicts with the current date."
+  },
+  "nvidia-news-only-gives-late": {
+    "zh": "官方新闻只写 2021 年 2 月下旬上市，与现有日期相符但没有具体日。",
+    "en": "NVIDIA news only gives late February 2021, consistent with the current date but without a day."
+  },
+  "press-release-only-gives-october": {
+    "zh": "官方新闻稿只写 2018 年 10 月上市，与现有日期相符但没有具体日。",
+    "en": "The press release only gives October 2018, consistent with the current date but without a day."
+  },
+  "nvidia-news-only-gives-july": {
+    "zh": "官方新闻只写 2023 年 7 月上市，与现有日期相符但没有具体日。",
+    "en": "NVIDIA news only gives July 2023, consistent with the current date but without a day."
+  },
+  "press-release-only-gives-late": {
+    "zh": "官方新闻稿只写 2018 年 12 月下旬上市，与现有日期相符但没有具体日。",
+    "en": "The press release only gives late December 2018, consistent with the current date but without a day."
+  },
+  "press-release-gives-fall-2023": {
+    "zh": "官方新闻稿写 2023 年秋季上市，现有日期接近发布会日期，不是开售日期。",
+    "en": "The press release gives fall 2023. The current date is close to the announcement, not the sale date."
+  },
+  "press-release-gives-summer-2025": {
+    "zh": "官方新闻稿写 2025 年夏季上市，现有日期是发布会日期，不是开售日期。",
+    "en": "The press release gives summer 2025. The current date is the announcement, not the sale date."
+  },
+  "nvidia-blog-gives-later-2025": {
+    "zh": "官方博客写 2025 年晚些时候上市，现有日期是发布会日期，不是开售日期。",
+    "en": "The NVIDIA blog gives later in 2025. The current date is the announcement, not the sale date."
+  },
+  "press-release-gives-availability-second": {
+    "zh": "官方新闻稿写 2024 年第二季度起供货，现有日期是 H200 NVL 的发布日期，不能视为 SXM 版的上市日期。",
+    "en": "The press release gives availability from the second quarter of 2024. The current date is the H200 NVL announcement and cannot stand for the SXM release."
+  },
+  "press-release-only-gives-second": {
+    "zh": "官方新闻稿只写 2023 年下半年供货。",
+    "en": "The press release only gives the second half of 2023."
+  },
+  "press-release-only-says-systems": {
+    "zh": "官方新闻稿只写 2023 年 3 月已有系统供货，没有首发日期。",
+    "en": "The press release only says systems were available in March 2023, without a first sale date."
+  },
+  "press-release-only-gives-later": {
+    "zh": "官方新闻稿只写 2015 年内供货，现有日期是发布日期。",
+    "en": "The press release only gives later in 2015. The current date is the announcement."
+  },
+  "press-release-gives-first-quarter": {
+    "zh": "官方新闻稿写 2016 年第一季度供货，现有日期是发布日期。",
+    "en": "The press release gives the first quarter of 2016. The current date is the announcement."
+  },
+  "press-release-gives-availability-fourth": {
+    "zh": "官方新闻稿写 2016 年第四季度起供货，现有日期是发布日期。",
+    "en": "The press release gives availability from the fourth quarter of 2016. The current date is the announcement."
+  },
+  "press-release-only-gives-summer": {
+    "zh": "官方新闻稿只写 2021 年夏季上市。",
+    "en": "The press release only gives summer 2021."
+  },
+  "nvidia-news-only-gives-shipments": {
+    "zh": "官方新闻只写 2017 年第一季度出货。",
+    "en": "NVIDIA news only gives shipments in the first quarter of 2017."
+  },
+  "april-2025-press-release-refers": {
+    "zh": "官方新闻稿的 2025 年 4 月对应 8 GB 版，没有 12 GB 版的日期。",
+    "en": "April 2025 in the press release refers to the 8 GB model. No date is given for the 12 GB model."
+  },
+  "nvidia-blog-announces-card-without": {
+    "zh": "官方博客只写新品到来，没有写开售日期和价格。",
+    "en": "The NVIDIA blog announces the card without a sale date or price."
+  },
+  "capacity-follows-nvidia-dgx-b300": {
+    "zh": "显存容量按 NVIDIA DGX B300 用户手册。不同版本的规格表存在差异，功耗采用第三方上限。",
+    "en": "Capacity follows the NVIDIA DGX B300 manual. Specifications vary by version. Power uses a third-party upper limit."
+  },
+  "hgx-gpu-bandwidth-upper-limit": {
+    "zh": "HGX 单 GPU，带宽为上限",
+    "en": "Per HGX GPU. Bandwidth is an upper limit."
+  },
+  "450-600-w-power-modes": {
+    "zh": "450/600 W 供电模式；300 W 供电模式上限 310 W",
+    "en": "450/600 W power modes. The 300 W mode is capped at 310 W."
+  },
+  "nvidia-lists-320-gb-s": {
+    "zh": "官方带宽为 320+ GB/s，记录下限",
+    "en": "NVIDIA lists 320+ GB/s. The lower bound is shown."
+  },
+  "nvidias-desktop-comparison-lists-243": {
+    "zh": "带宽采用 NVIDIA 桌面显卡对照表的 243 GB/s。旧版产品表列为 256 GB/s。",
+    "en": "NVIDIA's desktop comparison lists 243 GB/s. An older sheet lists 256 GB/s."
+  },
+  "nvidias-workstation-page-lists-12": {
+    "zh": "FP32 采用 NVIDIA 桌面工作站规格页的 12 TFLOPS。旧版产品表列为 12.6 TFLOPS。",
+    "en": "NVIDIA's workstation page lists 12 TFLOPS FP32. An older sheet lists 12.6 TFLOPS."
+  },
+  "based-nvidia-mobile-workstation-data": {
+    "zh": "核心规格参照 NVIDIA 移动工作站表，Max-Q 的 1920 个 CUDA 核心和 1215 MHz 加速频率由 LaptopMedia 核对，FP32 按该频率换算。",
+    "en": "Based on NVIDIA mobile workstation data. LaptopMedia confirms 1920 CUDA cores and a 1215 MHz Max-Q boost clock used to estimate FP32."
+  },
+  "peaks-vary-system-values-follow": {
+    "zh": "峰值随整机配置变化，按 NVIDIA 移动工作站规格表取值。",
+    "en": "Peaks vary by system. Values follow NVIDIA mobile workstation specifications."
+  },
+  "clocks-use-100-w-profile": {
+    "zh": "频率采用 100 W 档。75 W 档的基础频率为 722 MHz，加速频率为 886 MHz。",
+    "en": "Clocks use the 100 W profile. The 75 W profile runs at 722 MHz base and 886 MHz boost."
+  },
+  "board-totals-shown-each-gpu": {
+    "zh": "按整板合计，各 GPU 的显存独立。",
+    "en": "Board totals are shown. Each GPU has its own memory."
+  },
+  "based-early-public-specifications-retail": {
+    "zh": "依据早期公开规格，零售版本可能有差异。",
+    "en": "Based on early public specifications. Retail versions may differ."
+  },
+  "single-gpu-excluding-cpu-memory": {
+    "zh": "单 GPU，不含 CPU 内存。",
+    "en": "Single GPU, excluding CPU memory."
+  },
+  "dual-gpu-total-excluding-cpu": {
+    "zh": "双 GPU 合计，不含 CPU 内存。",
+    "en": "Dual-GPU total, excluding CPU memory."
+  },
+  "dual-gpu-compute-bandwidth-estimated": {
+    "zh": "双 GPU，算力和带宽按 NVL72 机架值除以 36 估算。",
+    "en": "Dual GPU. Compute and bandwidth are estimated by dividing NVL72 rack totals by 36."
+  },
+  "fp32-sums-two-gpus-1058": {
+    "zh": "FP32 按两颗 GPU 各 1058 GFLOPS 合计，显存独立。",
+    "en": "FP32 sums two GPUs at 1058 GFLOPS each. Memory is separate."
+  },
+  "recorded-768-mhz-docked-peak": {
+    "zh": "底座模式按 768 MHz 峰值记录（掌机模式通常为 307–384 MHz）。4 GB LPDDR4 为 CPU 与 GPU 共享统一内存。",
+    "en": "Recorded at 768 MHz docked peak (handheld mode typically runs at 307-384 MHz). 4 GB LPDDR4 is unified memory shared by CPU and GPU."
+  },
+  "recorded-3-07-tflops-102": {
+    "zh": "底座模式按 3.07 TFLOPS 与 102 GB/s 记录（掌机模式约 1.71 TFLOPS / 68 GB/s）。12 GB LPDDR5X 为 CPU 与 GPU 共享统一内存。",
+    "en": "Recorded at 3.07 TFLOPS and 102 GB/s docked peak (handheld mode ~1.71 TFLOPS / 68 GB/s). 12 GB LPDDR5X is unified memory shared by CPU and GPU."
+  },
+  "custom-amd-rdna-2-apu": {
+    "zh": "采用 AMD RDNA 2 定制 APU（36 CU / 2304 流处理器），最高可变频率 2233 MHz。16 GB GDDR6 为 CPU 与 GPU 共享统一内存。",
+    "en": "Custom AMD RDNA 2 APU (36 CUs / 2304 stream processors) with variable boost up to 2233 MHz. 16 GB GDDR6 is unified memory shared by CPU and GPU."
+  },
+  "custom-amd-apu-60-cus": {
+    "zh": "采用 AMD 定制 APU（60 CU / 3840 流处理器，升级光追并集成 PSSR 定制 AI 加速）。16 GB GDDR6 为 CPU 与 GPU 共享统一内存，另配 2 GB DDR5 供系统使用。",
+    "en": "Custom AMD APU (60 CUs / 3,840 stream processors, upgraded ray tracing and custom PSSR AI acceleration). 16 GB GDDR6 is unified across CPU and GPU, plus 2 GB DDR5 for the OS."
+  },
+  "custom-amd-rdna-2-apu-20": {
+    "zh": "采用 AMD RDNA 2 定制 APU（20 CU / 1280 流处理器），固定频率 1565 MHz。10 GB GDDR6 为分段共享内存（8 GB 为 224 GB/s，2 GB 为 56 GB/s）。",
+    "en": "Custom AMD RDNA 2 APU (20 CUs / 1280 stream processors) at fixed 1565 MHz. 10 GB GDDR6 is split unified memory (8 GB at 224 GB/s, 2 GB at 56 GB/s)."
+  },
+  "custom-amd-rdna-2-apu-52": {
+    "zh": "采用 AMD RDNA 2 定制 APU（52 CU / 3328 流处理器），固定频率 1825 MHz。16 GB GDDR6 为分段共享内存（10 GB 为 560 GB/s，6 GB 为 336 GB/s）。",
+    "en": "Custom AMD RDNA 2 APU (52 CUs / 3328 stream processors) at fixed 1825 MHz. 16 GB GDDR6 is split unified memory (10 GB at 560 GB/s, 6 GB at 336 GB/s)."
+  },
+  "amd-table-gives-2021-03": {
+    "zh": "AMD 规格表把上市日期写成 2021-03-01，早于实际开售日，这里保留第三方资料的日期。",
+    "en": "The AMD table gives 2021-03-01, before the card went on sale. The third-party date is kept."
+  },
+  "release-date-launch-china-price": {
+    "zh": "上市日期为中国首发日，建议价为 2026 年全球上市时的美元价格。",
+    "en": "The release date is the launch in China. The price is the US dollar price at the worldwide launch in 2026."
+  },
+  "amd-states-145-w-145": {
+    "zh": "AMD 将功耗写为 145+ W，这里记录 145 W。",
+    "en": "AMD states 145+ W; 145 W is recorded here."
+  },
+  "amd-lists-14-cu-16": {
+    "zh": "AMD 将 14 个和 16 个计算单元的版本列在同一型号下，这里按 16 个计算单元的上限记录。功耗为 60–80 W，按上限记录。",
+    "en": "AMD lists 14 CU and 16 CU versions under one name; the 16 CU maximum is recorded. Power is 60–80 W, recorded at the maximum."
+  },
+  "amd-lists-8-cu-10": {
+    "zh": "AMD 将 8 个和 10 个计算单元的版本列在同一型号下，这里按 10 个计算单元的上限记录。",
+    "en": "AMD lists 8 CU and 10 CU versions under one name; the 10 CU maximum is recorded."
+  },
+  "amd-table-gives-64-bit": {
+    "zh": "AMD 规格表把该型号的显存位宽写成 64 bit，与同表 182 GB/s 的带宽不符，这里采用第三方资料的 256 bit。",
+    "en": "The AMD table gives a 64-bit bus, which contradicts its own 182 GB/s bandwidth. The third-party 256-bit figure is used."
+  },
+  "compute-memory-bandwidth-totals-two": {
+    "zh": "算力、显存和带宽为两颗 GPU 合计，各 GPU 显存独立。",
+    "en": "Compute, memory and bandwidth are totals of two GPUs. Each GPU has its own memory."
+  },
+  "amd-table-gives-123-tflops": {
+    "zh": "AMD 规格表把该型号的 FP16 向量峰值写成 123 TFLOPS，同芯片同 FP32 峰值的 W7900 为 61.3 TFLOPS，两者不一致，这里不收录。",
+    "en": "The AMD table gives 123 TFLOPS FP16 vector for this card, but 61.3 TFLOPS for the W7900 with the same chip and FP32 peak. The figures disagree, so none is recorded."
+  },
+  "amd-table-gives-2023-09": {
+    "zh": "AMD 规格表把上市日期写成 2023-09-01，第三方资料记录的发布日期为 2021-11-04。",
+    "en": "The AMD table gives 2023-09-01 as the release date; third-party sources record the launch on 2021-11-04."
+  },
+  "amd-table-gives-2020-01": {
+    "zh": "AMD 规格表把上市日期写成 2020-01-10，第三方资料记录的发布日期为 2020-12-01。",
+    "en": "The AMD table gives 2020-01-10 as the release date; third-party sources record the launch on 2020-12-01."
+  },
+  "compute-memory-totals-two-gpus": {
+    "zh": "算力和显存为两颗 GPU 合计，各 GPU 显存独立。位宽按单颗记录。",
+    "en": "Compute and memory are totals of two GPUs, each with its own memory. The bus width is per GPU."
+  },
+  "power-recorded-600-w-maximum": {
+    "zh": "功耗按 600 W 上限记录，可配置为 450 W。",
+    "en": "Power is recorded at the 600 W maximum and can be configured to 450 W."
+  },
+  "combines-228-gpu-compute-units": {
+    "zh": "该加速器集成 228 个 GPU 计算单元和 24 个 Zen 4 CPU 核心，HBM3 为 CPU 与 GPU 共享。功耗按 760 W 峰值记录，标准为 550 W。",
+    "en": "Combines 228 GPU compute units with 24 Zen 4 CPU cores sharing HBM3. Power is recorded at the 760 W peak; the standard rating is 550 W."
+  },
+  "power-recorded-560-w-peak": {
+    "zh": "功耗按 560 W 峰值记录，标准为 500 W。",
+    "en": "Power is recorded at the 560 W peak; the standard rating is 500 W."
+  },
+  "infinity-fabric-follows-8-links": {
+    "zh": "Infinity Fabric 按 AMD 产品页的 8 条链路记录，数据手册写为最多 6 条。",
+    "en": "Infinity Fabric follows the 8 links on the AMD product page; the datasheet states up to 6."
+  },
+  "int8-follows-184-6-tops": {
+    "zh": "INT8 按 AMD 产品手册的 184.6 TOPS 记录，AMD 产品页写为 92.3 TOPS。",
+    "en": "INT8 follows the 184.6 TOPS in the AMD brochure; the AMD product page states 92.3 TOPS."
+  },
+  "amd-page-gives-8-9": {
+    "zh": "AMD 产品页把 FP16 和 FP32 峰值写成 8.9 TFLOPS，与 512 GFLOPS 的 FP64（1/16）及 1000 MHz 频率不符，这里采用第三方资料的 8.192 TFLOPS。",
+    "en": "The AMD page gives 8.9 TFLOPS for FP16 and FP32, which contradicts 512 GFLOPS FP64 (1/16) and the 1000 MHz clock. The third-party 8.192 TFLOPS is used."
+  },
+  "amd-calls-package-eam-describes": {
+    "zh": "AMD 将封装形式写为 EAM，用工作组处理器（256 个）描述规模，未列流处理器和计算单元数。",
+    "en": "AMD calls the package EAM and describes its size as 256 work group processors, without stream processor or compute unit counts."
+  },
+  "intels-launch-article-first-gives": {
+    "zh": "Intel 的发布文章前文称 8 GB 版 10 月 12 日开售，后文称由合作厂商在随后几周推出，上市时间只记到月份。",
+    "en": "Intel's launch article first gives October 12 for the 8 GB version and later says partners will release it in the following weeks, so only the month is recorded."
+  },
+  "another-third-party-source-gives": {
+    "zh": "L2 另有第三方资料写 8 MB。评测和驱动配置都指向 16 MB，因此采用 16 MB。",
+    "en": "Another third-party source gives 8 MB of L2. A review and the driver configuration both point to 16 MB, which is listed here."
+  },
+  "power-upper-limit-120-150": {
+    "zh": "功耗按 Intel 列出的 120 至 150 W 上限记录。",
+    "en": "Power is the upper limit of the 120 to 150 W range that Intel lists."
+  },
+  "power-upper-limit-80-120": {
+    "zh": "功耗按 Intel 列出的 80 至 120 W 上限记录。",
+    "en": "Power is the upper limit of the 80 to 120 W range that Intel lists."
+  },
+  "release-date-month-first-laptop": {
+    "zh": "上市时间按首款搭载它的笔记本在中国开售的月份记录。",
+    "en": "The release date is the month the first laptop with it went on sale in China."
+  },
+  "power-upper-limit-75-95": {
+    "zh": "功耗按 Intel 列出的 75 至 95 W 上限记录。",
+    "en": "Power is the upper limit of the 75 to 95 W range that Intel lists."
+  },
+  "intel-made-no-announcement-so": {
+    "zh": "Intel 没有发布公告，上市时间按首批报道的日期记录。",
+    "en": "Intel made no announcement, so the release date is that of the first reports."
+  },
+  "power-upper-limit-60-80": {
+    "zh": "功耗按 Intel 列出的 60 至 80 W 上限记录。",
+    "en": "Power is the upper limit of the 60 to 80 W range that Intel lists."
+  },
+  "another-third-party-source-gives-16": {
+    "zh": "L2 另有第三方资料写 16 MB，两份规格表和驱动配置都指向 8 MB。",
+    "en": "Another third-party source gives 16 MB of L2. Two specification tables and the driver configuration point to 8 MB."
+  },
+  "power-upper-limit-65-95": {
+    "zh": "功耗按 Intel 列出的 65 至 95 W 上限记录。",
+    "en": "Power is the upper limit of the 65 to 95 W range that Intel lists."
+  },
+  "intel-lists-4-8-gb": {
+    "zh": "Intel 列出的显存容量为 4 至 8 GB，此处按 8 GB 记录。",
+    "en": "Intel lists 4 to 8 GB of memory; 8 GB is recorded here."
+  },
+  "power-upper-limit-35-50": {
+    "zh": "功耗按 Intel 列出的 35 至 50 W 上限记录。",
+    "en": "Power is the upper limit of the 35 to 50 W range that Intel lists."
+  },
+  "power-upper-limit-25-35": {
+    "zh": "功耗按 Intel 列出的 25 至 35 W 上限记录。",
+    "en": "Power is the upper limit of the 25 to 35 W range that Intel lists."
+  },
+  "power-230-w-intel-reference": {
+    "zh": "功耗按 Intel 参考卡 230 W 记录，合作厂商版本为 160 至 290 W。",
+    "en": "Power is the 230 W of the Intel reference card. Partner cards range from 160 to 290 W."
+  },
+  "fp32-intels-peak-maximum-clock": {
+    "zh": "FP32 是 Intel 按最高频率给出的峰值，和按图形频率换算的型号口径不同。",
+    "en": "FP32 is Intel's peak at the maximum clock, so it is not on the same basis as models calculated from the graphics clock."
+  },
+  "intel-no-separate-page-b65": {
+    "zh": "Intel 没有单列 B65 Super 规格页。新闻稿说 Xe2 核心数、显存和带宽与标准版 B65 相同，未单列的项目沿用 B65。",
+    "en": "Intel has no separate page for the B65 Super. The press release says that its Xe2 cores, memory and bandwidth match the standard B65, so unlisted items follow the B65."
+  },
+  "intel-launch-deck-gives-192": {
+    "zh": "Intel 发布会材料把显存位宽写成 192 bit，规格页为 256 bit。608 GB/s 只与 256 bit 相符，因此采用规格页。",
+    "en": "The Intel launch deck gives a 192-bit bus and the specification page gives 256-bit. Only 256-bit matches 608 GB/s, so the page is used."
+  },
+  "power-200-w-upper-limit": {
+    "zh": "功耗按 200 W 上限记录，可配置范围为 120 至 200 W。",
+    "en": "Power is the 200 W upper limit of a configurable 120 to 200 W range."
+  },
+  "release-date-intel-announcement-desktop": {
+    "zh": "上市时间按 Intel 发布日期记录，桌面版在随后几周到货。",
+    "en": "The release date is the Intel announcement. Desktop cards arrived in the following weeks."
+  },
+  "another-third-party-source-gives-12": {
+    "zh": "L2 另有第三方资料写 12 MB，两份规格表和驱动配置都指向 8 MB。",
+    "en": "Another third-party source gives 12 MB of L2. Two specification tables and the driver configuration point to 8 MB."
+  },
+  "connector-x16-but-intels-data": {
+    "zh": "插槽为 x16，数据手册写明电气连接为 x8，因此按 x8 记录。上市时间是发布日期，实际出货在同年稍后。",
+    "en": "The connector is x16, but Intel's data sheet states x8 electrical, so x8 is listed. The release date is the announcement; cards shipped later that year."
+  },
+  "earlier-data-sheet-gave-3": {
+    "zh": "早期数据手册的 FP32 是 3.50 TFLOPS，这里采用 2023 年的 2.0 版。",
+    "en": "An earlier data sheet gave 3.50 TFLOPS for FP32. This uses version 2.0 from 2023."
+  },
+  "another-third-party-source-gives-4": {
+    "zh": "L2 另有第三方资料写 4 MB，这里与核心数、显存位宽都相同的 A570M 一致。",
+    "en": "Another third-party source gives 4 MB of L2. The value here matches the A570M, which has the same core count and memory bus."
+  },
+  "board-made-h3c-four-intel": {
+    "zh": "H3C 制造、搭载四颗 Intel Server GPU 的板卡。显存位宽按单颗 GPU 记录。",
+    "en": "A board made by H3C with four Intel Server GPUs. Memory bus width is per GPU."
+  },
+  "xmx-engines-separate-maximum-clock": {
+    "zh": "XMX 引擎的最高频率另为 1950 MHz。",
+    "en": "The XMX engines have a separate maximum clock of 1950 MHz."
+  },
+  "each-two-gpus-6-gb": {
+    "zh": "两颗 GPU 各 6 GB 显存、96 bit 位宽，Intel 规格页按整卡合计列出。",
+    "en": "Each of the two GPUs has 6 GB of memory and a 96-bit bus. The Intel page lists board totals."
+  },
+  "xmx-engines-separate-maximum-clock-1600": {
+    "zh": "XMX 引擎的最高频率另为 1600 MHz。",
+    "en": "The XMX engines have a separate maximum clock of 1600 MHz."
+  },
+  "xmx-engines-separate-maximum-clock-1500": {
+    "zh": "XMX 引擎的最高频率另为 1500 MHz。",
+    "en": "The XMX engines have a separate maximum clock of 1500 MHz."
+  },
+  "codename-assigned-32-xe-cores": {
+    "zh": "核心代号按与 Flex 170 相同的 32 个 Xe 核心和 256 bit 位宽归类。",
+    "en": "The codename is assigned from the 32 Xe-cores and 256-bit bus that it shares with the Flex 170."
+  },
+  "die-size-total-47-active": {
+    "zh": "面积为 47 颗有源裸片的合计。Intel 只说晶体管超过 1000 亿个，晶体管数按下限记录。",
+    "en": "Die size is the total of the 47 active tiles. Intel only says there are over 100 billion transistors, so that figure is a lower bound."
+  },
+  "full-speed-double-precision-be": {
+    "zh": "双精度全速模式需要在驱动中开启，开启后核心频率会降低。",
+    "en": "Full-speed double precision has to be enabled in the driver, which lowers the core clock."
+  },
+  "core-clock-ranges-mhz-base": {
+    "zh": "核心频率范围为 <1> 至 <2> MHz，基础频率按下限记录，算力按上限换算。",
+    "en": "The core clock ranges from <1> to <2> MHz. The base clock records the lower end, and throughput uses the upper end."
+  },
+  "nvidia-lists-4-29-tflops": {
+    "zh": "NVIDIA 按基础频率列出 4.29 TFLOPS 单精度和 1.43 TFLOPS 双精度，按 875 MHz Boost 频率列出 5.04 TFLOPS 单精度。这里取 Boost 频率的数值。",
+    "en": "NVIDIA lists 4.29 TFLOPS single precision and 1.43 TFLOPS double precision at the base clock, and 5.04 TFLOPS single precision at the 875 MHz boost clock. The boost figure is used here."
+  },
+  "uses-steam-deck-apu-rdna": {
+    "zh": "搭载 Steam Deck APU，图形核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。Valve 现在的规格页只列 OLED 版的 6 纳米处理器，LCD 版沿用同一套图形规格。",
+    "en": "Uses the Steam Deck APU with RDNA 2 (8 CU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM. Valve now lists only the 6 nm processor of the OLED model. The LCD model has the same graphics configuration."
+  },
+  "uses-steam-deck-oled-apu": {
+    "zh": "搭载 Steam Deck OLED APU，图形核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Steam Deck OLED APU with RDNA 2 (8 CU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z1-radeon-graphics": {
+    "zh": "搭载 Ryzen Z1，图形核心为 Radeon Graphics。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z1 with Radeon Graphics graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z1-extreme-radeon": {
+    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
+    "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM. ASUS quotes 8.6 TFLOPS, which matches 2.8 GHz. This entry uses the 2.9 GHz AMD lists today."
+  },
+  "uses-ryzen-z1-extreme-radeon-graphics": {
+    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
+    "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. ASUS quotes 8.6 TFLOPS, which matches 2.8 GHz. This entry uses the 2.9 GHz AMD lists today."
+  },
+  "uses-ryzen-z2-radeon-graphics": {
+    "zh": "搭载 Ryzen Z2 A，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z2 A with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-z2-extreme": {
+    "zh": "搭载 Ryzen AI Z2 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI Z2 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z1-extreme-radeon-graphics-graphics": {
+    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。另有 Ryzen Z1 版。",
+    "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. A Ryzen Z1 version also exists."
+  },
+  "uses-ryzen-z2-go-radeon": {
+    "zh": "搭载 Ryzen Z2 Go，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。按 16 GB 的 SteamOS 版记录，32 GB 的 Windows 版在 2025 年初先上市。",
+    "en": "Uses the Ryzen Z2 Go with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Recorded for the 16 GB SteamOS model. A 32 GB Windows model launched earlier in 2025."
+  },
+  "uses-ryzen-z1-extreme-radeon-graphics-graphics-32": {
+    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z2-radeon-graphics-graphics": {
+    "zh": "搭载 Ryzen Z2，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z2 with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z2-extreme-radeon": {
+    "zh": "搭载 Ryzen Z2 Extreme，图形核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z2 Extreme with Radeon Graphics graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-core-ultra-5-135h": {
+    "zh": "搭载 Core Ultra 5 135H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Core Ultra 5 135H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-core-ultra-7-155h": {
+    "zh": "搭载 Core Ultra 7 155H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Core Ultra 7 155H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-core-ultra-7-258v": {
+    "zh": "搭载 Core Ultra 7 258V，图形核心为 Arc 140V。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Core Ultra 7 258V with Arc 140V graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-z2-extreme-radeon-graphics": {
+    "zh": "搭载 Ryzen Z2 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen Z2 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-arc-g3-extreme-arc": {
+    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-8840hs-radeon": {
+    "zh": "搭载 Ryzen 7 8840HS，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 8840HS with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-arc-g3-extreme-arc-b390": {
+    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-8840u-radeon": {
+    "zh": "搭载 Ryzen 7 8840U，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 8840U with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-6800u-radeon": {
+    "zh": "搭载 Ryzen 7 6800U，图形核心为 Radeon 680M。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 6800U with Radeon 680M graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-7840u-radeon": {
+    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-9-hx": {
+    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-core-i7-1260p-iris": {
+    "zh": "搭载 Core i7-1260P，图形核心为 Iris Xe（96 EU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Core i7-1260P with Iris Xe (96 EU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-9-hx-370": {
+    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-7840u-radeon-780m": {
+    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。32 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 32 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-max-385": {
+    "zh": "搭载 Ryzen AI Max 385，图形核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI Max 385 with Radeon 8050S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-max-395": {
+    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-5825u-radeon": {
+    "zh": "搭载 Ryzen 7 5825U，图形核心为 Radeon Graphics（8 CU）。16 GB LPDDR4X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 5825U with Radeon Graphics (8 CU) graphics. The 16 GB of LPDDR4X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-5-5560u-radeon": {
+    "zh": "搭载 Ryzen 5 5560U，图形核心为 Radeon Graphics（6 CU）。16 GB LPDDR4X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 5 5560U with Radeon Graphics (6 CU) graphics. The 16 GB of LPDDR4X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-7840u-radeon-780m-graphics": {
+    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-9-hx-370-radeon": {
+    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。处理器官方支持到 LPDDR5X-8000，8533 是报道中的内存规格。",
+    "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. The processor officially supports up to LPDDR5X-8000. 8533 is the memory rating in the report."
+  },
+  "uses-ryzen-ai-9-hx-470": {
+    "zh": "搭载 Ryzen AI 9 HX 470，图形核心为 Radeon 890M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI 9 HX 470 with Radeon 890M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-max-395-radeon": {
+    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-6800u-radeon-680m": {
+    "zh": "搭载 Ryzen 7 6800U，图形核心为 Radeon 680M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 6800U with Radeon 680M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-max-385-radeon": {
+    "zh": "搭载 Ryzen AI Max 385，图形核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
+    "en": "Uses the Ryzen AI Max 385 with Radeon 8050S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
+  },
+  "uses-ryzen-ai-max-395-radeon-8060s": {
+    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。48 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
+    "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 48 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
+  },
+  "uses-core-ultra-7-155h-intel": {
+    "zh": "搭载 Core Ultra 7 155H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Core Ultra 7 155H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-7-8840u-radeon-780m": {
+    "zh": "搭载 Ryzen 7 8840U，图形核心为 Radeon 780M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Ryzen 7 8840U with Radeon 780M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-arc-g3-extreme-arc-b390-graphics": {
+    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。48 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 48 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
+  },
+  "uses-ryzen-ai-max-388": {
+    "zh": "搭载 Ryzen AI Max+ 388，图形核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。按 64 GB 版记录，起步版为 48 GB。功耗为风冷版上限，液冷版可到 120 W。",
+    "en": "Uses the Ryzen AI Max+ 388 with Radeon 8060S graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Recorded for the 64 GB version. The base model has 48 GB. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
+  },
+  "recorded-model-3010-four-ascend": {
+    "zh": "按型号 3010 记录，整卡四颗 Ascend 310。型号 3000 的规格相同，接口为 PCIe 3.0 x8。",
+    "en": "Recorded as Model 3010, with four Ascend 310 chips on the board. Model 3000 has the same ratings and a PCIe 3.0 x8 interface."
+  },
+  "two-ascend-310p-chips-figures": {
+    "zh": "两颗 Ascend 310P，各项为整卡合计，每颗芯片的显存独立。",
+    "en": "Two Ascend 310P chips. Figures are board totals, and each chip has its own memory."
+  },
+  "recorded-2024-user-guide-which": {
+    "zh": "按 2024 年版用户指南的 30 核、220 TFLOPS 记录，早期彩页写 32 核、256 TFLOPS。卡上另有 16 GB DDR4。",
+    "en": "Recorded from the 2024 user guide, which lists 30 cores and 220 TFLOPS. An earlier brochure lists 32 cores and 256 TFLOPS. The card also carries 16 GB of DDR4."
+  },
+  "card-also-carries-16-gb": {
+    "zh": "卡上另有 16 GB DDR4。",
+    "en": "The card also carries 16 GB of DDR4."
+  },
+  "power-default-limit-huawei-user": {
+    "zh": "功耗按华为用户指南的默认上限记录，服务器接口支持时可以更高。",
+    "en": "Power is the default limit in the Huawei user guide. It can be higher when the server connector supports it."
+  },
+  "single-module-atlas-800t-a2": {
+    "zh": "Atlas 800T A2 服务器内的单颗模组。华为资料统称昇腾 910，910B2 和 910B3 是第三方按算力区分的叫法。",
+    "en": "A single module from the Atlas 800T A2 server. Huawei documents call it Ascend 910. The 910B2 and 910B3 names come from third parties and separate the compute grades."
+  },
+  "chip-figure-fastest-atlas-900": {
+    "zh": "按 Atlas 900 A3 SuperPoD 的最高算力款换算到单颗。其他款型每颗约 752、626 或 560 TFLOPS。",
+    "en": "Per-chip figure from the fastest Atlas 900 A3 SuperPoD version. Other versions work out to about 752, 626 or 560 TFLOPS per chip."
+  },
+  "compute-figures-cube-unit-peaks": {
+    "zh": "算力按 950PR 规格表的 Cube 单元峰值记录。产品页的 1561 TFLOPS（FP4）是 Cube 与 Vector 的合计。",
+    "en": "Compute figures are Cube unit peaks from the Ascend 950PR table. The 1561 TFLOPS (FP4) on the product page adds the Cube and Vector units."
+  },
+  "recorded-top-configuration-processor-table": {
+    "zh": "按处理器规格表的最高配置记录，用于超节点和服务器。算力为 Cube 单元峰值。",
+    "en": "Recorded at the top configuration of the processor table, used in SuperPoDs and servers. Compute figures are Cube unit peaks."
+  },
+  "96-gb-configuration-used-atlas": {
+    "zh": "Atlas 950 SuperPoD 采用的 96 GB 配置。单颗算力按整机数值对应到规格表的 32 核档。算力为 Cube 单元峰值。",
+    "en": "The 96 GB configuration used in the Atlas 950 SuperPoD. The system figures match the 32-core row of the processor table. Compute figures are Cube unit peaks."
+  },
+  "recorded-full-length-card-half": {
+    "zh": "按全长版记录，半长版功耗 70 W，其他规格相同。",
+    "en": "Recorded as the full-length card. The half-length card is rated at 70 W, with the same other ratings."
+  },
+  "product-page-only-lists-supported": {
+    "zh": "官网只写明支持哪些精度，算力取自发布时的媒体报道和第三方整理的规格书。另有报道写 FP32 32、BF16 128、INT8 256。",
+    "en": "The product page only lists the supported formats. Compute figures come from launch reports and a third-party copy of the data sheet. Other reports give FP32 32, BF16 128 and INT8 256."
+  },
+  "memory-type-compute-figures-other": {
+    "zh": "官网没有列出显存类型和 FP8 以外精度的算力。1000 TFLOPS 是最高值，对应液冷版。",
+    "en": "The memory type and compute figures other than FP8 are not published. 1000 TFLOPS is the maximum, for the liquid-cooled version."
+  },
+  "announced-december-29-2026-price": {
+    "zh": "2026 年 12 月 29 日发布，尚未公布售价、功耗和显存类型。FP4 按稠密算力记录。",
+    "en": "Announced on December 29, 2026. Price, power and memory type are not published yet. FP4 is a dense figure."
+  },
+  "announced-december-29-2026-not": {
+    "zh": "2026 年 12 月 29 日发布，尚未上市。官方没有写明架构代次和模组形态，这里按上一代 S5000 归入 OAM。",
+    "en": "Announced on December 29, 2026, not on sale yet. The architecture generation and module type are not stated. It is listed as OAM like the previous S5000."
+  },
+  "announced-december-29-2026-not-sale": {
+    "zh": "2026 年 12 月 29 日发布，尚未上市。官方没有公布架构代次、显存类型、带宽和功耗。FP4 由整机算力换算。",
+    "en": "Announced on December 29, 2026, not on sale yet. The architecture generation, memory type, bandwidth and power are not published. FP4 is worked out from the system figure."
+  },
+  "announced-december-29-2026-not-sale-yet": {
+    "zh": "2026 年 12 月 29 日发布，尚未上市。目前只公布了显存容量和多屏输出，没有算力、带宽、功耗和架构代次。",
+    "en": "Announced on December 29, 2026, not on sale yet. Only the memory capacity and multi-display output are published so far."
+  }
+}

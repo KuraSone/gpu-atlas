@@ -1,0 +1,194 @@
+{
+  "atlas-350-pcie-112gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["hiascend-atlas350"],
+    "base": {
+      "memory_gb": [112, "published"],
+      "bandwidth_GBps": [1400, "published"],
+      "power_w": [600, "published"],
+      "npu_link": [424, "published"],
+      "ai_cores": [28, "published", ["hiascend-950pr"]],
+      "fp4_acc32": [1513, "published", ["hiascend-950pr"]],
+      "fp8_acc32": [756, "published", ["hiascend-950pr"]],
+      "int8": [756, "published", ["hiascend-950pr"]],
+      "fp16_acc32": [378, "published", ["hiascend-950pr"]],
+      "bf16_acc32": [378, "published", ["hiascend-950pr"]],
+      "tf32": [189, "published", ["hiascend-950pr"]],
+      "fp32": [23, "published", ["hiascend-950pr"]]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["hiascend-atlas350"]],
+      "lanes": ["16", "published", ["hiascend-atlas350"]],
+      "release": ["2026-03-20", "published", ["hiascend-atlas350-launch"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "npu_link": "official",
+      "ai_cores": "official",
+      "fp4_acc32": "official",
+      "fp8_acc32": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "release": "official"
+    }
+  },
+  "atlas-150-pcie-84gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["hiascend-atlas150"],
+    "base": {
+      "memory_gb": [84, "published"],
+      "bandwidth_GBps": [1400, "published"],
+      "power_w": [600, "published"],
+      "npu_link": [424, "published"],
+      "ai_cores": [28, "published", ["hiascend-950pr"]],
+      "fp4_acc32": [1513, "published", ["hiascend-950pr"]],
+      "fp8_acc32": [756, "published", ["hiascend-950pr"]],
+      "int8": [756, "published", ["hiascend-950pr"]],
+      "fp16_acc32": [378, "published", ["hiascend-950pr"]],
+      "bf16_acc32": [378, "published", ["hiascend-950pr"]],
+      "tf32": [189, "published", ["hiascend-950pr"]],
+      "fp32": [23, "published", ["hiascend-950pr"]]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["hiascend-atlas150"]],
+      "lanes": ["16", "published", ["hiascend-atlas150"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "npu_link": "official",
+      "ai_cores": "official",
+      "fp4_acc32": "official",
+      "fp8_acc32": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "ascend-950pr-npu-128gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["hiascend-950pr"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "bandwidth_GBps": [1600, "published"],
+      "l2": [128, "published"],
+      "npu_link": [2016, "published"],
+      "ai_cores": [32, "published"],
+      "fp4_acc32": [1730, "published"],
+      "fp8_acc32": [865, "published"],
+      "int8": [865, "published"],
+      "fp16_acc32": [432, "published"],
+      "bf16_acc32": [432, "published"],
+      "tf32": [216, "published"],
+      "fp32": [27, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["hiascend-950pr"]],
+      "lanes": ["16", "published", ["hiascend-950pr"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "npu_link": "official",
+      "ai_cores": "official",
+      "fp4_acc32": "official",
+      "fp8_acc32": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "ascend-950dt-npu-144gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["hiascend-950dt"],
+    "base": {
+      "memory_gb": [144, "published"],
+      "bandwidth_GBps": [4000, "published"],
+      "l2": [128, "published"],
+      "npu_link": [2016, "published"],
+      "ai_cores": [36, "published"],
+      "fp4_acc32": [1946, "published"],
+      "fp8_acc32": [973, "published"],
+      "int8": [973, "published"],
+      "fp16_acc32": [486, "published"],
+      "bf16_acc32": [486, "published"],
+      "tf32": [243, "published"],
+      "fp32": [30, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["hiascend-950dt"]],
+      "lanes": ["16", "published", ["hiascend-950dt"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "npu_link": "official",
+      "ai_cores": "official",
+      "fp4_acc32": "official",
+      "fp8_acc32": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "ascend-950dt-npu-96gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["hiascend-950dt"],
+    "base": {
+      "memory_gb": [96, "published", ["hiascend-950pod"]],
+      "bandwidth_GBps": [4000, "published"],
+      "l2": [128, "published"],
+      "npu_link": [2016, "published"],
+      "ai_cores": [32, "published"],
+      "fp4_acc32": [1730, "published"],
+      "fp8_acc32": [865, "published"],
+      "int8": [865, "published"],
+      "fp16_acc32": [432, "published"],
+      "bf16_acc32": [432, "published"],
+      "tf32": [216, "published"],
+      "fp32": [27, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["hiascend-950dt"]],
+      "lanes": ["16", "published", ["hiascend-950dt"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "npu_link": "official",
+      "ai_cores": "official",
+      "fp4_acc32": "official",
+      "fp8_acc32": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "tf32": "official",
+      "fp32": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

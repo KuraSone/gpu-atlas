@@ -1,0 +1,175 @@
+{
+  "nvidia": {
+    "label": "NVIDIA",
+    "hosts": [
+      "nvidia.com",
+      "nvidia.cn"
+    ],
+    "userHosts": [
+      "forums.nvidia.com",
+      "forums.developer.nvidia.com",
+      "devtalk.nvidia.com"
+    ],
+    "fields": [
+      "cuda_cores",
+      "sm",
+      "tensor",
+      "rt",
+      "ai_tops",
+      "nvlink",
+      "cc",
+      "tensor_gen",
+      "vendor_tensor",
+      "shader_mhz"
+    ],
+    "detailKeys": [
+      "shader_mhz"
+    ],
+    "aiKeys": [
+      "ai_tops",
+      "vendor_tensor",
+      "tensor",
+      "nvlink"
+    ]
+  },
+  "amd": {
+    "label": "AMD",
+    "hosts": [
+      "amd.com"
+    ],
+    "userHosts": [
+      "community.amd.com",
+      "devcommunity.amd.com"
+    ],
+    "fields": [
+      "stream_processors",
+      "compute_units",
+      "ray_accelerators",
+      "ai_accelerators",
+      "infinity_cache",
+      "infinity_fabric",
+      "game_mhz",
+      "fp16_vector",
+      "fp32_matrix",
+      "fp64_matrix"
+    ],
+    "detailKeys": [
+      "fp16_vector",
+      "fp32_matrix",
+      "fp64",
+      "fp64_matrix",
+      "fp8_acc32",
+      "fp4_acc32",
+      "int8",
+      "int4",
+      "stream_processors",
+      "compute_units",
+      "ray_accelerators",
+      "ai_accelerators",
+      "infinity_cache",
+      "l2",
+      "base_mhz",
+      "game_mhz",
+      "boost_mhz",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "infinity_fabric",
+      "msrp",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "intel": {
+    "label": "Intel",
+    "hosts": [
+      "intel.com",
+      "intel.co.uk"
+    ],
+    "userHosts": [
+      "community.intel.com"
+    ],
+    "fields": [
+      "xe_cores",
+      "xve",
+      "xmx",
+      "render_slices",
+      "rt_units",
+      "xe_link",
+      "graphics_mhz"
+    ],
+    "detailKeys": [
+      "fp64",
+      "int8",
+      "int4",
+      "int8_dp4a",
+      "xe_cores",
+      "xve",
+      "xmx",
+      "render_slices",
+      "rt_units",
+      "l2",
+      "base_mhz",
+      "graphics_mhz",
+      "boost_mhz",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "xe_link",
+      "msrp",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "huawei": {
+    "label": "Huawei",
+    "hosts": [
+      "huawei.com",
+      "hiascend.com"
+    ],
+    "userHosts": [],
+    "fields": [
+      "ai_cores",
+      "npu_link"
+    ],
+    "detailKeys": [
+      "fp8_acc32",
+      "fp4_acc32",
+      "int8",
+      "ai_cores",
+      "l2",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "npu_link",
+      "release"
+    ],
+    "aiKeys": []
+  },
+  "moorethreads": {
+    "label": "Moore Threads",
+    "hosts": [
+      "mthreads.com"
+    ],
+    "userHosts": [
+      "forum.mthreads.com"
+    ],
+    "fields": [
+      "musa_cores",
+      "mtlink"
+    ],
+    "detailKeys": [
+      "fp8_acc32",
+      "fp4_acc32",
+      "int8",
+      "musa_cores",
+      "boost_mhz",
+      "bus_bits",
+      "mem_rate",
+      "power_w",
+      "mtlink",
+      "release"
+    ],
+    "aiKeys": []
+  }
+}

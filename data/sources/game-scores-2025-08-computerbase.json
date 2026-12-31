@@ -1,0 +1,256 @@
+{
+  "source": {
+    "title": "Über 60 Grafikkarten im 3DMark Speed Way getestet",
+    "author": "ComputerBase",
+    "charts": "2025-08-26",
+    "edited": "2025-08-26",
+    "url": "https://www.computerbase.de/artikel/grafikkarten/3dmark-speed-way-benchmark.88644/",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "speedway": {
+      "desktop": [
+        {
+          "modelId": "rtx-5090",
+          "score": 14151
+        },
+        {
+          "modelId": "rtx-4090",
+          "score": 10105
+        },
+        {
+          "modelId": "rtx-5080",
+          "score": 8877
+        },
+        {
+          "modelId": "rtx-5070-ti",
+          "score": 7655
+        },
+        {
+          "modelId": "rtx-4080-super",
+          "score": 7403
+        },
+        {
+          "modelId": "rtx-4080",
+          "score": 7305
+        },
+        {
+          "modelId": "rtx-4070-ti-super",
+          "score": 6405
+        },
+        {
+          "modelId": "rx-9070-xt",
+          "score": 6262
+        },
+        {
+          "modelId": "rx-7900-xtx",
+          "score": 6134
+        },
+        {
+          "modelId": "rtx-3090-ti",
+          "score": 5919
+        },
+        {
+          "modelId": "rtx-5070",
+          "score": 5852
+        },
+        {
+          "modelId": "rx-9070",
+          "score": 5684
+        },
+        {
+          "modelId": "rtx-4070-ti",
+          "score": 5555
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 5383
+        },
+        {
+          "modelId": "rx-7900-xt",
+          "score": 5283
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 5277
+        },
+        {
+          "modelId": "rtx-4070-super",
+          "score": 5164
+        },
+        {
+          "modelId": "rtx-3080",
+          "score": 4627
+        },
+        {
+          "modelId": "rtx-4070",
+          "score": 4404
+        },
+        {
+          "modelId": "rx-9070-gre",
+          "score": 4285
+        },
+        {
+          "modelId": "rx-7900-gre",
+          "score": 4244
+        },
+        {
+          "modelId": "rtx-5060-ti-8gb",
+          "score": 4045
+        },
+        {
+          "modelId": "rtx-5060-ti-16gb",
+          "score": 4042
+        },
+        {
+          "modelId": "rx-6950-xt",
+          "score": 3965
+        },
+        {
+          "modelId": "rx-7800-xt",
+          "score": 3815
+        },
+        {
+          "modelId": "rx-6900-xt",
+          "score": 3774
+        },
+        {
+          "modelId": "rx-6800-xt",
+          "score": 3508
+        },
+        {
+          "modelId": "rtx-3070",
+          "score": 3466
+        },
+        {
+          "modelId": "rtx-5060",
+          "score": 3436
+        },
+        {
+          "modelId": "rx-7700-xt",
+          "score": 3252
+        },
+        {
+          "modelId": "rtx-3060-ti",
+          "score": 2999
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 2978
+        },
+        {
+          "modelId": "rx-9060-xt-16gb",
+          "score": 2969
+        },
+        {
+          "modelId": "rtx-2080-ti",
+          "score": 2945
+        },
+        {
+          "modelId": "rx-9060-xt-8gb",
+          "score": 2890
+        },
+        {
+          "modelId": "rtx-4060",
+          "score": 2661
+        },
+        {
+          "modelId": "rtx-5050",
+          "score": 2523
+        },
+        {
+          "modelId": "intel-arc-b580",
+          "score": 2469
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 2413
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 2381
+        },
+        {
+          "modelId": "rx-6750-xt",
+          "score": 2334
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 2254
+        },
+        {
+          "modelId": "rtx-2080",
+          "score": 2173
+        },
+        {
+          "modelId": "rtx-3060-12gb",
+          "score": 2170
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 2075
+        },
+        {
+          "modelId": "rx-7600-xt",
+          "score": 2058
+        },
+        {
+          "modelId": "rx-7600",
+          "score": 2036
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 2027
+        },
+        {
+          "modelId": "intel-arc-b570",
+          "score": 1939
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 1881
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 1859
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 1671
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 1636
+        },
+        {
+          "modelId": "rtx-3050",
+          "score": 1481
+        },
+        {
+          "modelId": "rx-6600",
+          "score": 1430
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 1368
+        },
+        {
+          "modelId": "rtx-3050-6gb",
+          "score": 1059
+        },
+        {
+          "modelId": "intel-arc-a380",
+          "score": 627
+        },
+        {
+          "modelId": "rx-6500-xt",
+          "score": 196
+        },
+        {
+          "modelId": "rx-6400",
+          "score": 192
+        }
+      ]
+    }
+  }
+}

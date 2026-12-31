@@ -1,0 +1,13 @@
+{
+  "models": {
+    "mx": "^MX",
+    "gt10": "^GT 10",
+    "gtx16": "^GTX 16",
+    "desktopCache": "^RTX (40|50|30)",
+    "laptopBase": "^RTX 50"
+  },
+  "proAmpereMemory": [
+    12,
+    8
+  ]
+}

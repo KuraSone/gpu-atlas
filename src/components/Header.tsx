@@ -1,0 +1,107 @@
+import { Info, Moon, Sun } from 'lucide-react'
+import display from '../../data/catalog/display.json'
+import { sections } from '../catalog/sections'
+import { maxPicked } from '../catalog/usePicked'
+import { Badge } from './ui/badge'
+import { Button } from './ui/button'
+
+const { names, tabs } = display
+
+export default function Header({
+  t,
+  english,
+  page,
+  go,
+  goHome,
+  pickedCount,
+  clearPicked,
+  showInfo,
+  switchLanguage,
+  dark,
+  chooseTheme,
+}: {
+  t: (text: string) => string
+  english: boolean
+  page: number
+  go: (page: number) => void
+  goHome: () => void
+  pickedCount: number
+  clearPicked: () => void
+  showInfo: () => void
+  switchLanguage: () => void
+  dark: boolean
+  chooseTheme: (dark: boolean) => void
+}) {
+  return (
+    <header>
+      <div className="wrap flex items-center">
+        <button className="brand flex items-center" onClick={goHome}>
+          <svg className="brand-mark" viewBox="0 0 39 31" aria-hidden="true">
+            <path fill="#12b988" d="M4.25 14H13L8.75 31H0Z" />
+            <path fill="#089b74" d="M18.25 7H26L20 31H12.25Z" />
+            <path fill="#087c61" d="M31.25 0H39L31.25 31H23.5Z" />
+          </svg>
+          <strong>
+            GPU<span>Atlas</span>
+          </strong>
+        </button>
+        <nav>
+          {tabs.map((i) => (
+            <button
+              key={i}
+              aria-current={page === i ? 'page' : undefined}
+              className={page === i ? 'on' : ''}
+              onClick={() => go(i)}
+            >
+              <span>{t(names[i])}</span>
+              {i === sections.compare && pickedCount > 0 && (
+                <Badge
+                  variant="default"
+                  className="h-5 min-w-5 px-1.5"
+                  aria-label={
+                    english
+                      ? pickedCount + ' of ' + maxPicked + ' selected'
+                      : '已选 ' + pickedCount + ' 款，最多 ' + maxPicked + ' 款'
+                  }
+                >
+                  {pickedCount}
+                </Badge>
+              )}
+            </button>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          {pickedCount > 0 && (
+            <Button variant="ghost" size="sm" className="clear-picked" onClick={clearPicked}>
+              {t('清空对比')}
+            </Button>
+          )}
+          <Button variant="ghost" size="sm" className="info" aria-label={t('数据说明')} onClick={showInfo}>
+            <Info />
+            <span>{t('数据说明')}</span>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="language"
+            lang={english ? 'zh-CN' : 'en'}
+            aria-label={english ? '切换到中文' : 'Switch to English'}
+            onClick={switchLanguage}
+          >
+            {english ? '中文' : 'EN'}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="theme"
+            aria-pressed={dark}
+            aria-label={t('切换主题')}
+            onClick={() => chooseTheme(!dark)}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </Button>
+        </div>
+      </div>
+    </header>
+  )
+}

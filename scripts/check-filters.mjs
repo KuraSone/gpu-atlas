@@ -1,0 +1,199 @@
+import assert from 'node:assert/strict'
+import { withModules } from './server.mjs'
+
+await withModules(async (load) => {
+  const { gpus } = await load('/src/catalog/data.ts')
+  const { groups, options, emptyFilters, matchesOption } = await load('/src/catalog/filters.ts')
+  const { filterCatalog } = await load('/src/catalog/useCatalog.ts')
+  const { choose, everything, hideFrom, keepShown, unchoose } = await load('/src/catalog/shown.ts')
+  const kept = (shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
+  assert.equal(kept(everything), 'abc')
+  assert.equal(kept(hideFrom(everything, 'a')), 'bc')
+  assert.equal(kept(choose(hideFrom(everything, 'a'), false, ['b'])), 'c')
+  const chosen = choose(hideFrom(everything, 'a'), true, ['a', 'b'])
+  assert.equal(kept(chosen), 'ab')
+  assert.equal(kept(hideFrom(chosen, 'a')), 'b')
+  assert.equal(kept(choose(chosen, false, ['a'])), 'bc')
+  assert.equal(kept(unchoose(unchoose(chosen, 'a'), 'b')), 'abc')
+  const { inComputeLadder, inGameLadder, outsideComputeLadder } = await load('/src/catalog/ladders.ts')
+  assert(!inComputeLadder({ arch: 'Kepler', category: 'consumer', form: 'desktop', codenames: ['GK104'] }))
+  assert(!inComputeLadder({ arch: 'Fermi', category: 'consumer', form: 'desktop', codenames: ['GF100'] }))
+  assert(!inComputeLadder({ arch: 'Ampere', category: 'consumer', form: 'desktop', codenames: ['GA10F'] }))
+  assert(inComputeLadder({ arch: 'Blackwell', category: 'consumer', form: 'desktop', codenames: ['GB202'] }))
+  assert(
+    !inGameLadder({
+      id: 'fixture',
+      test: 'unknown_test',
+      device: 'desktop',
+      brand: 'nvidia',
+      name: 'RTX 4090',
+      detail: '',
+      chip: '',
+      note: '',
+      score: 1000,
+    }),
+  )
+  assert(inComputeLadder({ arch: 'RDNA 4', category: 'consumer', form: 'desktop', codenames: ['Navi 48'] }))
+  assert(inComputeLadder({ arch: 'CDNA 4', category: 'datacenter', form: 'OAM', codenames: ['MI350'] }))
+  assert(inComputeLadder({ arch: 'Xe HPC', category: 'datacenter', form: 'OAM', codenames: ['PVC'] }))
+  assert(!inComputeLadder({ arch: 'RDNA 2', category: 'consumer', form: 'desktop', codenames: ['Navi 21'] }))
+  assert(
+    !outsideComputeLadder('vendor', 'amd') &&
+      !outsideComputeLadder('vendor', 'intel') &&
+      !outsideComputeLadder('vendor', 'nvidia'),
+  )
+  const { scores, devicesIn, charts } = await load('/src/catalog/games.ts')
+  const { memoryOf } = await load('/src/catalog/gameMemory.ts')
+  for (const score of scores) {
+    const renamed = { ...score, name: 'renamed', gpu: score.gpu && { ...score.gpu, name: 'renamed' } }
+    assert.equal(memoryOf(renamed), memoryOf(score), score.id)
+    if (score.gpu) assert.equal(score.model.productId, score.gpu.id)
+  }
+  const [latest] = charts
+  for (const [test, devices] of Object.entries(latest.scores)) {
+    for (const [device, rows] of Object.entries(devices)) {
+      const current = scores.filter(
+        (s) => s.test === test && s.device === device && s.source.url === latest.source.url,
+      )
+      assert.deepEqual(
+        current.map((s) => [s.score, s.watts]),
+        rows.map(({ score, watts }) => [score, watts]),
+        test + ' ' + device,
+      )
+    }
+  }
+  assert.deepEqual(devicesIn('steelnomadvulkan'), ['desktop'])
+  assert.deepEqual(devicesIn('steelnomad'), ['desktop', 'laptop'])
+  const desktop = scores.filter((s) => s.test === 'timespy' && s.device === 'desktop')
+  assert.equal(desktop.filter((s) => s.name === 'RTX 4090').length, 1)
+  assert(desktop.some((s) => s.source.url !== latest.source.url))
+  const modified = gpus.filter((g) => g.modded).map((g) => g.id)
+  assert(modified.length > 0)
+  for (const query of ['改装版', '魔改', 'Modified']) {
+    const { rows } = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    assert.deepEqual(
+      rows.map((g) => g.id),
+      modified,
+      query,
+    )
+  }
+  // Naming the maker narrows the list, and full product names find the short catalog name.
+  const search = (query) =>
+    filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false).rows
+  const { vendorOf } = await load('/src/catalog/vendors.ts')
+  for (const [query, vendor] of Object.entries({
+    NVIDIA: 'nvidia',
+    AMD: 'amd',
+    Intel: 'intel',
+    Huawei: 'huawei',
+    华为: 'huawei',
+    'Moore Threads': 'moorethreads',
+    摩尔线程: 'moorethreads',
+  }))
+    assert.deepEqual(
+      search(query).map((g) => g.id),
+      gpus.filter((g) => vendorOf(g) === vendor).map((g) => g.id),
+      query,
+    )
+  for (const [query, short] of Object.entries({
+    'NVIDIA GeForce RTX 4090': 'RTX 4090',
+    'AMD Radeon RX 9070': 'RX 9070',
+    'Intel Arc B580': 'Arc B580',
+    '华为 Atlas 350': 'Atlas 350',
+    '摩尔线程 MTT S80': 'MTT S80',
+  }))
+    assert.deepEqual(search(query), search(short), query)
+  for (const [query, expected] of Object.entries({
+    PS5: ['playstation-5-console-16gb-gddr6', 'playstation-5-pro-console-16gb-gddr6'],
+    'PS5 Pro': ['playstation-5-pro-console-16gb-gddr6'],
+    XSS: ['xbox-series-s-console-10gb-gddr6'],
+    XSX: ['xbox-series-x-console-16gb-gddr6'],
+    'Switch 1': ['nintendo-switch-console-4gb-lpddr4'],
+    SW1: ['nintendo-switch-console-4gb-lpddr4'],
+    SW2: ['nintendo-switch-2-console-12gb-lpddr5x'],
+    NS2: ['nintendo-switch-2-console-12gb-lpddr5x'],
+  })) {
+    const specHit = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    assert.deepEqual(
+      specHit.rows.map((g) => g.id),
+      expected,
+      query,
+    )
+    const rankHit = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
+    assert.deepEqual(rankHit.rows, [], 'Console must not appear in compute ladder: ' + query)
+  }
+  // Every console has one brand, and stays listed under its chip vendor.
+  const byVendor = (...vendor) =>
+    filterCatalog({ ...emptyFilters, scope: [], version: [], vendor }, 'fp32', false).rows
+  const { vendors } = await load('/src/catalog/vendors.ts')
+  const consoles = gpus.filter((g) => g.form === 'console').map((g) => g.id)
+  const brands = ['playstation', 'xbox', 'nintendo']
+  assert.deepEqual(
+    byVendor(...brands).map((g) => g.id),
+    consoles,
+  )
+  assert.equal(
+    brands.reduce((n, id) => n + byVendor(id).length, 0),
+    consoles.length,
+  )
+  assert.equal(byVendor(...Object.keys(vendors)).length, gpus.length)
+  for (const id of brands) assert(byVendor(id).length > 0 && outsideComputeLadder('vendor', id), id)
+  const handhelds = gpus.filter((g) => g.form === 'handheld').map((g) => g.id)
+  assert(handhelds.length > 0)
+  assert.deepEqual(
+    filterCatalog({ ...emptyFilters, scope: ['handheld'], version: [] }, 'fp32', false).rows.map((g) => g.id),
+    handhelds,
+  )
+  for (const query of ['Steam Deck', 'Radeon 780M', '8840U', 'ROG Ally']) {
+    const { rows } = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    assert(rows.length > 0 && rows.every((g) => g.form === 'handheld'), query)
+    const rank = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
+    assert.deepEqual(rank.rows, [], 'Handheld must not appear in compute ladder: ' + query)
+  }
+  const cases = [
+    {},
+    { scope: ['single'], version: ['standard'] },
+    { scope: ['PCIe'], video: ['supported'] },
+    { rendering: ['conditional'], video: ['off'] },
+    { scope: ['desktop', 'laptop'] },
+    { version: ['mod'], video: ['off'] },
+    { scope: ['handheld'], vendor: ['intel'] },
+    { vendor: ['xbox', 'nintendo'] },
+    { vendor: ['amd', 'playstation'], scope: ['console'] },
+    { vendor: ['amd'], scope: ['single'] },
+    { vendor: ['amd', 'nvidia'], category: ['datacenter'] },
+    { vendor: ['intel', 'amd', 'nvidia'], scope: ['laptop'] },
+    { arch: ['Ampere'], scope: ['PCIe', 'SXM'], video: ['off', 'on'] },
+  ]
+  // Independent reference: count each option with its own group removed.
+  for (const ranking of [false, true])
+    for (const key of ['tf32', 'fp32', 'memory_gb'])
+      for (const choice of cases) {
+        const filters = { ...emptyFilters, scope: [], version: [], ...choice }
+        const result = filterCatalog(filters, key, ranking)
+        const candidates = gpus
+        const matches = (g, skip) =>
+          groups.every(
+            (k) => k === skip || !filters[k].length || filters[k].some((id) => matchesOption(g, k, id)),
+          )
+        const eligible = candidates.filter((g) => !ranking || (inComputeLadder(g) && g.values[key] != null))
+        assert.equal(
+          result.hasMatches,
+          candidates.some((g) => matches(g)),
+        )
+        assert.deepEqual(
+          result.rows.map((g) => g.id),
+          eligible.filter((g) => matches(g)).map((g) => g.id),
+        )
+        for (const group of groups) {
+          const pool = eligible.filter((g) => matches(g, group))
+          const expected = Object.entries(options[group]).map(([id, title]) => ({
+            id,
+            title,
+            count: pool.filter((g) => matchesOption(g, group, id)).length,
+          }))
+          assert.deepEqual(result.counts.get(group), expected)
+        }
+      }
+  console.log('Catalog rows and facet counts match in', cases.length * 6, 'scenarios.')
+})

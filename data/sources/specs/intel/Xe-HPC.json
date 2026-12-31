@@ -1,0 +1,112 @@
+{
+  "intel-data-center-gpu-max-1550-oam-128gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-com-5b7965d282"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "xe_cores": [128, "published"],
+      "power_w": [600, "published"],
+      "l2": [408, "published", ["intel-com-c363dddcb7"]],
+      "rt_units": [128, "published"],
+      "xmx": [1024, "published"],
+      "xve": [1024, "published"],
+      "bandwidth_GBps": [3276.8, "published"],
+      "mem_rate": [3.2, "published", ["intel-com-405e9fdcef"]],
+      "base_mhz": [900, "published"],
+      "boost_mhz": [1600, "published"]
+    },
+    "overrides": {
+      "release": ["2023-01-10", "reference", ["en-wikipedia-org-29a76edca3"]],
+      "pcie": ["5.0", "published", ["intel-com-5b7965d282"]],
+      "xe_link": [848, "derived", ["intel-com-c363dddcb7"], "{specs.16-xe-link-ports-times}"],
+      "lanes": ["16", "published", ["intel-com-5b7965d282"]],
+      "bus_bits": [8192, "derived", ["intel-com-5b7965d282"], "{specs.8-hbm2e-controllers-times-1024}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "xe_cores": "official",
+      "power_w": "official",
+      "l2": "official",
+      "rt_units": "official",
+      "xmx": "official",
+      "xve": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "xe_link": "estimated",
+      "lanes": "official",
+      "bus_bits": "estimated"
+    }
+  },
+  "intel-data-center-gpu-max-1450-oam-128gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-com-c363dddcb7"],
+    "base": {
+      "memory_gb": [128, "published"],
+      "xe_cores": [128, "published"],
+      "power_w": [600, "published"],
+      "l2": [408, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["intel-com-c363dddcb7"]],
+      "xe_link": [424, "derived", ["intel-com-c363dddcb7"], "{specs.16-xe-link-ports-times-26}"],
+      "xmx": [1024, "derived", ["intel-com-c363dddcb7"], "{specs.8-xmx-engines-xe-hpc}"],
+      "xve": [1024, "derived", ["intel-com-c363dddcb7"], "{specs.8-vector-engines-xe-hpc}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "xe_cores": "official",
+      "power_w": "official",
+      "l2": "official",
+      "pcie": "official",
+      "xe_link": "estimated",
+      "xmx": "estimated",
+      "xve": "estimated"
+    }
+  },
+  "intel-data-center-gpu-max-1100-pcie-48gb-hbm2e": {
+    "memoryType": "HBM2e",
+    "sources": ["intel-com-86923acec2"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "xe_cores": [56, "published"],
+      "power_w": [300, "published"],
+      "l2": [108, "published", ["intel-com-c363dddcb7"]],
+      "rt_units": [56, "published"],
+      "xmx": [448, "published"],
+      "xve": [448, "published"],
+      "bandwidth_GBps": [1228.8, "published"],
+      "mem_rate": [3.2, "published", ["intel-com-405e9fdcef"]],
+      "base_mhz": [1000, "published"],
+      "boost_mhz": [1550, "published"]
+    },
+    "overrides": {
+      "release": ["2023-01-10", "reference", ["en-wikipedia-org-29a76edca3"]],
+      "pcie": ["5.0", "published", ["intel-com-86923acec2"]],
+      "xe_link": [318, "derived", ["intel-com-c363dddcb7"], "{specs.6-xe-link-ports-times}"],
+      "lanes": ["16", "published", ["intel-com-86923acec2"]],
+      "bus_bits": [3072, "derived", ["intel-com-86923acec2"], "{specs.3-enabled-hbm2e-stacks-times}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "xe_cores": "official",
+      "power_w": "official",
+      "l2": "official",
+      "rt_units": "official",
+      "xmx": "official",
+      "xve": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "xe_link": "estimated",
+      "lanes": "official",
+      "bus_bits": "estimated"
+    }
+  }
+}

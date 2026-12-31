@@ -1,0 +1,59 @@
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, Maximize2 } from 'lucide-react'
+import type { ShareData } from '../lib/shareImage'
+import { ChooseCards, type Choice } from './CardPicker'
+import ShareImage from './ShareImage'
+import { Badge } from './ui/badge'
+import { Button } from './ui/button'
+
+type Translate = (text: string) => string
+export default function Toolbar({
+  title,
+  count,
+  t,
+  asc,
+  sort,
+  choice,
+  build,
+  onFullscreen,
+}: {
+  title: string
+  count: number
+  t: Translate
+  asc?: boolean
+  sort?: (asc: boolean) => void
+  choice?: Choice
+  build: () => ShareData
+  onFullscreen?: () => void
+}) {
+  return (
+    <div className="toolbar flex items-center justify-between">
+      <h2>
+        <span className="toolbar-title">{title}</span>
+        <Badge variant="secondary">{count}</Badge>
+      </h2>
+      <div className="toolbar-actions flex gap-2">
+        {sort && (
+          <Button variant="outline" className="tool sort" onClick={() => sort(!asc)}>
+            {asc ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
+            {t(asc ? '从低到高' : '从高到低')}
+          </Button>
+        )}
+        {choice && <ChooseCards t={t} {...choice} />}
+        <ShareImage t={t} disabled={!count} build={build} />
+        {onFullscreen && (
+          <Button
+            variant="outline"
+            className="tool expand"
+            disabled={!count}
+            title={t('全屏展示排行')}
+            aria-label={t('全屏展示排行')}
+            onClick={onFullscreen}
+          >
+            <Maximize2 />
+            <span>{t('全屏')}</span>
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}

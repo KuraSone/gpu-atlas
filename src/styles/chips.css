@@ -1,0 +1,136 @@
+.chips table {
+  table-layout: fixed;
+}
+.chips th {
+  height: 40px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-top: 1px solid var(--line);
+  padding-block: 6px;
+}
+.chips th small {
+  display: block;
+  font-size: 11px;
+}
+.chips :is(th, td) {
+  padding-inline: 6px;
+  text-align: right;
+}
+.chips :is(th, td):first-child {
+  width: 28%;
+  padding-left: var(--inset);
+  text-align: left;
+}
+.chips :is(th, td):nth-child(2) {
+  width: 14%;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips :is(th, td):nth-child(n + 3) {
+  width: 9.666%;
+}
+.chips :is(th, td):last-child {
+  padding-right: var(--inset);
+}
+.chips td {
+  height: 64px;
+  padding-block: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chips .name {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.chips .name b {
+  display: block;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips .name small {
+  line-height: 16px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips td.sorted {
+  color: var(--green);
+  font-weight: 600;
+}
+.chips .blank {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.chip-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip-cards li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.chip-cards li > span {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 690px) {
+  .chips table,
+  .chips tbody {
+    display: block;
+  }
+  .chips thead {
+    display: none;
+  }
+  .chips tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 8px;
+    align-items: start;
+    padding: 14px var(--inset);
+    border-top: 1px solid var(--line);
+  }
+  .chips tr td:nth-child(n) {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .chips tr td:first-child {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .chips tr td:nth-child(2) {
+    grid-column: span 2;
+  }
+  .chips td[data-label]:before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+@container (max-width: 470px) {
+  .chips tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

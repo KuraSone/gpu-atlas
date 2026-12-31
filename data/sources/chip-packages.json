@@ -1,0 +1,54 @@
+[
+  {
+    "chip": "gfx950",
+    "cards": [
+      "instinct-mi355x-oam-288gb-hbm3e",
+      "instinct-mi350x-oam-288gb-hbm3e"
+    ],
+    "transistors": {
+      "useFullChip": true,
+      "sources": [
+        "amd-com-918e143f4a"
+      ]
+    }
+  },
+  {
+    "chip": "gfx950",
+    "cards": [
+      "instinct-mi350p-pcie-144gb-hbm3e"
+    ],
+    "transistors": {
+      "value": 73,
+      "status": "published",
+      "sources": [
+        "amd-com-3169e5a409"
+      ]
+    }
+  },
+  {
+    "chip": "Aldebaran",
+    "cards": [
+      "instinct-mi250x-oam-128gb-hbm2e",
+      "instinct-mi250-oam-128gb-hbm2e"
+    ],
+    "transistors": {
+      "useFullChip": true,
+      "sources": [
+        "en-wikipedia-org-e04faf9e15"
+      ]
+    }
+  },
+  {
+    "chip": "Aldebaran",
+    "cards": [
+      "instinct-mi210-pcie-64gb-hbm2e"
+    ],
+    "transistors": {
+      "value": 28,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-e04faf9e15"
+      ]
+    }
+  }
+]

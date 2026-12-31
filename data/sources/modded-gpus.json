@@ -1,0 +1,180 @@
+[
+  {
+    "baseId": "geforce-rtx-2080-ti-desktop-11gb-gddr6",
+    "to": 22,
+    "type": "GDDR6",
+    "source": "videocardz-com-4273284a20",
+    "note": "{modded.unofficial-11-gb-22-gb}",
+    "bandwidth": 616,
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-3080-desktop-10gb-gddr6x",
+    "to": 20,
+    "type": "GDDR6X",
+    "source": "videocardz-com-96193edc4a",
+    "note": "{modded.unofficial-10-gb-20-gb}",
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-4080-super-desktop-16gb-gddr6x",
+    "to": 32,
+    "type": "GDDR6X",
+    "source": "tweaktown-com-db26256d35",
+    "note": "{modded.unofficial-16-gb-32-gb}",
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "rtx-4090-d-desktop-24gb-gddr6x",
+    "to": 48,
+    "type": "",
+    "source": "techspot-com-bb63863efa",
+    "note": "{modded.unofficial-24-gb-48-gb}",
+    "specSource": "detail-zol-com-cn-00cc5f3d03",
+    "specs": {
+      "power_w": 425,
+      "boost_mhz": 2520,
+      "bus_bits": 384,
+      "cuda_cores": 14592
+    },
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-4090-desktop-24gb-gddr6x",
+    "to": 48,
+    "type": "GDDR6X",
+    "source": "tweaktown-com-0714473167",
+    "note": "{modded.unofficial-24-gb-48-gb-upgrade}",
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-4080-desktop-16gb-gddr6x",
+    "to": 32,
+    "type": "GDDR6X",
+    "source": "ithome-com-5d241e3b50",
+    "note": "{modded.unofficial-16-gb-32-gb-upgrade}",
+    "specSource": "miyagadget-page-7249360b15",
+    "specs": {
+      "power_w": 320,
+      "bandwidth_GBps": 716.8,
+      "bus_bits": 256,
+      "mem_rate": 22.4,
+      "cuda_cores": 9728
+    },
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "rtx-a2000-laptop-8gb-gddr6",
+    "label": "RTX A2000 移动版改桌面",
+    "to": 8,
+    "type": "GDDR6",
+    "source": "post-m-smzdm-com-9e1c9fbf77",
+    "fields": {
+      "bus_bits": 128,
+      "power_w": 60
+    },
+    "note": "{modded.single-slot-low-profile-laptop}",
+    "referenceFP32": 8.25,
+    "referenceSource": "advdownload-advantech-com-012f2f029e",
+    "sourceCategory": "community"
+  },
+  {
+    "baseId": "rtx-3060-laptop-6gb-gddr6",
+    "label": "RTX 3060M 改桌面",
+    "to": 6,
+    "type": "GDDR6",
+    "source": "tomshardware-com-e12b812e05",
+    "fields": {
+      "cuda_cores": 3840,
+      "mem_rate": 14,
+      "power_w": 80
+    },
+    "note": "{modded.6-gb-laptop-conversion-compute}",
+    "clockSource": "nvidia-com-fceb39e45a",
+    "specSource": "pcgamer-com-b294e383b9",
+    "specs": {
+      "bandwidth_GBps": 336
+    },
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "rtx-3070-laptop-8gb-gddr6",
+    "label": "RTX 3070M 改桌面",
+    "to": 8,
+    "type": "",
+    "source": "ithome-com-a507155228",
+    "fields": {
+      "cuda_cores": 5120
+    },
+    "note": "{modded.laptop-conversion-sold-desktops-sometimes}",
+    "clockSource": "nvidia-com-fceb39e45a",
+    "specSource": "modbios-io-9b52c90271",
+    "specs": {
+      "power_w": 115
+    },
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6",
+    "label": "RTX 4080M 改桌面",
+    "to": 12,
+    "type": "",
+    "source": "tomshardware-com-af70b732a1",
+    "fields": {
+      "cuda_cores": 7424
+    },
+    "note": "{modded.laptop-conversion-different-specs-desktop}",
+    "clockSource": "nvidia-com-38d402b9c7",
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6",
+    "label": "RTX 4090M 改桌面",
+    "to": 16,
+    "type": "GDDR6",
+    "source": "post-smzdm-com-a41b64f711",
+    "fields": {
+      "cuda_cores": 9728,
+      "bus_bits": 256
+    },
+    "note": "{modded.16-gb-laptop-conversion-compute}",
+    "clockSource": "nvidia-com-38d402b9c7",
+    "specSource": "zrt-tech-com-4eea215e23",
+    "specs": {
+      "power_w": 150,
+      "bandwidth_GBps": 576,
+      "boost_mhz": 2040
+    },
+    "sourceCategory": "community"
+  },
+  {
+    "baseId": "tesla-p100-sxm-16gb-hbm2",
+    "label": "Tesla P100 SXM2 转 PCIe",
+    "to": 16,
+    "type": "",
+    "source": "ebay-com-7a3537158f",
+    "fields": {},
+    "note": "{modded.triple-fan-sxm2-pcie-conversion}",
+    "sourceCategory": "community"
+  },
+  {
+    "baseId": "tesla-v100-sxm-16gb-hbm2",
+    "label": "Tesla V100 SXM2 转 PCIe",
+    "to": 16,
+    "type": "HBM2",
+    "source": "finance-sina-cn-6c93ea82a8",
+    "fields": {},
+    "note": "{modded.16-gb-sxm2-pcie-conversion}",
+    "sourceCategory": "media"
+  },
+  {
+    "baseId": "tesla-v100-sxm-32gb-hbm2",
+    "label": "Tesla V100 SXM2 转 PCIe",
+    "to": 32,
+    "type": "",
+    "source": "ebay-co-uk-a1241f2443",
+    "fields": {},
+    "note": "{modded.blower-style-sxm2-pcie-conversion}",
+    "sourceCategory": "community"
+  }
+]

@@ -1,0 +1,656 @@
+{
+  "radeon-rx-5700-xt-50th-anniversary-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2560, "published"],
+      "compute_units": [40, "published"],
+      "boost_mhz": [1980, "published"],
+      "game_mhz": [1830, "published"],
+      "fp32": [10.14, "published"],
+      "power_w": [235, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "fp16_vector": [20.28, "published"],
+      "msrp": [449, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-07-07", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1680, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-6684037486"]],
+      "l2": [4, "derived", ["gpuopen-com-a4f2a2f1fe"], "{specs.memory-bus-not-cut-down|Navi 10|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5700-xt-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2560, "published"],
+      "compute_units": [40, "published"],
+      "boost_mhz": [1905, "published"],
+      "game_mhz": [1755, "published"],
+      "fp32": [9.75, "published"],
+      "power_w": [225, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "fp16_vector": [19.51, "published"],
+      "msrp": [399, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-07-07", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1605, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-6f3e75c014"]],
+      "l2": [4, "derived", ["gpuopen-com-a4f2a2f1fe"], "{specs.memory-bus-not-cut-down|Navi 10|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5700-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "boost_mhz": [1725, "published"],
+      "game_mhz": [1625, "published"],
+      "fp32": [7.95, "published"],
+      "power_w": [180, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "fp16_vector": [15.9, "published"],
+      "msrp": [349, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-07-07", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1465, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-6fdeadaa52"]],
+      "l2": [4, "derived", ["gpuopen-com-a4f2a2f1fe"], "{specs.memory-bus-not-cut-down|Navi 10|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5600-xt-desktop-6gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [6, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "boost_mhz": [1560, "published"],
+      "game_mhz": [1375, "published"],
+      "fp32": [7.19, "published"],
+      "power_w": [150, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [192, "published"],
+      "bandwidth_GBps": [336, "published"],
+      "fp16_vector": [14.38, "published"],
+      "msrp": [279, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2020-01-21", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "l2": [3, "reference", ["technical-city-b83e590f8f"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5600-desktop-6gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [6, "published"],
+      "stream_processors": [2048, "published"],
+      "compute_units": [32, "published"],
+      "boost_mhz": [1560, "published"],
+      "game_mhz": [1375, "published"],
+      "fp32": [6.39, "published"],
+      "power_w": [150, "published"],
+      "mem_rate": [12, "published"],
+      "bus_bits": [192, "published"],
+      "bandwidth_GBps": [288, "published"],
+      "fp16_vector": [12.78, "published"]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2020-01-21", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "release": "estimated",
+      "pcie": "estimated"
+    }
+  },
+  "radeon-rx-5500-xt-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "boost_mhz": [1845, "published"],
+      "game_mhz": [1717, "published"],
+      "fp32": [5.2, "published"],
+      "power_w": [130, "published"],
+      "mem_rate": [14, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [10.4, "published"],
+      "msrp": [199, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-12-12", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 14|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "msrp": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5500-desktop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "boost_mhz": [1845, "published"],
+      "game_mhz": [1670, "published"],
+      "fp32": [5.2, "published"],
+      "power_w": [150, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [10.4, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-10-07", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 14|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5300-desktop-3gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [3, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "boost_mhz": [1645, "published"],
+      "game_mhz": [1448, "published"],
+      "fp32": [4.63, "published"],
+      "power_w": [100, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [96, "published"],
+      "bandwidth_GBps": [168, "published"],
+      "fp16_vector": [9.26, "published"]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2020-08-28", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "base_mhz": [1327, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-050794b3b5"]],
+      "l2": [1.5, "reference", ["technical-city-050794b3b5"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "lanes": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5700m-laptop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "boost_mhz": [1720, "published"],
+      "game_mhz": [1620, "published"],
+      "fp32": [7.93, "published"],
+      "mem_rate": [12, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [384, "published"],
+      "fp16_vector": [15.85, "published"],
+      "power_w": [120, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2020-03-01", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "base_mhz": [1465, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-ec8f9bdd31"]],
+      "l2": [4, "derived", ["gpuopen-com-a4f2a2f1fe"], "{specs.memory-bus-not-cut-down|Navi 10|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "power_w": "estimated",
+      "lanes": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5600m-laptop-6gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [6, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "boost_mhz": [1265, "published"],
+      "game_mhz": [1190, "published"],
+      "fp32": [5.83, "published"],
+      "mem_rate": [12, "published"],
+      "bus_bits": [192, "published"],
+      "bandwidth_GBps": [288, "published"],
+      "fp16_vector": [11.66, "published"],
+      "power_w": [85, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["16", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2020-07-07", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "base_mhz": [1035, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-a0b9e9ffab"]],
+      "l2": [3, "reference", ["technical-city-a0b9e9ffab"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "power_w": "estimated",
+      "lanes": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5500m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "boost_mhz": [1645, "published"],
+      "game_mhz": [1448, "published"],
+      "fp32": [4.63, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "fp16_vector": [9.26, "published"],
+      "power_w": [85, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-10-07", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1375, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-c5df485a5b"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 14|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "power_w": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-5300m-laptop-3gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [3, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "boost_mhz": [1445, "published"],
+      "game_mhz": [1181, "published"],
+      "fp32": [4.07, "published"],
+      "mem_rate": [14, "published"],
+      "bus_bits": [96, "published"],
+      "bandwidth_GBps": [168, "published"],
+      "fp16_vector": [8.14, "published"],
+      "power_w": [65, "reference", ["en-wikipedia-org-796d9ed225"]]
+    },
+    "overrides": {
+      "lanes": ["8", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "pcie": ["4.0", "reference", ["en-wikipedia-org-796d9ed225"]],
+      "release": ["2019-11-13", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1000, "reference", ["en-wikipedia-org-796d9ed225", "technical-city-9cf94090ac"]],
+      "l2": [1.5, "reference", ["technical-city-9cf94090ac"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "game_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "fp16_vector": "official",
+      "power_w": "estimated",
+      "lanes": "estimated",
+      "pcie": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w5700-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "fp32": [8.89, "published"],
+      "fp64": [0.556, "published"],
+      "power_w": [205, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "msrp": [799, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2019-11-19", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1400, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-4c51816b34"]],
+      "l2": [4, "derived", ["gpuopen-com-a4f2a2f1fe"], "{specs.memory-bus-not-cut-down|Navi 10|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w5500-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "fp32": [5.35, "published"],
+      "fp64": [0.33, "published"],
+      "power_w": [125, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "msrp": [399, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2020-02-10", "reference", ["en-wikipedia-org-d1cd5a648d"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 14|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-w5500m-laptop-4gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1408, "published"],
+      "compute_units": [22, "published"],
+      "fp32": [4.79, "published"],
+      "fp64": [0.299, "published"],
+      "power_w": [85, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [224, "published"]
+    },
+    "overrides": {
+      "release": ["2020-02-10", "reference", ["en-wikipedia-org-d1cd5a648d"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1000, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-f6a58bec5b"]],
+      "boost_mhz": [1700, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [2, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 14|2}"],
+      "lanes": ["8", "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-f6a58bec5b"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated",
+      "lanes": "estimated"
+    }
+  },
+  "radeon-pro-v520-pcie-8gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "boost_mhz": [1600, "published"],
+      "fp32": [7.4, "published"],
+      "fp16_vector": [14.75, "published"],
+      "fp64": [0.46, "published"],
+      "power_w": [225, "published"],
+      "bus_bits": [2048, "published"],
+      "bandwidth_GBps": [512, "published"]
+    },
+    "overrides": {
+      "release": ["2020-01-10", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["4.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1000, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-6d8d3fcbfa"]],
+      "l2": [4, "derived", ["en-wikipedia-org-7857556129"], "{specs.memory-bus-not-cut-down|Navi 12|4}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "fp16_vector": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  }
+}

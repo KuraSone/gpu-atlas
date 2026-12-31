@@ -1,0 +1,255 @@
+import { Info } from 'lucide-react'
+import display from '../../data/catalog/display.json'
+import { categories, unit, type ListedGPU } from '../catalog/data'
+import { sections } from '../catalog/sections'
+import type { useCatalog } from '../catalog/useCatalog'
+import { maxPicked } from '../catalog/usePicked'
+import type { ShareData } from '../lib/shareImage'
+import CatalogFilters from './CatalogFilters'
+import { RankingRow, SpecRow } from './CatalogRows'
+import FullscreenLadder, { type Stage } from './FullscreenLadder'
+import GradualRows from './GradualRows'
+import { chipName, defaultMetric, fmt, metrics, metricTitle, textsFor } from './gpuDisplay'
+import { NoneShown, ShownBar } from './ShownBar'
+import Toolbar from './Toolbar'
+import { Button } from './ui/button'
+import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
+
+/** The compute ladder and the library: two views of one catalog. */
+export default function CatalogPage({
+  page,
+  catalog,
+  title,
+  metric,
+  setMetric,
+  asc,
+  sort,
+  english,
+  englishRow,
+  show,
+  picked,
+  toggle,
+  compact,
+  filtersOpen,
+  expandFilters,
+  fullscreen,
+  toggleFullscreen,
+}: {
+  page: number
+  catalog: ReturnType<typeof useCatalog>
+  title: string
+  metric: string
+  setMetric: (metric: string) => void
+  asc: boolean
+  sort: (asc: boolean) => void
+  english: boolean
+  englishRow: (index: number) => boolean
+  show: (target: ListedGPU | 'info') => void
+  picked: ListedGPU[]
+  toggle: (g: ListedGPU) => void
+  compact: boolean
+  filtersOpen: boolean
+  expandFilters: (open: boolean) => void
+  fullscreen?: Stage
+  toggleFullscreen: () => void
+}) {
+  const ranking = page === sections.compute
+  const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
+  const { t, nameOf, subtitle } = textsFor(english)
+  const view = JSON.stringify([page, metric, asc, catalog.filters])
+  const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
+  const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
+  const listed = new Set(shown.only ? rows : chosen)
+  const chosenItems = chosen.map((g) => ({ id: g.id, label: nameOf(g), absent: !listed.has(g) }))
+  // Cards chosen earlier stay on the checklist when the filters or the metric leave them out.
+  const choice = {
+    shown,
+    apply: catalog.apply,
+    cards: () =>
+      [...allRows, ...chosen.filter((g) => shown.only && !listed.has(g))].map((g) => ({
+        id: g.id,
+        name: nameOf(g),
+        detail: subtitle(g),
+        value: t(fmt(g, metric)),
+      })),
+  }
+  const rowProps = (g: ListedGPU, index: number) => ({
+    g,
+    english: englishRow(index),
+    show,
+    toggle,
+    hide,
+    picked: picked.includes(g),
+    full: picked.length >= maxPicked,
+  })
+  const shareLadder = (): ShareData => ({
+    title,
+    groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
+    sections: [
+      {
+        labels: [t(display.model), metricTitle(t, metric)],
+        rows: ranked.map(({ g, rank }) => ({
+          id: g.id,
+          name: nameOf(g),
+          detail: subtitle(g),
+          cells: [t(fmt(g, metric))],
+          color: g.category,
+          rank,
+          ratio: g.values[metric] != null && max > 0 ? g.values[metric] / max : undefined,
+        })),
+      },
+    ],
+  })
+  const shareLibrary = (): ShareData => ({
+    title,
+    sections: [
+      {
+        labels: [t(display.model), ...specs.map((k) => metricTitle(t, k))],
+        rows: rows.map((g) => ({
+          id: g.id,
+          name: nameOf(g),
+          detail: chipName(g) + ' · ' + subtitle(g),
+          cells: specs.map((k) => t(fmt(g, k))),
+        })),
+      },
+    ],
+  })
+  if (fullscreen)
+    return (
+      <FullscreenLadder
+        {...fullscreen}
+        title={t(metrics[metric])}
+        unit={unit(metric)}
+        explain={() => show('info')}
+        items={ranked.map(({ g, rank }) => ({
+          id: g.id,
+          rank,
+          name: nameOf(g),
+          detail: subtitle(g),
+          value: t(fmt(g, metric)),
+          ratio: max > 0 ? (g.values[metric] ?? 0) / max : 0,
+          group: g.category,
+          onClick: () => show(g),
+        }))}
+        top={max}
+        view={view}
+        groups={categories}
+        t={t}
+      />
+    )
+  const empty = allRows.length ? (
+    <NoneShown only={shown.only} t={t} clear={catalog.showAll} />
+  ) : (
+    <>
+      {t(hasMatches ? '所选配置暂无该指标数据，可切换指标或查看规格库' : '没有匹配的显卡')}
+      <br />
+      <Button
+        className="primary"
+        onClick={() => {
+          reset()
+          if (ranking) {
+            setMetric(defaultMetric)
+            sort(false)
+          }
+        }}
+      >
+        {t(ranking ? '恢复默认排名' : '重置筛选')}
+      </Button>
+    </>
+  )
+  const library = (
+    <div className="specs">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t(display.model)}</TableHead>
+            <TableHead>{t('核心代号')}</TableHead>
+            {specs.map((k) => (
+              <TableHead key={k}>{metricTitle(t, k)}</TableHead>
+            ))}
+            <TableHead>{t('操作')}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <GradualRows
+            rows={rows}
+            view={view}
+            rowKey={(g) => g.id}
+            render={(g, index) => <SpecRow {...rowProps(g, index)} specs={specs.join()} />}
+          />
+        </TableBody>
+      </Table>
+    </div>
+  )
+  const ladder = (
+    <>
+      <div className="row headings">
+        <span>{t('排名')}</span>
+        <span>{t(display.model)}</span>
+        <button onClick={() => show('info')}>
+          {t(metrics[metric])} ({unit(metric)}) <Info />
+        </button>
+        <span>{t('操作')}</span>
+      </div>
+      <GradualRows
+        rows={ranked}
+        view={view}
+        rowKey={({ g }) => g.id}
+        render={({ g, rank }, index) => (
+          <RankingRow {...rowProps(g, index)} rank={rank} metric={metric} top={max} />
+        )}
+      />
+    </>
+  )
+  return (
+    <div className="layout">
+      <CatalogFilters
+        ranking={ranking}
+        catalog={catalog}
+        t={t}
+        compact={compact}
+        open={filtersOpen}
+        expand={expandFilters}
+      />
+      <article className="panel">
+        <Toolbar
+          t={t}
+          title={t(ranking ? '算力排名' : '硬件规格')}
+          count={rows.length}
+          asc={asc}
+          sort={sort}
+          choice={choice}
+          build={ranking ? shareLadder : shareLibrary}
+          onFullscreen={ranking ? toggleFullscreen : undefined}
+        />
+        <div className="metrics">
+          {Object.entries(metrics).map(([k, v]) => (
+            <button
+              key={k}
+              aria-pressed={metric === k}
+              className={metric === k ? 'active' : ''}
+              onClick={() => setMetric(k)}
+            >
+              {t(v)}
+            </button>
+          ))}
+        </div>
+        <ShownBar
+          only={shown.only}
+          items={chosenItems}
+          t={t}
+          remove={catalog.remove}
+          clear={catalog.showAll}
+        />
+        {rows.length ? (
+          <>
+            {ranking ? ladder : library}
+            <div className="foot">{t(ranking ? '仅列出有该指标数据的配置' : '— 暂无数据')}</div>
+          </>
+        ) : (
+          <div className="empty">{empty}</div>
+        )}
+      </article>
+    </div>
+  )
+}

@@ -1,0 +1,2221 @@
+{
+  "rog-xbox-ally-x-handheld-24gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["rog-asus-com-8c60d1e49d"],
+    "base": {
+      "memory_gb": [24, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8, "published", ["rog-asus-com-404bddce6d"]],
+      "bandwidth_GBps": [
+        128,
+        "derived",
+        ["rog-asus-com-404bddce6d", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-3d52cb07a8"]],
+      "compute_units": [16, "published", ["amd-com-3d52cb07a8"]],
+      "stream_processors": [1024, "derived", ["amd-com-3d52cb07a8"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-3d52cb07a8"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-3d52cb07a8", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "published", ["amd-com-3d52cb07a8"]],
+      "release": ["2025-10-16", "reference", ["en-wikipedia-org-ef11ef1c4e"]],
+      "msrp": [999.99, "reference", ["en-wikipedia-org-ef11ef1c4e"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "estimated"
+    }
+  },
+  "rog-xbox-ally-x20-handheld-24gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["rog-asus-com-810a6c1a8e"],
+    "base": {
+      "memory_gb": [24, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8, "reference", ["notebookcheck-net-4d9fcc57ad"]],
+      "bandwidth_GBps": [
+        128,
+        "derived",
+        ["notebookcheck-net-4d9fcc57ad", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-3d52cb07a8"]],
+      "compute_units": [16, "published", ["amd-com-3d52cb07a8"]],
+      "stream_processors": [1024, "derived", ["amd-com-3d52cb07a8"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-3d52cb07a8"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-3d52cb07a8", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-3d52cb07a8", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "published", ["amd-com-3d52cb07a8"]],
+      "release": ["2026-10-15", "reference", ["notebookcheck-net-4d9fcc57ad"]],
+      "msrp": [1299.99, "published", ["rog-asus-com-810a6c1a8e"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "official",
+      "release": "media",
+      "msrp": "official"
+    }
+  },
+  "legion-go-2-z2-extreme-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["psref-lenovo-com-cb60d1bd7f"],
+    "base": {
+      "memory_gb": [32, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8, "published", ["psref-lenovo-com-cb60d1bd7f"]],
+      "bandwidth_GBps": [
+        128,
+        "derived",
+        ["psref-lenovo-com-cb60d1bd7f", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-8aba52dd10"]],
+      "compute_units": [16, "published", ["amd-com-8aba52dd10"]],
+      "stream_processors": [1024, "derived", ["amd-com-8aba52dd10"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-8aba52dd10"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-8aba52dd10", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "published", ["amd-com-8aba52dd10"]],
+      "release": ["2025-10", "reference", ["en-wikipedia-org-a9f2c4ae1c"]],
+      "msrp": [1349.99, "reference", ["notebookcheck-net-55a965dadf"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "media"
+    }
+  },
+  "msi-claw-a8-handheld-24gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["notebookcheck-net-bf273b9e16"],
+    "base": {
+      "memory_gb": [24, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8, "reference", ["notebookcheck-net-bf273b9e16"]],
+      "bandwidth_GBps": [
+        128,
+        "derived",
+        ["notebookcheck-net-bf273b9e16", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-8aba52dd10"]],
+      "compute_units": [16, "published", ["amd-com-8aba52dd10"]],
+      "stream_processors": [1024, "derived", ["amd-com-8aba52dd10"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-8aba52dd10"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-8aba52dd10", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-8aba52dd10", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "published", ["amd-com-8aba52dd10"]],
+      "release": ["2025-07", "reference", ["notebookcheck-net-bf273b9e16"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "official",
+      "release": "media"
+    }
+  },
+  "gpd-win-4-2025-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-fed6c99f98"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-fed6c99f98"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-fed6c99f98", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "reference", ["liliputing-com-fed6c99f98"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "media"
+    }
+  },
+  "gpd-win-max-2-2025-handheld-64gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-8c81307a32"],
+    "base": {
+      "memory_gb": [64, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-8c81307a32"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-8c81307a32", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "reference", ["liliputing-com-8c81307a32"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "media"
+    }
+  },
+  "gpd-win-mini-2025-hx-370-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-21e61a029d"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-21e61a029d"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-21e61a029d", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "reference", ["liliputing-com-21e61a029d"]],
+      "msrp": [1358, "reference", ["liliputing-com-21e61a029d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "gpd-win-5-max-385-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-ae94cfe3ea"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-ae94cfe3ea"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-ae94cfe3ea", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2800, "published", ["amd-com-aeaee33dee"]],
+      "compute_units": [32, "published", ["amd-com-aeaee33dee"]],
+      "stream_processors": [2048, "derived", ["amd-com-aeaee33dee"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-aeaee33dee"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.75,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.7168,
+        "derived",
+        ["amd-com-aeaee33dee", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [75, "reference", ["liliputing-com-ae94cfe3ea"]],
+      "msrp": [1599, "reference", ["liliputing-com-ae94cfe3ea"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "gpd-win-5-max-plus-395-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-ae94cfe3ea"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-ae94cfe3ea"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-ae94cfe3ea", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-6d3fa52ed6"]],
+      "compute_units": [40, "published", ["amd-com-6d3fa52ed6"]],
+      "stream_processors": [2560, "derived", ["amd-com-6d3fa52ed6"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-6d3fa52ed6"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-6d3fa52ed6", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [75, "reference", ["liliputing-com-ae94cfe3ea"]],
+      "msrp": [1850, "reference", ["liliputing-com-ae94cfe3ea"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "ayaneo-3-hx-370-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["ayaneo-com-8f3c6f0a50"],
+    "base": {
+      "memory_gb": [32, "published"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "published", ["ayaneo-com-8f3c6f0a50"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["ayaneo-com-8f3c6f0a50", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [35, "published", ["ayaneo-com-8f3c6f0a50"]],
+      "release": ["2025-04", "reference", ["en-wikipedia-org-b7c408a18b"]],
+      "msrp": [1499, "reference", ["liliputing-com-5e9b64b830"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "official",
+      "release": "estimated",
+      "msrp": "media"
+    }
+  },
+  "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-f86a4aadc6"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-f86a4aadc6"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-f86a4aadc6", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official"
+    }
+  },
+  "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-f86a4aadc6"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-f86a4aadc6"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-f86a4aadc6", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official"
+    }
+  },
+  "konkr-fit-hx-370-handheld-16gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-bfecbb70f3"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8.533, "reference", ["liliputing-com-bfecbb70f3"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["liliputing-com-bfecbb70f3", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "msrp": [999, "reference", ["liliputing-com-bfecbb70f3"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "msrp": "media"
+    }
+  },
+  "konkr-fit-hx-470-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-bfecbb70f3"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [8.533, "reference", ["liliputing-com-bfecbb70f3"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["liliputing-com-bfecbb70f3", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [3100, "published", ["amd-com-0582dde54b"]],
+      "compute_units": [16, "published", ["amd-com-0582dde54b"]],
+      "stream_processors": [1024, "derived", ["amd-com-0582dde54b"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [12.698, "derived", ["amd-com-0582dde54b"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        12.698,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        25.395,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        25.395,
+        "derived",
+        ["amd-com-0582dde54b", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        25.395,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        50.79,
+        "derived",
+        ["amd-com-0582dde54b", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3968,
+        "derived",
+        ["amd-com-0582dde54b", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "msrp": [1299, "reference", ["liliputing-com-bfecbb70f3"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "msrp": "media"
+    }
+  },
+  "ayaneo-next-2-max-385-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-efde768be5"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-efde768be5"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-efde768be5", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2800, "published", ["amd-com-aeaee33dee"]],
+      "compute_units": [32, "published", ["amd-com-aeaee33dee"]],
+      "stream_processors": [2048, "derived", ["amd-com-aeaee33dee"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-aeaee33dee"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.75,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.7168,
+        "derived",
+        ["amd-com-aeaee33dee", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [85, "reference", ["liliputing-com-efde768be5"]],
+      "msrp": [1999, "reference", ["liliputing-com-efde768be5"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "ayaneo-next-2-max-plus-395-handheld-64gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-efde768be5"],
+    "base": {
+      "memory_gb": [64, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-efde768be5"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-efde768be5", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-6d3fa52ed6"]],
+      "compute_units": [40, "published", ["amd-com-6d3fa52ed6"]],
+      "stream_processors": [2560, "derived", ["amd-com-6d3fa52ed6"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-6d3fa52ed6"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-6d3fa52ed6", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [85, "reference", ["liliputing-com-efde768be5"]],
+      "msrp": [2699, "reference", ["liliputing-com-efde768be5"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "onexfly-f1-pro-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-8e3ef7735b"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-8e3ef7735b"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-8e3ef7735b", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [54, "reference", ["liliputing-com-8e3ef7735b"]],
+      "release": ["2024-11", "reference", ["liliputing-com-8e3ef7735b"]],
+      "msrp": [1499, "reference", ["liliputing-com-8e3ef7735b"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "media",
+      "release": "media",
+      "msrp": "media"
+    }
+  },
+  "onexfly-apex-max-385-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-5d5f3010e4"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-5d5f3010e4"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-5d5f3010e4", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2800, "published", ["amd-com-aeaee33dee"]],
+      "compute_units": [32, "published", ["amd-com-aeaee33dee"]],
+      "stream_processors": [2048, "derived", ["amd-com-aeaee33dee"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-aeaee33dee"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.875,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.75,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.7168,
+        "derived",
+        ["amd-com-aeaee33dee", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [80, "reference", ["liliputing-com-5d5f3010e4"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media"
+    }
+  },
+  "onexfly-apex-max-plus-395-handheld-48gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-5d5f3010e4"],
+    "base": {
+      "memory_gb": [48, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-5d5f3010e4"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-5d5f3010e4", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-6d3fa52ed6"]],
+      "compute_units": [40, "published", ["amd-com-6d3fa52ed6"]],
+      "stream_processors": [2560, "derived", ["amd-com-6d3fa52ed6"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-6d3fa52ed6"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-6d3fa52ed6", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [80, "reference", ["liliputing-com-5d5f3010e4"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media"
+    }
+  },
+  "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-4851d5cc1f"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-4851d5cc1f"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-4851d5cc1f", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "release": ["2025-06", "reference", ["liliputing-com-4851d5cc1f"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "release": "media"
+    }
+  },
+  "onexplayer-x1-pro-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-cd598d66d2"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "msrp": [1359, "reference", ["liliputing-com-cd598d66d2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "msrp": "media"
+    }
+  },
+  "onexplayer-g1-hx-370-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-fadd437bb7"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-fadd437bb7"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-fadd437bb7", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [54, "reference", ["liliputing-com-fadd437bb7"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "power_w": "media"
+    }
+  },
+  "onexplayer-x2-mini-pro-handheld-64gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-249809d135"],
+    "base": {
+      "memory_gb": [64, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "reference", ["liliputing-com-249809d135"]],
+      "bandwidth_GBps": [
+        256,
+        "derived",
+        ["liliputing-com-249809d135", "amd-com-6d3fa52ed6"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-5f7f1d7df4"]],
+      "compute_units": [40, "published", ["amd-com-5f7f1d7df4"]],
+      "stream_processors": [2560, "derived", ["amd-com-5f7f1d7df4"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-5f7f1d7df4"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-5f7f1d7df4", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [80, "reference", ["liliputing-com-249809d135"]],
+      "release": ["2026-07", "reference", ["techcenturion-com-4df2cde746"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "official",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "media",
+      "release": "estimated"
+    }
+  },
+  "aokzoe-a1x-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-d392b9858c"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [128, "derived", ["amd-com-da2546a0ff"], "{shared.two-memory-channels-listed-processors}"],
+      "mem_rate": [7.5, "reference", ["liliputing-com-d392b9858c"]],
+      "bandwidth_GBps": [
+        120,
+        "derived",
+        ["liliputing-com-d392b9858c", "amd-com-da2546a0ff"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2900, "published", ["amd-com-da2546a0ff"]],
+      "compute_units": [16, "published", ["amd-com-da2546a0ff"]],
+      "stream_processors": [1024, "derived", ["amd-com-da2546a0ff"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.878, "derived", ["amd-com-da2546a0ff"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.878,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        23.757,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        47.514,
+        "derived",
+        ["amd-com-da2546a0ff", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.3712,
+        "derived",
+        ["amd-com-da2546a0ff", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "release": ["2025-06", "reference", ["techcenturion-com-4df2cde746"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "l2": "official",
+      "release": "estimated"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "mtt-s80-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s80"],
+    "base": {
+      "memory_gb": [16, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "bus_bits": [256, "published"],
+      "power_w": [255, "published"],
+      "fp32": [14.7, "published"],
+      "boost_mhz": [1800, "published"],
+      "musa_cores": [4096, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["mthreads-s80"]],
+      "lanes": ["16", "published", ["mthreads-s80"]],
+      "release": ["2022-11", "reference", ["mthreads-wiki"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "musa_cores": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "release": "community"
+    }
+  },
+  "mtt-s70-desktop-7gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s70"],
+    "base": {
+      "memory_gb": [7, "published"],
+      "bandwidth_GBps": [392, "published"],
+      "bus_bits": [224, "published"],
+      "fp32": [11.5, "published"],
+      "boost_mhz": [1600, "published"]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["mthreads-s70"]],
+      "lanes": ["16", "published", ["mthreads-s70"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "mtt-x300-desktop-16gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-x300"],
+    "base": {
+      "memory_gb": [16, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "bus_bits": [256, "published"],
+      "power_w": [255, "published"],
+      "fp32": [14.7, "published"],
+      "musa_cores": [4096, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["mthreads-x300"]],
+      "lanes": ["16", "published", ["mthreads-x300"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "musa_cores": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "mtt-s3000-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s3000"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "bus_bits": [256, "published"],
+      "fp32": [15.5, "published"],
+      "boost_mhz": [1900, "published"],
+      "musa_cores": [4096, "published"]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["mthreads-s3000"]],
+      "lanes": ["16", "published", ["mthreads-s3000"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "musa_cores": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

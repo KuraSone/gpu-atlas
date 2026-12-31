@@ -1,0 +1,1447 @@
+{
+  "priority": {
+    "a800-pcie-80gb-hbm2e": [
+      {
+        "source": "lenovopress-lenovo-com-f4178e2601",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "forums-developer-nvidia-com-a0b8a03c02",
+        "values": {
+          "l2": 40,
+          "bus_bits": 5120,
+          "boost_mhz": 1410
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "a800-sxm-80gb-hbm2e": [
+      {
+        "source": "lenovopress-lenovo-com-f4178e2601",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "t1000-desktop-8gb-gddr6": [
+      {
+        "source": "lenovopress-lenovo-com-32f1a97b52",
+        "values": {
+          "base_mhz": 1065,
+          "boost_mhz": 1395
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "h100-sxm-80gb-hbm3": [
+      {
+        "source": "wiki-gacrc-uga-edu-ac8f83aa87",
+        "values": {
+          "boost_mhz": 1980
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      },
+      {
+        "source": "lenovopress-lenovo-com-894569abef",
+        "pcie": "5.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "l40s-pcie-48gb-gddr6": [
+      {
+        "source": "wiki-gacrc-uga-edu-ac8f83aa87",
+        "values": {
+          "l2": 96
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "tesla-v100s-pcie-32gb-hbm2": [
+      {
+        "source": "wiki-gacrc-uga-edu-ac8f83aa87",
+        "values": {
+          "l2": 6,
+          "bus_bits": 4096,
+          "boost_mhz": 1597
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "a10-pcie-24gb-gddr6": [
+      {
+        "source": "github-com-95a3d6644b",
+        "values": {
+          "l2": 6
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      },
+      {
+        "source": "lenovopress-lenovo-com-1d55eb51bf",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a30-pcie-24gb-hbm2": [
+      {
+        "source": "knom-or-kr-98c1caaf06",
+        "values": {
+          "l2": 24
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      },
+      {
+        "source": "nvidia-com-b19191794d",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "h20-hgx-96gb-hbm3": [
+      {
+        "source": "nesc-cn-38a1d59a51",
+        "values": {
+          "l2": 60
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "l20-pcie-48gb-gddr6": [
+      {
+        "source": "nesc-cn-38a1d59a51",
+        "values": {
+          "l2": 96
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "l2-pcie-24gb-gddr6": [
+      {
+        "source": "nesc-cn-38a1d59a51",
+        "values": {
+          "l2": 36
+        },
+        "reference": true,
+        "sourceCategory": "community"
+      }
+    ],
+    "tesla-m4-pcie-4gb-gddr5": [
+      {
+        "source": "images-nvidia-com-a2f78fda62",
+        "pcie": "3.0",
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-v100-pcie-16gb-hbm2": [
+      {
+        "source": "images-nvidia-com-a81145aaee",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-v100-pcie-32gb-hbm2": [
+      {
+        "source": "images-nvidia-com-a81145aaee",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a40-pcie-48gb-gddr6": [
+      {
+        "source": "nvidia-com-857c6595f3",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "h100-nvl-pcie-94gb-hbm3": [
+      {
+        "source": "nvidia-com-e61a832d0e",
+        "pcie": "5.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-com-e61a832d0e",
+        "values": {
+          "base_mhz": 1080,
+          "boost_mhz": 1785,
+          "bus_bits": 6016
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "h100-pcie-80gb-hbm2e": [
+      {
+        "source": "nvidia-com-14689a6871",
+        "pcie": "5.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-com-14689a6871",
+        "values": {
+          "boost_mhz": 1755
+        },
+        "sourceCategory": "official"
+      },
+      {
+        "source": "lenovopress-lenovo-com-894569abef",
+        "values": {
+          "nvlink": 600,
+          "tf32_sparse": 756,
+          "fp16_sparse": 1513,
+          "bf16_sparse": 1513,
+          "fp8_sparse": 3026,
+          "int8_sparse": 3026
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "l40-pcie-48gb-gddr6": [
+      {
+        "source": "nvidia-com-96a4c7c743",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": [
+      {
+        "source": "nvidia-com-177c327172",
+        "pcie": "5.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-pro-4500-server-pcie-32gb-gddr7": [
+      {
+        "source": "nvidia-com-a79ab51f49",
+        "pcie": "5.0",
+        "sourceCategory": "official"
+      }
+    ],
+    "t4-pcie-16gb-gddr6": [
+      {
+        "source": "nvidia-com-b8291c0d24",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-p100-pcie-12gb-hbm2": [
+      {
+        "source": "nvidia-com-0e8d76165f",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-p100-pcie-16gb-hbm2": [
+      {
+        "source": "nvidia-com-0e8d76165f",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-p4-pcie-8gb-gddr5": [
+      {
+        "source": "images-nvidia-com-3e12ab9fbd",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-m40-pcie-12gb-gddr5": [
+      {
+        "source": "images-nvidia-com-48fced5442",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "h200-nvl-pcie-141gb-hbm3e": [
+      {
+        "source": "docs-nvidia-com-508309c01c",
+        "pcie": "5.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "tesla-m40-pcie-24gb-gddr5": [
+      {
+        "source": "images-nvidia-com-07f6961b2b",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a100-pcie-40gb-hbm2": [
+      {
+        "source": "nvidia-com-e1fe7752cb",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "lenovopress-lenovo-com-1116a6ec31",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a100-pcie-80gb-hbm2e": [
+      {
+        "source": "lenovopress-lenovo-com-1116a6ec31",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a100-sxm-80gb-hbm2e": [
+      {
+        "source": "lenovopress-lenovo-com-1116a6ec31",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "a100-sxm-40gb-hbm2": [
+      {
+        "source": "lenovopress-lenovo-com-1116a6ec31",
+        "pcie": "4.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidianews-nvidia-com-74c18e8635",
+        "release": "2020-05-14",
+        "sourceCategory": "official"
+      }
+    ],
+    "h200-sxm-141gb-hbm3e": [
+      {
+        "source": "docs-nvidia-com-1ddaabf897",
+        "pcie": "5.0",
+        "lanes": 16,
+        "formula": "{formula.estimated-one-x16-link-gpu}",
+        "sourceCategory": "official"
+      }
+    ],
+    "b200-hgx-180gb-hbm3e": [
+      {
+        "source": "docs-nvidia-com-1ddaabf897",
+        "pcie": "5.0",
+        "lanes": 16,
+        "formula": "{formula.estimated-one-x16-link-gpu}",
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-hgx",
+        "values": {
+          "tf32_sparse": 18,
+          "bf16_sparse": 36,
+          "int8_sparse": 72
+        },
+        "formula": "{formula.sparse-peak-gpu-nvidia-hgx}",
+        "scale": 1000,
+        "divisor": 8,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gb300-dgx-station-superchip-252gb-hbm3e": [
+      {
+        "source": "nvidia-com-e0143ef0e2",
+        "values": {
+          "tf32_sparse": 2500,
+          "bf16_sparse": 5000
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "b300-hgx-288gb-hbm3e": [
+      {
+        "source": "nvidia-hgx",
+        "values": {
+          "tf32_sparse": 18,
+          "bf16_sparse": 36,
+          "int8_sparse": 3
+        },
+        "formula": "{formula.sparse-peak-gpu-nvidia-hgx}",
+        "scale": 1000,
+        "divisor": 8,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gb300-superchip-558gb-hbm3e": [
+      {
+        "source": "nvidia-com-127d415789",
+        "values": {
+          "tf32_sparse": 180,
+          "bf16_sparse": 360,
+          "fp16_sparse": 360,
+          "fp8_sparse": 720,
+          "fp4_sparse": 1440,
+          "int8_sparse": 24
+        },
+        "formula": "{formula.sparse-peak-dual-gpu-module}",
+        "scale": 1000,
+        "divisor": 36,
+        "sourceCategory": "estimated"
+      }
+    ]
+  },
+  "reference": {
+    "t1000-desktop-4gb-gddr6": [
+      {
+        "source": "technical-city-68b05b1610",
+        "values": {
+          "base_mhz": 1065,
+          "boost_mhz": 1395,
+          "l2": 1
+        },
+        "release": "2021-05-06",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "tesla-v100-fhhl-pcie-16gb-hbm2": [
+      {
+        "source": "technical-city-a5d9472815",
+        "values": {
+          "l2": 6,
+          "bus_bits": 4096,
+          "base_mhz": 937,
+          "boost_mhz": 1290
+        },
+        "pcie": "3.0",
+        "lanes": 16,
+        "release": "2018-03-27",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "tesla-v100s-pcie-32gb-hbm2": [
+      {
+        "source": "technical-city-f5c4fa19f8",
+        "values": {
+          "base_mhz": 1245
+        },
+        "pcie": "3.0",
+        "lanes": 16,
+        "release": "2019-11-26",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "tesla-m4-pcie-4gb-gddr5": [
+      {
+        "source": "technical-city-92742ccb06",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m6000-desktop-12gb-gddr5": [
+      {
+        "source": "technical-city-4832f469c3",
+        "values": {
+          "base_mhz": 988,
+          "boost_mhz": 1114,
+          "l2": 3,
+          "msrp": 4199.99
+        },
+        "release": "2015-03-21",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m6000-desktop-24gb-gddr5": [
+      {
+        "source": "technical-city-80de617ec7",
+        "values": {
+          "base_mhz": 988,
+          "boost_mhz": 1114,
+          "l2": 3,
+          "msrp": 4999
+        },
+        "release": "2016-03-05",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-k2200m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-ee05a85234",
+        "values": {
+          "bus_bits": 128,
+          "l2": 2
+        },
+        "release": "2014-07-19",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t1000-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-8531670bdc",
+        "values": {
+          "l2": 1,
+          "bus_bits": 128
+        },
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a2000-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-0b40845f0f",
+        "values": {
+          "l2": 2,
+          "base_mhz": 1215,
+          "boost_mhz": 1687
+        },
+        "pcie": "4.0",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a2000-laptop-8gb-gddr6": [
+      {
+        "source": "technical-city-a888d48ebf",
+        "values": {
+          "l2": 2,
+          "base_mhz": 1117,
+          "boost_mhz": 1612
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-k620m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-9fd128ee2f",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m500m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-b8cd2a61f1",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "930mx-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-622be745da",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "920mx-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-6be79189be",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "830m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-b86bf9058b",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "940m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-9efad4f135",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "930m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-14e3534a42",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "840m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-a6e0833fa8",
+        "values": {
+          "l2": 1,
+          "boost_mhz": 1124
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "840m-laptop-4gb-ddr3": [
+      {
+        "source": "technical-city-a6e0833fa8",
+        "values": {
+          "l2": 1,
+          "boost_mhz": 1124
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-850m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-275895c8a6",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-850m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-275895c8a6",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-850m-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-275895c8a6",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-850m-laptop-4gb-ddr3": [
+      {
+        "source": "technical-city-275895c8a6",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-970m-laptop-3gb-gddr5": [
+      {
+        "source": "technical-city-08cfab2898",
+        "values": {
+          "l2": 1.5
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-970m-laptop-6gb-gddr5": [
+      {
+        "source": "technical-city-08cfab2898",
+        "values": {
+          "l2": 1.5
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "t1000-desktop-8gb-gddr6": [
+      {
+        "source": "technical-city-77646f4bb9",
+        "values": {
+          "l2": 1
+        },
+        "release": "2021-05-06",
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "geforce-gtx-1650-desktop-4gb-gddr6": [
+      {
+        "source": "technical-city-d57c7566ff",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-745-oem-desktop-4gb-ddr3": [
+      {
+        "source": "technical-city-7a40aeb7e0",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-750-desktop-1gb-gddr5": [
+      {
+        "source": "technical-city-7e06d32ebd",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-950m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-58cb07d23e",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-950m-laptop-2gb-ddr3": [
+      {
+        "source": "technical-city-58cb07d23e",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-950m-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-58cb07d23e",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-950m-laptop-4gb-ddr3": [
+      {
+        "source": "technical-city-58cb07d23e",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-960m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-eee41f473d",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-960m-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-eee41f473d",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m600m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-7a35e7427d",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m1000m-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-737049882c",
+        "values": {
+          "l2": 2,
+          "boost_mhz": 1072
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-m2000m-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-9eb9007ef5",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-1050-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-9489ed0d26",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-1050-ti-desktop-4gb-gddr5": [
+      {
+        "source": "technical-city-66bebdcd82",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "gtx-1050-ti-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-66bebdcd82",
+        "values": {
+          "l2": 1
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "a2-pcie-16gb-gddr6": [
+      {
+        "source": "technical-city-7ee5ae3d21",
+        "values": {
+          "l2": 2
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "a100-sxm-40gb-hbm2": [
+      {
+        "source": "technical-city-e1a78bd3ea",
+        "values": {
+          "base_mhz": 1095
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "a100-sxm-80gb-hbm2e": [
+      {
+        "source": "technical-city-0882ddedbf",
+        "values": {
+          "base_mhz": 1275
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-p520-laptop-2gb-gddr5": [
+      {
+        "source": "technical-city-aef8e3e4df",
+        "values": {
+          "l2": 0.5
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t500-laptop-2gb-gddr6": [
+      {
+        "source": "technical-city-bc74602d8d",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t600-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-76f74c036d",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t1200-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-32b37ae292",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t2000-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-bef1c464b3",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-t2000-max-q-laptop-4gb-gddr5": [
+      {
+        "source": "technical-city-1f8c700e84",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-rtx-5000-desktop-16gb-gddr6": [
+      {
+        "source": "technical-city-dedbe8e587",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-rtx-5000-laptop-16gb-gddr6": [
+      {
+        "source": "technical-city-dedbe8e587",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-rtx-5000-max-q-laptop-16gb-gddr6": [
+      {
+        "source": "technical-city-b16887f75b",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-rtx-6000-desktop-24gb-gddr6": [
+      {
+        "source": "technical-city-9ef651d7b3",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "quadro-rtx-6000-laptop-24gb-gddr6": [
+      {
+        "source": "technical-city-9ef651d7b3",
+        "values": {},
+        "pcie": "3.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a500-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-feb539385b",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a1000-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-0f077aeae0",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a1000-laptop-6gb-gddr6": [
+      {
+        "source": "technical-city-504a5d1c05",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a3000-laptop-6gb-gddr6": [
+      {
+        "source": "technical-city-f022a395ec",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a3000-laptop-12gb-gddr6": [
+      {
+        "source": "technical-city-9b9f528235",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a4000-laptop-8gb-gddr6": [
+      {
+        "source": "technical-city-8310a23249",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a4500-laptop-16gb-gddr6": [
+      {
+        "source": "technical-city-ac207bc888",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-a5500-laptop-16gb-gddr6": [
+      {
+        "source": "technical-city-1c4e95663a",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-500-ada-laptop-4gb-gddr6": [
+      {
+        "source": "technical-city-dcc155c271",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-1000-ada-laptop-6gb-gddr6": [
+      {
+        "source": "technical-city-7cb7d75b52",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-3500-ada-laptop-12gb-gddr6": [
+      {
+        "source": "technical-city-be2766db95",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-4000-ada-laptop-12gb-gddr6": [
+      {
+        "source": "technical-city-2e6668c8b4",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-5000-ada-laptop-16gb-gddr6": [
+      {
+        "source": "technical-city-342390b219",
+        "values": {},
+        "pcie": "4.0",
+        "lanes": 16,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ]
+  },
+  "fallback": {
+    "t1000-desktop-4gb-gddr6": [
+      {
+        "source": "nvidia-t1000",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-t1000",
+        "values": {
+          "bus_bits": 128
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "t1000-desktop-8gb-gddr6": [
+      {
+        "source": "nvidia-t1000",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-t1000",
+        "values": {
+          "bus_bits": 128
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "titan-rtx-desktop-24gb-gddr6": [
+      {
+        "source": "nvidia-com-ce81a7b655",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-com-a301d46b40",
+        "values": {
+          "base_mhz": 1350,
+          "nvlink": 100
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "quadro-m6000-desktop-24gb-gddr5": [
+      {
+        "source": "nvidia-com-36df7aa904",
+        "pcie": "3.0",
+        "lanes": 16,
+        "sourceCategory": "official"
+      }
+    ],
+    "quadro-rtx-8000-desktop-48gb-gddr6": [
+      {
+        "source": "nvidia-com-9b8e1721da",
+        "values": {
+          "nvlink": 100
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-6000-ada-generation-desktop-48gb-gddr6": [
+      {
+        "source": "nvidia-com-23da20c675",
+        "values": {
+          "ai_tops": 1457
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-a400-desktop-4gb-gddr6": [
+      {
+        "source": "nvidia-rtx-a400",
+        "values": {
+          "ai_tops": 43.3
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2060-desktop-12gb-gddr6": [
+      {
+        "source": "nvidia-com-95955d5dca",
+        "values": {
+          "base_mhz": 1470
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2060-desktop-6gb-gddr6": [
+      {
+        "source": "wikipedia-geforce-20-series",
+        "values": {
+          "base_mhz": 1365
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "titan-v-desktop-12gb-hbm2": [
+      {
+        "source": "nvidia-com-c70e391b69",
+        "values": {
+          "base_mhz": 1200,
+          "boost_mhz": 1455
+        },
+        "sourceCategory": "official"
+      },
+      {
+        "source": "nvidia-com-c70e391b69",
+        "values": {
+          "bus_bits": 3072
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-3090-desktop-24gb-gddr6x": [
+      {
+        "source": "nvidia-com-4f12f744cf",
+        "values": {
+          "nvlink": 112.5
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2080-ti-desktop-11gb-gddr6": [
+      {
+        "source": "nvidia-com-5001941ecf",
+        "values": {
+          "nvlink": 50
+        },
+        "formula": "{formula.estimated-50-gb-s-bidirectional}",
+        "inputs": [
+          "codename"
+        ],
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2080-desktop-8gb-gddr6": [
+      {
+        "source": "nvidia-com-5001941ecf",
+        "values": {
+          "nvlink": 50
+        },
+        "formula": "{formula.estimated-50-gb-s-bidirectional}",
+        "inputs": [
+          "codename"
+        ],
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2080-super-desktop-8gb-gddr6": [
+      {
+        "source": "nvidia-com-5001941ecf",
+        "values": {
+          "nvlink": 50
+        },
+        "formula": "{formula.estimated-50-gb-s-bidirectional}",
+        "inputs": [
+          "codename"
+        ],
+        "sourceCategory": "official"
+      }
+    ],
+    "geforce-rtx-2070-super-desktop-8gb-gddr6": [
+      {
+        "source": "nvidia-com-5001941ecf",
+        "values": {
+          "nvlink": 50
+        },
+        "formula": "{formula.estimated-50-gb-s-bidirectional}",
+        "inputs": [
+          "codename"
+        ],
+        "sourceCategory": "official"
+      }
+    ]
+  },
+  "final": {
+    "930mx-laptop-2gb-ddr3": [
+      {
+        "source": "wikipedia-geforce-900-series",
+        "pcie": "3.0",
+        "lanes": 8,
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ],
+    "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": [
+      {
+        "source": "nvidia-com-42dd9d3598",
+        "values": {
+          "bus_bits": 512
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-pro-4500-server-pcie-32gb-gddr7": [
+      {
+        "source": "nvidia-com-a79ab51f49",
+        "values": {
+          "bus_bits": 256
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-6000-ada-generation-desktop-48gb-gddr6": [
+      {
+        "source": "images-nvidia-com-69c1253680",
+        "values": {
+          "tf32": 182.1,
+          "fp16_acc32": 364.2,
+          "bf16_acc32": 364.2,
+          "fp8_acc32": 728.5,
+          "int8": 728.5,
+          "int4": 1457,
+          "tf32_sparse": 364.2,
+          "fp16_sparse": 728.4,
+          "bf16_sparse": 728.4,
+          "fp8_sparse": 1457,
+          "int8_sparse": 1457,
+          "int4_sparse": 2914
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": [
+      {
+        "source": "nvidia-com-9843a906d6",
+        "values": {
+          "boost_mhz": 2617,
+          "mem_rate": 28,
+          "tf32": 251.9,
+          "tf32_sparse": 503.8,
+          "fp16_acc32": 503.8,
+          "bf16_acc32": 503.8,
+          "fp16_sparse": 1007.6,
+          "bf16_sparse": 1007.6,
+          "fp8_acc32": 1007.6,
+          "int8": 1007.6,
+          "fp8_sparse": 2015.2,
+          "int8_sparse": 2015.2,
+          "fp4_acc32": 2015.2,
+          "fp4_sparse": 4030.4
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": [
+      {
+        "source": "nvidia-com-9843a906d6",
+        "values": {
+          "boost_mhz": 2280,
+          "mem_rate": 28,
+          "tf32": 219.5,
+          "tf32_sparse": 438.9,
+          "fp16_acc32": 438.9,
+          "bf16_acc32": 438.9,
+          "fp16_sparse": 877.9,
+          "bf16_sparse": 877.9,
+          "fp8_acc32": 877.9,
+          "int8": 877.9,
+          "fp8_sparse": 1755.7,
+          "int8_sparse": 1755.7,
+          "fp4_acc32": 1755.7,
+          "fp4_sparse": 3511.4
+        },
+        "sourceCategory": "official"
+      }
+    ],
+    "a800-40gb-active-desktop-40gb-hbm2": [
+      {
+        "source": "sunwaytech-co-jp-fb948000f4",
+        "values": {
+          "tf32_sparse": 311.8,
+          "bf16_sparse": 624,
+          "fp16_sparse": 624,
+          "bf16_acc32": 312,
+          "int4_sparse": 2496
+        },
+        "reference": true,
+        "sourceCategory": "estimated"
+      },
+      {
+        "source": "sunwaytech-co-jp-fb948000f4",
+        "values": {
+          "tf32": 155.9
+        },
+        "formula": "{formula.sparse-tf32-peak-variant-311}",
+        "inputs": [
+          "tf32_sparse"
+        ],
+        "reference": true,
+        "sourceCategory": "estimated"
+      },
+      {
+        "source": "sunwaytech-co-jp-fb948000f4",
+        "values": {
+          "fp16_acc32": 312
+        },
+        "formula": "{formula.based-dense-fp16-312-ga100}",
+        "inputs": [
+          "cc"
+        ],
+        "reference": true,
+        "sourceCategory": "estimated"
+      },
+      {
+        "source": "sunwaytech-co-jp-fb948000f4",
+        "values": {
+          "int8": 623.5
+        },
+        "formula": "{formula.nvidia-sparse-int8-peak-1247}",
+        "inputs": [
+          "int8_sparse"
+        ],
+        "reference": true,
+        "sourceCategory": "estimated"
+      }
+    ]
+  }
+}

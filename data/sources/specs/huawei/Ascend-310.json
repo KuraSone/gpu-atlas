@@ -1,0 +1,30 @@
+{
+  "atlas-300i-x4-multi-32gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["huawei-300i-guide"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bandwidth_GBps": [204.8, "published"],
+      "bus_bits": [512, "published"],
+      "power_w": [67, "published"],
+      "int8": [88, "published", ["huawei-atlas-datasheet"]],
+      "fp16_acc32": [44, "published", ["huawei-atlas-datasheet"]],
+      "ai_cores": [8, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["huawei-300i-guide"]],
+      "lanes": ["16", "published", ["huawei-300i-guide"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "ai_cores": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

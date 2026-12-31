@@ -1,0 +1,162 @@
+import filters from '../../data/catalog/filters.json'
+import benchmarks from '../../data/gaming/benchmarks.json'
+import { vendorOf } from './vendors'
+import modelData from '../../data/sources/game-models.json'
+import { gpus, type ListedGPU } from './data'
+import { inGameLadder } from './ladders'
+import { classifyUrl, type SourceCategory } from './sourceCategories'
+
+type ChartSource = {
+  title: string
+  author: string
+  charts: string
+  edited: string
+  url: string
+  sourceCategory?: SourceCategory
+}
+type Chart = { source: ChartSource; scores: Record<string, Record<string, Result[]>> }
+export const charts = Object.values(
+  import.meta.glob<Chart>('../../data/sources/game-scores*.json', { eager: true, import: 'default' }),
+).sort(
+  (a, b) => b.source.charts.localeCompare(a.source.charts) || b.source.edited.localeCompare(a.source.edited),
+)
+
+export const tests = benchmarks.tests
+export type Test = keyof typeof tests
+const { desktop, laptop } = filters.singleForms
+export const devices = { desktop, laptop, ...benchmarks.devices }
+export type Device = keyof typeof devices
+export const brands = benchmarks.brands
+export type Brand = keyof typeof brands
+type Result = {
+  modelId: string
+  score: number
+  watts?: number
+  voltage?: number
+  memoryGbps?: number
+  // The review this score comes from, when a file gathers several.
+  url?: string
+}
+export type GameModel = {
+  label: string
+  name?: string
+  chip?: string
+  productId?: string
+  brand?: Brand
+  arch?: string
+  average?: boolean
+  starved?: boolean
+  nonRayTracing?: boolean
+  memoryGB?: number
+  memoryRef?: string
+  sharedMemory?: boolean
+  candidateIds?: string[]
+  compareAs?: string
+  powerGroup?: string
+}
+const models = modelData as Record<Device, Record<string, GameModel>>
+function resolveResult(device: Device, row: Result) {
+  const model = models[device][row.modelId]
+  if (!model) throw Error('找不到跑分型号 ' + row.modelId)
+  const voltage = row.voltage ? ' ' + row.voltage + 'V' : ''
+  const watts = row.watts ? ' ' + row.watts + 'W' : ''
+  const speed = row.memoryGbps ? ' ' + row.memoryGbps + 'Gbps' : ''
+  const label = model.label + voltage + watts + speed
+  const name = (model.name ?? model.label) + voltage + speed
+  const alias = (row.watts && model.powerGroup) || model.compareAs || row.modelId
+  const key = [alias, row.voltage, row.watts, row.memoryGbps].join(':')
+  return { row, model, label, name, key }
+}
+export type Score = {
+  model: GameModel
+  id: string
+  // The same card in every test. A chosen card stays chosen when the test changes.
+  card: string
+  test: Test
+  device: Device
+  brand: Brand
+  name: string
+  watts?: number
+  detail: string
+  chip: string
+  note: string
+  source: ChartSource
+  sourceCategory: SourceCategory
+  score: number
+  gpu?: ListedGPU
+}
+const deviceIds = Object.keys(devices) as Device[]
+const brandIds = Object.keys(brands) as Brand[]
+export const testIds = Object.keys(tests) as Test[]
+
+const byId = new Map(gpus.map((g) => [g.id, g]))
+function entry(
+  chart: ChartSource,
+  test: Test,
+  device: Device,
+  result: ReturnType<typeof resolveResult>,
+  repeated: boolean,
+): Score {
+  const { row, model, name, label, key } = result
+  const { score, watts } = row
+  const gpu = model.productId ? byId.get(model.productId) : undefined
+  if (model.productId && !gpu) throw Error('找不到显卡 ' + model.productId)
+  const brand = gpu ? vendorOf(gpu) : model.brand
+  if (!brand) throw Error('未登记品牌 ' + label)
+  const note = repeated
+    ? '原图有两条同名成绩'
+    : (test === benchmarks.anomalyTest && device === 'laptop' && model.starved) ||
+        // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
+        (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6)
+      ? '显存不足，成绩异常'
+      : test === benchmarks.anomalyTest && model.nonRayTracing
+        ? '非光追显卡，仅供参考'
+        : model.average
+          ? '平均值'
+          : ''
+  return {
+    source: chart,
+    sourceCategory: chart.sourceCategory ?? classifyUrl(chart.url),
+    id: [test, device, label, ...(repeated ? [score] : [])].join(' '),
+    card: [device, key, ...(repeated ? [score] : [])].join(':'),
+    test,
+    device,
+    brand,
+    model,
+    watts,
+    name,
+    detail: watts ? watts + ' W' : '',
+    chip: model.chip ?? '',
+    note,
+    score,
+    gpu,
+  }
+}
+// Compare editions only. Keep repeated labels and distinct power limits within a chart.
+const allScores: Score[] = []
+const covered = new Set<string>()
+for (const chart of charts) {
+  for (const [test, groups] of Object.entries(chart.scores)) {
+    for (const [device, rows] of Object.entries(groups)) {
+      const entries = rows.map((row) => resolveResult(device as Device, row))
+      const counts = new Map<string, number>()
+      for (const { label } of entries) counts.set(label, (counts.get(label) ?? 0) + 1)
+      const prefix = test + ':' + device + ':'
+      for (const result of entries) {
+        if (covered.has(prefix + result.key)) continue
+        allScores.push(
+          entry(chart.source, test as Test, device as Device, result, counts.get(result.label)! > 1),
+        )
+      }
+      for (const { key } of entries) covered.add(prefix + key)
+    }
+  }
+}
+if (new Set(allScores.map((s) => s.id)).size !== allScores.length) throw Error('成绩条目重复')
+export const scores: Score[] = allScores.filter(inGameLadder)
+// Only the groups a test really contains are offered as filters. The cross-platform test opens with all of them.
+export const devicesIn = (test: Test) =>
+  deviceIds.filter((id) => scores.some((s) => s.test === test && s.device === id))
+export const brandsIn = (test: Test) =>
+  brandIds.filter((id) => scores.some((s) => s.test === test && s.brand === id))
+export const defaultDevices = (test: Test): Device[] => (test === benchmarks.crossPlatform ? [] : ['desktop'])

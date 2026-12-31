@@ -1,0 +1,34 @@
+{
+  "oemRatios": {
+    "tf32": 1,
+    "fp16_acc32": 2,
+    "bf16_acc32": 2,
+    "int8": 8
+  },
+  "rtPattern": "^(RTX |L20$|L2$)",
+  "professional": {
+    "cudaPerTensor": 32,
+    "fp16": 4,
+    "fp8": 8,
+    "fp4": 16,
+    "ratios": {
+      "tf32": 0.5,
+      "bf16_acc32": 1,
+      "int8": 2
+    }
+  },
+  "quadroReason": "{formula.estimated-using-2-1-dense}",
+  "skipChipIds": [
+    "rtx-3060-oem-desktop-6gb-gddr6"
+  ],
+  "skipRatiosIds": [
+    "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+  ],
+  "multiBF16Ids": [
+    "a16-x4-multi-64gb-gddr6"
+  ],
+  "oemIds": [
+    "rtx-3050-oem-desktop-8gb-gddr6",
+    "rtx-3060-oem-desktop-6gb-gddr6"
+  ]
+}

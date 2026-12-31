@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "arch",
+    "category",
+    "form",
+    "mem",
+    "codenames",
+    "detail",
+    "values",
+    "state",
+    "sourceCategories",
+    "sources",
+    "evidence",
+    "gameRendering",
+    "gameRenderingReason",
+    "videoOutput",
+    "videoOutputSource"
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "urls": { "type": "array", "items": { "type": "string", "pattern": "^https?://" } },
+    "labels": { "type": "object", "additionalProperties": { "type": "string" } }
+  },
+  "properties": {
+    "id": { "$ref": "#/definitions/text" },
+    "name": { "$ref": "#/definitions/text" },
+    "arch": { "$ref": "#/definitions/text" },
+    "category": { "enum": ["consumer", "workstation", "datacenter"] },
+    "form": { "enum": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "NPU", "HGX", "multi", "superchip", "console", "handheld"] },
+    "mem": { "type": "string" },
+    "codenames": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "detail": { "type": "string" },
+    "missing": { "$ref": "#/definitions/labels" },
+    "notes": { "type": "string" },
+    "values": { "type": "object", "additionalProperties": { "type": ["number", "null"] } },
+    "state": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "published",
+          "derived",
+          "unpublished",
+          "measured",
+          "not_applicable",
+          "reference",
+          "same_clock"
+        ]
+      }
+    },
+    "sourceCategories": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["official", "media", "community", "estimated"]
+      }
+    },
+    "attrs": { "$ref": "#/definitions/labels" },
+    "calculations": { "$ref": "#/definitions/labels" },
+    "sources": { "$ref": "#/definitions/urls" },
+    "evidence": { "type": "object", "additionalProperties": { "$ref": "#/definitions/urls" } },
+    "modded": { "type": "boolean" },
+    "explicitMemoryType": { "type": "boolean" },
+    "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },
+    "gameRenderingReason": { "$ref": "#/definitions/text" },
+    "gameRenderingSource": { "type": "string", "pattern": "^https://" },
+    "videoOutput": { "enum": ["有", "无", "视整机而定", "视改装而定"] },
+    "videoDefault": { "enum": ["默认开启", "默认关闭"] },
+    "videoOutputSource": { "$ref": "#/definitions/text" }
+  }
+}

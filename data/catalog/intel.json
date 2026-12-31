@@ -1,0 +1,698 @@
+{
+  "derive": [
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xve",
+        "graphics_mhz"
+      ],
+      "factor": 0.000016,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.vector-engines-times-16-fp32}"
+    },
+    {
+      "architectures": [
+        "Xe HPG",
+        "Xe LP",
+        "Xe LPG"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xve",
+        "boost_mhz"
+      ],
+      "factor": 0.000016,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.vector-engines-or-execution-units}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xve",
+        "graphics_mhz"
+      ],
+      "factor": 0.000032,
+      "sources": [
+        "https://download.intel.com/newsroom/2024/client-computing/Intel-Arc-B580-B570-Media-Deck.pdf"
+      ],
+      "formula": "{intel.vector-engines-times-32-fp32}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe2 LPG"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xve",
+        "boost_mhz"
+      ],
+      "factor": 0.000032,
+      "sources": [
+        "https://download.intel.com/newsroom/2024/client-computing/Intel-Arc-B580-B570-Media-Deck.pdf"
+      ],
+      "formula": "{intel.vector-engines-times-32-fp32-operations}"
+    },
+    {
+      "architectures": [
+        "Xe LP"
+      ],
+      "to": "int8_dp4a",
+      "inputs": [
+        "xve",
+        "boost_mhz"
+      ],
+      "factor": 0.000064,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.execution-units-times-64-int8}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG"
+      ],
+      "to": "int8",
+      "inputs": [
+        "xmx",
+        "boost_mhz"
+      ],
+      "factor": 0.000512,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.xmx-engines-times-512-int8}"
+    },
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "to": "fp16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.half-int8-peak-xmx-throughput}"
+    },
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.half-int8-peak-xmx-throughput}"
+    },
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "to": "int4",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 2,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+      ],
+      "formula": "{intel.twice-int8-peak-xmx-throughput}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe2 LPG"
+      ],
+      "to": "fp16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.intel-lists-4096-int8-operations}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe2 LPG"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.intel-lists-4096-int8-operations}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe2 LPG"
+      ],
+      "to": "int4",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 2,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.intel-lists-8192-int4-or}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe2 LPG"
+      ],
+      "to": "fp64",
+      "inputs": [
+        "fp32"
+      ],
+      "factor": 0.125,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Intel_Arc"
+      ],
+      "formula": "{intel.converted-1-8-ratio-fp64}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.000256,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html"
+      ],
+      "formula": "{intel.xe-cores-times-256-fp32}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "fp64",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.000256,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html",
+        "https://arxiv.org/html/2509.08207v2"
+      ],
+      "formula": "{intel.xe-cores-times-256-fp64}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "tf32",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.002048,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html"
+      ],
+      "formula": "{intel.xe-cores-times-2048-tf32}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "fp16_acc32",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.004096,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html"
+      ],
+      "formula": "{intel.xe-cores-times-4096-fp16}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.004096,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html"
+      ],
+      "formula": "{intel.xe-cores-times-4096-bf16}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "to": "int8",
+      "inputs": [
+        "xe_cores",
+        "boost_mhz"
+      ],
+      "factor": 0.008192,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html"
+      ],
+      "formula": "{intel.xe-cores-times-8192-int8}"
+    },
+    {
+      "architectures": [
+        "Xe3 LPG"
+      ],
+      "to": "fp32",
+      "inputs": [
+        "xve",
+        "boost_mhz"
+      ],
+      "factor": 0.000032,
+      "sources": [
+        "https://www.tomshardware.com/pc-components/gpus/intels-xe3-graphics-architecture-breaks-cover-panther-lakes-12-xe-core-igpu-promises-50-percent-better-performance-than-lunar-lake"
+      ],
+      "formula": "{intel.vector-engines-times-32-fp32-operations-clock}"
+    },
+    {
+      "architectures": [
+        "Xe3 LPG"
+      ],
+      "to": "fp16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.int8-throughput-xmx-engine-matches}"
+    },
+    {
+      "architectures": [
+        "Xe3 LPG"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "int8"
+      ],
+      "factor": 0.5,
+      "sources": [
+        "https://cdrdv2-public.intel.com/824434/2024_Intel_Tech%20Tour%20TW_Xe2%20and%20Lunar%20Lakes%20GPU.pdf"
+      ],
+      "formula": "{intel.int8-throughput-xmx-engine-matches}"
+    }
+  ],
+  "memRate": "{intel.memRate}",
+  "unsupported": [
+    {
+      "architectures": [
+        "Xe LP"
+      ],
+      "fields": "^(tf32|bf16_|fp16_acc32|fp16_sparse|fp8_|fp6_|fp4_|int[48]$|int[48]_sparse|xmx$)",
+      "reason": "{intel.xe-lp-no-xmx-engines}"
+    },
+    {
+      "architectures": [
+        "Xe LP"
+      ],
+      "fields": "^(xe_cores|render_slices)$",
+      "reason": "{intel.intel-gives-only-execution-units}"
+    },
+    {
+      "architectures": [
+        "Xe LP"
+      ],
+      "fields": "^rt_units$",
+      "reason": "{intel.xe-lp-no-ray-tracing}"
+    },
+    {
+      "architectures": [
+        "Xe LP",
+        "Xe HPG"
+      ],
+      "fields": "^fp64$",
+      "reason": "{intel.intel-states-architecture-no-native}"
+    },
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "fields": "^tf32$",
+      "reason": "{intel.xmx-precisions-intel-lists-architecture}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe HPC",
+        "Xe HPG",
+        "Xe2 LPG"
+      ],
+      "fields": "^(fp8_|fp6_|fp4_)",
+      "reason": "{intel.xmx-engines-architecture-not-support}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe HPC",
+        "Xe HPG",
+        "Xe2 LPG",
+        "Xe3 LPG"
+      ],
+      "fields": "_sparse$",
+      "reason": "{intel.xmx-engines-architecture-no-structured}"
+    },
+    {
+      "architectures": [
+        "Xe HPC"
+      ],
+      "fields": "^render_slices$",
+      "reason": "{intel.xe-hpc-compute-architecture-intel}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe HPG",
+        "Xe LP"
+      ],
+      "fields": "^xe_link$",
+      "reason": "{intel.model-no-xe-link-between}"
+    },
+    {
+      "architectures": [
+        "Xe2 HPG",
+        "Xe HPG"
+      ],
+      "fields": "^base_mhz$",
+      "reason": "{intel.arc-flex-intel-lists-only}"
+    },
+    {
+      "architectures": [
+        "Xe HPC",
+        "Xe LP"
+      ],
+      "fields": "^graphics_mhz$",
+      "reason": "{intel.intel-introduced-graphics-clock-arc}"
+    },
+    {
+      "architectures": [
+        "Xe HPG"
+      ],
+      "category": "datacenter",
+      "fields": "^graphics_mhz$",
+      "reason": "{intel.flex-intel-lists-maximum-dynamic}"
+    },
+    {
+      "architectures": [
+        "Xe LPG"
+      ],
+      "fields": "^(tf32|bf16_|fp16_acc32|fp16_sparse|fp8_|fp6_|fp4_|int[48]$|int[48]_sparse|bf16_sparse|xmx$)",
+      "reason": "{intel.xe-lpg-no-xmx-engines}"
+    }
+  ],
+  "dotProduct": "{intel.dotProduct}",
+  "gaps": {
+    "default": "{intel.gaps.default}",
+    "tf32": "{intel.gaps.tf32}",
+    "int4": "{intel.gaps.int4}",
+    "base_mhz": "{intel.gaps.base_mhz}",
+    "boost_mhz": "{intel.gaps.boost_mhz}",
+    "graphics_mhz": "{intel.gaps.graphics_mhz}",
+    "l2": "{intel.gaps.l2}",
+    "die": "{intel.gaps.die}",
+    "transistors": "{shared.intel-not-published-transistor-count}",
+    "msrp": "{intel.gaps.msrp}",
+    "release": "{intel.gaps.release}",
+    "system_power": "{shared.entry-covers-graphics-card-or}"
+  },
+  "groups": [
+    {
+      "category": "datacenter",
+      "field": "msrp",
+      "reason": "{intel.intel-not-publish-retail-prices}"
+    },
+    {
+      "form": "laptop",
+      "field": "release",
+      "reason": "{intel.gaps.release}"
+    }
+  ],
+  "findings": [
+    {
+      "chips": [
+        "Ponte Vecchio"
+      ],
+      "field": "die",
+      "reason": "{intel.die-size-die-page-full}"
+    },
+    {
+      "chips": [
+        "Ponte Vecchio"
+      ],
+      "field": "transistors",
+      "reason": "{intel.transistor-count-die-page-full}"
+    },
+    {
+      "field": "base_mhz",
+      "reason": "{intel.max-1450-appears-only-intels}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "boost_mhz",
+      "reason": "{intel.max-1450-appears-only-intel}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "bandwidth_GBps",
+      "reason": "{intel.max-1450-appears-only-intel-product}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "bus_bits",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "mem_rate",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "release",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "fp32",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "fp64",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "tf32",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "fp16_acc32",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "bf16_acc32",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "int8",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "int4",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "lanes",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list-pcie}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "rt_units",
+      "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list-ray}",
+      "productIds": [
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    },
+    {
+      "field": "l2",
+      "reason": "{intel.not-published-intel-third-party}",
+      "productIds": [
+        "intel-arc-pro-b50-desktop-16gb-gddr6"
+      ]
+    },
+    {
+      "field": "l2",
+      "reason": "{intel.reviews-give-24-mb-only}",
+      "productIds": [
+        "intel-arc-pro-b65-desktop-32gb-gddr6",
+        "intel-arc-pro-b65-super-desktop-32gb-gddr6"
+      ]
+    },
+    {
+      "field": "l2",
+      "reason": "{intel.intels-specification-page-lists-no}",
+      "productIds": [
+        "intel-iris-xe-dedicated-desktop-4gb-lpddr4x"
+      ]
+    },
+    {
+      "field": "graphics_mhz",
+      "reason": "{intel.intels-launch-article-gives-only}",
+      "productIds": [
+        "intel-arc-pro-b65-super-desktop-32gb-gddr6"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{intel.intel-declined-give-price-launch}",
+      "productIds": [
+        "intel-arc-pro-a40-desktop-6gb-gddr6",
+        "intel-arc-pro-a50-desktop-6gb-gddr6"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{intel.not-published-intel-only-report}",
+      "productIds": [
+        "intel-arc-pro-a60-desktop-12gb-gddr6"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{intel.intel-published-no-list-price}",
+      "productIds": [
+        "intel-arc-pro-b65-desktop-32gb-gddr6",
+        "intel-arc-pro-b65-super-desktop-32gb-gddr6"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{intel.sold-only-complete-systems-no}",
+      "productIds": [
+        "intel-iris-xe-dedicated-desktop-4gb-lpddr4x"
+      ]
+    },
+    {
+      "field": "release",
+      "reason": "{intel.intel-announced-model-march-30}",
+      "productIds": [
+        "intel-arc-a770m-laptop-16gb-gddr6",
+        "intel-arc-a550m-laptop-8gb-gddr6"
+      ]
+    },
+    {
+      "field": "release",
+      "reason": "{intel.intels-specification-page-says-only}",
+      "productIds": [
+        "intel-data-center-gpu-flex-170v-pcie-16gb-gddr6"
+      ]
+    }
+  ],
+  "published": "{intel.published}",
+  "reference": "{intel.reference}",
+  "rendering": [
+    {
+      "architecturePrefix": "Xe HPC",
+      "status": "unknown",
+      "reason": "{intel.intel-page-lists-no-directx}",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html"
+    },
+    {
+      "category": "datacenter",
+      "architecturePrefix": "Xe LP",
+      "status": "conditional",
+      "reason": "{intel.server-gpu-android-cloud-gaming}",
+      "source": "https://www.intel.co.uk/content/www/uk/en/products/discrete-gpus/server-graphics-card.html"
+    },
+    {
+      "category": "datacenter",
+      "status": "conditional",
+      "reason": "{intel.server-accelerator-intel-page-lists}",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/230019/intel-data-center-gpu-flex-170/specifications.html"
+    },
+    {
+      "category": "workstation",
+      "status": "supported",
+      "reason": "{shared.professional-graphics-drivers-support-3d}",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html"
+    },
+    {
+      "category": "consumer",
+      "status": "supported",
+      "reason": "{intel.classified-directx-vulkan-support-intel}",
+      "source": "https://www.intel.com/content/www/us/en/ark/products/series/227960/intel-arc-dedicated-graphics-family.html"
+    }
+  ],
+  "mirrored": "{intel.mirrored}"
+}

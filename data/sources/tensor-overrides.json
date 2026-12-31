@@ -1,0 +1,173 @@
+{
+  "ratings": [
+    {
+      "productIds": [
+        "quadro-gp100-desktop-16gb-hbm2"
+      ],
+      "field": "nvlink",
+      "value": 160,
+      "source": "nvidia-com-7fca3c46ac",
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3090-ti-desktop-24gb-gddr6x"
+      ],
+      "field": "nvlink",
+      "value": 112.5,
+      "source": "nvidia-com-bc08373db0",
+      "reason": "{formula.estimated-combined-bidirectional-limit-four}",
+      "refs": [
+        "gcp-cdnx-nvidia-com-b851efe27c"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "gh200-superchip-96gb-hbm3"
+      ],
+      "field": "nvlink",
+      "value": 900,
+      "source": "developer-nvidia-com-03a406b847",
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "gb300-superchip-558gb-hbm3e"
+      ],
+      "field": "nvlink",
+      "value": 3600,
+      "source": "developer-nvidia-com-a4e08f0f8d",
+      "reason": "{formula.two-gpus-1-8-tb}",
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "rtx-4000-sff-ada-generation-desktop-20gb-gddr6"
+      ],
+      "field": "ai_tops",
+      "value": 307,
+      "source": "nvidia-com-dce7001f00",
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "gh200-superchip-144gb-hbm3e"
+      ],
+      "field": "nvlink",
+      "value": 900,
+      "source": "nvidia-com-ecf5eb9ded",
+      "reason": "{formula.estimated-gpu-hopper-nvlink-limit}",
+      "refs": [
+        "developer-nvidia-com-e2374c03a8"
+      ],
+      "sourceCategory": "official"
+    }
+  ],
+  "headlines": [
+    {
+      "productIds": [
+        "geforce-rtx-3090-ti-desktop-24gb-gddr6x"
+      ],
+      "value": "320 TFLOPS",
+      "sources": [
+        "nvidia-com-3558667836"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3060-desktop-12gb-gddr6"
+      ],
+      "value": "101 TFLOPS",
+      "sources": [
+        "nvidianews-nvidia-com-18947317e1"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3080-desktop-10gb-gddr6x"
+      ],
+      "value": "FP16 (FP16 accumulate, 2:4) 238 TFLOPS",
+      "sources": [
+        "nvidia-com-35fa3699d0"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-2080-ti-desktop-11gb-gddr6"
+      ],
+      "value": "113.8 TFLOPS",
+      "sources": [
+        "nvidia-com-5001941ecf"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-2060-super-desktop-8gb-gddr6"
+      ],
+      "value": "57 TFLOPS",
+      "sources": [
+        "nvidia-com-7581b4e054"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "titan-v-desktop-12gb-hbm2"
+      ],
+      "value": "110 TFLOPS",
+      "sources": [
+        "nvidianews-nvidia-com-d963c8714b"
+      ],
+      "sourceCategory": "official"
+    },
+    {
+      "productIds": [
+        "gb300-superchip-558gb-hbm3e"
+      ],
+      "value": "FP4 30000 / FP4 (2:4) 40000 TFLOPS",
+      "sources": [
+        "developer-nvidia-com-a4e08f0f8d"
+      ],
+      "sourceCategory": "official"
+    }
+  ],
+  "noBridge": {
+    "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": "lenovopress-lenovo-com-2de1aa3b1d",
+    "rtx-pro-4500-server-pcie-32gb-gddr7": "lenovopress-lenovo-com-ed4e4eec5f",
+    "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": "lenovopress-lenovo-com-19a3e0f0c4",
+    "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7": "lenovopress-lenovo-com-b4af5b2cbe",
+    "a2-pcie-16gb-gddr6": "images-nvidia-com-03d1046dfe",
+    "a10-pcie-24gb-gddr6": "images-nvidia-com-03d1046dfe",
+    "a16-x4-multi-64gb-gddr6": "images-nvidia-com-03d1046dfe",
+    "l40-pcie-48gb-gddr6": "images-nvidia-com-03d1046dfe",
+    "l4-pcie-24gb-gddr6": "images-nvidia-com-03d1046dfe",
+    "l40s-pcie-48gb-gddr6": "nvidia-l40s",
+    "titan-v-desktop-12gb-hbm2": "techpowerup-com-8e7bee3054",
+    "rtx-2000-ada-generation-desktop-16gb-gddr6": "forums-developer-nvidia-com-60dc385d60",
+    "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": "lenovopress-lenovo-com-19a3e0f0c4",
+    "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7": "lenovopress-lenovo-com-19a3e0f0c4",
+    "rtx-pro-5000-blackwell-desktop-48gb-gddr7": "lenovopress-lenovo-com-19a3e0f0c4",
+    "rtx-pro-5000-blackwell-desktop-72gb-gddr7": "lenovopress-lenovo-com-19a3e0f0c4",
+    "rtx-pro-4000-blackwell-desktop-24gb-gddr7": "lenovopress-lenovo-com-b4af5b2cbe",
+    "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7": "lenovopress-lenovo-com-b4af5b2cbe",
+    "rtx-pro-4000-laptop-16gb-gddr7": "lenovopress-lenovo-com-b4af5b2cbe",
+    "rtx-pro-5000-laptop-24gb-gddr7": "lenovopress-lenovo-com-b4af5b2cbe",
+    "rtx-pro-2000-blackwell-desktop-16gb-gddr7": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-pro-500-laptop-6gb-gddr7": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-pro-1000-laptop-8gb-gddr7": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-pro-2000-laptop-8gb-gddr7": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-pro-3000-laptop-12gb-gddr7": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-2050-laptop-4gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-3050-laptop-4gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-3050-laptop-6gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-3050-ti-laptop-4gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-3060-laptop-6gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "rtx-3080-ti-laptop-16gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
+    "gb300-dgx-station-superchip-252gb-hbm3e": "nvidia-com-75389679fe"
+  }
+}

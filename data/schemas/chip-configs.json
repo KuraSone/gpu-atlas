@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["basis", "fields", "na", "gaps"],
+    "properties": {
+      "basis": {
+        "enum": ["vendor", "card", "reference"]
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "na": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "gaps": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "reason"],
+          "properties": {
+            "kind": {
+              "enum": ["unpublished", "conflict", "partial", "notfound"]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "fields": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "status", "sourceCategory", "sources"],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "status": {
+              "enum": ["published", "derived", "reference", "measured"]
+            },
+            "sourceCategory": {
+              "enum": ["official", "media", "community", "estimated"]
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "formula": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "disputed": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        },
+        "description": "Fields where a card lists more than the full die, because the sources disagree."
+      }
+    }
+  }
+}

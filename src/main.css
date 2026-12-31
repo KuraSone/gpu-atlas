@@ -1,0 +1,48 @@
+@import 'tailwindcss' source(none);
+/* One file per part of the page. Inside a file the wide layout comes first, then narrower screens.
+   Later files may override earlier ones. */
+@import './styles/base.css';
+@import './styles/tones.css';
+@import './styles/hero.css';
+@import './styles/header.css';
+@import './styles/toolbar.css';
+@import './styles/rows.css';
+@import './styles/shown.css';
+@import './styles/filters.css';
+@import './styles/series.css';
+@import './styles/specs.css';
+@import './styles/chips.css';
+@import './styles/gaming.css';
+@import './styles/comparison.css';
+@import './styles/dialogs.css';
+@import './styles/picker.css';
+@import './styles/sharing.css';
+@import './styles/fullscreen.css';
+@source "./App.tsx";
+@source "./components";
+@custom-variant dark (&:where(.dark,.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-surface);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

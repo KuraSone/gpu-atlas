@@ -1,0 +1,151 @@
+import { lazy, useEffect, useLayoutEffect, useState } from 'react'
+import display from '../data/catalog/display.json'
+import type { ListedGPU } from './catalog/data'
+import { sections } from './catalog/sections'
+import { initialPage, useCatalog } from './catalog/useCatalog'
+import { usePicked } from './catalog/usePicked'
+import CatalogPage from './components/CatalogPage'
+import type { ChipView } from './components/ChipAtlas'
+import ComparePage from './components/ComparePage'
+import DialogLoader from './components/DialogLoader'
+import type { GameView } from './catalog/gameView'
+import { defaultMetric, textsFor, visibleKeys } from './components/gpuDisplay'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import type { Language } from './i18n'
+import { useLanguage } from './i18n/useLanguage'
+import { openChipAtlas, openGameLadder, openGpuDialog, warmPages } from './lib/pages'
+import { load, save } from './lib/stored'
+import { useTheme } from './lib/theme'
+import { useCompact } from './lib/useCompact'
+import { useFullscreen } from './lib/useFullscreen'
+
+const GameLadder = lazy(openGameLadder)
+const ChipAtlas = lazy(openChipAtlas)
+const GpuDialog = lazy(openGpuDialog)
+
+function savedMetric() {
+  const saved = load('tab', 'metric')
+  return typeof saved === 'string' && visibleKeys.includes(saved) ? saved : defaultMetric
+}
+
+// Holds the state that outlives a page change. Each page lives in its own component.
+export default function App({ language }: { language: Language }) {
+  const [page, setPage] = useState<number>(initialPage)
+  const [metric, setMetric] = useState(savedMetric)
+  const [asc, sort] = useState(false)
+  const [modal, show] = useState<ListedGPU | 'info' | null>(null)
+  const [gameView, setGameView] = useState<GameView>()
+  const [chipView, setChipView] = useState<ChipView>()
+  const [horizontal, setHorizontal] = useState(false)
+  // A refresh returns to the same page and metric. A new visit starts at the front.
+  useEffect(() => save('tab', 'page', page), [page])
+  useEffect(() => save('tab', 'metric', metric), [metric])
+  useEffect(warmPages, [])
+
+  const compact = useCompact()
+  const [filters, setFilters] = useState({ open: false, compact })
+  // Crossing to the other layout folds the filters back to their default.
+  if (filters.compact !== compact) setFilters({ open: false, compact })
+
+  const [dark, chooseTheme] = useTheme()
+  const { english, englishRow, switchLanguage } = useLanguage(language)
+  const { t, nameOf, subtitle } = textsFor(english)
+  const title = t(display.titles[page])
+  useLayoutEffect(() => {
+    document.title = 'GPU Atlas · ' + title
+  }, [title])
+
+  const { picked, toggle, clear } = usePicked()
+  const catalog = useCatalog(page, metric, asc)
+  const [fullscreenOn, toggleFullscreen] = useFullscreen(compact, modal !== null)
+  const fullscreen =
+    fullscreenOn && (page === sections.compute || page === sections.games)
+      ? { horizontal, setHorizontal, exit: toggleFullscreen }
+      : undefined
+
+  const go = (next: number) => {
+    setPage(next)
+    show(null)
+    window.scrollTo(0, 0)
+  }
+  const goHome = () => {
+    go(sections.compute)
+    setMetric(defaultMetric)
+    sort(false)
+    catalog.resetHome()
+  }
+  const shared = { english, show, compact, fullscreen }
+  return (
+    <div className={'app' + (dark ? ' dark' : '') + (fullscreen ? ' fullscreen-mode' : '')}>
+      {!fullscreen && (
+        <Header
+          t={t}
+          english={english}
+          page={page}
+          go={go}
+          goHome={goHome}
+          pickedCount={picked.length}
+          clearPicked={clear}
+          showInfo={() => show('info')}
+          switchLanguage={switchLanguage}
+          dark={dark}
+          chooseTheme={chooseTheme}
+        />
+      )}
+      <main className={fullscreen ? undefined : 'wrap'}>
+        {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
+        {page === sections.games ? (
+          <GameLadder
+            {...shared}
+            view={gameView}
+            setView={setGameView}
+            t={t}
+            onFullscreen={toggleFullscreen}
+          />
+        ) : page === sections.dies ? (
+          <ChipAtlas
+            view={chipView}
+            setView={setChipView}
+            compact={compact}
+            t={t}
+            nameOf={nameOf}
+            subtitle={subtitle}
+            show={show}
+          />
+        ) : page === sections.compare ? (
+          <ComparePage
+            picked={picked}
+            title={title}
+            english={english}
+            show={show}
+            toggle={toggle}
+            browse={() => setPage(sections.compute)}
+          />
+        ) : (
+          <CatalogPage
+            {...shared}
+            page={page}
+            catalog={catalog}
+            title={title}
+            metric={metric}
+            setMetric={setMetric}
+            asc={asc}
+            sort={sort}
+            englishRow={englishRow}
+            picked={picked}
+            toggle={toggle}
+            filtersOpen={filters.open}
+            expandFilters={(open) => setFilters({ open, compact })}
+            toggleFullscreen={toggleFullscreen}
+          />
+        )}
+      </main>
+      {modal && (
+        <DialogLoader title={modal === 'info' ? t('数据说明') : nameOf(modal)} t={t} close={() => show(null)}>
+          <GpuDialog modal={modal} t={t} nameOf={nameOf} subtitle={subtitle} close={() => show(null)} />
+        </DialogLoader>
+      )}
+    </div>
+  )
+}

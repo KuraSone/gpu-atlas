@@ -1,0 +1,42 @@
+import { spawn } from 'node:child_process'
+
+// The checks only read files, so they run side by side.
+const checks = {
+  format: [
+    'prettier',
+    '--check',
+    'src/**/*.{ts,tsx,css}',
+    'scripts/**/*.mjs',
+    '*.{ts,mjs,html}',
+    'data/{messages,sources/specs}/**/*.json',
+  ],
+  lint: ['eslint', '.', '--max-warnings', '0'],
+  types: ['tsc'],
+  data: ['scripts/check-data.mjs'],
+  specs: ['scripts/check-specs.mjs'],
+  filters: ['scripts/check-filters.mjs'],
+  i18n: ['scripts/check-i18n.mjs'],
+  styles: ['scripts/check-styles.mjs'],
+}
+const bins = {
+  prettier: 'node_modules/prettier/bin/prettier.cjs',
+  eslint: 'node_modules/eslint/bin/eslint.js',
+  tsc: 'node_modules/typescript/bin/tsc',
+}
+const results = await Promise.all(
+  Object.entries(checks).map(
+    ([name, [file, ...args]]) =>
+      new Promise((resolve) => {
+        const child = spawn(process.execPath, [bins[file] ?? file, ...args])
+        let output = ''
+        child.stdout.on('data', (chunk) => (output += chunk))
+        child.stderr.on('data', (chunk) => (output += chunk))
+        child.on('close', (code) => {
+          console.log((code === 0 ? '✓ ' : '✗ ') + name)
+          if (code !== 0) console.log(output)
+          resolve(code === 0)
+        })
+      }),
+  ),
+)
+if (!results.every(Boolean)) process.exit(1)

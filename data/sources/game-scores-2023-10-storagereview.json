@@ -1,0 +1,24 @@
+{
+  "source": {
+    "title": "NVIDIA RTX 6000 Ada vs RTX A6000 Review",
+    "author": "StorageReview",
+    "charts": "2023-10-19",
+    "edited": "2023-10-19",
+    "url": "https://www.storagereview.com/review/nvidia-rtx-6000-ada-vs-rtx-a6000-review",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "speedway": {
+      "desktop": [
+        {
+          "modelId": "rtx-6000-ada",
+          "score": 8231
+        },
+        {
+          "modelId": "rtx-a6000",
+          "score": 5136
+        }
+      ]
+    }
+  }
+}

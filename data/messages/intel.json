@@ -1,0 +1,294 @@
+{
+  "vector-engines-times-16-fp32": {
+    "zh": "矢量引擎数 × 每周期 16 次 FP32 运算 × 图形频率。Graphics Clock 是 Intel 标注的典型频率，实际运行可以更高。",
+    "en": "Vector engines × 16 FP32 operations per clock × graphics clock. Intel gives the graphics clock as a typical clock; cards can run higher."
+  },
+  "vector-engines-or-execution-units": {
+    "zh": "矢量引擎或执行单元数 × 每周期 16 次 FP32 运算 × 最高频率。",
+    "en": "Vector engines or execution units × 16 FP32 operations per clock × maximum clock."
+  },
+  "vector-engines-times-32-fp32": {
+    "zh": "矢量引擎数 × 每周期 32 次 FP32 运算 × 图形频率。每个引擎 512 位，乘加计两次。Graphics Clock 是 Intel 标注的典型频率，实际运行可以更高。",
+    "en": "Vector engines × 32 FP32 operations per clock × graphics clock. Each engine is 512 bits wide, and a multiply-add counts as two. Intel gives the graphics clock as a typical clock; cards can run higher."
+  },
+  "vector-engines-times-32-fp32-operations": {
+    "zh": "矢量引擎数 × 每周期 32 次 FP32 运算 × 最高频率。每个引擎 512 位，乘加计两次。",
+    "en": "Vector engines × 32 FP32 operations per clock × maximum clock. Each engine is 512 bits wide, and a multiply-add counts as two."
+  },
+  "execution-units-times-64-int8": {
+    "zh": "执行单元数 × 每周期 64 次 INT8 DP4a 运算 × 最高频率。",
+    "en": "Execution units × 64 INT8 DP4a operations per clock × maximum clock."
+  },
+  "xmx-engines-times-512-int8": {
+    "zh": "XMX 引擎数 × 每周期 512 次 INT8 运算 × 最高频率。",
+    "en": "XMX engines × 512 INT8 operations per clock × maximum clock."
+  },
+  "half-int8-peak-xmx-throughput": {
+    "zh": "按 Intel 列出的 XMX 吞吐比，取 INT8 峰值的一半。",
+    "en": "Half of the INT8 peak, from the XMX throughput ratio that Intel lists."
+  },
+  "twice-int8-peak-xmx-throughput": {
+    "zh": "按 Intel 列出的 XMX 吞吐比，取 INT8 峰值的两倍。",
+    "en": "Twice the INT8 peak, from the XMX throughput ratio that Intel lists."
+  },
+  "intel-lists-4096-int8-operations": {
+    "zh": "Intel 列出每个 Xe2 核心每周期可做 4096 次 INT8 运算，FP16 和 BF16 各 2048 次，据此取 INT8 峰值的一半。",
+    "en": "Intel lists 4096 INT8 operations per clock for each Xe2-core, and 2048 for FP16 and BF16. Half the INT8 peak."
+  },
+  "intel-lists-8192-int4-or": {
+    "zh": "Intel 列出每个 Xe2 核心每周期可做 8192 次 INT4 或 4096 次 INT8 运算，据此取 INT8 峰值的两倍。",
+    "en": "Intel lists 8192 INT4 or 4096 INT8 operations per clock for each Xe2-core. Twice the INT8 peak."
+  },
+  "converted-1-8-ratio-fp64": {
+    "zh": "按第三方规格表中 Xe2 独立显卡的 FP64 与 FP32 之比 1:8 换算。",
+    "en": "Converted with the 1:8 ratio of FP64 to FP32 that a third-party table lists for discrete Xe2 cards."
+  },
+  "xe-cores-times-256-fp32": {
+    "zh": "Xe 核心数 × 每个核心每周期 256 次 FP32 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 256 FP32 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "xe-cores-times-256-fp64": {
+    "zh": "Xe 核心数 × 每个核心每周期 256 次 FP64 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 256 FP64 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "xe-cores-times-2048-tf32": {
+    "zh": "Xe 核心数 × 每个核心每周期 2048 次 TF32 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 2048 TF32 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "xe-cores-times-4096-fp16": {
+    "zh": "Xe 核心数 × 每个核心每周期 4096 次 FP16 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 4096 FP16 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "xe-cores-times-4096-bf16": {
+    "zh": "Xe 核心数 × 每个核心每周期 4096 次 BF16 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 4096 BF16 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "xe-cores-times-8192-int8": {
+    "zh": "Xe 核心数 × 每个核心每周期 8192 次 INT8 运算 × 最高频率。实际频率受功耗限制，通常达不到该峰值。",
+    "en": "Xe-cores × 8192 INT8 operations per core per clock × maximum clock. Power limits lower the actual clock, so this peak is rarely reached."
+  },
+  "vector-engines-times-32-fp32-operations-clock": {
+    "zh": "矢量引擎数 × 每周期 32 次 FP32 运算 × 最高频率。Xe3 的矢量引擎宽度与 Xe2 相同。",
+    "en": "Vector engines × 32 FP32 operations per clock × peak clock. Xe3 vector engines are as wide as Xe2."
+  },
+  "int8-throughput-xmx-engine-matches": {
+    "zh": "Xe3 每个 XMX 引擎每周期的 INT8 运算量与 Xe2 相同，沿用 Xe2 的比例，取 INT8 峰值的一半。",
+    "en": "INT8 throughput per XMX engine matches Xe2, so the Xe2 ratio applies: half of the INT8 peak."
+  },
+  "memRate": {
+    "zh": "由带宽（GB/s）× 8 ÷ 位宽（bit）换算每引脚有效速率。",
+    "en": "Effective rate per pin, from bandwidth (GB/s) × 8 ÷ bus width (bit)."
+  },
+  "xe-lp-no-xmx-engines": {
+    "zh": "Xe LP 没有 XMX 引擎，不提供这一精度的矩阵峰值。",
+    "en": "Xe LP has no XMX engines, so it has no matrix peak at this precision."
+  },
+  "intel-gives-only-execution-units": {
+    "zh": "Intel 对 Xe LP 只标执行单元数，不标 Xe 核心和渲染切片。",
+    "en": "Intel gives only execution units for Xe LP, not Xe-cores or render slices."
+  },
+  "xe-lp-no-ray-tracing": {
+    "zh": "Xe LP 没有光线追踪单元。",
+    "en": "Xe LP has no ray tracing units."
+  },
+  "intel-states-architecture-no-native": {
+    "zh": "Intel 说明该架构没有原生 FP64 硬件。",
+    "en": "Intel states that this architecture has no native FP64 hardware."
+  },
+  "xmx-precisions-intel-lists-architecture": {
+    "zh": "Intel 列出的该架构 XMX 精度不含 TF32。",
+    "en": "The XMX precisions that Intel lists for this architecture do not include TF32."
+  },
+  "xmx-engines-architecture-not-support": {
+    "zh": "该架构的 XMX 引擎不支持 FP8、FP6 或 FP4。",
+    "en": "The XMX engines of this architecture do not support FP8, FP6 or FP4."
+  },
+  "xmx-engines-architecture-no-structured": {
+    "zh": "该架构的 XMX 引擎没有结构化稀疏加速。",
+    "en": "The XMX engines of this architecture have no structured sparsity acceleration."
+  },
+  "xe-hpc-compute-architecture-intel": {
+    "zh": "Xe HPC 是计算架构，Intel 不标渲染切片。",
+    "en": "Xe HPC is a compute architecture, and Intel does not state render slices."
+  },
+  "model-no-xe-link-between": {
+    "zh": "该型号没有 GPU 间的 Xe Link。",
+    "en": "This model has no Xe Link between GPUs."
+  },
+  "arc-flex-intel-lists-only": {
+    "zh": "Intel 对 Arc 和 Flex 系列只标图形频率或最高动态频率，没有基础频率这一项。",
+    "en": "For Arc and Flex, Intel lists only a graphics clock or a maximum dynamic clock. There is no base clock."
+  },
+  "intel-introduced-graphics-clock-arc": {
+    "zh": "图形频率是 Intel 从 Arc 开始使用的指标，该系列只标最高动态频率。",
+    "en": "Intel introduced the graphics clock with Arc. This series lists only a maximum dynamic clock."
+  },
+  "flex-intel-lists-maximum-dynamic": {
+    "zh": "Intel 对 Flex 系列标最高动态频率，不标图形频率。",
+    "en": "For Flex, Intel lists a maximum dynamic clock and no graphics clock."
+  },
+  "xe-lpg-no-xmx-engines": {
+    "zh": "Xe LPG 去掉了 XMX 引擎，不提供这一精度的矩阵峰值。INT8 看 DP4A 一栏。",
+    "en": "Xe LPG has no XMX engines and no matrix peak at this precision. See the DP4A row for INT8."
+  },
+  "dotProduct": {
+    "zh": "INT8（DP4A）只收录没有 XMX 引擎的 Xe LP 和 Xe LPG 图形核心，其他架构看 INT8。",
+    "en": "INT8 (DP4A) is recorded only for Xe LP and Xe LPG graphics, which have no XMX engines. See INT8 for other architectures."
+  },
+  "gaps.default": {
+    "zh": "Intel 官方规格页没有列出这一项。",
+    "en": "The Intel spec page does not list this field."
+  },
+  "gaps.tf32": {
+    "zh": "Intel 的 B 系列发布材料写明支持 TF32，但没有给出每周期吞吐，不按其他架构的比例推算。",
+    "en": "Intel's B-series launch material states TF32 support but gives no rate per clock. Rates from other architectures are not applied."
+  },
+  "gaps.int4": {
+    "zh": "Intel 的 Max 系列概览只列出 TF32、FP16、BF16 和 INT8 的 XMX 吞吐，没有提到 INT4。",
+    "en": "Intel's Max series overview lists XMX rates for TF32, FP16, BF16 and INT8 only, with no mention of INT4."
+  },
+  "gaps.base_mhz": {
+    "zh": "Intel 规格页只列最高动态频率，也没有找到可核对的基础频率读数。",
+    "en": "Intel's specification page lists only the maximum dynamic clock, and no base clock reading could be verified."
+  },
+  "gaps.boost_mhz": {
+    "zh": "Intel 只公布图形频率。第三方规格表有的照抄图形频率，有的写 2050 MHz 左右，也没有找到两份以上的设备读数。",
+    "en": "Intel publishes only the graphics clock. Some third-party tables repeat it and others give about 2050 MHz. No two device readings were found."
+  },
+  "gaps.graphics_mhz": {
+    "zh": "Intel 规格页没有为该型号标注图形频率。",
+    "en": "The Intel page does not state a graphics clock for this model."
+  },
+  "gaps.l2": {
+    "zh": "Intel 没有列出该型号的 L2，它的核心或显存位宽经过裁剪，不能套用完整核心的容量。",
+    "en": "Intel does not list the L2 of this model. Its cores or memory bus are cut down, so the size of the full chip cannot be used."
+  },
+  "gaps.die": {
+    "zh": "Intel 没有公布这颗核心的面积，也没有找到可核对的第三方数值。",
+    "en": "Intel has not published the area of this chip, and no verifiable third-party value was found."
+  },
+  "gaps.msrp": {
+    "zh": "Intel 没有公布该型号的零售建议价，也没有找到明确的第三方记录。",
+    "en": "Intel has not published a retail price for this model, and no clear third-party record was found."
+  },
+  "gaps.release": {
+    "zh": "Intel 规格页只列发布季度，没有找到可核对的具体日期。",
+    "en": "The Intel page lists only the launch quarter, and no verifiable date was found."
+  },
+  "intel-not-publish-retail-prices": {
+    "zh": "Intel 不公布数据中心 GPU 的零售建议价。",
+    "en": "Intel does not publish retail prices for data center GPUs."
+  },
+  "die-size-die-page-full": {
+    "zh": "核心页的面积对应两个堆栈的完整封装。Max 1100 只用一个堆栈，不能套用，也没有查到单独的数值。",
+    "en": "The die size on the die page is for the full two-stack package. The Max 1100 uses one stack, so it does not apply, and no separate value was found."
+  },
+  "transistor-count-die-page-full": {
+    "zh": "核心页的晶体管数对应两个堆栈的完整封装。Max 1100 只用一个堆栈，不能套用，也没有查到单独的数值。",
+    "en": "The transistor count on the die page is for the full two-stack package. The Max 1100 uses one stack, so it does not apply, and no separate value was found."
+  },
+  "max-1450-appears-only-intels": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介和发布报道都未列频率。",
+    "en": "The Max 1450 appears only in Intel's product brief and has no specification page. Neither the brief nor launch reports list clocks."
+  },
+  "max-1450-appears-only-intel": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列频率。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list clocks. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列显存带宽。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list memory bandwidth. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列显存位宽。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list the memory bus width. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief-which": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列显存速率。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list the memory rate. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief-which-not": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列上市日期。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list a release date. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief-which-not-list": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列算力，也没有频率可供换算。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list compute throughput, or a clock to convert from. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief-which-not-list-pcie": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列 PCIe 通道数。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list PCIe lanes. It has no specification page."
+  },
+  "max-1450-appears-only-intel-product-brief-which-not-list-ray": {
+    "zh": "Max 1450 只见于 Intel 的产品简介，没有单独的规格页，简介未列光线追踪单元数。",
+    "en": "The Max 1450 appears only in the Intel product brief, which does not list ray tracing units. It has no specification page."
+  },
+  "not-published-intel-third-party": {
+    "zh": "Intel 没有公布，第三方规格表分别写 4 MB 和 10 MB，互相矛盾，也没有找到设备读数。",
+    "en": "Not published by Intel. Third-party tables give 4 MB and 10 MB, which conflict, and no device reading was found."
+  },
+  "reviews-give-24-mb-only": {
+    "zh": "评测只给出完整 BMG-G31 的 24 MB。该型号关闭了 12 个 Xe 核心，没有资料说明 L2 是否一并裁剪。",
+    "en": "Reviews give 24 MB only for the full BMG-G31. This model disables 12 Xe-cores, and nothing says whether its L2 is cut as well."
+  },
+  "intels-specification-page-lists-no": {
+    "zh": "Intel 规格页不列缓存。完整 DG1 为 16 MB，没有资料说明 80 EU 版本是否裁剪。",
+    "en": "Intel's specification page lists no cache. The full DG1 has 16 MB, and nothing says whether the 80 EU version is cut down."
+  },
+  "intels-launch-article-gives-only": {
+    "zh": "Intel 的发布稿只给出 2750 MHz 最高频率，没有单独的规格页。",
+    "en": "Intel's launch article gives only the 2750 MHz maximum clock. There is no separate specification page."
+  },
+  "intel-declined-give-price-launch": {
+    "zh": "Intel 发布时拒绝透露价格，初期只随品牌工作站供货，没有公开建议价。",
+    "en": "Intel declined to give a price at launch and first supplied the card only in branded workstations. No list price is public."
+  },
+  "not-published-intel-only-report": {
+    "zh": "Intel 没有公布。唯一提到价格的报道在同一篇里写了 130 和 175 美元两个数，无法采用。",
+    "en": "Not published by Intel. The only report with a price gives both $130 and $175, so neither is used."
+  },
+  "intel-published-no-list-price": {
+    "zh": "Intel 没有公布建议价，由合作厂商自行定价。",
+    "en": "Intel published no list price. Board partners set their own."
+  },
+  "sold-only-complete-systems-no": {
+    "zh": "只随整机出售，没有单卡建议价。",
+    "en": "Sold only in complete systems, with no list price for the card."
+  },
+  "intel-announced-model-march-30": {
+    "zh": "Intel 在 2022 年 3 月 30 日公布型号，只说初夏上市，没有找到首款机型开售的可靠日期。",
+    "en": "Intel announced the model on March 30, 2022 for early summer. No reliable sale date for the first laptop was found."
+  },
+  "intels-specification-page-says-only": {
+    "zh": "Intel 规格页只写 2024 年第三季度，没有发布公告。",
+    "en": "Intel's specification page says only Q3 2024. There was no announcement."
+  },
+  "published": {
+    "zh": "现有字段引用 Intel 资料，可按链接核对具体规格。",
+    "en": "Taken from Intel documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "Intel 官方资料没有列出，采用第三方资料记录。",
+    "en": "Not listed in Intel documents; taken from a third-party source."
+  },
+  "intel-page-lists-no-directx": {
+    "zh": "Intel 规格页没有为该加速器列出 DirectX、Vulkan 或 OpenGL 支持。",
+    "en": "The Intel page lists no DirectX, Vulkan or OpenGL support for this accelerator."
+  },
+  "server-gpu-android-cloud-gaming": {
+    "zh": "面向安卓云游戏的服务器 GPU，需匹配服务器平台和驱动。",
+    "en": "A server GPU for Android cloud gaming. It needs a matching server platform and driver."
+  },
+  "server-accelerator-intel-page-lists": {
+    "zh": "服务器加速卡，Intel 规格页列出 DirectX 和 Vulkan 支持。需匹配服务器平台、驱动和虚拟化环境。",
+    "en": "A server accelerator. The Intel page lists DirectX and Vulkan support. It needs a matching server platform, driver and virtualization setup."
+  },
+  "classified-directx-vulkan-support-intel": {
+    "zh": "按 Intel 规格页列出的 DirectX 和 Vulkan 支持归类，未逐卡实测。",
+    "en": "Classified by the DirectX and Vulkan support on the Intel specification page; not individually tested."
+  },
+  "mirrored": {
+    "zh": "Intel 数据手册的转载件，由经销商网站提供，内容和版本号为 Intel 原件。",
+    "en": "A copy of Intel's data sheet hosted by a reseller. The content and version number are Intel's."
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "pcSeries": {
+    "Blackwell": [
+      "GeForce RTX 50",
+      "GeForce RTX 50 Laptop"
+    ],
+    "Ada Lovelace": [
+      "GeForce RTX 40",
+      "GeForce RTX 40 Laptop",
+      "NVIDIA RTX Ada Generation",
+      "NVIDIA RTX Ada Generation Laptop"
+    ],
+    "Ampere": [
+      "GeForce RTX 30",
+      "GeForce RTX 30 Laptop",
+      "RTX 2050 Laptop",
+      "GeForce MX570",
+      "NVIDIA RTX A",
+      "NVIDIA RTX A Laptop",
+      "A800 40GB Active"
+    ],
+    "Turing": [
+      "GeForce RTX 20",
+      "GeForce RTX 20 Laptop",
+      "GeForce GTX 16",
+      "GeForce GTX 16 Laptop",
+      "TITAN RTX",
+      "Quadro RTX",
+      "Quadro T",
+      "NVIDIA T400 / T600 / T1000",
+      "GeForce MX450 / MX550"
+    ],
+    "Volta": [
+      "TITAN V",
+      "TITAN V CEO Edition",
+      "Quadro GV100"
+    ],
+    "Pascal": [
+      "GeForce GTX 10",
+      "GeForce GTX 10 Laptop",
+      "GT 1010 / 1030",
+      "TITAN X (Pascal) / Xp",
+      "GeForce MX150 / MX230 / MX250 / MX330 / MX350",
+      "Quadro P",
+      "Quadro GP100"
+    ],
+    "Maxwell": [
+      "GeForce GTX 900 / 900M",
+      "GTX 745 / 750 / 750 Ti",
+      "GTX TITAN X",
+      "GeForce 830M / 840M / 845M / 850M",
+      "GeForce 930M / 940M / 940MX",
+      "MX110 / MX130",
+      "Quadro M",
+      "Quadro K620 / K1200 / K2200",
+      "NVS 810"
+    ],
+    "Kepler": [
+      "GeForce GTX 600",
+      "GTX 760 / 770 / 780 / 780 Ti",
+      "GTX 870M / 880M",
+      "GTX TITAN / TITAN Black / TITAN Z",
+      "Quadro K2000 / K4000 / K5000 / K6000"
+    ],
+    "Fermi": [
+      "GeForce GTX 400 / 500",
+      "GeForce GT 610",
+      "Quadro 4000 / 5000 / 6000"
+    ],
+    "RDNA 4": [
+      "Radeon RX 9000"
+    ],
+    "RDNA 3.5": [
+      "Radeon 8050S / 8060S"
+    ],
+    "RDNA 3": [
+      "Radeon RX 7000",
+      "RX 7000M / 7000S",
+      "Radeon 740M / 760M / 780M",
+      "Radeon PRO W7000"
+    ],
+    "RDNA 2": [
+      "Radeon RX 6000",
+      "RX 6000M / 6000S",
+      "Radeon 610M / 660M / 680M",
+      "Radeon PRO W6000"
+    ],
+    "RDNA 1": [
+      "Radeon RX 5000",
+      "RX 5000M",
+      "Radeon Pro W5500 / W5700",
+      "Radeon Pro 5000M"
+    ],
+    "GCN": [
+      "Radeon HD 7700 / 7800 / 7900",
+      "Radeon R7 / R9 200 / 300",
+      "R9 Fury / Nano",
+      "Radeon RX 400 / 500",
+      "RX Vega / Vega M",
+      "Radeon Vega",
+      "Radeon VII",
+      "Radeon Pro Duo / WX"
+    ],
+    "Xe2 HPG": [
+      "Intel Arc B"
+    ],
+    "Xe HPG": [
+      "Intel Arc A-Series",
+      "Intel Arc A-Series Mobile",
+      "Intel Arc Pro A-Series"
+    ],
+    "Xe LP": [
+      "Intel Iris Xe",
+      "Iris Xe MAX / DG1",
+      "Intel UHD 710 / 730 / 750 / 770"
+    ],
+    "Gen 9 / 9.5": [
+      "Intel HD 500 / 600",
+      "Intel UHD 600",
+      "Iris 540 / 550",
+      "Iris Pro 580",
+      "Iris Plus 640 / 650 / 655"
+    ],
+    "Gen 8": [
+      "Intel HD 5300 / 5500 / 5600 / 6000",
+      "Iris 6100",
+      "Iris Pro 6200"
+    ],
+    "花港": [
+      "MTT S180"
+    ],
+    "春晓": [
+      "MTT S70 / S80",
+      "MTT X300"
+    ],
+    "苏堤": [
+      "MTT S10 / S30",
+      "MTT S50"
+    ],
+    "TeraScale 3": [
+      "HD 6900"
+    ],
+    "TeraScale 2": [
+      "HD 5000",
+      "HD 6400 – 6800"
+    ]
+  },
+  "otherSeries": {
+    "Blackwell Ultra": [
+      "HGX B300",
+      "GB300 / DGX Station"
+    ],
+    "Blackwell": [
+      "NVIDIA RTX PRO Blackwell",
+      "NVIDIA RTX PRO Blackwell Laptop",
+      "RTX PRO 4500 / 6000 Server",
+      "HGX B200",
+      "GB200"
+    ],
+    "Hopper": [
+      "H100 / H200",
+      "H20 / H800",
+      "GH200"
+    ],
+    "Ada Lovelace": [
+      "L4 / L40 / L40S",
+      "L2 / L20"
+    ],
+    "Ampere": [
+      "A100 / A800",
+      "A2 / A10 / A16 / A30 / A40",
+      "Nintendo Switch 2"
+    ],
+    "Turing": [
+      "Tesla T4"
+    ],
+    "Volta": [
+      "Tesla V100 / V100S"
+    ],
+    "Pascal": [
+      "Tesla P4 / P6 / P40 / P100"
+    ],
+    "Maxwell": [
+      "Tesla M4 / M6 / M10 / M40 / M60",
+      "Nintendo Switch"
+    ],
+    "Kepler": [
+      "GT 640 / 710 / 720 / 730 / 740",
+      "GTX 660M / 670MX / 675MX / 680M",
+      "GTX 760M / 765M / 770M / 780M",
+      "Quadro K1100M / K2100M / K3100M / K4100M / K5100M",
+      "GRID K1 / K2",
+      "Tesla K10 / K20 / K40 / K80"
+    ],
+    "Fermi": [
+      "GT 430 / 440 / 520 / 545",
+      "GeForce GTX 400M / 500M",
+      "Quadro 600 / 2000 / 7000",
+      "NVS 310 / 315",
+      "Tesla C2050 / C2070 / C2075",
+      "Tesla M2050 / M2070 / M2075 / M2090"
+    ],
+    "Tesla": [
+      "GeForce 8 / 9",
+      "GeForce 8M / 9M",
+      "GeForce 100 / 200 / 300",
+      "GeForce 100M / 200M / 300M",
+      "Quadro FX 3700 / 4600 / 4800 / 5600 / 5800",
+      "Quadro CX / VX 200",
+      "Quadro NVS 290 / 295 / 420 / 450",
+      "Tesla C870 / C1060 / M1060"
+    ],
+    "RDNA 4": [
+      "Radeon AI PRO R9000"
+    ],
+    "RDNA 3.5": [
+      "Radeon 890M"
+    ],
+    "RDNA 3": [
+      "Radeon PRO V710"
+    ],
+    "RDNA 2": [
+      "Radeon PRO V620",
+      "PlayStation 5 / 5 Pro",
+      "Xbox Series X / S",
+      "Steam Deck",
+      "Samsung Xclipse 920"
+    ],
+    "RDNA 1": [
+      "Radeon Pro V520"
+    ],
+    "GCN 5": [
+      "Radeon RX Vega 56 / 64",
+      "Radeon VII",
+      "Radeon Vega Frontier Edition",
+      "Radeon Pro VII / SSG",
+      "Radeon Pro WX 8200 / 9100",
+      "Instinct MI25 / MI50 / MI60"
+    ],
+    "GCN 4": [
+      "Radeon RX 400 / 500",
+      "Radeon Pro WX 2100 / 3100 / 3200",
+      "Radeon Pro WX 4100 / 5100 / 7100",
+      "Radeon Pro Duo (Polaris)",
+      "Instinct MI6"
+    ],
+    "GCN 3": [
+      "R9 Fury / Nano",
+      "R9 380 / 380X",
+      "Radeon Pro Duo (Fiji)",
+      "FirePro W7100 / W7170M",
+      "FirePro S7100X / S7150 / S9300 X2",
+      "Instinct MI8"
+    ],
+    "CDNA 5": [
+      "Instinct MI455X"
+    ],
+    "CDNA 4": [
+      "Instinct MI350X / MI355X",
+      "Instinct MI350P"
+    ],
+    "CDNA 3": [
+      "Instinct MI300A / MI300X",
+      "Instinct MI325X"
+    ],
+    "CDNA 2": [
+      "Instinct MI210",
+      "Instinct MI250 / MI250X"
+    ],
+    "CDNA 1": [
+      "Instinct MI100"
+    ],
+    "Xe3 LPG": [
+      "Intel Arc B390"
+    ],
+    "Xe2 HPG": [
+      "Intel Arc Pro B"
+    ],
+    "Xe2 LPG": [
+      "Intel Arc 130V / 140V"
+    ],
+    "Xe LPG": [
+      "Core Ultra 100 Arc Graphics"
+    ],
+    "Xe HPG": [
+      "Data Center GPU Flex 140 / 170"
+    ],
+    "Xe HPC": [
+      "Data Center GPU Max 1100 / 1450 / 1550"
+    ],
+    "Xe LP": [
+      "Server GPU XG310"
+    ],
+    "Apple9 (Metal)": [
+      "Apple A17 Pro / A18",
+      "Apple M3 / M4"
+    ],
+    "Apple8 (Metal)": [
+      "Apple A15 / A16",
+      "Apple M2"
+    ],
+    "Apple7 (Metal)": [
+      "Apple A14",
+      "Apple M1"
+    ],
+    "Apple6 (Metal)": [
+      "Apple A13"
+    ],
+    "Apple5 (Metal)": [
+      "Apple A12"
+    ],
+    "Apple4 (Metal)": [
+      "Apple A11"
+    ],
+    "Apple3 (Metal)": [
+      "Apple A9 / A10"
+    ],
+    "Adreno A7xx": [
+      "Snapdragon 8 Gen 1 / 8+ Gen 1",
+      "Snapdragon 8 Gen 2 / 8 Gen 3",
+      "Snapdragon X Elite"
+    ],
+    "Adreno A6xx": [
+      "Snapdragon 845 / 855 / 865 / 870 / 888",
+      "Snapdragon 710 / 730 / 750G / 765G / 778G / 780G",
+      "Snapdragon 480 / 670 / 690 / 695",
+      "Snapdragon 8cx"
+    ],
+    "Adreno A5xx": [
+      "Snapdragon 835"
+    ],
+    "Valhall": [
+      "Mali-G57 / G68 / G77 / G78",
+      "Mali-G610 / G710 / G715",
+      "Immortalis-G715"
+    ],
+    "Bifrost": [
+      "Mali-G52 / G72 / G76"
+    ],
+    "Maleoon": [
+      "Maleoon 910"
+    ],
+    "Ascend 950": [
+      "Atlas 150 / 350",
+      "Ascend 950PR",
+      "Ascend 950DT"
+    ],
+    "Ascend 910B": [
+      "Atlas 300I A2",
+      "Atlas 300T A2",
+      "Ascend 910B",
+      "Ascend 910C"
+    ],
+    "Ascend 910": [
+      "Atlas 300T / 300T Pro"
+    ],
+    "Ascend 310P": [
+      "Atlas 300I Pro / 300I Duo",
+      "Atlas 300V / 300V Pro"
+    ],
+    "Ascend 310": [
+      "Atlas 300I"
+    ],
+    "平湖": [
+      "MTT S5000"
+    ],
+    "曲院": [
+      "MTT S4000"
+    ],
+    "春晓": [
+      "MTT S3000"
+    ],
+    "苏堤": [
+      "MTT S2000"
+    ],
+    "MUSA（代次未公布）": [
+      "MTT S6000",
+      "MTT T1000",
+      "MTT X500"
+    ]
+  },
+  "groups": {
+    "GCN 3": "GCN",
+    "GCN 4": "GCN",
+    "GCN 5": "GCN"
+  },
+  "vendors": {
+    "nvidia": [],
+    "amd": [
+      "GCN",
+      "TeraScale 3",
+      "TeraScale 2"
+    ],
+    "intel": [
+      "Gen 9 / 9.5",
+      "Gen 8"
+    ],
+    "moorethreads": [],
+    "qualcomm": [
+      "Adreno A7xx",
+      "Adreno A6xx",
+      "Adreno A5xx"
+    ],
+    "apple": [
+      "Apple9 (Metal)",
+      "Apple8 (Metal)",
+      "Apple7 (Metal)",
+      "Apple6 (Metal)",
+      "Apple5 (Metal)",
+      "Apple4 (Metal)",
+      "Apple3 (Metal)"
+    ],
+    "arm": [
+      "Valhall",
+      "Bifrost"
+    ],
+    "huawei": [
+      "Maleoon"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+.picker-tools,
+.picker-tools label {
+  display: flex;
+  align-items: center;
+}
+.picker-tools {
+  padding: 10px var(--pad);
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.picker-tools label {
+  margin-right: auto;
+  gap: 6px;
+}
+.picker-tools button {
+  color: var(--green);
+  padding: 4px 0;
+}
+.picker-tools button:disabled {
+  color: var(--muted);
+  opacity: 0.65;
+}
+.share-panel .picker-list {
+  padding: 0 var(--pad);
+  /* Short screens keep the buttons below the list in view. */
+  height: min(52dvh, 100dvh - 310px);
+  min-height: 120px;
+  background: var(--card);
+  border-block: 1px solid var(--line);
+}
+/* Long lists skip layout for options off screen. */
+.picker-list .option {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  gap: 12px;
+  padding: 10px 5px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 62px;
+}
+.picker-list .option:has([data-state='checked']) {
+  background: var(--pale);
+}
+.picker-list .option small {
+  display: block;
+  margin-top: 3px;
+}
+.picker-list strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.picker-list p {
+  text-align: center;
+  padding: 20px;
+}
+@media (max-width: 420px) {
+  .picker-tools {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,691 @@
+{
+  "source": {
+    "title": "technical.city 各显卡页的 3DMark Fire Strike Graphics",
+    "author": "technical.city",
+    "charts": "2026-12-30",
+    "edited": "2026-12-30",
+    "url": "https://technical.city/en/gpu/rating",
+    "sourceCategory": "estimated"
+  },
+  "scores": {
+    "firestrike": {
+      "desktop": [
+        {
+          "modelId": "rx-6950-xt",
+          "score": 59672,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6950-XT"
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 47113,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-3080-Ti"
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 44614,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6800"
+        },
+        {
+          "modelId": "titan-rtx",
+          "score": 35884,
+          "url": "https://technical.city/en/gpu/TITAN-RTX"
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 35136,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6700-XT"
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 29796,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6650-XT"
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 28342,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6600-XT"
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 27574,
+          "url": "https://technical.city/en/gpu/Arc-A580"
+        },
+        {
+          "modelId": "gtx-1080-ti",
+          "score": 27564,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1080-Ti"
+        },
+        {
+          "modelId": "radeon-vii",
+          "score": 27449,
+          "url": "https://technical.city/en/gpu/Radeon-VII"
+        },
+        {
+          "modelId": "rtx-2080-super",
+          "score": 27398,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-2080-Super"
+        },
+        {
+          "modelId": "radeon-pro-duo",
+          "score": 27110,
+          "url": "https://technical.city/en/gpu/Radeon-Pro-Duo"
+        },
+        {
+          "modelId": "rx-5700-xt",
+          "score": 26189,
+          "url": "https://technical.city/en/gpu/Radeon-RX-5700-XT"
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 24640,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-2070-Super"
+        },
+        {
+          "modelId": "rx-5700",
+          "score": 23746,
+          "url": "https://technical.city/en/gpu/Radeon-RX-5700"
+        },
+        {
+          "modelId": "rx-6600",
+          "score": 23366,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6600"
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 23186,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-2070"
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 22516,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-2060-Super"
+        },
+        {
+          "modelId": "rx-vega-64",
+          "score": 22501,
+          "url": "https://technical.city/en/gpu/Radeon-RX-Vega-64"
+        },
+        {
+          "modelId": "rx-5600-xt",
+          "score": 22058,
+          "url": "https://technical.city/en/gpu/Radeon-RX-5600-XT"
+        },
+        {
+          "modelId": "rtx-3060",
+          "score": 21689,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-3060"
+        },
+        {
+          "modelId": "gtx-1080",
+          "score": 21409,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1080"
+        },
+        {
+          "modelId": "r9-295x2",
+          "score": 21197,
+          "url": "https://technical.city/en/gpu/Radeon-R9-295X2"
+        },
+        {
+          "modelId": "rx-vega-56",
+          "score": 20759,
+          "url": "https://technical.city/en/gpu/Radeon-RX-Vega-56"
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 19338,
+          "url": "https://technical.city/en/gpu/GeForce-RTX-2060"
+        },
+        {
+          "modelId": "gtx-1070-ti",
+          "score": 18405,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1070-Ti"
+        },
+        {
+          "modelId": "gtx-1070",
+          "score": 18255,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1070"
+        },
+        {
+          "modelId": "gtx-980-ti",
+          "score": 16961,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-980-Ti"
+        },
+        {
+          "modelId": "rx-590",
+          "score": 16814,
+          "url": "https://technical.city/en/gpu/Radeon-RX-590"
+        },
+        {
+          "modelId": "r9-fury-x",
+          "score": 16710,
+          "url": "https://technical.city/en/gpu/Radeon-R9-FURY-X"
+        },
+        {
+          "modelId": "gtx-1660-ti",
+          "score": 16024,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1660-Ti"
+        },
+        {
+          "modelId": "gtx-1660-super",
+          "score": 15995,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1660-Super"
+        },
+        {
+          "modelId": "rx-6500-xt",
+          "score": 15712,
+          "url": "https://technical.city/en/gpu/Radeon-RX-6500-XT"
+        },
+        {
+          "modelId": "hd-7990",
+          "score": 15540,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7990"
+        },
+        {
+          "modelId": "rtx-a2000",
+          "score": 14934,
+          "url": "https://technical.city/en/gpu/RTX-A2000"
+        },
+        {
+          "modelId": "r9-fury",
+          "score": 14580,
+          "url": "https://technical.city/en/gpu/Radeon-R9-Fury"
+        },
+        {
+          "modelId": "r9-nano",
+          "score": 14362,
+          "url": "https://technical.city/en/gpu/Radeon-R9-Nano"
+        },
+        {
+          "modelId": "rx-5500-xt",
+          "score": 14305,
+          "url": "https://technical.city/en/gpu/Radeon-RX-5500-XT"
+        },
+        {
+          "modelId": "gtx-1660",
+          "score": 14164,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1660"
+        },
+        {
+          "modelId": "rx-580",
+          "score": 13927,
+          "url": "https://technical.city/en/gpu/Radeon-RX-580"
+        },
+        {
+          "modelId": "rx-570",
+          "score": 13827,
+          "url": "https://technical.city/en/gpu/Radeon-RX-570"
+        },
+        {
+          "modelId": "gtx-690",
+          "score": 13160,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-690"
+        },
+        {
+          "modelId": "gtx-980",
+          "score": 12938,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-980"
+        },
+        {
+          "modelId": "gtx-1060-6gb",
+          "score": 12910,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1060-6GB"
+        },
+        {
+          "modelId": "r9-390",
+          "score": 12730,
+          "url": "https://technical.city/en/gpu/Radeon-R9-390"
+        },
+        {
+          "modelId": "r9-390x",
+          "score": 12389,
+          "url": "https://technical.city/en/gpu/Radeon-R9-390X"
+        },
+        {
+          "modelId": "gtx-1650-super",
+          "score": 12206,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1650-SUPER"
+        },
+        {
+          "modelId": "rx-480",
+          "score": 12186,
+          "url": "https://technical.city/en/gpu/Radeon-RX-480"
+        },
+        {
+          "modelId": "gtx-970",
+          "score": 11954,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-970"
+        },
+        {
+          "modelId": "rx-470",
+          "score": 11885,
+          "url": "https://technical.city/en/gpu/Radeon-RX-470"
+        },
+        {
+          "modelId": "r9-290",
+          "score": 11860,
+          "url": "https://technical.city/en/gpu/Radeon-R9-290"
+        },
+        {
+          "modelId": "gtx-780-ti",
+          "score": 11812,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-780-Ti"
+        },
+        {
+          "modelId": "r9-290x",
+          "score": 11717,
+          "url": "https://technical.city/en/gpu/Radeon-R9-290X"
+        },
+        {
+          "modelId": "gtx-titan-black",
+          "score": 11690,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-TITAN-BLACK"
+        },
+        {
+          "modelId": "gtx-titan",
+          "score": 10470,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-TITAN"
+        },
+        {
+          "modelId": "gtx-780",
+          "score": 10460,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-780"
+        },
+        {
+          "modelId": "intel-arc-a380",
+          "score": 10174,
+          "url": "https://technical.city/en/gpu/Arc-A380"
+        },
+        {
+          "modelId": "r9-380x",
+          "score": 9510,
+          "url": "https://technical.city/en/gpu/Radeon-R9-380X"
+        },
+        {
+          "modelId": "gtx-1650",
+          "score": 9461,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1650"
+        },
+        {
+          "modelId": "r9-285",
+          "score": 8570,
+          "url": "https://technical.city/en/gpu/Radeon-R9-285"
+        },
+        {
+          "modelId": "intel-arc-a310",
+          "score": 8464,
+          "url": "https://technical.city/en/gpu/Arc-A310"
+        },
+        {
+          "modelId": "r9-280x",
+          "score": 8343,
+          "url": "https://technical.city/en/gpu/Radeon-R9-280X"
+        },
+        {
+          "modelId": "r9-380",
+          "score": 8218,
+          "url": "https://technical.city/en/gpu/Radeon-R9-380"
+        },
+        {
+          "modelId": "gtx-770",
+          "score": 8150,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-770"
+        },
+        {
+          "modelId": "r9-280",
+          "score": 8020,
+          "url": "https://technical.city/en/gpu/Radeon-R9-280"
+        },
+        {
+          "modelId": "gtx-960",
+          "score": 7916,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-960"
+        },
+        {
+          "modelId": "gtx-680",
+          "score": 7587,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-680"
+        },
+        {
+          "modelId": "hd-7950",
+          "score": 7500,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7950"
+        },
+        {
+          "modelId": "gtx-1050-ti",
+          "score": 7485,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1050-Ti"
+        },
+        {
+          "modelId": "gtx-670",
+          "score": 7000,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-670"
+        },
+        {
+          "modelId": "hd-7970",
+          "score": 6862,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7970"
+        },
+        {
+          "modelId": "gtx-1050",
+          "score": 6797,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-1050"
+        },
+        {
+          "modelId": "gtx-590",
+          "score": 6680,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-590"
+        },
+        {
+          "modelId": "r9-270x",
+          "score": 6560,
+          "url": "https://technical.city/en/gpu/Radeon-R9-270X"
+        },
+        {
+          "modelId": "hd-7870-xt",
+          "score": 6390,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7870-XT"
+        },
+        {
+          "modelId": "gtx-950",
+          "score": 6208,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-950"
+        },
+        {
+          "modelId": "r7-370",
+          "score": 5961,
+          "url": "https://technical.city/en/gpu/Radeon-R7-370"
+        },
+        {
+          "modelId": "gtx-760",
+          "score": 5959,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-760"
+        },
+        {
+          "modelId": "r9-270",
+          "score": 5930,
+          "url": "https://technical.city/en/gpu/Radeon-R9-270"
+        },
+        {
+          "modelId": "hd-6990",
+          "score": 5830,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6990"
+        },
+        {
+          "modelId": "rx-460",
+          "score": 5701,
+          "url": "https://technical.city/en/gpu/Radeon-RX-460"
+        },
+        {
+          "modelId": "gtx-660-ti",
+          "score": 5432,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-660-Ti"
+        },
+        {
+          "modelId": "r9-370",
+          "score": 5249,
+          "url": "https://technical.city/en/gpu/Radeon-R9-370"
+        },
+        {
+          "modelId": "r7-265",
+          "score": 5220,
+          "url": "https://technical.city/en/gpu/Radeon-R7-265"
+        },
+        {
+          "modelId": "hd-7850",
+          "score": 5210,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7850"
+        },
+        {
+          "modelId": "gtx-660",
+          "score": 5040,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-660"
+        },
+        {
+          "modelId": "gtx-580",
+          "score": 4970,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-580"
+        },
+        {
+          "modelId": "gtx-650-ti-boost",
+          "score": 4390,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-650-Ti-Boost"
+        },
+        {
+          "modelId": "gtx-570",
+          "score": 4390,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-570"
+        },
+        {
+          "modelId": "r7-260x",
+          "score": 4380,
+          "url": "https://technical.city/en/gpu/Radeon-R7-260X"
+        },
+        {
+          "modelId": "r7-260",
+          "score": 4380,
+          "url": "https://technical.city/en/gpu/Radeon-R7-260"
+        },
+        {
+          "modelId": "hd-7790",
+          "score": 4330,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7790"
+        },
+        {
+          "modelId": "gtx-750-ti",
+          "score": 4294,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-750-Ti"
+        },
+        {
+          "modelId": "gtx-560-ti-448",
+          "score": 4210,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-560-Ti-448"
+        },
+        {
+          "modelId": "r7-360",
+          "score": 4110,
+          "url": "https://technical.city/en/gpu/Radeon-R7-360"
+        },
+        {
+          "modelId": "gtx-750",
+          "score": 3970,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-750"
+        },
+        {
+          "modelId": "hd-6930",
+          "score": 3826,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6930"
+        },
+        {
+          "modelId": "hd-5970",
+          "score": 3690,
+          "url": "https://technical.city/en/gpu/Radeon-HD-5970"
+        },
+        {
+          "modelId": "gtx-480",
+          "score": 3650,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-480"
+        },
+        {
+          "modelId": "gt-1030",
+          "score": 3625,
+          "url": "https://technical.city/en/gpu/GeForce-GT-1030"
+        },
+        {
+          "modelId": "gtx-560-ti",
+          "score": 3470,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-560-Ti"
+        },
+        {
+          "modelId": "hd-6970",
+          "score": 3470,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6970"
+        },
+        {
+          "modelId": "gtx-650-ti",
+          "score": 3430,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-650-Ti"
+        },
+        {
+          "modelId": "hd-6950",
+          "score": 3230,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6950"
+        },
+        {
+          "modelId": "hd-6870",
+          "score": 3141,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6870"
+        },
+        {
+          "modelId": "gtx-560",
+          "score": 3030,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-560"
+        },
+        {
+          "modelId": "r7-250x",
+          "score": 2860,
+          "url": "https://technical.city/en/gpu/Radeon-R7-250X"
+        },
+        {
+          "modelId": "hd-7770",
+          "score": 2825,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7770"
+        },
+        {
+          "modelId": "gtx-470",
+          "score": 2758,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-470"
+        },
+        {
+          "modelId": "gtx-460",
+          "score": 2570,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-460"
+        },
+        {
+          "modelId": "hd-5870",
+          "score": 2530,
+          "url": "https://technical.city/en/gpu/Radeon-HD-5870"
+        },
+        {
+          "modelId": "hd-6850",
+          "score": 2460,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6850"
+        },
+        {
+          "modelId": "gtx-560-se",
+          "score": 2400,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-560-SE"
+        },
+        {
+          "modelId": "gtx-650",
+          "score": 2270,
+          "url": "https://technical.city/en/gpu/GeForce-GTX-650"
+        },
+        {
+          "modelId": "hd-7750",
+          "score": 2240,
+          "url": "https://technical.city/en/gpu/Radeon-HD-7750"
+        },
+        {
+          "modelId": "hd-6790",
+          "score": 2150,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6790"
+        },
+        {
+          "modelId": "r7-250",
+          "score": 2145,
+          "url": "https://technical.city/en/gpu/Radeon-R7-250"
+        },
+        {
+          "modelId": "gt-740",
+          "score": 1950,
+          "url": "https://technical.city/en/gpu/GeForce-GT-740"
+        },
+        {
+          "modelId": "hd-5830",
+          "score": 1930,
+          "url": "https://technical.city/en/gpu/Radeon-HD-5830"
+        },
+        {
+          "modelId": "gt-640",
+          "score": 1560,
+          "url": "https://technical.city/en/gpu/GeForce-GT-640"
+        },
+        {
+          "modelId": "gts-450",
+          "score": 1545,
+          "url": "https://technical.city/en/gpu/GeForce-GTS-450"
+        },
+        {
+          "modelId": "hd-6770",
+          "score": 1520,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6770"
+        },
+        {
+          "modelId": "hd-5750",
+          "score": 1370,
+          "url": "https://technical.city/en/gpu/Radeon-HD-5750"
+        },
+        {
+          "modelId": "hd-6750",
+          "score": 1260,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6750"
+        },
+        {
+          "modelId": "r7-240",
+          "score": 1220,
+          "url": "https://technical.city/en/gpu/Radeon-R7-240"
+        },
+        {
+          "modelId": "gt-730",
+          "score": 1170,
+          "url": "https://technical.city/en/gpu/GeForce-GT-730"
+        },
+        {
+          "modelId": "hd-6670",
+          "score": 1130,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6670"
+        },
+        {
+          "modelId": "hd-6570",
+          "score": 850,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6570"
+        },
+        {
+          "modelId": "gt-630",
+          "score": 810,
+          "url": "https://technical.city/en/gpu/GeForce-GT-630"
+        },
+        {
+          "modelId": "gt-720",
+          "score": 730,
+          "url": "https://technical.city/en/gpu/GeForce-GT-720"
+        },
+        {
+          "modelId": "gt-430",
+          "score": 720,
+          "url": "https://technical.city/en/gpu/GeForce-GT-430"
+        },
+        {
+          "modelId": "gt-520",
+          "score": 380,
+          "url": "https://technical.city/en/gpu/GeForce-GT-520"
+        },
+        {
+          "modelId": "gt-610",
+          "score": 370,
+          "url": "https://technical.city/en/gpu/GeForce-GT-610"
+        },
+        {
+          "modelId": "hd-6450",
+          "score": 340,
+          "url": "https://technical.city/en/gpu/Radeon-HD-6450"
+        },
+        {
+          "modelId": "hd-5450",
+          "score": 230,
+          "url": "https://technical.city/en/gpu/Radeon-HD-5450"
+        }
+      ]
+    }
+  }
+}

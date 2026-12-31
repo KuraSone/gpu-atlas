@@ -1,0 +1,34 @@
+{
+  "mtt-s4000-pcie-48gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s4000"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "bandwidth_GBps": [768, "published"],
+      "power_w": [450, "published"],
+      "mtlink": [240, "published"],
+      "fp32": [25, "reference", ["ifeng-s4000"]],
+      "tf32": [50, "reference", ["ifeng-s4000"]],
+      "fp16_acc32": [100, "reference", ["hynx-s5000"]],
+      "bf16_acc32": [100, "reference", ["hynx-s5000"]],
+      "int8": [200, "reference", ["ifeng-s4000"]]
+    },
+    "overrides": {
+      "pcie": ["5.0", "published", ["mthreads-s4000"]],
+      "lanes": ["16", "published", ["mthreads-s4000"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "mtlink": "official",
+      "fp32": "media",
+      "tf32": "media",
+      "fp16_acc32": "media",
+      "bf16_acc32": "media",
+      "int8": "media",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

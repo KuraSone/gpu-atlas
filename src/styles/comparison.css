@@ -1,0 +1,97 @@
+/* Comparison and detail tables */
+.comparison table {
+  white-space: normal;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.comparison tr:last-child td {
+  border-bottom: 0;
+}
+.comparison :is(th, td) {
+  padding: 11px 15px;
+}
+.comparison tr > :is(th, td):first-child {
+  width: clamp(112px, 26%, 230px);
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+  z-index: 1;
+  box-shadow: inset -1px 0 var(--line);
+}
+.comparison small {
+  white-space: normal;
+}
+.comparison tr > th:first-child,
+.comparison td:first-child {
+  padding-left: var(--inset, 14px);
+}
+/* Compare page: ladder rows grouped by metric. */
+.picked {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 var(--inset) 20px;
+}
+.picked-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 8px 10px 12px;
+}
+.picked-card .name {
+  min-width: 0;
+  flex: 1;
+}
+.remove {
+  flex: none;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.remove:hover {
+  background: var(--pale);
+  color: var(--green);
+}
+.ladder {
+  border-top: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.ladder h3 {
+  margin: 0;
+  padding: 9px var(--inset);
+}
+.ladder h3 small {
+  font-weight: 400;
+  margin-left: 3px;
+}
+.ladder .item {
+  grid-template-columns: 46px minmax(175px, 26%) 1fr;
+  min-height: 46px;
+  padding-block: 6px;
+  border-bottom: 0;
+}
+@media (max-width: 960px) {
+  .comparison :is(th, td) {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+@container (max-width: 760px) {
+  .picked {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .picked {
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .ladder .item {
+    grid-template-columns: 26px 1fr;
+    gap: 3px 7px;
+  }
+}

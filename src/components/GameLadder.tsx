@@ -1,0 +1,282 @@
+import display from '../../data/catalog/display.json'
+import benchmarks from '../../data/gaming/benchmarks.json'
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { ExternalLink, EyeOff } from 'lucide-react'
+import type { ListedGPU } from '../catalog/data'
+import { gameValues } from '../catalog/gameFilters'
+import { brands, devices, scores, testIds, tests, type Score, type Test } from '../catalog/games'
+import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
+import { sections } from '../catalog/sections'
+import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
+import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
+import { modelName } from '../i18n'
+import { save } from '../lib/stored'
+import FullscreenLadder, { type Stage } from './FullscreenLadder'
+import GameFilters from './GameFilters'
+import GradualRows from './GradualRows'
+import { barStyle, formatCount } from './gpuDisplay'
+import { NoneShown, ShownBar } from './ShownBar'
+import Toolbar from './Toolbar'
+import { Button } from './ui/button'
+
+export default function GameLadder({
+  view = firstGameView,
+  setView,
+  compact,
+  english,
+  t,
+  show,
+  fullscreen,
+  onFullscreen,
+}: {
+  view?: GameView
+  setView: Dispatch<SetStateAction<GameView | undefined>>
+  compact: boolean
+  english: boolean
+  t: (s: string) => string
+  show: (g: ListedGPU) => void
+  fullscreen?: Stage
+  onFullscreen: () => void
+}) {
+  const [open, expand] = useState(false)
+  useEffect(() => save('visits', 'games', view.shown), [view.shown])
+  useEffect(() => save('tab', 'test', view.test), [view.test])
+  const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
+  const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
+  const reset = () => setView((prev = firstGameView) => openTest(prev.test))
+  const pickTest = (test: Test) => setView((prev = firstGameView) => switchTest(prev, test))
+  const filtered = filterScores(view, t)
+  const { pool, found, matches } = filtered
+  const allRanked = found.filter((s) => matches(s)).sort((a, b) => b.score - a.score)
+  const { shown } = view
+  const ranked = keepShown(allRanked, shown, (s) => s.card)
+  const listed = new Set(allRanked.map((s) => s.card))
+  // A test may lack a chosen card. Its name then comes from another test.
+  const chosen = shown.ids.map((id) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)!)
+  const chosenItems = chosen.map((s) => ({
+    id: s.card,
+    label: [nameOf(s), s.detail].filter(Boolean).join(' · '),
+    absent: !listed.has(s.card),
+  }))
+  const showAll = () => change({ shown: everything })
+  const sources = [...new Set((ranked.length ? ranked : pool).map((s) => s.source))].sort((a, b) =>
+    b.charts.localeCompare(a.charts),
+  )
+  const top = ranked[0]?.score ?? 1
+  // Equal scores share a rank, and ranks keep their meaning when the order is reversed.
+  const rankOf = new Map<number, number>()
+  ranked.forEach((s, i) => {
+    if (!rankOf.has(s.score)) rankOf.set(s.score, i + 1)
+  })
+  const rows = view.asc ? ranked.slice().reverse() : ranked
+  // Memory and architecture. A power limit is added, because one laptop chip is ranked once per limit.
+  const summary = (s: Score) =>
+    [t(gameValues.memory(s)), t(gameValues.arch(s)), s.detail].filter(Boolean).join(' · ')
+  const rowKey = (s: Score) => s.name + ' ' + summary(s)
+  const seen = new Map<string, number>()
+  for (const s of rows) seen.set(rowKey(s), (seen.get(rowKey(s)) ?? 0) + 1)
+  // Rows that would look the same also name the exact chip. Notes warn about unusual scores.
+  const subtitle = (s: Score) =>
+    [summary(s), seen.get(rowKey(s))! > 1 ? s.chip : '', t(s.note)].filter(Boolean).join(' · ')
+  const tooltip = (s: Score) =>
+    [nameOf(s), t(devices[s.device]), subtitle(s), s.source.author + ' ' + s.source.charts.slice(0, 7)].join(
+      ' · ',
+    )
+  const choice = {
+    shown,
+    apply: (only: boolean, ids: string[]) => change({ shown: choose(shown, only, ids) }),
+    cards: () => [
+      ...allRanked.map((s) => ({
+        id: s.card,
+        name: nameOf(s),
+        detail: subtitle(s),
+        value: formatCount(s.score),
+      })),
+      ...chosen
+        .filter((s) => shown.only && !listed.has(s.card))
+        .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s) })),
+    ],
+  }
+  const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
+  const shareData = () => ({
+    title: t(display.titles[sections.games]),
+    groups: Object.fromEntries(Object.entries(brands).map(([id, label]) => [id, t(label)])),
+    sections: [
+      {
+        labels: [t(display.model), '3DMark ' + tests[view.test] + ' · ' + measure],
+        rows: rows.map((s) => ({
+          id: s.id,
+          name: nameOf(s),
+          detail: subtitle(s),
+          rank: String(rankOf.get(s.score)).padStart(2, '0'),
+          cells: [formatCount(s.score)],
+          ratio: s.score / top,
+          color: s.brand,
+        })),
+      },
+    ],
+  })
+  const listView = JSON.stringify({ ...view, shown: shown.only })
+  if (fullscreen)
+    return (
+      <FullscreenLadder
+        {...fullscreen}
+        title={tests[view.test]}
+        unit={'3DMark ' + measure}
+        items={rows.map((s) => ({
+          id: s.id,
+          rank: String(rankOf.get(s.score)).padStart(2, '0'),
+          name: nameOf(s),
+          detail: subtitle(s),
+          value: formatCount(s.score),
+          ratio: s.score / top,
+          group: s.brand,
+          onClick: s.gpu ? () => show(s.gpu!) : undefined,
+        }))}
+        top={top}
+        view={listView}
+        groups={brands}
+        t={t}
+      />
+    )
+  return (
+    <div className="layout">
+      <GameFilters
+        view={view}
+        filtered={filtered}
+        change={change}
+        reset={reset}
+        t={t}
+        compact={compact}
+        open={open}
+        expand={expand}
+      />
+      <article className="panel game-panel">
+        <Toolbar
+          t={t}
+          title={t('3DMark 排名')}
+          count={rows.length}
+          asc={view.asc}
+          sort={(asc) => change({ asc })}
+          choice={choice}
+          build={shareData}
+          onFullscreen={onFullscreen}
+        />
+        <div className="metrics tests">
+          {testIds.map((id) => (
+            <button
+              key={id}
+              aria-pressed={view.test === id}
+              className={view.test === id ? 'active' : ''}
+              onClick={() => pickTest(id)}
+            >
+              {tests[id]}
+            </button>
+          ))}
+        </div>
+
+        <ShownBar
+          only={shown.only}
+          items={chosenItems}
+          t={t}
+          remove={(id) => change({ shown: unchoose(shown, id) })}
+          clear={showAll}
+        />
+        {rows.length ? (
+          <>
+            <div className="row headings game-row">
+              <span>{t('排名')}</span>
+              <span>{t(display.model)}</span>
+              <span>
+                {tests[view.test]} · {measure}
+              </span>
+              <span>{t('隐藏')}</span>
+            </div>
+            <GradualRows
+              rows={rows}
+              view={listView}
+              rowKey={(s) => s.id}
+              render={(s) => {
+                const detail = subtitle(s)
+                const title = tooltip(s)
+                const label = (
+                  <>
+                    <b>{nameOf(s)}</b>
+                    {detail && <small>{detail}</small>}
+                  </>
+                )
+                return (
+                  <div className="row item ranking-row game-row">
+                    <div className="rank">{String(rankOf.get(s.score)).padStart(2, '0')}</div>
+                    {s.gpu ? (
+                      <button
+                        className="name"
+                        title={title + ' · ' + t('查看规格')}
+                        onClick={() => show(s.gpu!)}
+                      >
+                        {label}
+                      </button>
+                    ) : (
+                      <div className="name" title={title}>
+                        {label}
+                      </div>
+                    )}
+                    <div className="chart">
+                      <i className={s.brand} style={barStyle(s.score / top)} />
+                      <strong>{formatCount(s.score)}</strong>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      title={t('隐藏')}
+                      aria-label={t('隐藏') + ' ' + nameOf(s)}
+                      className="add hide-btn"
+                      onClick={() => change({ shown: hideFrom(shown, s.card) })}
+                    >
+                      <EyeOff />
+                    </Button>
+                  </div>
+                )
+              }}
+            />
+            <p className="score-source">
+              <span>{t('成绩来源：')}</span>
+              {sources.map((source) => {
+                const category = source.sourceCategory ?? classifyUrl(source.url)
+                return (
+                  <a
+                    key={source.url}
+                    href={source.url}
+                    title={source.title + ' · ' + t(sourceCategoryLabels[category])}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>
+                      <span className="score-author">{source.author} · </span>
+                      {source.charts.slice(0, 7)}
+                    </span>
+                    <ExternalLink />
+                  </a>
+                )
+              })}
+            </p>{' '}
+          </>
+        ) : (
+          <div className="empty">
+            {allRanked.length > 0 ? (
+              <NoneShown only={shown.only} t={t} clear={showAll} />
+            ) : (
+              <>
+                {t('这个测试没有符合条件的成绩')}
+                <br />
+                <Button className="primary" onClick={reset}>
+                  {t('重置筛选')}
+                </Button>
+              </>
+            )}
+          </div>
+        )}
+      </article>
+    </div>
+  )
+}

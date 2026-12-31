@@ -1,0 +1,50 @@
+import benchmarks from '../../data/gaming/benchmarks.json'
+import { memoryOf, memoryOptionsOf } from './gameMemory'
+import { architectureOf } from './gameArchitecture'
+import type { Score } from './games'
+
+// Use model families printed in the chart, without inferring chip architectures.
+const families = benchmarks.series.map(({ pattern, label, flags }) => ({
+  pattern: new RegExp(pattern, flags),
+  label,
+}))
+const socSeries = new RegExp(benchmarks.socSeries, 'i')
+export function seriesOf({ name, chip, device, brand }: Score): string {
+  if (device === 'soc') return chip.match(socSeries)?.[1] ?? '其他'
+  if (device === 'integrated') {
+    const { iris, amd, other } = benchmarks.integrated
+    if (name.startsWith(iris)) return iris
+    return brand === 'amd' ? amd : name.includes(benchmarks.integrated.irisAlias) ? iris : other
+  }
+  for (const { pattern, label } of families) {
+    const match = name.match(pattern)
+    if (match) return label.replace('{1}', match[1])
+  }
+  return '其他'
+}
+
+const powerBands = benchmarks.powerBands
+function powerOf(s: Score) {
+  if (s.device !== 'laptop') return ''
+  const w = s.watts
+  if (!w) return powerBands.at(-1)!
+  const band = benchmarks.powerLimits.findIndex((limit) => w <= limit)
+  return powerBands[band < 0 ? benchmarks.powerLimits.length : band]
+}
+
+export const gameValues = { arch: architectureOf, power: powerOf, series: seriesOf, memory: memoryOf }
+export type ExtraGroup = keyof typeof gameValues
+export const extraGroups = Object.keys(gameValues) as ExtraGroup[]
+export function gameFilterValues(s: Score, group: ExtraGroup): string[] {
+  if (group === 'memory') return memoryOptionsOf(s)
+  const value = gameValues[group](s)
+  return value ? [value] : []
+}
+export function gameOptions(rows: Score[], group: ExtraGroup) {
+  const values = [...new Set(rows.flatMap((s) => gameFilterValues(s, group)))].filter(Boolean)
+  if (values.length < 2) return []
+  if (group === 'series' || group === 'memory')
+    values.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  if (group === 'power') return powerBands.filter((v) => values.includes(v))
+  return values
+}

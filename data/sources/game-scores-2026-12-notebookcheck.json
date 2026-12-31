@@ -1,0 +1,215 @@
+{
+  "source": {
+    "title": "Notebookcheck 各显卡页 3DMark Speed Way 成绩中位数",
+    "author": "Notebookcheck",
+    "charts": "2026-12-30",
+    "edited": "2026-12-30",
+    "url": "https://www.notebookcheck.com/Mobile-Grafikkarten-Benchmarkliste.735.0.html",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "speedway": {
+      "laptop": [
+        {
+          "modelId": "rtx-5090-notebook",
+          "score": 6377,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5090-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.941441.0.html"
+        },
+        {
+          "modelId": "rtx-5080-notebook",
+          "score": 5675,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5080-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.941440.0.html"
+        },
+        {
+          "modelId": "rtx-4090-notebook",
+          "score": 5545,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-4090-Laptop-GPU-Benchmarks-und-Spezifikationen.671836.0.html"
+        },
+        {
+          "modelId": "rtx-4080-notebook",
+          "score": 4710,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-4080-Laptop-GPU-Benchmarks-und-Spezifikationen.675150.0.html"
+        },
+        {
+          "modelId": "rtx-5070-ti-notebook",
+          "score": 4514,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5070-Ti-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.941439.0.html"
+        },
+        {
+          "modelId": "rtx-5070-notebook",
+          "score": 3490,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5070-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.941438.0.html"
+        },
+        {
+          "modelId": "rtx-3080-ti-notebook",
+          "score": 3234,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3080-Ti-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.588445.0.html"
+        },
+        {
+          "modelId": "rtx-5060-notebook",
+          "score": 2904,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5060-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.940150.0.html"
+        },
+        {
+          "modelId": "rtx-4070-notebook",
+          "score": 2900,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-4070-Laptop-GPU-Benchmarks-und-Spezifikationen.675686.0.html"
+        },
+        {
+          "modelId": "rtx-3070-ti-notebook",
+          "score": 2599,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3070-Ti-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.588956.0.html"
+        },
+        {
+          "modelId": "rtx-4060-notebook",
+          "score": 2569,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-4060-Laptop-GPU-Benchmarks-und-Spezifikationen.675691.0.html"
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "score": 2546,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3080-Mobile-Grafikkarte-Benchmarks-und-Spezifikationen.497445.0.html"
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "score": 2522,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3070-Mobile-Grafikkarte-Benchmarks-und-Spezifikationen.497446.0.html"
+        },
+        {
+          "modelId": "rtx-5050-notebook",
+          "score": 2317,
+          "url": "https://www.notebookcheck.com/Nvidia-GeForce-RTX-5050-Laptop-Grafikkarte-Benchmarks-und-Spezifikationen.938899.0.html"
+        },
+        {
+          "modelId": "rx-6850m-xt",
+          "score": 2114,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-6850M-XT-Grafikkarte-Benchmarks-und-Spezifikationen.590174.0.html"
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "score": 2108,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3060-Mobile-Grafikkarte-Benchmarks-und-Spezifikationen.497447.0.html"
+        },
+        {
+          "modelId": "rtx-5000-notebook",
+          "score": 2064,
+          "url": "https://www.notebookcheck.com/NVIDIA-Quadro-RTX-5000-Laptop-Grafikkarte.423749.0.html"
+        },
+        {
+          "modelId": "intel-arc-a770m",
+          "score": 2055,
+          "url": "https://www.notebookcheck.com/Intel-Arc-A770M-Grafikkarte-Benchmarks-und-Spezifikationen.613272.0.html"
+        },
+        {
+          "modelId": "radeon-8060s-graphics",
+          "score": 2023,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-8060S-Grafikkarte-Benchmarks-und-Spezifikationen.963294.0.html"
+        },
+        {
+          "modelId": "rtx-4050-notebook",
+          "score": 1922,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.675694.0.html"
+        },
+        {
+          "modelId": "rx-7700s",
+          "score": 1869,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-7700S-Grafikkarte-Benchmarks-und-Spezifikationen.679275.0.html"
+        },
+        {
+          "modelId": "rtx-4000-notebook",
+          "score": 1847,
+          "url": "https://www.notebookcheck.com/NVIDIA-Quadro-RTX-4000-Laptop-Grafikkarte.423753.0.html"
+        },
+        {
+          "modelId": "rx-7600m-xt",
+          "score": 1837,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-7600M-XT-Grafikkarte-Benchmarks-und-Spezifikationen.679268.0.html"
+        },
+        {
+          "modelId": "rx-6800m",
+          "score": 1810,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-6800M-Grafikkarte-Benchmarks-und-Spezifikationen.542096.0.html"
+        },
+        {
+          "modelId": "rx-7600s",
+          "score": 1705,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-7600S-Grafikkarte-Benchmarks-und-Spezifikationen.679281.0.html"
+        },
+        {
+          "modelId": "rx-6650m",
+          "score": 1418,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-6650M-Grafikkarte-Benchmarks-und-Spezifikationen.590182.0.html"
+        },
+        {
+          "modelId": "rx-6600m",
+          "score": 1372,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-6600M-Grafikkarte-Benchmarks-und-Spezifikationen.515468.0.html"
+        },
+        {
+          "modelId": "rtx-3000-mobile",
+          "score": 1317,
+          "url": "https://www.notebookcheck.com/NVIDIA-Quadro-RTX-3000-Laptop-Grafikkarte.423755.0.html"
+        },
+        {
+          "modelId": "rtx-a2000-mobile",
+          "score": 1150,
+          "url": "https://www.notebookcheck.com/NVIDIA-RTX-A2000-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.532475.0.html"
+        },
+        {
+          "modelId": "rtx-3050-6gb-notebook",
+          "score": 1058,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3050-6GB-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.692275.0.html"
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "score": 457,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3050-Mobile-Grafikkarte-Benchmarks-und-Spezifikationen.509230.0.html"
+        },
+        {
+          "modelId": "rtx-3050-ti-notebook",
+          "score": 334,
+          "url": "https://www.notebookcheck.com/NVIDIA-GeForce-RTX-3050-Ti-Laptop-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.527429.0.html"
+        },
+        {
+          "modelId": "intel-arc-a370m",
+          "score": 170,
+          "url": "https://www.notebookcheck.com/Intel-Arc-A370M-Grafikkarte-Benchmarks-und-Spezifikationen.612621.0.html"
+        },
+        {
+          "modelId": "intel-arc-a350m",
+          "score": 140,
+          "url": "https://www.notebookcheck.com/Intel-Arc-A350M-Grafikkarte-Benchmarks-und-Spezifikationen.611067.0.html"
+        },
+        {
+          "modelId": "rx-6500m",
+          "score": 116,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-RX-6500M-Grafikkarte-Benchmarks-und-Spezifikationen.590171.0.html"
+        }
+      ],
+      "integrated": [
+        {
+          "modelId": "radeon-780m-average",
+          "score": 432,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-780M-Grafikkarte-Benchmarks-und-Spezifikationen.680534.0.html"
+        },
+        {
+          "modelId": "radeon-760m",
+          "score": 394,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-760M-Grafikkarte-Benchmarks-und-Spezifikationen.680916.0.html"
+        },
+        {
+          "modelId": "radeon-680m-average",
+          "score": 359,
+          "url": "https://www.notebookcheck.com/AMD-Radeon-680M-Grafikkarte-Benchmarks-und-Spezifikationen.589710.0.html"
+        }
+      ],
+      "desktop": [
+        {
+          "modelId": "rtx-a2000",
+          "score": 1393,
+          "url": "https://www.notebookcheck.com/Nvidia-RTX-A2000-Grafikkarte-Benchmarks-und-Spezifikationen.884631.0.html"
+        }
+      ]
+    }
+  }
+}

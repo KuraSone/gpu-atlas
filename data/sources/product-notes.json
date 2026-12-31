@@ -1,0 +1,261 @@
+{
+  "handheldFindings": [
+    {
+      "field": "msrp",
+      "reason": "{products.only-price-chinese-yuan-was}",
+      "productIds": [
+        "onexplayer-mini-1260p-handheld-16gb-lpddr5"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.msi-did-not-publish-us}",
+      "productIds": [
+        "msi-claw-a8-handheld-24gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.sources-disagree-msi-us-store}",
+      "productIds": [
+        "msi-claw-8-ex-ai-plus-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.acer-said-only-prices-vary}",
+      "productIds": [
+        "acer-nitro-blaze-7-handheld-16gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.report-gives-two-starting-prices}",
+      "productIds": [
+        "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.only-starting-price-whole-range}",
+      "productIds": [
+        "aokzoe-a2-handheld-32gb-lpddr5x",
+        "aokzoe-a1x-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.retail-prices-were-found-only}",
+      "productIds": [
+        "ayaneo-2s-handheld-16gb-lpddr5x",
+        "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x",
+        "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.only-crowdfunding-or-pre-order}",
+      "productIds": [
+        "onexplayer-g1-8840u-handheld-32gb-lpddr5x",
+        "onexplayer-g1-hx-370-handheld-32gb-lpddr5x",
+        "onexplayer-x1-handheld-16gb-lpddr5x",
+        "onexplayer-x2-mini-pro-handheld-64gb-lpddr5x",
+        "onexplayer-3-handheld-24gb-lpddr5x",
+        "onexplayer-x1-air-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "power_w",
+      "reason": "{products.maker-not-publish-power-limit}",
+      "productIds": [
+        "msi-claw-a1m-ultra-5-handheld-16gb-lpddr5",
+        "msi-claw-a1m-ultra-7-handheld-16gb-lpddr5",
+        "onexplayer-x1-handheld-16gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "power_w",
+      "reason": "{products.no-power-limit-was-found}",
+      "productIds": [
+        "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x",
+        "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x",
+        "konkr-fit-hx-370-handheld-16gb-lpddr5x",
+        "konkr-fit-hx-470-handheld-32gb-lpddr5x",
+        "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x",
+        "onexplayer-x1-pro-handheld-32gb-lpddr5x",
+        "aokzoe-a1x-handheld-32gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "power_w",
+      "reason": "{products.acer-not-publish-power-limit}",
+      "productIds": [
+        "acer-nitro-blaze-7-handheld-16gb-lpddr5x",
+        "acer-nitro-blaze-8-handheld-16gb-lpddr5x",
+        "acer-nitro-blaze-11-handheld-16gb-lpddr5x"
+      ]
+    },
+    {
+      "field": "power_w",
+      "reason": "{products.no-power-limit-was-found-handheld}",
+      "productIds": [
+        "ayaneo-next-handheld-16gb-lpddr4x"
+      ]
+    }
+  ],
+  "officialDateGaps": [
+    {
+      "productIds": [
+        "geforce-rtx-5070-desktop-12gb-gddr7"
+      ],
+      "reason": "{products.press-release-only-gives-february}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-5050-desktop-8gb-gddr6"
+      ],
+      "reason": "{products.nvidia-news-only-gives-second}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-3060-desktop-12gb-gddr6"
+      ],
+      "reason": "{products.nvidia-news-only-gives-late}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-2070-desktop-8gb-gddr6"
+      ],
+      "reason": "{products.press-release-only-gives-october}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-4060-ti-desktop-16gb-gddr6"
+      ],
+      "reason": "{products.nvidia-news-only-gives-july}"
+    },
+    {
+      "productIds": [
+        "titan-rtx-desktop-24gb-gddr6"
+      ],
+      "reason": "{products.press-release-only-gives-late}"
+    },
+    {
+      "productIds": [
+        "rtx-4500-ada-generation-desktop-24gb-gddr6"
+      ],
+      "reason": "{products.press-release-gives-fall-2023}"
+    },
+    {
+      "productIds": [
+        "rtx-4000-ada-generation-desktop-20gb-gddr6"
+      ],
+      "reason": "{products.press-release-gives-fall-2023}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-5000-blackwell-desktop-48gb-gddr7",
+        "rtx-pro-5000-blackwell-desktop-72gb-gddr7"
+      ],
+      "reason": "{products.press-release-gives-summer-2025}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7"
+      ],
+      "reason": "{products.press-release-gives-summer-2025}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4000-blackwell-desktop-24gb-gddr7"
+      ],
+      "reason": "{products.press-release-gives-summer-2025}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7"
+      ],
+      "reason": "{products.nvidia-blog-gives-later-2025}"
+    },
+    {
+      "productIds": [
+        "rtx-pro-2000-blackwell-desktop-16gb-gddr7"
+      ],
+      "reason": "{products.nvidia-blog-gives-later-2025}"
+    },
+    {
+      "productIds": [
+        "h200-sxm-141gb-hbm3e"
+      ],
+      "reason": "{products.press-release-gives-availability-second}"
+    },
+    {
+      "productIds": [
+        "h100-nvl-pcie-94gb-hbm3"
+      ],
+      "reason": "{products.press-release-only-gives-second}"
+    },
+    {
+      "productIds": [
+        "l40-pcie-48gb-gddr6"
+      ],
+      "reason": "{products.press-release-only-says-systems}"
+    },
+    {
+      "productIds": [
+        "tesla-m40-pcie-12gb-gddr5",
+        "tesla-m40-pcie-24gb-gddr5"
+      ],
+      "reason": "{products.press-release-only-gives-later}"
+    },
+    {
+      "productIds": [
+        "tesla-m4-pcie-4gb-gddr5"
+      ],
+      "reason": "{products.press-release-gives-first-quarter}"
+    },
+    {
+      "productIds": [
+        "tesla-p100-pcie-12gb-hbm2",
+        "tesla-p100-pcie-16gb-hbm2"
+      ],
+      "reason": "{products.press-release-gives-availability-fourth}"
+    },
+    {
+      "productIds": [
+        "rtx-3050-ti-laptop-4gb-gddr6"
+      ],
+      "reason": "{products.press-release-only-gives-summer}"
+    },
+    {
+      "productIds": [
+        "rtx-3050-laptop-4gb-gddr6"
+      ],
+      "reason": "{products.press-release-only-gives-summer}"
+    },
+    {
+      "productIds": [
+        "gtx-1050-laptop-4gb-gddr5"
+      ],
+      "reason": "{products.nvidia-news-only-gives-shipments}"
+    },
+    {
+      "productIds": [
+        "gtx-1050-ti-laptop-4gb-gddr5"
+      ],
+      "reason": "{products.nvidia-news-only-gives-shipments}"
+    },
+    {
+      "productIds": [
+        "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7"
+      ],
+      "reason": "{products.april-2025-press-release-refers}"
+    },
+    {
+      "productIds": [
+        "gtx-980-ti-desktop-6gb-gddr5"
+      ],
+      "reason": "{products.nvidia-blog-announces-card-without}"
+    }
+  ]
+}

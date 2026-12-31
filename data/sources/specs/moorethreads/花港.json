@@ -1,0 +1,19 @@
+{
+  "mtt-s180-desktop-96gb": {
+    "sources": ["mydrivers-s180"],
+    "base": {
+      "memory_gb": [96, "reference"],
+      "bandwidth_GBps": [920, "reference"],
+      "bus_bits": [768, "reference", ["qq-s180"]],
+      "fp32": [57.6, "reference"],
+      "fp4_acc32": [920, "reference", ["sohu-s180"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bandwidth_GBps": "media",
+      "bus_bits": "media",
+      "fp32": "media",
+      "fp4_acc32": "media"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source": {
+    "title": "Community-Benchmark 2.0: Wie schnell ist dein System im 3DMark? Speed Way",
+    "author": "ComputerBase 读者",
+    "charts": "2026-09-19",
+    "edited": "2026-09-19",
+    "url": "https://www.computerbase.de/artikel/grafikkarten/3dmark-community-benchmark.97826/seite-3",
+    "sourceCategory": "community"
+  },
+  "scores": {
+    "speedway": {
+      "laptop": [
+        {
+          "modelId": "rtx-2070-super-max-q",
+          "score": 1491
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "msi-claw-8-ex-ai-plus-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["us-msi-com-4968678d98"],
+    "base": {
+      "memory_gb": [32, "published"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-14f1ff95be"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [8.533, "reference", ["notebookcheck-net-83567b93f0"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["notebookcheck-net-83567b93f0", "intel-com-14f1ff95be"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2300, "published", ["intel-com-14f1ff95be"]],
+      "xve": [96, "derived", ["tomshardware-com-fbe4f2b850"], "{shared.xe-cores-times-8-vector}"],
+      "xe_cores": [12, "published", ["intel-com-14f1ff95be"]],
+      "render_slices": [2, "reference", ["tomshardware-com-fbe4f2b850"]],
+      "rt_units": [12, "published", ["download-intel-com-fa8f0a90ef"]],
+      "xmx": [96, "published", ["download-intel-com-fa8f0a90ef"]],
+      "int8": [113, "published", ["intel-com-14f1ff95be"]],
+      "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
+      "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
+      "release": ["2026-06-23", "reference", ["hothardware-com-029b45d150"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "estimated",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "official",
+      "xmx": "official",
+      "int8": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "media"
+    }
+  },
+  "acer-predator-atlas-8-handheld-24gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["hothardware-com-58256aab6f"],
+    "base": {
+      "memory_gb": [24, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-14f1ff95be"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [7.467, "published", ["acer-com-48ba183235"]],
+      "bandwidth_GBps": [
+        119.5,
+        "derived",
+        ["acer-com-48ba183235", "intel-com-14f1ff95be"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [2300, "published", ["intel-com-14f1ff95be"]],
+      "xve": [96, "derived", ["tomshardware-com-fbe4f2b850"], "{shared.xe-cores-times-8-vector}"],
+      "xe_cores": [12, "published", ["intel-com-14f1ff95be"]],
+      "render_slices": [2, "reference", ["tomshardware-com-fbe4f2b850"]],
+      "rt_units": [12, "published", ["download-intel-com-fa8f0a90ef"]],
+      "xmx": [96, "published", ["download-intel-com-fa8f0a90ef"]],
+      "int8": [113, "published", ["intel-com-14f1ff95be"]],
+      "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
+      "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
+      "release": ["2026-11-01", "reference", ["hothardware-com-58256aab6f"]],
+      "msrp": [1299.99, "reference", ["hothardware-com-58256aab6f"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "estimated",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "official",
+      "xmx": "official",
+      "int8": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "media",
+      "msrp": "media"
+    }
+  },
+  "onexplayer-x2-handheld-48gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-f16d53e023"],
+    "base": {
+      "memory_gb": [48, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-14f1ff95be"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "boost_mhz": [2300, "published", ["intel-com-14f1ff95be"]],
+      "xve": [96, "derived", ["tomshardware-com-fbe4f2b850"], "{shared.xe-cores-times-8-vector}"],
+      "xe_cores": [12, "published", ["intel-com-14f1ff95be"]],
+      "render_slices": [2, "reference", ["tomshardware-com-fbe4f2b850"]],
+      "rt_units": [12, "published", ["download-intel-com-fa8f0a90ef"]],
+      "xmx": [96, "published", ["download-intel-com-fa8f0a90ef"]],
+      "int8": [113, "published", ["intel-com-14f1ff95be"]],
+      "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
+      "power_w": [35, "reference", ["liliputing-com-f16d53e023"]],
+      "msrp": [2099, "reference", ["liliputing-com-f16d53e023"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "boost_mhz": "official",
+      "xve": "estimated",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "official",
+      "xmx": "official",
+      "int8": "official",
+      "l2": "official",
+      "power_w": "media",
+      "msrp": "media"
+    }
+  },
+  "onexplayer-x2-mini-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["guru3d-com-8c6840b231"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-14f1ff95be"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "boost_mhz": [2300, "published", ["intel-com-14f1ff95be"]],
+      "xve": [96, "derived", ["tomshardware-com-fbe4f2b850"], "{shared.xe-cores-times-8-vector}"],
+      "xe_cores": [12, "published", ["intel-com-14f1ff95be"]],
+      "render_slices": [2, "reference", ["tomshardware-com-fbe4f2b850"]],
+      "rt_units": [12, "published", ["download-intel-com-fa8f0a90ef"]],
+      "xmx": [96, "published", ["download-intel-com-fa8f0a90ef"]],
+      "int8": [113, "published", ["intel-com-14f1ff95be"]],
+      "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
+      "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
+      "msrp": [2199, "reference", ["guru3d-com-8c6840b231"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "boost_mhz": "official",
+      "xve": "estimated",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "official",
+      "xmx": "official",
+      "int8": "official",
+      "l2": "official",
+      "power_w": "official",
+      "msrp": "media"
+    }
+  },
+  "onexplayer-3-handheld-24gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["wccftech-com-f06335e710"],
+    "base": {
+      "memory_gb": [24, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-14f1ff95be"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "boost_mhz": [2300, "published", ["intel-com-14f1ff95be"]],
+      "xve": [96, "derived", ["tomshardware-com-fbe4f2b850"], "{shared.xe-cores-times-8-vector}"],
+      "xe_cores": [12, "published", ["intel-com-14f1ff95be"]],
+      "render_slices": [2, "reference", ["tomshardware-com-fbe4f2b850"]],
+      "rt_units": [12, "published", ["download-intel-com-fa8f0a90ef"]],
+      "xmx": [96, "published", ["download-intel-com-fa8f0a90ef"]],
+      "int8": [113, "published", ["intel-com-14f1ff95be"]],
+      "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
+      "power_w": [35, "reference", ["wccftech-com-f06335e710"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "boost_mhz": "official",
+      "xve": "estimated",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "official",
+      "xmx": "official",
+      "int8": "official",
+      "l2": "official",
+      "power_w": "media"
+    }
+  }
+}

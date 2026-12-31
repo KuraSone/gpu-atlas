@@ -1,0 +1,270 @@
+{
+  "oem": {
+    "zh": "已查 NVIDIA 同代规格页和对照表，没有这个 OEM 版的独立资料。",
+    "en": "No separate document for this OEM model on NVIDIA specification pages or comparison tables of the same generation."
+  },
+  "limited": {
+    "zh": "已查 NVIDIA 中国官网的显卡对照表和产品页。",
+    "en": "Checked the GPU comparison and product pages on the NVIDIA China site."
+  },
+  "china": {
+    "zh": "已搜索 NVIDIA 官网，这款中国市场型号只出现在 vGPU 和 MIG 文档中，没有公开规格书。",
+    "en": "Searched NVIDIA sites. This China model appears only in vGPU and MIG documents without a public datasheet."
+  },
+  "mx": {
+    "zh": "已搜索 NVIDIA 官网，MX 系列只剩新闻稿和驱动支持列表，没有规格表。",
+    "en": "Searched NVIDIA sites. Only press releases and driver support lists remain for the MX series, without specification tables."
+  },
+  "gt10": {
+    "zh": "已查 GT 1030 规格页，GT 1010 没有官方规格页。",
+    "en": "Checked the GT 1030 specification page. NVIDIA has no page for the GT 1010."
+  },
+  "mobileMaxwell": {
+    "zh": "已查 GeForce 800M、900M 的官方页面，规格页已下线，只剩 CUDA 名录和一份列标题不全的产品线表。",
+    "en": "Checked GeForce 800M and 900M pages. The specification pages are offline, leaving a CUDA list and a line card with incomplete column headings."
+  },
+  "mobilePascal": {
+    "zh": "已查 GeForce 10 系笔记本活动页和 CUDA 名录，原规格页已下线。",
+    "en": "Checked GeForce 10 laptop campaign pages and the CUDA list. The original specification pages are offline."
+  },
+  "mobile16": {
+    "zh": "已查 NVIDIA 笔记本规格页中的 GTX 16 系列表。",
+    "en": "Checked the GTX 16 table on the NVIDIA laptop specification page."
+  },
+  "mobileTuring": {
+    "zh": "已查 GeForce RTX 20 系笔记本页面，规格表已下线，只剩系列介绍。",
+    "en": "Checked GeForce RTX 20 laptop pages. The specification tables are offline."
+  },
+  "mobile2050": {
+    "zh": "已查 GeForce 笔记本对照表和 2022 年新闻稿，均未列出 RTX 2050。",
+    "en": "Checked the GeForce laptop comparison and the 2022 press release. Neither lists the RTX 2050."
+  },
+  "mobile": {
+    "zh": "已查 GeForce 笔记本对照表、系列规格页和发布新闻。",
+    "en": "Checked the GeForce laptop comparison, series specification pages and launch news."
+  },
+  "titanXp": {
+    "zh": "已查 TITAN Xp 用户指南，原产品页已跳转到其他产品。",
+    "en": "Checked the TITAN Xp user guide. The original product page now redirects to another product."
+  },
+  "volta": {
+    "zh": "已查 TITAN V 产品页、发布新闻和 Volta 白皮书。",
+    "en": "Checked the TITAN V product page, launch news and Volta whitepaper."
+  },
+  "maxwell": {
+    "zh": "已查 GeForce 700、900 系规格页、GTX 750 Ti 白皮书、用户指南和发布新闻。",
+    "en": "Checked GeForce 700 and 900 specification pages, the GTX 750 Ti whitepaper, user guides and launch news."
+  },
+  "pascal": {
+    "zh": "已查 GeForce 10 系规格页、GTX 1080 白皮书、Turing 白皮书的对比表和发布新闻。",
+    "en": "Checked GeForce 10 specification pages, the GTX 1080 whitepaper, comparison tables in the Turing whitepaper and launch news."
+  },
+  "gtx16": {
+    "zh": "已查 GeForce 对照表、GTX 16 系页面和发布新闻。",
+    "en": "Checked the GeForce comparison, GTX 16 pages and launch news."
+  },
+  "turing": {
+    "zh": "已查 Turing 白皮书、GeForce 对照表、用户指南和发布新闻。",
+    "en": "Checked the Turing whitepaper, GeForce comparison, user guides and launch news."
+  },
+  "ampere": {
+    "zh": "已查 GA102 白皮书、GeForce 对照表、30 系产品页、用户指南和发布新闻。",
+    "en": "Checked the GA102 whitepaper, GeForce comparison, RTX 30 product pages, user guides and launch news."
+  },
+  "ada": {
+    "zh": "已查 Ada 白皮书、GeForce 对照表、40 系产品页和发布新闻。",
+    "en": "Checked the Ada whitepaper, GeForce comparison, RTX 40 product pages and launch news."
+  },
+  "blackwell": {
+    "zh": "已查 RTX Blackwell 白皮书、GeForce 对照表、50 系产品页和发布新闻。",
+    "en": "Checked the RTX Blackwell whitepaper, GeForce comparison, RTX 50 product pages and launch news."
+  },
+  "superchip": {
+    "zh": "已查 NVIDIA 产品页、架构博客和系统文档。",
+    "en": "Checked NVIDIA product pages, architecture blogs and system documents."
+  },
+  "legacyMobile": {
+    "zh": "已查 NVIDIA 现存的各版 Quadro 移动产品线表。",
+    "en": "Checked the available Quadro mobile line cards from NVIDIA."
+  },
+  "proMobile": {
+    "zh": "已查 NVIDIA 移动工作站产品线表和笔记本对照表。",
+    "en": "Checked NVIDIA mobile workstation line cards and the laptop comparison."
+  },
+  "a800": {
+    "zh": "已查 A800 40GB Active 产品页和规格书。",
+    "en": "Checked the A800 40GB Active product page and datasheet."
+  },
+  "legacyPro": {
+    "zh": "已查 Quadro 规格书、产品线表、桌面显卡规格页和功耗指南。",
+    "en": "Checked Quadro datasheets, line cards, desktop specification pages and the power guide."
+  },
+  "proTuring": {
+    "zh": "已查 Quadro RTX 与 T 系列规格书、Turing 白皮书、产品线表和功耗指南。",
+    "en": "Checked Quadro RTX and T series datasheets, the Turing whitepaper, line cards and the power guide."
+  },
+  "proAmpere": {
+    "zh": "已查 RTX A 系列产品页、规格书、GA102 白皮书和产品线表。",
+    "en": "Checked RTX A series product pages, datasheets, the GA102 whitepaper and line cards."
+  },
+  "proAda": {
+    "zh": "已查 RTX Ada 产品页、可读取的规格书、专业版 Ada 白皮书和功耗指南。",
+    "en": "Checked RTX Ada product pages, accessible datasheets, the professional Ada whitepaper and the power guide."
+  },
+  "proBlackwell": {
+    "zh": "已查 RTX PRO 产品页、规格书和专业版 Blackwell 白皮书。",
+    "en": "Checked RTX PRO product pages, datasheets and the professional Blackwell whitepaper."
+  },
+  "generic": {
+    "zh": "已查 NVIDIA 产品页、规格书、产品简报和架构资料。",
+    "en": "Checked NVIDIA product pages, datasheets, product briefs and architecture documents."
+  },
+  "mx150Date": {
+    "zh": "官方新闻只写 2017 年 6 月起出货，没有区分功耗版本和容量。",
+    "en": "NVIDIA news only gives shipments from June 2017, without separating power or memory variants."
+  },
+  "proAmpereDate": {
+    "zh": "官方博客只写 2022 年春季起随整机上市。",
+    "en": "The NVIDIA blog only gives availability in systems from spring 2022."
+  },
+  "proAdaDate": {
+    "zh": "官方新闻稿只写 2023 年 3 月起随整机上市，没有逐个型号的日期。",
+    "en": "The press release only gives availability in systems from March 2023, without dates for each model."
+  },
+  "proBlackwellDate": {
+    "zh": "官方新闻稿只写 2025 年晚些时候随整机上市。",
+    "en": "The press release only gives availability in systems later in 2025."
+  },
+  "noDate": {
+    "zh": "这些资料没有写明该配置的开售日期。",
+    "en": "None gives the sale date of this configuration."
+  },
+  "superPrice": {
+    "zh": "官方新闻稿写明价格稍后公布，之后没有找到官方价格。",
+    "en": "The press release says pricing would follow later. No official price was found afterwards."
+  },
+  "dataCenterPrice": {
+    "zh": "NVIDIA 没有公布该产品的建议价，由合作厂商报价。",
+    "en": "NVIDIA publishes no list price for this product. Partners quote prices."
+  },
+  "proPrice": {
+    "zh": "新闻稿和产品页没有列出该型号的预估价。",
+    "en": "Press releases and product pages give no estimated price for this model."
+  },
+  "noPrice": {
+    "zh": "这些资料没有列出该配置的美元建议价。",
+    "en": "None gives a US dollar list price for this configuration."
+  },
+  "quadroM": {
+    "zh": "NVIDIA 旧版名录列为 5.0，但该型号采用的 GM204 属于 5.2，两处资料矛盾，保留现值。",
+    "en": "The legacy NVIDIA list gives 5.0, while the GM204 chip in this model belongs to 5.2. The sources conflict, so the current value is kept."
+  },
+  "quadroM620": {
+    "zh": "NVIDIA 旧版名录列为 5.2，但现有芯片记录 GM107 属于 5.0，两处资料矛盾，保留现值。",
+    "en": "The legacy NVIDIA list gives 5.2, while the recorded GM107 chip belongs to 5.0. The sources conflict, so the current value is kept."
+  },
+  "quadroK": {
+    "zh": "NVIDIA 旧版名录列为 3.0，与 GM107 芯片不符，保留现值。",
+    "en": "The legacy NVIDIA list gives 3.0, which does not match the GM107 chip. The current value is kept."
+  },
+  "cc": {
+    "zh": "NVIDIA 现行和旧版 CUDA 名录都没有单独列出该型号。",
+    "en": "Neither the current nor the legacy NVIDIA CUDA list includes this model separately."
+  },
+  "multipleCodes": {
+    "zh": "官方资料最多写明其中一种核心，其余变体只见于设备记录。",
+    "en": "NVIDIA documents name at most one of these chips. The other variants appear only in device records."
+  },
+  "noCode": {
+    "zh": "这些资料没有写明该型号使用的核心代号。",
+    "en": "None names the chip used in this model."
+  },
+  "dualDie": {
+    "zh": "官方只写双裸片和晶体管总数，没有公布裸片面积。",
+    "en": "NVIDIA only gives the two-die design and total transistor count, not the die area."
+  },
+  "desktopCache": {
+    "zh": "白皮书只列出部分型号的 L2，对照表没有这一项。",
+    "en": "The whitepaper lists L2 for some models only, and the comparison table omits it."
+  },
+  "cache": {
+    "zh": "规格表和产品简报没有列出 L2 容量。",
+    "en": "Specification tables and product briefs omit L2 capacity."
+  },
+  "consumerLanes": {
+    "zh": "规格表只写 PCIe 代际。快速指南只要求装入 x16 插槽，RTX 4060 Ti 也这样写，因此不能证明显卡的通道数。",
+    "en": "Specification tables only give the PCIe generation. The quick start guide asks for an x16 slot, even for the RTX 4060 Ti, so it cannot prove the lane count."
+  },
+  "lanes": {
+    "zh": "这些资料没有写明电气通道数。",
+    "en": "None gives the electrical lane count."
+  },
+  "pcie": {
+    "zh": "这些资料没有写明该型号的 PCIe 代际。",
+    "en": "None gives the PCIe generation of this model."
+  },
+  "laptopBase": {
+    "zh": "官方只给出加速频率范围，没有列出基础频率。",
+    "en": "NVIDIA only gives the boost clock range, not the base clock."
+  },
+  "proClock": {
+    "zh": "NVIDIA 专业卡规格表通常不公布时钟频率，这些资料中也没有。",
+    "en": "NVIDIA professional specification tables usually omit clocks, as do these documents."
+  },
+  "clock": {
+    "zh": "这些资料没有列出该配置的时钟频率。",
+    "en": "None gives the clocks of this configuration."
+  },
+  "rtx4060Memory": {
+    "zh": "官方显存说明只在通用示例中提到 288 GB/s，没有写明属于该型号，对照表也没有带宽和速率。",
+    "en": "The NVIDIA memory article mentions 288 GB/s only in a general example without naming this model. The comparison omits bandwidth and data rate."
+  },
+  "consumerMemory": {
+    "zh": "该代对照表和产品页只列显存容量与位宽，没有带宽和速率。",
+    "en": "The comparison and product pages for this generation list only capacity and bus width, not bandwidth or data rate."
+  },
+  "memory": {
+    "zh": "这些资料没有列出该配置的显存带宽和速率。",
+    "en": "None gives the memory bandwidth or data rate of this configuration."
+  },
+  "nvlink": {
+    "zh": "这些资料没有说明该型号是否提供 GPU 间 NVLink，或没有给出带宽。",
+    "en": "None states whether this model has GPU-to-GPU NVLink, or gives its bandwidth."
+  },
+  "fp6": {
+    "zh": "GeForce 与 RTX PRO 白皮书的规格表没有 FP6 一行。",
+    "en": "The GeForce and RTX PRO whitepaper tables have no FP6 row."
+  },
+  "power": {
+    "zh": "这些资料没有列出该配置的显卡功耗。",
+    "en": "None gives the board power of this configuration."
+  },
+  "modulePower": {
+    "zh": "这些资料没有给出单个模组的功耗上限。",
+    "en": "None gives the power limit of a single module."
+  },
+  "vendorTensor": {
+    "zh": "这些资料没有以 TFLOPS 单列 Tensor 峰值。",
+    "en": "None lists a Tensor peak in TFLOPS."
+  },
+  "aiTops": {
+    "zh": "这些资料没有单列 AI TOPS。",
+    "en": "None lists AI TOPS separately."
+  },
+  "parameter": {
+    "zh": "这些资料没有列出该配置的这项参数。",
+    "en": "None lists this specification for the configuration."
+  },
+  "precision": {
+    "zh": "这些资料没有列出该配置在此精度下的峰值。",
+    "en": "None lists the peak at this precision for the configuration."
+  },
+  "missing": {
+    "zh": "这些资料没有列出这一项。",
+    "en": "None lists this item."
+  },
+  "dieGap": {
+    "zh": "官方白皮书和博客只公布部分核心的裸片参数，这一项缺少的核心是 <1>。",
+    "en": "NVIDIA whitepapers and blogs publish die data for some chips only. This item is missing for <1>."
+  }
+}

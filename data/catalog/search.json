@@ -1,0 +1,703 @@
+{
+  "modifiedSearch": {
+    "desktop": "改桌面",
+    "mobileAliases": "移动版 笔记本改桌面",
+    "adapter": "转接卡",
+    "memory": "显存扩容",
+    "legacy": "魔改版",
+    "alias": "魔改卡"
+  },
+  "searchAliases": {
+    "nintendo-switch-console-4gb-lpddr4": [
+      "Switch 1",
+      "Switch1",
+      "SW1",
+      "NS",
+      "NS1",
+      "Tegra X1"
+    ],
+    "nintendo-switch-2-console-12gb-lpddr5x": [
+      "Switch2",
+      "SW2",
+      "NS2",
+      "T239"
+    ],
+    "playstation-5-console-16gb-gddr6": [
+      "PS5"
+    ],
+    "xbox-series-s-console-10gb-gddr6": [
+      "XSS"
+    ],
+    "xbox-series-x-console-16gb-gddr6": [
+      "XSX"
+    ],
+    "steam-deck-lcd-handheld-16gb-lpddr5": [
+      "Steam Deck APU",
+      "RDNA 2",
+      "Steam Deck",
+      "Van Gogh",
+      "Valve",
+      "掌机",
+      "handheld"
+    ],
+    "steam-deck-oled-handheld-16gb-lpddr5": [
+      "Steam Deck OLED APU",
+      "RDNA 2",
+      "Van Gogh",
+      "Valve",
+      "掌机",
+      "handheld"
+    ],
+    "rog-ally-z1-handheld-16gb-lpddr5": [
+      "Ryzen Z1",
+      "Z1",
+      "Radeon Graphics",
+      "Ally",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "rog-ally-z1-extreme-handheld-16gb-lpddr5": [
+      "Ryzen Z1 Extreme",
+      "Z1 Extreme",
+      "Radeon Graphics",
+      "Ally Z1E",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "rog-ally-x-handheld-24gb-lpddr5x": [
+      "Ryzen Z1 Extreme",
+      "Z1 Extreme",
+      "Radeon Graphics",
+      "Z1E",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "rog-xbox-ally-handheld-16gb-lpddr5x": [
+      "Ryzen Z2 A",
+      "Z2 A",
+      "Radeon Graphics",
+      "Z2A",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "rog-xbox-ally-x-handheld-24gb-lpddr5x": [
+      "Ryzen AI Z2 Extreme",
+      "AI Z2 Extreme",
+      "Radeon Graphics",
+      "Z2 Extreme",
+      "Z2E",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "rog-xbox-ally-x20-handheld-24gb-lpddr5x": [
+      "Ryzen AI Z2 Extreme",
+      "AI Z2 Extreme",
+      "Radeon Graphics",
+      "Z2 Extreme",
+      "Z2E",
+      "华硕",
+      "掌机",
+      "handheld"
+    ],
+    "legion-go-handheld-16gb-lpddr5x": [
+      "Ryzen Z1 Extreme",
+      "Z1 Extreme",
+      "Radeon Graphics",
+      "Z1E",
+      "联想",
+      "拯救者",
+      "掌机",
+      "handheld"
+    ],
+    "legion-go-s-z2-go-handheld-16gb-lpddr5x": [
+      "Ryzen Z2 Go",
+      "Z2 Go",
+      "Radeon Graphics",
+      "联想",
+      "拯救者",
+      "掌机",
+      "handheld"
+    ],
+    "legion-go-s-z1-extreme-handheld-32gb-lpddr5x": [
+      "Ryzen Z1 Extreme",
+      "Z1 Extreme",
+      "Radeon Graphics",
+      "Z1E",
+      "联想",
+      "拯救者",
+      "掌机",
+      "handheld"
+    ],
+    "legion-go-2-z2-handheld-16gb-lpddr5x": [
+      "Ryzen Z2",
+      "Z2",
+      "Radeon Graphics",
+      "联想",
+      "拯救者",
+      "掌机",
+      "handheld"
+    ],
+    "legion-go-2-z2-extreme-handheld-32gb-lpddr5x": [
+      "Ryzen Z2 Extreme",
+      "Z2 Extreme",
+      "Radeon Graphics",
+      "Z2E",
+      "联想",
+      "拯救者",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-a1m-ultra-5-handheld-16gb-lpddr5": [
+      "Core Ultra 5 135H",
+      "Intel Arc",
+      "135H",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-a1m-ultra-7-handheld-16gb-lpddr5": [
+      "Core Ultra 7 155H",
+      "Intel Arc",
+      "155H",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-7-ai-plus-handheld-32gb-lpddr5x": [
+      "Core Ultra 7 258V",
+      "Arc 140V",
+      "258V",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-8-ai-plus-handheld-32gb-lpddr5x": [
+      "Core Ultra 7 258V",
+      "Arc 140V",
+      "258V",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-a8-handheld-24gb-lpddr5x": [
+      "Ryzen Z2 Extreme",
+      "Z2 Extreme",
+      "Radeon Graphics",
+      "Z2E",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "msi-claw-8-ex-ai-plus-handheld-32gb-lpddr5x": [
+      "Arc G3 Extreme",
+      "Arc B390",
+      "G3E",
+      "微星",
+      "掌机",
+      "handheld"
+    ],
+    "acer-nitro-blaze-7-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840HS",
+      "7 8840HS",
+      "Radeon 780M",
+      "宏碁",
+      "掌机",
+      "handheld"
+    ],
+    "acer-nitro-blaze-8-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840HS",
+      "7 8840HS",
+      "Radeon 780M",
+      "宏碁",
+      "掌机",
+      "handheld"
+    ],
+    "acer-nitro-blaze-11-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840HS",
+      "7 8840HS",
+      "Radeon 780M",
+      "宏碁",
+      "掌机",
+      "handheld"
+    ],
+    "acer-predator-atlas-8-handheld-24gb-lpddr5x": [
+      "Arc G3 Extreme",
+      "Arc B390",
+      "G3E",
+      "宏碁",
+      "掠夺者",
+      "掌机",
+      "handheld"
+    ],
+    "zotac-zone-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840U",
+      "7 8840U",
+      "Radeon 780M",
+      "索泰",
+      "掌机",
+      "handheld"
+    ],
+    "ayn-loki-max-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-4-6800u-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-4-2023-handheld-32gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-4-2025-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-max-2-1260p-handheld-16gb-lpddr5": [
+      "Core i7-1260P",
+      "Iris Xe",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-max-2-6800u-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-max-2-2023-handheld-32gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-max-2-2025-handheld-64gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-mini-2023-handheld-32gb-lpddr5": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-mini-2025-8840u-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840U",
+      "7 8840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-mini-2025-hx-370-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-5-max-385-handheld-32gb-lpddr5x": [
+      "Ryzen AI Max 385",
+      "AI Max 385",
+      "Radeon 8050S",
+      "掌机",
+      "handheld"
+    ],
+    "gpd-win-5-max-plus-395-handheld-32gb-lpddr5x": [
+      "Ryzen AI Max+ 395",
+      "AI Max+ 395",
+      "Radeon 8060S",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-next-handheld-16gb-lpddr4x": [
+      "Ryzen 7 5825U",
+      "7 5825U",
+      "Radeon Graphics",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-air-handheld-16gb-lpddr4x": [
+      "Ryzen 5 5560U",
+      "5 5560U",
+      "Radeon Graphics",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-air-plus-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-air-1s-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-2-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-geek-handheld-16gb-lpddr5": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-2s-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-geek-1s-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-kun-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-slide-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-flip-kb-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-flip-ds-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-3-8840u-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840U",
+      "7 8840U",
+      "Radeon 780M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-3-hx-370-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "AYA Neo",
+      "掌机",
+      "handheld"
+    ],
+    "konkr-fit-hx-370-handheld-16gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "AYANEO",
+      "掌机",
+      "handheld"
+    ],
+    "konkr-fit-hx-470-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 470",
+      "AI 9 HX 470",
+      "Radeon 890M",
+      "AYANEO",
+      "Gorgon Point",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-next-2-max-385-handheld-32gb-lpddr5x": [
+      "Ryzen AI Max 385",
+      "AI Max 385",
+      "Radeon 8050S",
+      "AYANEO NEXT II",
+      "掌机",
+      "handheld"
+    ],
+    "ayaneo-next-2-max-plus-395-handheld-64gb-lpddr5x": [
+      "Ryzen AI Max+ 395",
+      "AI Max+ 395",
+      "Radeon 8060S",
+      "AYANEO NEXT II",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-mini-1260p-handheld-16gb-lpddr5": [
+      "Core i7-1260P",
+      "Iris Xe",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-2-handheld-16gb-lpddr5x": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-2-pro-handheld-32gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexfly-handheld-16gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexfly-f1-pro-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexfly-apex-max-385-handheld-32gb-lpddr5x": [
+      "Ryzen AI Max 385",
+      "AI Max 385",
+      "Radeon 8050S",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexfly-apex-max-plus-395-handheld-48gb-lpddr5x": [
+      "Ryzen AI Max+ 395",
+      "AI Max+ 395",
+      "Radeon 8060S",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x1-handheld-16gb-lpddr5x": [
+      "Core Ultra 7 155H",
+      "Intel Arc",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x1-mini-8840u-handheld-16gb-lpddr5x": [
+      "Ryzen 7 8840U",
+      "7 8840U",
+      "Radeon 780M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x1-pro-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x1-air-handheld-32gb-lpddr5x": [
+      "Core Ultra 7 258V",
+      "Arc 140V",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-g1-8840u-handheld-32gb-lpddr5x": [
+      "Ryzen 7 8840U",
+      "7 8840U",
+      "Radeon 780M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-g1-hx-370-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x2-handheld-48gb-lpddr5x": [
+      "Arc G3 Extreme",
+      "Arc B390",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x2-mini-handheld-32gb-lpddr5x": [
+      "Arc G3 Extreme",
+      "Arc B390",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-x2-mini-pro-handheld-64gb-lpddr5x": [
+      "Ryzen AI Max+ 388",
+      "AI Max+ 388",
+      "Radeon 8060S",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "onexplayer-3-handheld-24gb-lpddr5x": [
+      "Arc G3 Extreme",
+      "Arc B390",
+      "壹号本",
+      "OXP",
+      "掌机",
+      "handheld"
+    ],
+    "aokzoe-a1-handheld-16gb-lpddr5x": [
+      "Ryzen 7 6800U",
+      "7 6800U",
+      "Radeon 680M",
+      "掌机",
+      "handheld"
+    ],
+    "aokzoe-a1-pro-handheld-32gb-lpddr5": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "aokzoe-a2-handheld-32gb-lpddr5x": [
+      "Ryzen 7 7840U",
+      "7 7840U",
+      "Radeon 780M",
+      "掌机",
+      "handheld"
+    ],
+    "aokzoe-a1x-handheld-32gb-lpddr5x": [
+      "Ryzen AI 9 HX 370",
+      "AI 9 HX 370",
+      "Radeon 890M",
+      "掌机",
+      "handheld"
+    ],
+    "playstation-5-pro-console-16gb-gddr6": [
+      "PS5 Pro",
+      "PS5Pro"
+    ]
+  },
+  "vendorAliases": {
+    "nvidia": [
+      "英伟达"
+    ],
+    "intel": [
+      "英特尔"
+    ],
+    "huawei": [
+      "华为",
+      "昇腾"
+    ],
+    "moorethreads": [
+      "摩尔线程",
+      "MooreThreads",
+      "MTT",
+      "MUSA"
+    ]
+  }
+}

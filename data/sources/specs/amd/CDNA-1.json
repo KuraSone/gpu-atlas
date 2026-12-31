@@ -1,0 +1,54 @@
+{
+  "instinct-mi100-pcie-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["amd-com-74fcdaf7ee"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "stream_processors": [7680, "published"],
+      "compute_units": [120, "published"],
+      "boost_mhz": [1502, "published"],
+      "fp16_acc32": [184.6, "published"],
+      "bf16_acc32": [92.3, "published"],
+      "fp32": [23.1, "published"],
+      "fp32_matrix": [46.1, "published"],
+      "fp64": [11.5, "published"],
+      "power_w": [300, "published"],
+      "bus_bits": [4096, "published"],
+      "bandwidth_GBps": [1200, "published"],
+      "l2": [8, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "int8": [184.6, "published", ["amd-com-db73d31c78"]],
+      "int4": [184.6, "published", ["amd-com-db73d31c78"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["amd-com-74fcdaf7ee"]],
+      "lanes": ["16", "published", ["amd-com-74fcdaf7ee"]],
+      "infinity_fabric": [276, "derived", ["amd-com-74fcdaf7ee"], "{specs.total-links-gb-s-each|3|92}"],
+      "mem_rate": [2.4, "derived", ["amd-com-74fcdaf7ee"], "{specs.effective-rate-pin-ghz-memory|1.2}"],
+      "release": ["2020-11-16", "published", ["amd-com-74fcdaf7ee"]],
+      "base_mhz": [1000, "reference", ["en-wikipedia-org-e04faf9e15", "technical-city-e82bcd45cc"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "fp16_acc32": "official",
+      "bf16_acc32": "official",
+      "fp32": "official",
+      "fp32_matrix": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "l2": "official",
+      "int8": "official",
+      "int4": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "infinity_fabric": "estimated",
+      "mem_rate": "estimated",
+      "release": "official",
+      "base_mhz": "estimated"
+    }
+  }
+}

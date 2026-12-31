@@ -1,0 +1,339 @@
+{
+  "titan-v-desktop-12gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["wikipedia-list-of-nvidia-graphics-processing-units"],
+    "base": {
+      "fp32": [14.9, "reference"],
+      "bandwidth_GBps": [651.3, "reference"],
+      "memory_gb": [12, "reference"],
+      "power_w": [250, "reference"],
+      "cuda_cores": [5120, "reference"]
+    },
+    "overrides": {
+      "release": ["2017-12-07", "published", ["nvidianews-nvidia-com-d963c8714b"]],
+      "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "l2": [4.5, "published", ["nvidia-com-c70e391b69"]],
+      "fp64": [7.45, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "msrp": [2999, "published", ["nvidianews-nvidia-com-d963c8714b"]],
+      "cuda_cores": [5120, "published", ["nvidia-com-c70e391b69"]],
+      "tensor": [640, "published", ["nvidia-com-c70e391b69"]],
+      "sm": [80, "published", ["nvidia-com-c70e391b69"]],
+      "bandwidth_GBps": [652.8, "published", ["nvidia-com-c70e391b69"]],
+      "mem_rate": [1.7, "published", ["nvidia-com-c70e391b69"]],
+      "power_w": [250, "published", ["nvidia-com-c70e391b69"]],
+      "memory_gb": [12, "published", ["nvidianews-nvidia-com-d963c8714b"]],
+      "memory_type": ["HBM2", "published", ["nvidianews-nvidia-com-d963c8714b"]]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "release": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "l2": "official",
+      "fp64": "estimated",
+      "msrp": "official",
+      "tensor": "official",
+      "sm": "official",
+      "mem_rate": "official",
+      "memory_type": "official"
+    }
+  },
+  "titan-v-ceo-edition-desktop-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["wikipedia-list-of-nvidia-graphics-processing-units"],
+    "base": {
+      "fp32": [14.9, "reference"],
+      "bandwidth_GBps": [868.4, "reference"],
+      "memory_gb": [32, "reference"],
+      "power_w": [250, "reference"],
+      "cuda_cores": [5120, "reference"]
+    },
+    "overrides": {
+      "release": ["2018-06-21", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "l2": [6, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "bus_bits": [4096, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "fp64": [7.45, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "msrp": [5999, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "base_mhz": [1200, "reference", ["technical-city-a0a42382eb"]],
+      "boost_mhz": [1455, "reference", ["technical-city-a0a42382eb"]]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "bandwidth_GBps": "estimated",
+      "memory_gb": "estimated",
+      "power_w": "estimated",
+      "cuda_cores": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "l2": "estimated",
+      "bus_bits": "estimated",
+      "fp64": "estimated",
+      "msrp": "estimated",
+      "base_mhz": "estimated",
+      "boost_mhz": "estimated"
+    }
+  },
+  "quadro-gv100-desktop-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["wikipedia-list-of-nvidia-graphics-processing-units"],
+    "base": {
+      "fp32": [14.8, "reference"],
+      "bandwidth_GBps": [870, "reference"],
+      "memory_gb": [32, "reference"],
+      "power_w": [250, "reference"],
+      "cuda_cores": [5120, "reference"]
+    },
+    "overrides": {
+      "release": ["2018-03-27", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "pcie": [3, "published", ["nvidia-com-f8f1839e2b"]],
+      "lanes": [16, "published", ["nvidia-com-f8f1839e2b"]],
+      "l2": [6, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "bus_bits": [4096, "published", ["nvidia-com-f8f1839e2b"]],
+      "fp64": [7.4, "published", ["nvidia-com-f8f1839e2b"]],
+      "base_mhz": [1132, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "boost_mhz": [1627, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "sm": [80, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "tensor": [640, "published", ["nvidia-com-f8f1839e2b"]],
+      "memory_gb": [32, "published", ["nvidia-com-f8f1839e2b"]],
+      "memory_type": ["HBM2", "published", ["nvidia-com-f8f1839e2b"]],
+      "power_w": [250, "published", ["nvidia-com-f8f1839e2b"]],
+      "bandwidth_GBps": [870, "published", ["nvidia-com-f8f1839e2b"]],
+      "cuda_cores": [5120, "published", ["nvidia-com-f8f1839e2b"]],
+      "nvlink": [200, "published", ["nvidia-com-f8f1839e2b"]],
+      "fp32": [14.8, "published", ["nvidia-com-f8f1839e2b"]],
+      "msrp": [8999, "reference", ["techgage-com-e9c75a5c01"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "l2": "estimated",
+      "bus_bits": "official",
+      "fp64": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "estimated",
+      "sm": "estimated",
+      "tensor": "official",
+      "memory_type": "official",
+      "nvlink": "official",
+      "msrp": "media"
+    }
+  },
+  "tesla-v100-pcie-16gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["images-nvidia-com-aea48c1a49"],
+    "base": {
+      "fp32": [14, "published"],
+      "fp16_acc32": [112, "published"],
+      "bandwidth_GBps": [900, "published"],
+      "memory_gb": [16, "published"],
+      "power_w": [250, "published"],
+      "cuda_cores": [5120, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
+    },
+    "overrides": {
+      "bus_bits": [4096, "published", ["images-nvidia-com-49084e0f20"]],
+      "release": ["2017-06-21", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "boost_mhz": [1380, "published", ["images-nvidia-com-27d6e7f0e6"]],
+      "fp64": [7, "published", ["images-nvidia-com-aea48c1a49"]],
+      "sm": [80, "published", ["developer-nvidia-com-966fddba19"]],
+      "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]],
+      "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "pcie": [3, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "base_mhz": [1245, "published", ["images-nvidia-com-27d6e7f0e6"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "fp16_acc32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "bus_bits": "official",
+      "release": "estimated",
+      "boost_mhz": "official",
+      "fp64": "official",
+      "sm": "official",
+      "tensor": "official",
+      "pcie": "official",
+      "base_mhz": "official"
+    }
+  },
+  "tesla-v100-sxm-16gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["images-nvidia-com-aea48c1a49"],
+    "base": {
+      "fp32": [15.7, "published"],
+      "fp16_acc32": [125, "published"],
+      "bandwidth_GBps": [900, "published"],
+      "memory_gb": [16, "published"],
+      "power_w": [300, "published"],
+      "cuda_cores": [5120, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
+    },
+    "overrides": {
+      "bus_bits": [4096, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "release": ["2017-05-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "boost_mhz": [1530, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "fp64": [7.8, "published", ["images-nvidia-com-aea48c1a49"]],
+      "sm": [80, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]],
+      "nvlink": [300, "published", ["images-nvidia-com-aea48c1a49"]],
+      "l2": [6, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "pcie": [3, "reference", ["technical-city-67a786fc8d"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "fp16_acc32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "bus_bits": "official",
+      "release": "estimated",
+      "boost_mhz": "official",
+      "fp64": "official",
+      "sm": "official",
+      "tensor": "official",
+      "nvlink": "official",
+      "l2": "official",
+      "pcie": "estimated"
+    }
+  },
+  "tesla-v100-pcie-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["images-nvidia-com-aea48c1a49"],
+    "base": {
+      "fp32": [14, "published"],
+      "fp16_acc32": [112, "published"],
+      "bandwidth_GBps": [900, "published"],
+      "memory_gb": [32, "published"],
+      "power_w": [250, "published"],
+      "cuda_cores": [5120, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
+    },
+    "overrides": {
+      "bus_bits": [4096, "published", ["images-nvidia-com-49084e0f20"]],
+      "release": ["2017-06-21", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "boost_mhz": [1380, "published", ["images-nvidia-com-27d6e7f0e6"]],
+      "fp64": [7, "published", ["images-nvidia-com-aea48c1a49"]],
+      "sm": [80, "published", ["developer-nvidia-com-966fddba19"]],
+      "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]],
+      "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "pcie": [3, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "base_mhz": [1230, "published", ["images-nvidia-com-27d6e7f0e6"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "fp16_acc32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "bus_bits": "official",
+      "release": "estimated",
+      "boost_mhz": "official",
+      "fp64": "official",
+      "sm": "official",
+      "tensor": "official",
+      "pcie": "official",
+      "base_mhz": "official"
+    }
+  },
+  "tesla-v100-sxm-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["images-nvidia-com-aea48c1a49"],
+    "base": {
+      "fp32": [15.7, "published"],
+      "fp16_acc32": [125, "published"],
+      "bandwidth_GBps": [900, "published"],
+      "memory_gb": [32, "published"],
+      "power_w": [300, "published"],
+      "cuda_cores": [5120, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
+    },
+    "overrides": {
+      "bus_bits": [4096, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "release": ["2017-05-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
+      "boost_mhz": [1530, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "fp64": [7.8, "published", ["images-nvidia-com-aea48c1a49"]],
+      "sm": [80, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]],
+      "nvlink": [300, "published", ["images-nvidia-com-aea48c1a49"]],
+      "l2": [6, "published", ["images-nvidia-com-3e9627c3e5"]],
+      "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
+      "pcie": [3, "reference", ["technical-city-67a786fc8d"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "fp16_acc32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "official",
+      "bus_bits": "official",
+      "release": "estimated",
+      "boost_mhz": "official",
+      "fp64": "official",
+      "sm": "official",
+      "tensor": "official",
+      "nvlink": "official",
+      "l2": "official",
+      "pcie": "estimated"
+    }
+  },
+  "tesla-v100s-pcie-32gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["images-nvidia-com-aea48c1a49"],
+    "base": {
+      "fp32": [16.4, "published"],
+      "fp16_acc32": [130, "published"],
+      "bandwidth_GBps": [1134, "published"],
+      "memory_gb": [32, "published"],
+      "power_w": [250, "published"],
+      "cuda_cores": [5120, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
+    },
+    "overrides": {
+      "fp64": [8.2, "published", ["images-nvidia-com-aea48c1a49"]],
+      "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]]
+    },
+    "sourceCategories": {
+      "fp32": "official",
+      "fp16_acc32": "official",
+      "bandwidth_GBps": "official",
+      "memory_gb": "official",
+      "power_w": "official",
+      "cuda_cores": "estimated",
+      "fp64": "official",
+      "tensor": "official"
+    }
+  },
+  "tesla-v100-fhhl-pcie-16gb-hbm2": {
+    "memoryType": "HBM2",
+    "sources": ["wikipedia-list-of-nvidia-graphics-processing-units"],
+    "base": {
+      "fp32": [13.21, "reference"],
+      "bandwidth_GBps": [829.4, "reference"],
+      "memory_gb": [16, "reference"],
+      "power_w": [250, "reference"],
+      "cuda_cores": [5120, "reference"]
+    },
+    "sourceCategories": {
+      "fp32": "estimated",
+      "bandwidth_GBps": "estimated",
+      "memory_gb": "estimated",
+      "power_w": "estimated",
+      "cuda_cores": "estimated"
+    }
+  }
+}

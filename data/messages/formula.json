@@ -1,0 +1,186 @@
+{
+  "estimated-50-gb-s-bidirectional": {
+    "zh": "按 TU102 两条或 TU104 一条 NVLink 链路估算，每条双向 50 GB/s。",
+    "en": "Estimated at 50 GB/s bidirectional per NVLink, with two links on TU102 or one on TU104."
+  },
+  "estimated-using-2-1-dense": {
+    "zh": "参考 Quadro RTX 6000 的稠密 INT8 与 FP16 峰值比例 2:1，按当前配置估算。",
+    "en": "Estimated using the 2:1 dense INT8 to FP16 peak ratio of the Quadro RTX 6000."
+  },
+  "estimated-rated-sparse-fp8-peak": {
+    "zh": "沿用同代专业 RTX 的稀疏 FP8 口径，以本型号 FP8 标称峰值换算，非单列 AI TOPS。",
+    "en": "Estimated from the rated sparse FP8 peak using the same generation of professional RTX as a reference. No separate AI TOPS rating."
+  },
+  "estimated-dense-int8-tensor-throughput": {
+    "zh": "以本配置稠密 INT8 Tensor 峰值估算 AI TOPS，不含稀疏加速，非厂商单列值。",
+    "en": "Estimated from dense INT8 Tensor throughput without sparsity. No separate vendor AI TOPS rating."
+  },
+  "estimated-sparse-int8-tensor-throughput": {
+    "zh": "以本配置的稀疏 INT8 Tensor 峰值估算 AI TOPS，非厂商单列值。",
+    "en": "Estimated from sparse INT8 Tensor throughput. No separate vendor AI TOPS rating."
+  },
+  "converted-sparse-fp8-tensor-peak": {
+    "zh": "按本配置稀疏 FP8 Tensor 峰值换算，非单列 AI TOPS，不代表实测推理速度。",
+    "en": "Converted from the sparse FP8 Tensor peak. This is neither a separate AI TOPS rating nor measured inference performance."
+  },
+  "estimated-sparse-fp4-tensor-throughput": {
+    "zh": "按本配置稀疏 FP4 Tensor 峰值换算，双 GPU 模组按两颗合计，非单列 AI TOPS。",
+    "en": "Estimated from sparse FP4 Tensor throughput, summed across both GPUs for dual-GPU modules. No separate AI TOPS rating."
+  },
+  "estimated-one-x16-link-gpu": {
+    "zh": "按 NVIDIA HGX 八卡底板的八条 PCIe Gen5 x16 链路推算，每颗 GPU 对应一条 x16 链路。",
+    "en": "Estimated at one x16 link per GPU from the eight PCIe Gen5 x16 links on the NVIDIA HGX eight-GPU baseboard."
+  },
+  "sparse-peak-gpu-nvidia-hgx": {
+    "zh": "按 NVIDIA HGX 八卡平台的稀疏峰值 ÷ 8 换算单卡，单位从 P 换算至 T。",
+    "en": "Sparse peak per GPU from the NVIDIA HGX eight-GPU total divided by 8 and converted from peta to tera."
+  },
+  "sparse-peak-dual-gpu-module": {
+    "zh": "按 NVIDIA GB300 NVL72 整柜稀疏峰值 ÷ 36 换算双 GPU 模组，单位从 P 换算至 T。",
+    "en": "Sparse peak per dual-GPU module from the NVIDIA GB300 NVL72 rack total divided by 36 and converted from peta to tera."
+  },
+  "sparse-tf32-peak-variant-311": {
+    "zh": "同版稀疏 TF32 峰值 311.8 ÷ 2。",
+    "en": "Sparse TF32 peak for this variant, 311.8 ÷ 2."
+  },
+  "based-dense-fp16-312-ga100": {
+    "zh": "同版稠密 FP16 列值为 312，按 GA100 的 FP32 累加吞吐估算，表中未单列累加精度。",
+    "en": "Based on dense FP16 of 312 and GA100 FP32 accumulation throughput. The table omits accumulation precision."
+  },
+  "nvidia-sparse-int8-peak-1247": {
+    "zh": "按 NVIDIA 标称稀疏 INT8 峰值 1247 ÷ 2。",
+    "en": "NVIDIA sparse INT8 peak of 1247 ÷ 2."
+  },
+  "estimated-combined-bidirectional-limit-four": {
+    "zh": "按 GA102 四条链路的双向合计上限估算，型号支持情况见 GeForce 对照表。",
+    "en": "Estimated from the combined bidirectional limit of four GA102 links. See the GeForce comparison for model support."
+  },
+  "two-gpus-1-8-tb": {
+    "zh": "双 GPU 模组按每颗 1.8 TB/s × 2 合计，不含 CPU 的 NVLink-C2C。",
+    "en": "Two GPUs at 1.8 TB/s each, excluding CPU NVLink-C2C."
+  },
+  "estimated-gpu-hopper-nvlink-limit": {
+    "zh": "按 GH200 NVL32 的 Hopper GPU 间 NVLink 单卡上限估算，不计 CPU 互联。",
+    "en": "Estimated from the per-GPU Hopper NVLink limit on GH200 NVL32, excluding CPU links."
+  },
+  "sharedFp32": {
+    "zh": "FP32 沿用桌面版 <1> 的峰值，未单独核实该 D 版的峰值。",
+    "en": "Uses the desktop <1> FP32 peak. The D variant has no independently verified figure."
+  },
+  "fp64Ratio": {
+    "zh": "按该型号的双精度比例，以 FP32 ÷ <1> 换算。",
+    "en": "FP32 ÷ <1>, the double-precision ratio of this model."
+  },
+  "geforceRatio": {
+    "zh": "按同代 GeForce 的吞吐比例，以 <1> 的 <2> AI TOPS ÷ <3> 估算稠密 TF32，实际限速可能因精度而异。",
+    "en": "Dense TF32 estimated from <1> using the GeForce ratio for this generation (<2> AI TOPS ÷ <3>). Throttling may vary by precision."
+  },
+  "fullBusCache": {
+    "zh": "按相同核心代号与完整显存位宽的 NVIDIA 参考配置估算 L2，具体型号的缓存裁剪未单独确认。",
+    "en": "Estimated L2 from an NVIDIA reference configuration with the same chip and full memory bus width. Cache cuts for this model are unconfirmed."
+  },
+  "tensorGeneration": {
+    "zh": "按 <1> 架构与计算能力 <2> 匹配 Tensor Core 代数。",
+    "en": "Tensor Core generation based on <1> and compute capability <2>."
+  },
+  "memRate": {
+    "zh": "由带宽（GB/s）× 8 ÷ 位宽（bit）估算每引脚有效速率，标称带宽可能已取整。",
+    "en": "Per-pin rate from bandwidth (GB/s) × 8 ÷ bus width (bits). Rated bandwidth may be rounded."
+  },
+  "sm": {
+    "zh": "按 CUDA 核心总数 ÷ 每个 SM 的 <1> 个核心换算（计算能力 <2>）。",
+    "en": "Total CUDA cores ÷ <1> cores per SM (compute capability <2>)."
+  },
+  "tensor": {
+    "zh": "按每个 SM 配置 <1> 个 Tensor 核心换算。",
+    "en": "Based on <1> Tensor Cores per SM."
+  },
+  "rt": {
+    "zh": "按该系列每个 SM 配置 1 个 RT 核心换算。",
+    "en": "Based on one RT core per SM for this series."
+  },
+  "seriesRatio": {
+    "zh": "按同系列峰值比例 FP32 × <1> 估算，沿用该配置的频率与功耗档，实际吞吐可能受限。",
+    "en": "Estimated as FP32 × <1> using the series ratio at this clock and power profile. Actual throughput may be limited."
+  },
+  "fp64": {
+    "zh": "根据计算能力 <1> 的常规浮点吞吐比例，以 FP32 ÷ <2> 估算，不含 Tensor Core。",
+    "en": "FP32 ÷ <2> using the standard floating-point ratio for compute capability <1>, excluding Tensor Cores."
+  },
+  "professionalFp16": {
+    "zh": "按专业 RTX 同代稠密 FP16（FP32 累加）× <1> 推算，非该型号独立列值。",
+    "en": "Estimated from dense FP16 with FP32 accumulation × <1> for this professional RTX generation. No separate figure for this model."
+  },
+  "fourGpuBf16": {
+    "zh": "按 Ampere 同累加精度下 BF16 与 FP16 等吞吐推算，四颗 GPU 合计。",
+    "en": "Four-GPU total assuming equal BF16 and FP16 throughput on Ampere at the same accumulation precision."
+  },
+  "dp4a": {
+    "zh": "按同频每条 DP4A 计 8 次整数运算、每条 FP32 FMA 计 2 次运算，理论峰值为 FP32 × 4。",
+    "en": "At equal clocks, DP4A counts as eight integer operations and FP32 FMA as two operations, giving an estimated peak of FP32 × 4."
+  },
+  "sparseInt4": {
+    "zh": "按同版 INT4 结构化稀疏峰值 ÷ 2 估算稠密峰值。",
+    "en": "Estimated as half the structured sparse INT4 peak of this variant."
+  },
+  "int4FromInt8": {
+    "zh": "按同代 RTX 稠密 INT4 与 INT8 峰值比例 2:1 估算。",
+    "en": "Estimated using the 2:1 dense INT4 to INT8 peak ratio of this RTX generation."
+  },
+  "sparse": {
+    "zh": "按同精度稠密峰值 × 2 估算 2:4 结构化稀疏理论上限，沿用原累加精度。实际性能取决于模型和算子。",
+    "en": "Theoretical 2:4 structured sparse peak estimated at twice the dense peak with the same accumulation precision. Actual performance depends on the model and operators."
+  },
+  "fp6": {
+    "zh": "按 FP4 稠密峰值 ÷ 2 换算，GB20x 的 FP6 与 FP8 同速。",
+    "en": "Half of the dense FP4 peak. FP6 runs at the FP8 rate on GB20x dies."
+  },
+  "officialFp32": {
+    "zh": "按官方 CUDA 核心数 × 官方 Boost 频率 × 2 换算。",
+    "en": "Official CUDA core count × official boost clock × 2."
+  },
+  "whitepaperRatio": {
+    "zh": "按 NVIDIA 架构白皮书的同代吞吐比例，以 FP32 × <1> 换算，该型号没有单列此精度。",
+    "en": "FP32 × <1> using the ratio in the NVIDIA architecture whitepaper. This precision is not listed for the model."
+  },
+  "boostClockRatio": {
+    "zh": "按官方 Boost 频率的 FP32 × <1> 换算，比例取自 NVIDIA 架构白皮书。官方 AI TOPS 对应的频率更高，未用于换算。",
+    "en": "FP32 at the official boost clock × <1>, using the ratio in the NVIDIA architecture whitepaper. The official AI TOPS assumes a higher clock and is not used here."
+  },
+  "aiTopsRatio": {
+    "zh": "由官方 AI TOPS（<1> 稀疏峰值） <2> <3> 换算，比例取自 NVIDIA 架构白皮书。",
+    "en": "Official AI TOPS (sparse <1> peak) <2> <3>, using the ratio in the NVIDIA architecture whitepaper."
+  },
+  "aiTopsSame": {
+    "zh": "由官方 AI TOPS（<1> 稀疏峰值）直接取用同一数值，比例取自 NVIDIA 架构白皮书。",
+    "en": "Same figure as official AI TOPS (sparse <1> peak), per the NVIDIA architecture whitepaper."
+  },
+  "officialBandwidth": {
+    "zh": "按官方每引脚速率（Gbps）× 官方位宽（bit）÷ 8 换算。",
+    "en": "Official data rate per pin (Gbps) × official bus width (bits) ÷ 8."
+  },
+  "officialMemRate": {
+    "zh": "由官方带宽（GB/s）× 8 ÷ 官方位宽（bit）换算每引脚有效速率。",
+    "en": "Per-pin data rate from official bandwidth (GB/s) × 8 ÷ official bus width (bits)."
+  },
+  "officialSm": {
+    "zh": "按官方 CUDA 核心数 ÷ 每个 SM 的 <1> 个核心换算。",
+    "en": "Official CUDA core count ÷ <1> cores per SM."
+  },
+  "officialTensor": {
+    "zh": "按每个 SM 配置 <1> 个 Tensor 核心换算，SM 数由官方资料确定。",
+    "en": "<1> Tensor Cores per SM, with the SM count from NVIDIA data."
+  },
+  "officialTensorGeneration": {
+    "zh": "按官方计算能力 <1> 对应的架构确定 Tensor Core 代数。",
+    "en": "Tensor Core generation based on the architecture of official compute capability <1>."
+  },
+  "officialRt": {
+    "zh": "该代每个 SM 配置 1 个 RT 核心，SM 数由官方资料确定。",
+    "en": "One RT core per SM in this generation, with the SM count from NVIDIA data."
+  },
+  "officialFp64": {
+    "zh": "按架构资料的常规双精度比例，以官方 FP32 ÷ <1> 换算，不含 Tensor Core。",
+    "en": "Official FP32 ÷ <1> using the standard double precision ratio of the architecture, excluding Tensor Cores."
+  }
+}

@@ -1,0 +1,140 @@
+.specs tr:hover .hide-btn {
+  opacity: 1;
+}
+.specs table {
+  white-space: normal;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.specs tr:last-child td {
+  border-bottom: 0;
+}
+.specs td[data-label] sup {
+  position: absolute;
+  top: auto;
+  transform: translateY(4px);
+}
+/* Grid rows instead of table rows, because only boxes can skip layout while they are off screen. */
+.specs :is(table, thead, tbody) {
+  display: block;
+}
+.specs tr {
+  display: grid;
+  grid-template-columns: 33% 17% repeat(3, minmax(0, 1fr)) calc(74px + var(--inset));
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.specs tbody tr {
+  content-visibility: auto;
+  min-height: 70px;
+  contain-intrinsic-height: auto 70px;
+}
+.specs thead tr {
+  min-height: 40px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.specs th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  background: none;
+}
+.specs :is(th, td) {
+  padding: 6px 9px;
+  border: 0;
+  text-align: right;
+}
+.specs :is(th, td):first-child {
+  padding-left: var(--inset);
+  text-align: left;
+}
+.specs :is(th, td):nth-child(2) {
+  text-align: left;
+}
+.specs :is(th, td):last-child {
+  text-align: center;
+  padding-right: var(--inset);
+}
+.specs .name {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.specs td:nth-child(3) {
+  font-weight: 600;
+}
+.specs :is(th, td):nth-last-child(2) {
+  padding-right: 13px;
+}
+.specs .name b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 19px;
+}
+.specs .name small {
+  line-height: 16px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 690px) {
+  .specs table thead,
+  .specs thead {
+    display: none;
+  }
+  .specs tr {
+    display: grid;
+    grid-template-rows: 57px;
+    grid-auto-rows: minmax(60px, auto);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 6px;
+    align-items: start;
+    padding: 14px var(--inset);
+    contain-intrinsic-height: auto 198px;
+    border-top: 1px solid var(--line);
+  }
+  .specs tr td:nth-child(n) {
+    height: auto;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-size: 13px;
+  }
+  .specs tr td:first-child {
+    grid-column: 1/-1;
+    padding-right: 72px;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+  }
+  .specs td:last-child {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+  }
+  .specs td[data-label]:before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .specs tr td[data-label] {
+    padding-right: 0;
+  }
+}
+@container (max-width: 470px) {
+  .specs tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specs tr td:last-child {
+    grid-column: 2;
+  }
+}

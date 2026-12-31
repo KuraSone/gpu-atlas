@@ -1,0 +1,138 @@
+{
+  "atlas-300i-pro-pcie-24gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["hiascend-300ipro"],
+    "base": {
+      "memory_gb": [24, "published"],
+      "bandwidth_GBps": [204.8, "published"],
+      "power_w": [72, "published"],
+      "int8": [140, "published"],
+      "fp16_acc32": [70, "published"],
+      "ai_cores": [8, "published", ["huawei-300ipro-guide"]],
+      "bus_bits": [384, "published", ["huawei-300ipro-guide"]],
+      "mem_rate": [4.266, "published", ["huawei-300ipro-guide"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["hiascend-300ipro"]],
+      "lanes": ["16", "published", ["hiascend-300ipro"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "ai_cores": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "atlas-300v-pcie-24gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["hiascend-300v"],
+    "base": {
+      "memory_gb": [24, "published"],
+      "bandwidth_GBps": [204.8, "published"],
+      "int8": [100, "published"],
+      "fp16_acc32": [50, "published"],
+      "power_w": [72, "published", ["huawei-300v"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["huawei-300v"]],
+      "lanes": ["16", "published", ["huawei-300v"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "power_w": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "atlas-300v-pro-pcie-48gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["hiascend-300vpro"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "bandwidth_GBps": [204.8, "published"],
+      "power_w": [72, "published"],
+      "int8": [140, "published"],
+      "fp16_acc32": [70, "published"],
+      "ai_cores": [8, "published", ["huawei-300vpro-guide"]],
+      "bus_bits": [384, "published", ["huawei-300vpro-guide"]],
+      "mem_rate": [4.266, "published", ["huawei-300vpro-guide"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["hiascend-300vpro"]],
+      "lanes": ["16", "published", ["hiascend-300vpro"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "ai_cores": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "atlas-300i-duo-x2-multi-48gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["hiascend-300iduo"],
+    "base": {
+      "memory_gb": [48, "published"],
+      "bandwidth_GBps": [408, "published"],
+      "power_w": [150, "published"],
+      "int8": [280, "published"],
+      "fp16_acc32": [140, "published"],
+      "ai_cores": [16, "derived", ["huawei-300iduo-guide"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["hiascend-300iduo"]],
+      "lanes": ["16", "published", ["hiascend-300iduo"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "ai_cores": "estimated",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "atlas-300i-duo-x2-multi-96gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["hiascend-300iduo"],
+    "base": {
+      "memory_gb": [96, "published"],
+      "bandwidth_GBps": [408, "published"],
+      "power_w": [150, "published"],
+      "int8": [280, "published"],
+      "fp16_acc32": [140, "published"],
+      "ai_cores": [16, "derived", ["huawei-300iduo-guide"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["hiascend-300iduo"]],
+      "lanes": ["16", "published", ["hiascend-300iduo"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bandwidth_GBps": "official",
+      "power_w": "official",
+      "int8": "official",
+      "fp16_acc32": "official",
+      "ai_cores": "estimated",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

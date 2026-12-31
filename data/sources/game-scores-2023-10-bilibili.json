@@ -1,0 +1,2580 @@
+{
+  "source": {
+    "title": "2023年10月3DMark基准测试天梯图 | TimeSpy、PortRoyal、SpeedWay、WLE 【6750GRE】",
+    "author": "777号传感器",
+    "charts": "2023-10-31",
+    "edited": "2023-11-01",
+    "url": "https://www.bilibili.com/opus/858631036998778934",
+    "sourceCategory": "community"
+  },
+  "scores": {
+    "timespy": {
+      "desktop": [
+        {
+          "modelId": "rtx-4090",
+          "score": 36216
+        },
+        {
+          "modelId": "rtx-6000-ada",
+          "score": 30578
+        },
+        {
+          "modelId": "rx-7900-xtx",
+          "score": 30024
+        },
+        {
+          "modelId": "rtx-4080",
+          "score": 28127
+        },
+        {
+          "modelId": "rx-7900-xt",
+          "score": 26201
+        },
+        {
+          "modelId": "rtx-4070-ti",
+          "score": 22745
+        },
+        {
+          "modelId": "rx-6950-xt",
+          "score": 21875
+        },
+        {
+          "modelId": "rtx-3090-ti",
+          "score": 21740
+        },
+        {
+          "modelId": "rx-7900-gre",
+          "score": 20875
+        },
+        {
+          "modelId": "rx-6900-xt",
+          "score": 20623
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 19897
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 19593
+        },
+        {
+          "modelId": "rx-7800-xt",
+          "score": 19231
+        },
+        {
+          "modelId": "rx-6800-xt",
+          "score": 19188
+        },
+        {
+          "modelId": "rtx-3080-12gb",
+          "score": 18823
+        },
+        {
+          "modelId": "rtx-4070",
+          "score": 17803
+        },
+        {
+          "modelId": "rtx-3080",
+          "score": 17680
+        },
+        {
+          "modelId": "rtx-a6000",
+          "score": 17677
+        },
+        {
+          "modelId": "rx-7700-xt",
+          "score": 16820
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 15423
+        },
+        {
+          "modelId": "titan-rtx",
+          "score": 14991
+        },
+        {
+          "modelId": "rtx-3070-ti",
+          "score": 14811
+        },
+        {
+          "modelId": "rtx-2080-ti",
+          "score": 14623
+        },
+        {
+          "modelId": "rtx-6000",
+          "score": 13844
+        },
+        {
+          "modelId": "rtx-3070",
+          "score": 13716
+        },
+        {
+          "modelId": "rx-6750-xt",
+          "score": 13578
+        },
+        {
+          "modelId": "rtx-4060-ti",
+          "score": 13480
+        },
+        {
+          "modelId": "titan-v",
+          "score": 13181
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 13180
+        },
+        {
+          "modelId": "rx-6750-gre-12g",
+          "score": 13022
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 12804
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 12662
+        },
+        {
+          "modelId": "rtx-3060-ti-gddr6x",
+          "score": 12432
+        },
+        {
+          "modelId": "rtx-3060-ti",
+          "score": 11812
+        },
+        {
+          "modelId": "rtx-2080-super",
+          "score": 11637
+        },
+        {
+          "modelId": "rx-6750-gre-10g",
+          "score": 11102
+        },
+        {
+          "modelId": "rtx-2080",
+          "score": 11102
+        },
+        {
+          "modelId": "rx-6700",
+          "score": 11073
+        },
+        {
+          "modelId": "rtx-a4000",
+          "score": 11021
+        },
+        {
+          "modelId": "rx-7600",
+          "score": 10882
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 10616
+        },
+        {
+          "modelId": "rtx-4060",
+          "score": 10605
+        },
+        {
+          "modelId": "rtx-5000",
+          "score": 10594
+        },
+        {
+          "modelId": "titan-xp",
+          "score": 10266
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 10191
+        },
+        {
+          "modelId": "gtx-1080-ti",
+          "score": 9968
+        },
+        {
+          "modelId": "titan-x-pascal",
+          "score": 9892
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 9772
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 9720
+        },
+        {
+          "modelId": "radeon-pro-duo",
+          "score": 9472
+        },
+        {
+          "modelId": "rx-5700-xt",
+          "score": 9381
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 9141
+        },
+        {
+          "modelId": "radeon-vii",
+          "score": 8896
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 8812
+        },
+        {
+          "modelId": "rtx-3060-12gb",
+          "score": 8783
+        },
+        {
+          "modelId": "radeon-pro-w5700",
+          "score": 8397
+        },
+        {
+          "modelId": "rx-5700",
+          "score": 8296
+        },
+        {
+          "modelId": "rx-6600",
+          "score": 8096
+        },
+        {
+          "modelId": "rtx-2060-12gb",
+          "score": 7979
+        },
+        {
+          "modelId": "rtx-4000",
+          "score": 7849
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 7626
+        },
+        {
+          "modelId": "gtx-1080",
+          "score": 7568
+        },
+        {
+          "modelId": "rx-5600-xt",
+          "score": 7568
+        },
+        {
+          "modelId": "rx-vega-64",
+          "score": 7347
+        },
+        {
+          "modelId": "rtx-3060-8gb",
+          "score": 7234
+        },
+        {
+          "modelId": "gtx-1070-ti",
+          "score": 6850
+        },
+        {
+          "modelId": "rx-vega-56",
+          "score": 6764
+        },
+        {
+          "modelId": "radeon-pro-wx-9100",
+          "score": 6392
+        },
+        {
+          "modelId": "gtx-1660-ti",
+          "score": 6389
+        },
+        {
+          "modelId": "quadro-p5000",
+          "score": 6363
+        },
+        {
+          "modelId": "rtx-3050",
+          "score": 6193
+        },
+        {
+          "modelId": "gtx-1660-super",
+          "score": 6102
+        },
+        {
+          "modelId": "gtx-1070",
+          "score": 6081
+        },
+        {
+          "modelId": "gtx-980-ti",
+          "score": 5790
+        },
+        {
+          "modelId": "gtx-1660",
+          "score": 5462
+        },
+        {
+          "modelId": "gtx-titan-x",
+          "score": 5438
+        },
+        {
+          "modelId": "intel-arc-a380",
+          "score": 5285
+        },
+        {
+          "modelId": "r9-fury-x",
+          "score": 5233
+        },
+        {
+          "modelId": "rx-6500-xt",
+          "score": 4958
+        },
+        {
+          "modelId": "quadro-p4000",
+          "score": 4943
+        },
+        {
+          "modelId": "r9-fury",
+          "score": 4870
+        },
+        {
+          "modelId": "rx-5500-xt",
+          "score": 4855
+        },
+        {
+          "modelId": "radeon-pro-w5500",
+          "score": 4805
+        },
+        {
+          "modelId": "rx-590",
+          "score": 4779
+        },
+        {
+          "modelId": "gtx-1650-super",
+          "score": 4703
+        },
+        {
+          "modelId": "rx-5500",
+          "score": 4696
+        },
+        {
+          "modelId": "r9-nano",
+          "score": 4691
+        },
+        {
+          "modelId": "gtx-980",
+          "score": 4367
+        },
+        {
+          "modelId": "rx-580",
+          "score": 4344
+        },
+        {
+          "modelId": "r9-390x",
+          "score": 4261
+        },
+        {
+          "modelId": "gtx-1060-6gb",
+          "score": 4205
+        },
+        {
+          "modelId": "rx-480",
+          "score": 4134
+        },
+        {
+          "modelId": "r9-290x",
+          "score": 3991
+        },
+        {
+          "modelId": "r9-390",
+          "score": 3964
+        },
+        {
+          "modelId": "gtx-1060-5gb",
+          "score": 3917
+        },
+        {
+          "modelId": "rx-580-2048sp",
+          "score": 3880
+        },
+        {
+          "modelId": "radeon-pro-wx-7100",
+          "score": 3876
+        },
+        {
+          "modelId": "gtx-1060-3gb",
+          "score": 3874
+        },
+        {
+          "modelId": "rx-570",
+          "score": 3846
+        },
+        {
+          "modelId": "rx-6400",
+          "score": 3843
+        },
+        {
+          "modelId": "r9-290",
+          "score": 3705
+        },
+        {
+          "modelId": "rx-470",
+          "score": 3676
+        },
+        {
+          "modelId": "gtx-970",
+          "score": 3648
+        },
+        {
+          "modelId": "gtx-690",
+          "score": 3609
+        },
+        {
+          "modelId": "gtx-1650",
+          "score": 3520
+        },
+        {
+          "modelId": "quadro-p2200",
+          "score": 3410
+        },
+        {
+          "modelId": "gtx-780-ti",
+          "score": 3373
+        },
+        {
+          "modelId": "gtx-titan-black",
+          "score": 3136
+        },
+        {
+          "modelId": "r9-380x",
+          "score": 3006
+        },
+        {
+          "modelId": "quadro-p2000",
+          "score": 2981
+        },
+        {
+          "modelId": "gtx-titan",
+          "score": 2873
+        },
+        {
+          "modelId": "gtx-780",
+          "score": 2812
+        },
+        {
+          "modelId": "r9-380",
+          "score": 2751
+        },
+        {
+          "modelId": "r9-285",
+          "score": 2694
+        },
+        {
+          "modelId": "r9-280x",
+          "score": 2392
+        },
+        {
+          "modelId": "gtx-1050-ti",
+          "score": 2359
+        },
+        {
+          "modelId": "hd-7970",
+          "score": 2312
+        },
+        {
+          "modelId": "rx-6300",
+          "score": 2307
+        },
+        {
+          "modelId": "gtx-960",
+          "score": 2305
+        },
+        {
+          "modelId": "quadro-m4000",
+          "score": 2302
+        },
+        {
+          "modelId": "gtx-770",
+          "score": 2138
+        },
+        {
+          "modelId": "r9-280",
+          "score": 2081
+        },
+        {
+          "modelId": "gtx-1630",
+          "score": 2040
+        },
+        {
+          "modelId": "gtx-680",
+          "score": 2026
+        },
+        {
+          "modelId": "hd-7950",
+          "score": 1975
+        },
+        {
+          "modelId": "gtx-950",
+          "score": 1912
+        },
+        {
+          "modelId": "rx-560",
+          "score": 1862
+        },
+        {
+          "modelId": "gtx-670",
+          "score": 1831
+        },
+        {
+          "modelId": "r9-270x",
+          "score": 1800
+        },
+        {
+          "modelId": "rx-460",
+          "score": 1757
+        },
+        {
+          "modelId": "gtx-1050",
+          "score": 1726
+        },
+        {
+          "modelId": "radeon-pro-wx-5100",
+          "score": 1718
+        },
+        {
+          "modelId": "hd-7870",
+          "score": 1692
+        },
+        {
+          "modelId": "gtx-760",
+          "score": 1672
+        },
+        {
+          "modelId": "r9-270",
+          "score": 1625
+        },
+        {
+          "modelId": "radeon-pro-wx-4100",
+          "score": 1543
+        },
+        {
+          "modelId": "r7-370",
+          "score": 1520
+        },
+        {
+          "modelId": "intel-iris-xe-dg1",
+          "score": 1500
+        },
+        {
+          "modelId": "r7-260x",
+          "score": 1469
+        },
+        {
+          "modelId": "r7-360",
+          "score": 1366
+        },
+        {
+          "modelId": "hd-7850",
+          "score": 1338
+        },
+        {
+          "modelId": "gtx-660",
+          "score": 1322
+        },
+        {
+          "modelId": "gtx-750-ti",
+          "score": 1280
+        },
+        {
+          "modelId": "rx-550",
+          "score": 1193
+        },
+        {
+          "modelId": "gt-1030",
+          "score": 1089
+        },
+        {
+          "modelId": "gtx-750",
+          "score": 1064
+        },
+        {
+          "modelId": "radeon-pro-wx-2100",
+          "score": 911
+        },
+        {
+          "modelId": "gtx-650",
+          "score": 541
+        },
+        {
+          "modelId": "gt-1010",
+          "score": 525
+        },
+        {
+          "modelId": "gt-730",
+          "score": 308
+        },
+        {
+          "modelId": "gt-710",
+          "score": 194
+        },
+        {
+          "modelId": "gt-630",
+          "score": 173
+        },
+        {
+          "modelId": "gt-610",
+          "score": 86
+        }
+      ],
+      "laptop": [
+        {
+          "modelId": "rtx-4090-notebook",
+          "watts": 175,
+          "score": 22523
+        },
+        {
+          "modelId": "rtx-4090-notebook",
+          "watts": 150,
+          "score": 20711
+        },
+        {
+          "modelId": "rtx-4090-notebook",
+          "watts": 140,
+          "score": 19981
+        },
+        {
+          "modelId": "rtx-4080-notebook",
+          "watts": 175,
+          "score": 19134
+        },
+        {
+          "modelId": "rtx-4080-notebook",
+          "watts": 150,
+          "score": 17433
+        },
+        {
+          "modelId": "rtx-4080-notebook",
+          "watts": 140,
+          "score": 17121
+        },
+        {
+          "modelId": "rtx-3080-ti-notebook",
+          "watts": 175,
+          "score": 13169
+        },
+        {
+          "modelId": "rx-6850m-xt",
+          "watts": 175,
+          "score": 12600
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "watts": 150,
+          "score": 12305
+        },
+        {
+          "modelId": "rtx-4070-notebook",
+          "score": 12038
+        },
+        {
+          "modelId": "rx-6800m",
+          "score": 11791
+        },
+        {
+          "modelId": "rx-6850m-xt",
+          "watts": 140,
+          "score": 11760
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "watts": 130,
+          "score": 11601
+        },
+        {
+          "modelId": "rtx-3070-ti-notebook",
+          "watts": 150,
+          "score": 11335
+        },
+        {
+          "modelId": "rtx-2080-super-notebook",
+          "watts": 200,
+          "score": 11205
+        },
+        {
+          "modelId": "rtx-3080-ti-notebook",
+          "watts": 115,
+          "score": 11195
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "watts": 140,
+          "score": 11018
+        },
+        {
+          "modelId": "rtx-2080-notebook",
+          "watts": 200,
+          "score": 10821
+        },
+        {
+          "modelId": "intel-arc-a770m",
+          "score": 10694
+        },
+        {
+          "modelId": "rtx-4060-notebook",
+          "score": 10435
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "watts": 105,
+          "score": 10258
+        },
+        {
+          "modelId": "rx-7600m-xt",
+          "score": 10232
+        },
+        {
+          "modelId": "rtx-3070-ti-notebook",
+          "watts": 115,
+          "score": 10051
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "watts": 115,
+          "score": 10034
+        },
+        {
+          "modelId": "intel-arc-a730m",
+          "score": 10025
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "watts": 90,
+          "score": 10002
+        },
+        {
+          "modelId": "rtx-2080-super-notebook",
+          "watts": 150,
+          "score": 9861
+        },
+        {
+          "modelId": "rtx-2080-notebook",
+          "watts": 150,
+          "score": 9536
+        },
+        {
+          "modelId": "rx-6650m-xt",
+          "score": 9420
+        },
+        {
+          "modelId": "rx-7600s",
+          "score": 9259
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 140,
+          "score": 9250
+        },
+        {
+          "modelId": "rx-6700m",
+          "score": 9213
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 130,
+          "score": 9123
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "watts": 80,
+          "score": 9106
+        },
+        {
+          "modelId": "rx-6800s",
+          "score": 8964
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "watts": 95,
+          "score": 8914
+        },
+        {
+          "modelId": "rtx-4050-notebook",
+          "watts": 100,
+          "score": 8753
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 115,
+          "score": 8745
+        },
+        {
+          "modelId": "rtx-4050-notebook",
+          "watts": 80,
+          "score": 8498
+        },
+        {
+          "modelId": "rx-6650m",
+          "score": 8470
+        },
+        {
+          "modelId": "rtx-2070-super-notebook-3",
+          "watts": 115,
+          "score": 8389
+        },
+        {
+          "modelId": "rtx-2070-super-max-q",
+          "watts": 105,
+          "score": 8249
+        },
+        {
+          "modelId": "rx-6600m",
+          "score": 8160
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "watts": 80,
+          "score": 8156
+        },
+        {
+          "modelId": "rtx-2070-notebook-2",
+          "watts": 115,
+          "score": 8112
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 100,
+          "score": 8064
+        },
+        {
+          "modelId": "rtx-2080-max-q",
+          "watts": 90,
+          "score": 7969
+        },
+        {
+          "modelId": "rtx-2080-super-max-q",
+          "watts": 80,
+          "score": 7938
+        },
+        {
+          "modelId": "rtx-2070-super-notebook",
+          "watts": 100,
+          "score": 7902
+        },
+        {
+          "modelId": "rtx-2070-super-max-q",
+          "watts": 90,
+          "score": 7789
+        },
+        {
+          "modelId": "rx-6700s",
+          "score": 7773
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 95,
+          "score": 7671
+        },
+        {
+          "modelId": "rtx-2080-max-q",
+          "watts": 80,
+          "score": 7652
+        },
+        {
+          "modelId": "rtx-5000-max-q",
+          "score": 7600
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "watts": 85,
+          "score": 7495
+        },
+        {
+          "modelId": "rtx-2070-super-notebook",
+          "watts": 90,
+          "score": 7437
+        },
+        {
+          "modelId": "rtx-4050-notebook",
+          "watts": 50,
+          "score": 7321
+        },
+        {
+          "modelId": "rx-6600s",
+          "score": 7115
+        },
+        {
+          "modelId": "rtx-3060-max-q",
+          "watts": 70,
+          "score": 7101
+        },
+        {
+          "modelId": "rtx-2070-super-notebook",
+          "watts": 80,
+          "score": 7084
+        },
+        {
+          "modelId": "gtx-1080-notebook",
+          "score": 7084
+        },
+        {
+          "modelId": "rtx-2070-max-q",
+          "watts": 90,
+          "score": 6762
+        },
+        {
+          "modelId": "rtx-2060-notebook",
+          "watts": 115,
+          "score": 6754
+        },
+        {
+          "modelId": "rtx-3060-max-q",
+          "watts": 60,
+          "score": 6627
+        },
+        {
+          "modelId": "rtx-2070-max-q",
+          "watts": 80,
+          "score": 6354
+        },
+        {
+          "modelId": "rtx-2060-notebook",
+          "watts": 100,
+          "score": 6320
+        },
+        {
+          "modelId": "rtx-2060-max-q",
+          "watts": 65,
+          "score": 6171
+        },
+        {
+          "modelId": "rtx-3050-ti-notebook",
+          "watts": 90,
+          "score": 6160
+        },
+        {
+          "modelId": "gtx-1080-max-q",
+          "score": 6033
+        },
+        {
+          "modelId": "intel-arc-a550m",
+          "score": 6020
+        },
+        {
+          "modelId": "rx-5600m",
+          "score": 5942
+        },
+        {
+          "modelId": "rtx-3050-ti-notebook",
+          "watts": 75,
+          "score": 5901
+        },
+        {
+          "modelId": "rtx-3050-ti-notebook",
+          "watts": 80,
+          "score": 5821
+        },
+        {
+          "modelId": "rtx-2060-notebook",
+          "watts": 80,
+          "score": 5775
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "watts": 95,
+          "score": 5633
+        },
+        {
+          "modelId": "gtx-1660-ti-notebook",
+          "score": 5607
+        },
+        {
+          "modelId": "gtx-1070-notebook",
+          "score": 5536
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "watts": 80,
+          "score": 5498
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "watts": 75,
+          "score": 5100
+        },
+        {
+          "modelId": "gtx-1660-ti-max-q",
+          "score": 4989
+        },
+        {
+          "modelId": "gtx-1070-max-q",
+          "score": 4870
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "watts": 60,
+          "score": 4740
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "watts": 55,
+          "score": 4470
+        },
+        {
+          "modelId": "rx-5500m",
+          "score": 4328
+        },
+        {
+          "modelId": "rx-6500m",
+          "score": 4261
+        },
+        {
+          "modelId": "rtx-2050-4gb",
+          "watts": 60,
+          "score": 3850
+        },
+        {
+          "modelId": "gtx-1060-6gb-notebook-2",
+          "score": 3697
+        },
+        {
+          "modelId": "rtx-2050-4gb",
+          "watts": 40,
+          "score": 3685
+        },
+        {
+          "modelId": "gtx-1650-ti-notebook",
+          "score": 3682
+        },
+        {
+          "modelId": "gtx-1060-3gb-notebook-2",
+          "score": 3655
+        },
+        {
+          "modelId": "mx570",
+          "score": 3625
+        },
+        {
+          "modelId": "intel-arc-a370m",
+          "score": 3508
+        },
+        {
+          "modelId": "gtx-1650-notebook",
+          "score": 3446
+        },
+        {
+          "modelId": "gtx-1060-max-q",
+          "score": 3439
+        },
+        {
+          "modelId": "gtx-1650-ti-max-q",
+          "score": 3145
+        },
+        {
+          "modelId": "gtx-1650-max-q",
+          "score": 2980
+        },
+        {
+          "modelId": "gtx-980m",
+          "score": 2939
+        },
+        {
+          "modelId": "intel-arc-a350m",
+          "score": 2594
+        },
+        {
+          "modelId": "mx550-gd6",
+          "watts": 35,
+          "score": 2510
+        },
+        {
+          "modelId": "gtx-1050-ti-notebook",
+          "score": 2475
+        },
+        {
+          "modelId": "gtx-1050-max-q",
+          "score": 2416
+        },
+        {
+          "modelId": "gtx-970m",
+          "score": 2385
+        },
+        {
+          "modelId": "mx450",
+          "watts": 30.5,
+          "memoryGbps": 10,
+          "score": 2340
+        },
+        {
+          "modelId": "gtx-1050-notebook",
+          "score": 2228
+        },
+        {
+          "modelId": "rx-560x-laptop",
+          "score": 1956
+        },
+        {
+          "modelId": "gtx-965m",
+          "score": 1908
+        },
+        {
+          "modelId": "gtx-880m",
+          "score": 1766
+        },
+        {
+          "modelId": "gtx-960m",
+          "score": 1341
+        },
+        {
+          "modelId": "gtx-860m",
+          "score": 1250
+        },
+        {
+          "modelId": "mx330",
+          "score": 1230
+        },
+        {
+          "modelId": "mx250",
+          "watts": 25,
+          "score": 1189
+        },
+        {
+          "modelId": "mx150",
+          "score": 1104
+        },
+        {
+          "modelId": "gtx-950m",
+          "score": 1068
+        },
+        {
+          "modelId": "gtx-850m",
+          "score": 1062
+        },
+        {
+          "modelId": "mx230",
+          "score": 840
+        },
+        {
+          "modelId": "mx130",
+          "score": 641
+        },
+        {
+          "modelId": "geforce-940mx",
+          "score": 577
+        },
+        {
+          "modelId": "mx110",
+          "score": 515
+        },
+        {
+          "modelId": "geforce-940m",
+          "score": 506
+        },
+        {
+          "modelId": "geforce-840m",
+          "score": 497
+        }
+      ],
+      "integrated": [
+        {
+          "modelId": "radeon-rx-vega-m-gh-graphics",
+          "score": 3076
+        },
+        {
+          "modelId": "radeon-780m-lpddr5-7500",
+          "score": 3021
+        },
+        {
+          "modelId": "radeon-780m-lpddr5-6400",
+          "score": 2898
+        },
+        {
+          "modelId": "radeon-780m-ddr5-5600",
+          "score": 2791
+        },
+        {
+          "modelId": "radeon-780m-average",
+          "score": 2788
+        },
+        {
+          "modelId": "radeon-780m-ddr5-4800",
+          "score": 2601
+        },
+        {
+          "modelId": "radeon-680m-lpddr5-6400",
+          "score": 2458
+        },
+        {
+          "modelId": "radeon-680m-ddr5-4800",
+          "score": 2393
+        },
+        {
+          "modelId": "radeon-680m-average",
+          "score": 2357
+        },
+        {
+          "modelId": "radeon-rx-vega-m-gl-graphics",
+          "score": 2276
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-lpddr5-5600",
+          "score": 1832
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-ddr5-4800",
+          "score": 1809
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-lpddr5-5200",
+          "score": 1805
+        },
+        {
+          "modelId": "radeon-760m",
+          "score": 1736
+        },
+        {
+          "modelId": "radeon-660m",
+          "score": 1681
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-lpddr4x-4266",
+          "score": 1628
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-average",
+          "score": 1486
+        },
+        {
+          "modelId": "radeon-rx-vega-8",
+          "score": 1423
+        },
+        {
+          "modelId": "radeon-rx-vega-11",
+          "score": 1332
+        },
+        {
+          "modelId": "iris-xe-g7-96eu-ddr4-3200",
+          "score": 1243
+        },
+        {
+          "modelId": "iris-xe-graphics-g7-80eu",
+          "score": 1231
+        },
+        {
+          "modelId": "radeon-rx-vega-7",
+          "score": 1206
+        },
+        {
+          "modelId": "radeon-rx-vega-5",
+          "score": 874
+        },
+        {
+          "modelId": "radeon-rx-vega-6",
+          "score": 842
+        },
+        {
+          "modelId": "iris-pro-graphics-580",
+          "score": 812
+        },
+        {
+          "modelId": "uhd-770-32eu",
+          "score": 793
+        },
+        {
+          "modelId": "iris-xe-graphics-g4-64eu",
+          "score": 756
+        },
+        {
+          "modelId": "rdna-2cu-ryzen-7000",
+          "score": 750
+        },
+        {
+          "modelId": "uhd-750-32eu",
+          "score": 658
+        },
+        {
+          "modelId": "iris-pro-graphics-6200",
+          "score": 636
+        },
+        {
+          "modelId": "iris-plus-graphics-655",
+          "score": 634
+        },
+        {
+          "modelId": "iris-plus-graphics-650",
+          "score": 619
+        },
+        {
+          "modelId": "uhd-730-24eu",
+          "score": 618
+        },
+        {
+          "modelId": "iris-plus-graphics-640",
+          "score": 588
+        },
+        {
+          "modelId": "iris-graphics-550",
+          "score": 588
+        },
+        {
+          "modelId": "iris-graphics-540",
+          "score": 464
+        },
+        {
+          "modelId": "uhd-graphics-p630",
+          "score": 445
+        },
+        {
+          "modelId": "uhd-graphics-630",
+          "score": 437
+        },
+        {
+          "modelId": "radeon-rx-vega-3",
+          "score": 417
+        },
+        {
+          "modelId": "uhd-710-16eu",
+          "score": 416
+        },
+        {
+          "modelId": "iris-graphics-6100",
+          "score": 409
+        },
+        {
+          "modelId": "hd-graphics-630",
+          "score": 394
+        },
+        {
+          "modelId": "hd-graphics-630-mobile",
+          "score": 384
+        },
+        {
+          "modelId": "uhd-graphics-620",
+          "score": 357
+        },
+        {
+          "modelId": "iris-graphics-520",
+          "score": 346
+        },
+        {
+          "modelId": "hd-graphics-620",
+          "score": 332
+        },
+        {
+          "modelId": "radeon-rx-vega-2",
+          "score": 328
+        },
+        {
+          "modelId": "iris-graphics-520",
+          "score": 302
+        },
+        {
+          "modelId": "hd-graphics-5500",
+          "score": 233
+        },
+        {
+          "modelId": "uhd-graphics-610",
+          "score": 221
+        },
+        {
+          "modelId": "uhd-graphics-605",
+          "score": 136
+        },
+        {
+          "modelId": "uhd-graphics-600",
+          "score": 125
+        }
+      ]
+    },
+    "timespyextreme": {
+      "desktop": [
+        {
+          "modelId": "rtx-4090",
+          "score": 19484
+        },
+        {
+          "modelId": "rx-7900-xtx",
+          "score": 14829
+        },
+        {
+          "modelId": "rtx-4080-16gb",
+          "score": 14001
+        },
+        {
+          "modelId": "rx-7900-xt",
+          "score": 12707
+        },
+        {
+          "modelId": "rtx-3090-ti",
+          "score": 11295
+        },
+        {
+          "modelId": "rtx-4070-ti",
+          "score": 10920
+        },
+        {
+          "modelId": "rx-6950-xt",
+          "score": 10669
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 10280
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 10038
+        },
+        {
+          "modelId": "rx-6900-xt",
+          "score": 9975
+        },
+        {
+          "modelId": "rx-7900-gre",
+          "score": 9876
+        },
+        {
+          "modelId": "rtx-3080-12gb",
+          "score": 9371
+        },
+        {
+          "modelId": "rx-7800-xt",
+          "score": 9288
+        },
+        {
+          "modelId": "rx-6800-xt",
+          "score": 9236
+        },
+        {
+          "modelId": "rtx-3080",
+          "score": 8896
+        },
+        {
+          "modelId": "rtx-4070",
+          "score": 8503
+        },
+        {
+          "modelId": "rx-7700-xt",
+          "score": 7764
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 7684
+        },
+        {
+          "modelId": "rtx-3070-ti",
+          "score": 7401
+        },
+        {
+          "modelId": "titan-rtx",
+          "score": 7341
+        },
+        {
+          "modelId": "titan-v",
+          "score": 7112
+        },
+        {
+          "modelId": "rtx-2080-ti",
+          "score": 7016
+        },
+        {
+          "modelId": "rtx-3070",
+          "score": 6794
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 6418
+        },
+        {
+          "modelId": "rx-6750-xt",
+          "score": 6310
+        },
+        {
+          "modelId": "rtx-4060-ti-8gb",
+          "score": 6202
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 6113
+        },
+        {
+          "modelId": "rtx-3060-ti-gddr6x",
+          "score": 6110
+        },
+        {
+          "modelId": "rx-6750-gre-12g",
+          "score": 6012
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 5959
+        },
+        {
+          "modelId": "rtx-3060-ti",
+          "score": 5745
+        },
+        {
+          "modelId": "rtx-2080-super",
+          "score": 5385
+        },
+        {
+          "modelId": "rtx-2080",
+          "score": 5150
+        },
+        {
+          "modelId": "rx-6700",
+          "score": 5132
+        },
+        {
+          "modelId": "rx-6750-gre-10g",
+          "score": 5043
+        },
+        {
+          "modelId": "rtx-4060",
+          "score": 5035
+        },
+        {
+          "modelId": "rx-7600",
+          "score": 5032
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 4997
+        },
+        {
+          "modelId": "titan-xp",
+          "score": 4906
+        },
+        {
+          "modelId": "titan-x-pascal",
+          "score": 4859
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 4770
+        },
+        {
+          "modelId": "gtx-1080-ti",
+          "score": 4666
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 4568
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 4412
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 4391
+        },
+        {
+          "modelId": "rx-5700-xt",
+          "score": 4353
+        },
+        {
+          "modelId": "radeon-vii",
+          "score": 4347
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 4146
+        },
+        {
+          "modelId": "rtx-3060-12gb",
+          "score": 4101
+        },
+        {
+          "modelId": "rx-5700",
+          "score": 3836
+        },
+        {
+          "modelId": "rx-6600",
+          "score": 3711
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 3516
+        },
+        {
+          "modelId": "rx-5600-xt",
+          "score": 3493
+        }
+      ]
+    },
+    "portroyal": {
+      "desktop": [
+        {
+          "modelId": "rtx-4090",
+          "score": 26341
+        },
+        {
+          "modelId": "rtx-4080-16gb",
+          "score": 17830
+        },
+        {
+          "modelId": "rx-7900-xtx",
+          "score": 15487
+        },
+        {
+          "modelId": "rtx-3090-ti",
+          "score": 14923
+        },
+        {
+          "modelId": "rtx-4070-ti",
+          "score": 14020
+        },
+        {
+          "modelId": "rx-7900-xt",
+          "score": 13630
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 13620
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 13262
+        },
+        {
+          "modelId": "rtx-a6000",
+          "score": 12268
+        },
+        {
+          "modelId": "rtx-3080-12gb",
+          "score": 12231
+        },
+        {
+          "modelId": "rtx-3080",
+          "score": 11579
+        },
+        {
+          "modelId": "rx-7900-gre",
+          "score": 11324
+        },
+        {
+          "modelId": "rtx-4070",
+          "score": 10985
+        },
+        {
+          "modelId": "rx-6950-xt",
+          "score": 10967
+        },
+        {
+          "modelId": "rx-6900-xt",
+          "score": 10403
+        },
+        {
+          "modelId": "rx-7800-xt",
+          "score": 10275
+        },
+        {
+          "modelId": "rx-6800-xt",
+          "score": 9548
+        },
+        {
+          "modelId": "rtx-a5000",
+          "score": 9284
+        },
+        {
+          "modelId": "rtx-2080-ti",
+          "score": 9109
+        },
+        {
+          "modelId": "rtx-8000",
+          "score": 8918
+        },
+        {
+          "modelId": "rx-7700-xt",
+          "score": 8911
+        },
+        {
+          "modelId": "rtx-3070-ti",
+          "score": 8876
+        },
+        {
+          "modelId": "rtx-6000",
+          "score": 8740
+        },
+        {
+          "modelId": "rtx-a4500",
+          "score": 8354
+        },
+        {
+          "modelId": "rtx-3070",
+          "score": 8308
+        },
+        {
+          "modelId": "rtx-4060-ti-8gb",
+          "score": 8027
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 7800
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 7012
+        },
+        {
+          "modelId": "rtx-2080-super",
+          "score": 7006
+        },
+        {
+          "modelId": "rtx-3060-ti",
+          "score": 6981
+        },
+        {
+          "modelId": "rtx-a4000",
+          "score": 6738
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 6691
+        },
+        {
+          "modelId": "rx-6750-gre-12g",
+          "score": 6566
+        },
+        {
+          "modelId": "rtx-5000",
+          "score": 6483
+        },
+        {
+          "modelId": "rtx-2080",
+          "score": 6436
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 6040
+        },
+        {
+          "modelId": "rtx-4060",
+          "score": 6027
+        },
+        {
+          "modelId": "rx-6750-xt",
+          "score": 5994
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 5973
+        },
+        {
+          "modelId": "rx-7600",
+          "score": 5401
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 5158
+        },
+        {
+          "modelId": "rtx-3060-12gb",
+          "score": 5153
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 5128
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 5078
+        },
+        {
+          "modelId": "rx-6750-gre-10g",
+          "score": 5054
+        },
+        {
+          "modelId": "rtx-4000",
+          "score": 4586
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 4550
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 4511
+        },
+        {
+          "modelId": "rtx-2060-12gb",
+          "score": 4498
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 4155
+        },
+        {
+          "modelId": "titan-v",
+          "score": 3888
+        },
+        {
+          "modelId": "rtx-3050",
+          "score": 3539
+        },
+        {
+          "modelId": "rtx-a2000",
+          "score": 3376
+        },
+        {
+          "modelId": "gtx-1080-ti",
+          "score": 2195
+        }
+      ],
+      "laptop": [
+        {
+          "modelId": "rtx-4090-notebook",
+          "score": 13017
+        },
+        {
+          "modelId": "rtx-4080-notebook",
+          "score": 12234
+        },
+        {
+          "modelId": "rtx-3080-ti-notebook",
+          "score": 7915
+        },
+        {
+          "modelId": "rtx-3080-notebook",
+          "score": 7254
+        },
+        {
+          "modelId": "rtx-4070-notebook",
+          "score": 7124
+        },
+        {
+          "modelId": "rtx-3070-ti-notebook",
+          "score": 6871
+        },
+        {
+          "modelId": "rtx-2080-super-notebook-3",
+          "score": 6306
+        },
+        {
+          "modelId": "rtx-3070-notebook",
+          "score": 6269
+        },
+        {
+          "modelId": "rtx-4060-notebook",
+          "score": 6135
+        },
+        {
+          "modelId": "rtx-2080-notebook-2",
+          "score": 5994
+        },
+        {
+          "modelId": "rtx-a4000-mobile",
+          "score": 5770
+        },
+        {
+          "modelId": "rx-6850m-xt",
+          "score": 5520
+        },
+        {
+          "modelId": "rx-6800m",
+          "score": 5490
+        },
+        {
+          "modelId": "intel-arc-a770m",
+          "score": 5399
+        },
+        {
+          "modelId": "rtx-4050-notebook",
+          "score": 5217
+        },
+        {
+          "modelId": "rx-7600m-xt",
+          "score": 5159
+        },
+        {
+          "modelId": "intel-arc-a730m",
+          "score": 5105
+        },
+        {
+          "modelId": "rtx-2080-super-max-q",
+          "score": 5035
+        },
+        {
+          "modelId": "rtx-2070-super-notebook-3",
+          "score": 5014
+        },
+        {
+          "modelId": "rtx-3060-notebook",
+          "score": 4700
+        },
+        {
+          "modelId": "rtx-2070-super-max-q",
+          "score": 4635
+        },
+        {
+          "modelId": "rtx-2080-max-q",
+          "score": 4626
+        },
+        {
+          "modelId": "rx-7600s",
+          "score": 4535
+        },
+        {
+          "modelId": "rtx-5000-max-q",
+          "score": 4529
+        },
+        {
+          "modelId": "rtx-5000-notebook",
+          "score": 4489
+        },
+        {
+          "modelId": "rtx-2070-notebook-2",
+          "score": 4438
+        },
+        {
+          "modelId": "rx-6650m-xt",
+          "score": 4320
+        },
+        {
+          "modelId": "rx-6700m",
+          "score": 4206
+        },
+        {
+          "modelId": "rx-6800s",
+          "score": 4178
+        },
+        {
+          "modelId": "rtx-4000-max-q",
+          "score": 4037
+        },
+        {
+          "modelId": "rtx-2070-max-q",
+          "score": 3949
+        },
+        {
+          "modelId": "rx-6650m",
+          "score": 3820
+        },
+        {
+          "modelId": "rx-6600m",
+          "score": 3764
+        },
+        {
+          "modelId": "rx-6700s",
+          "score": 3515
+        },
+        {
+          "modelId": "rtx-4000-notebook",
+          "score": 3345
+        },
+        {
+          "modelId": "rtx-2060-notebook-2",
+          "score": 3335
+        },
+        {
+          "modelId": "rtx-2060-max-q-notebook",
+          "score": 3192
+        },
+        {
+          "modelId": "rtx-3000-mobile",
+          "score": 3058
+        },
+        {
+          "modelId": "rx-6600s",
+          "score": 889
+        },
+        {
+          "modelId": "rtx-3050-ti-notebook",
+          "score": 548
+        },
+        {
+          "modelId": "rtx-3050-notebook",
+          "score": 547
+        },
+        {
+          "modelId": "rtx-a2000-mobile",
+          "score": 449
+        }
+      ]
+    },
+    "speedway": {
+      "desktop": [
+        {
+          "modelId": "rtx-4090",
+          "score": 10003
+        },
+        {
+          "modelId": "rtx-4080-16gb",
+          "score": 7158
+        },
+        {
+          "modelId": "rx-7900-xtx",
+          "score": 6147
+        },
+        {
+          "modelId": "rtx-3090-ti",
+          "score": 5888
+        },
+        {
+          "modelId": "rtx-4070-ti",
+          "score": 5425
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 5366
+        },
+        {
+          "modelId": "rtx-3080-ti",
+          "score": 5310
+        },
+        {
+          "modelId": "rx-7900-xt",
+          "score": 5161
+        },
+        {
+          "modelId": "rtx-3080-12gb",
+          "score": 5072
+        },
+        {
+          "modelId": "rtx-3080",
+          "score": 4605
+        },
+        {
+          "modelId": "rtx-4070",
+          "score": 4397
+        },
+        {
+          "modelId": "rx-7900-gre",
+          "score": 4073
+        },
+        {
+          "modelId": "rx-6950-xt",
+          "score": 4029
+        },
+        {
+          "modelId": "rx-6900-xt",
+          "score": 3852
+        },
+        {
+          "modelId": "rx-7800-xt",
+          "score": 3844
+        },
+        {
+          "modelId": "rtx-3070-ti",
+          "score": 3754
+        },
+        {
+          "modelId": "rx-6800-xt",
+          "score": 3584
+        },
+        {
+          "modelId": "rtx-3070",
+          "score": 3439
+        },
+        {
+          "modelId": "titan-rtx",
+          "score": 3215
+        },
+        {
+          "modelId": "rtx-4060-ti-8gb",
+          "score": 3165
+        },
+        {
+          "modelId": "rtx-3060-ti-gddr6x",
+          "score": 3090
+        },
+        {
+          "modelId": "rtx-2080-ti",
+          "score": 3040
+        },
+        {
+          "modelId": "rx-7700-xt",
+          "score": 3023
+        },
+        {
+          "modelId": "rx-6800",
+          "score": 2984
+        },
+        {
+          "modelId": "rtx-3060-ti",
+          "score": 2949
+        },
+        {
+          "modelId": "rtx-4060",
+          "score": 2522
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 2411
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 2357
+        },
+        {
+          "modelId": "rx-6750-xt",
+          "score": 2308
+        },
+        {
+          "modelId": "rx-6750-gre-12g",
+          "score": 2297
+        },
+        {
+          "modelId": "intel-arc-a580",
+          "score": 2250
+        },
+        {
+          "modelId": "rtx-2080-super",
+          "score": 2221
+        },
+        {
+          "modelId": "rx-6700-xt",
+          "score": 2210
+        },
+        {
+          "modelId": "rtx-3060-12gb",
+          "score": 2171
+        },
+        {
+          "modelId": "rtx-2080",
+          "score": 2170
+        },
+        {
+          "modelId": "rtx-2070-super",
+          "score": 2070
+        },
+        {
+          "modelId": "rx-6750-gre-10g",
+          "score": 1976
+        },
+        {
+          "modelId": "rx-7600",
+          "score": 1949
+        },
+        {
+          "modelId": "rx-6700",
+          "score": 1929
+        },
+        {
+          "modelId": "rtx-2070",
+          "score": 1893
+        },
+        {
+          "modelId": "rtx-2060-super",
+          "score": 1839
+        },
+        {
+          "modelId": "rx-6650-xt",
+          "score": 1651
+        },
+        {
+          "modelId": "rx-6600-xt",
+          "score": 1631
+        },
+        {
+          "modelId": "rtx-2060-12gb",
+          "score": 1571
+        },
+        {
+          "modelId": "rx-6600",
+          "score": 1392
+        },
+        {
+          "modelId": "rtx-2060",
+          "score": 1384
+        }
+      ]
+    },
+    "wildlifeextreme": {
+      "desktop": [
+        {
+          "modelId": "gtx-1650",
+          "score": 7346
+        },
+        {
+          "modelId": "gtx-1050",
+          "score": 3843
+        },
+        {
+          "modelId": "gt-1030",
+          "score": 2283
+        }
+      ],
+      "integrated": [
+        {
+          "modelId": "amd-radeon-680m",
+          "score": 4132
+        },
+        {
+          "modelId": "amd-radeon-vega-8",
+          "score": 2573
+        },
+        {
+          "modelId": "intel-uhd-graphics-730",
+          "score": 1525
+        },
+        {
+          "modelId": "intel-uhd-graphics-630",
+          "score": 939
+        }
+      ],
+      "soc": [
+        {
+          "modelId": "snapdragon-x-elite-adreno-gpu",
+          "score": 7443
+        },
+        {
+          "modelId": "apple-m2-apple8-10",
+          "score": 6864
+        },
+        {
+          "modelId": "apple-m2-apple8-8",
+          "score": 5645
+        },
+        {
+          "modelId": "snapdragon-8-gen-3-adreno-750",
+          "score": 5170
+        },
+        {
+          "modelId": "apple-m1-apple7-8",
+          "score": 5105
+        },
+        {
+          "modelId": "apple-m1-apple7-7",
+          "score": 4394
+        },
+        {
+          "modelId": "apple-a17-pro-apple9-6",
+          "score": 4389
+        },
+        {
+          "modelId": "dimensity-9200-immortalis-g715-mc11",
+          "score": 3866
+        },
+        {
+          "modelId": "snapdragon-8-gen-2-adreno-740",
+          "score": 3712
+        },
+        {
+          "modelId": "dimensity-9200-immortalis-g715-mc11-2",
+          "score": 3572
+        },
+        {
+          "modelId": "apple-a16-bionic-apple8-5",
+          "score": 3335
+        },
+        {
+          "modelId": "snapdragon-8cx-gen-3-adreno-690",
+          "score": 3067
+        },
+        {
+          "modelId": "apple-a15-bionic-apple8-5",
+          "score": 3012
+        },
+        {
+          "modelId": "snapdragon-8-gen-1-adreno-730",
+          "score": 2798
+        },
+        {
+          "modelId": "snapdragon-8-gen-1-adreno-730-2",
+          "score": 2561
+        },
+        {
+          "modelId": "dimensity-9000-mali-g710-mc10",
+          "score": 2542
+        },
+        {
+          "modelId": "apple-a15-bionic-apple8-4",
+          "score": 2479
+        },
+        {
+          "modelId": "google-tensor-g3-mali-g715-mc10",
+          "score": 2396
+        },
+        {
+          "modelId": "dimensity-9000-mali-g710-mc10-2",
+          "score": 2337
+        },
+        {
+          "modelId": "apple-a14-bionic-apple7-4",
+          "score": 2323
+        },
+        {
+          "modelId": "apple-a13-bionic-apple6-4",
+          "score": 2074
+        },
+        {
+          "modelId": "exynos-2200-xclipse-920",
+          "score": 1982
+        },
+        {
+          "modelId": "google-tensor-mali-g78-mp20",
+          "score": 1946
+        },
+        {
+          "modelId": "google-tensor-g2-mali-g710-mc10",
+          "score": 1841
+        },
+        {
+          "modelId": "exynos-2100-mali-g78-mp14",
+          "score": 1807
+        },
+        {
+          "modelId": "kirin-9000-mali-g78-mp24",
+          "score": 1686
+        },
+        {
+          "modelId": "kirin-9000e-mali-g78-mp22",
+          "score": 1672
+        },
+        {
+          "modelId": "kirin-9000l-mali-g78-mp22",
+          "score": 1670
+        },
+        {
+          "modelId": "dimensity-8200-mali-g610-mc6",
+          "score": 1537
+        },
+        {
+          "modelId": "snapdragon-8cx-gen-2-adreno-680",
+          "score": 1534
+        },
+        {
+          "modelId": "snapdragon-888-5g-adreno-660",
+          "score": 1532
+        },
+        {
+          "modelId": "snapdragon-888-5g-adreno-660-2",
+          "score": 1532
+        },
+        {
+          "modelId": "kirin-9000s-maleoon-910",
+          "score": 1522
+        },
+        {
+          "modelId": "apple-a12-bionic-apple5-4",
+          "score": 1491
+        },
+        {
+          "modelId": "snapdragon-8cx-adreno-680",
+          "score": 1425
+        },
+        {
+          "modelId": "exynos-990-mali-g77-mp11",
+          "score": 1414
+        },
+        {
+          "modelId": "dimensity-8100-mali-g610-mc6",
+          "score": 1355
+        },
+        {
+          "modelId": "exynos-1080-mali-g78-mp10",
+          "score": 1306
+        },
+        {
+          "modelId": "dimensity-1200-mali-g77-mc9",
+          "score": 1281
+        },
+        {
+          "modelId": "snapdragon-870-5g-adreno-650",
+          "score": 1226
+        },
+        {
+          "modelId": "snapdragon-865-5g-adreno-650",
+          "score": 1218
+        },
+        {
+          "modelId": "dimensity-1100-mali-g77-mc9",
+          "score": 1215
+        },
+        {
+          "modelId": "dimensity-1000-mali-g77-mc9",
+          "score": 1167
+        },
+        {
+          "modelId": "snapdragon-865-5g-adreno-650-2",
+          "score": 1116
+        },
+        {
+          "modelId": "kirin-990-5g-mali-g76-mp16",
+          "score": 1027
+        },
+        {
+          "modelId": "exynos-9-octa-9825-mali-g76-mp12",
+          "score": 1003
+        },
+        {
+          "modelId": "snapdragon-860-adreno-640",
+          "score": 980
+        },
+        {
+          "modelId": "exynos-9-octa-9820-mali-g76-mp12",
+          "score": 946
+        },
+        {
+          "modelId": "apple-a11-apple4-3",
+          "score": 910
+        },
+        {
+          "modelId": "snapdragon-855-adreno-640",
+          "score": 881
+        },
+        {
+          "modelId": "snapdragon-780g-adreno-642",
+          "score": 834
+        },
+        {
+          "modelId": "snapdragon-782g-adreno-642l",
+          "score": 801
+        },
+        {
+          "modelId": "kirin-985-5g-mali-g77-mp8",
+          "score": 764
+        },
+        {
+          "modelId": "snapdragon-778g-adreno-642l",
+          "score": 739
+        },
+        {
+          "modelId": "dimensity-820-mali-g57-mc5",
+          "score": 713
+        },
+        {
+          "modelId": "snapdragon-778g-adreno-642l-2",
+          "score": 695
+        },
+        {
+          "modelId": "kirin-980-mali-g76-mp10",
+          "score": 677
+        },
+        {
+          "modelId": "apple-a10-powervr-gt7600-plus-mp6",
+          "score": 664
+        },
+        {
+          "modelId": "dimensity-920-mali-g68-mc4",
+          "score": 647
+        },
+        {
+          "modelId": "kirin-820e-5g-mali-g57-mp6",
+          "score": 642
+        },
+        {
+          "modelId": "dimensity-900-mali-g68-mc4",
+          "score": 592
+        },
+        {
+          "modelId": "snapdragon-845-adreno-630",
+          "score": 505
+        },
+        {
+          "modelId": "dimensity-800u-mali-g57-mc3",
+          "score": 473
+        },
+        {
+          "modelId": "snapdragon-765g-adreno-620",
+          "score": 445
+        },
+        {
+          "modelId": "helio-g90-mali-g76-3eemc4",
+          "score": 419
+        },
+        {
+          "modelId": "helio-g95-mali-g76-mc4",
+          "score": 417
+        },
+        {
+          "modelId": "helio-g90t-mali-g76-3eemc4",
+          "score": 381
+        },
+        {
+          "modelId": "kirin-810-mali-g52-mp6",
+          "score": 381
+        },
+        {
+          "modelId": "snapdragon-835-adreno-540",
+          "score": 375
+        },
+        {
+          "modelId": "dimensity-720-mali-g57-mc3",
+          "score": 363
+        },
+        {
+          "modelId": "snapdragon-695-adreno-619",
+          "score": 362
+        },
+        {
+          "modelId": "dimensity-810-mali-g57-mc2",
+          "score": 359
+        },
+        {
+          "modelId": "dimensity-720-mali-g57-mc3",
+          "score": 349
+        },
+        {
+          "modelId": "snapdragon-750g-adreno-619",
+          "score": 337
+        },
+        {
+          "modelId": "snapdragon-732g-adreno-618",
+          "score": 336
+        },
+        {
+          "modelId": "dimensity-700-mali-g57-mc2",
+          "score": 320
+        },
+        {
+          "modelId": "helio-g96-mali-g57-mc2",
+          "score": 320
+        },
+        {
+          "modelId": "snapdragon-720g-adreno-618",
+          "score": 315
+        },
+        {
+          "modelId": "snapdragon-480-5g-adreno-619",
+          "score": 293
+        },
+        {
+          "modelId": "snapdragon-480-5g-adreno-619-2",
+          "score": 290
+        },
+        {
+          "modelId": "snapdragon-730-adreno-618",
+          "score": 269
+        },
+        {
+          "modelId": "snapdragon-730g-adreno-618",
+          "score": 254
+        },
+        {
+          "modelId": "snapdragon-690-adreno-619l",
+          "score": 252
+        },
+        {
+          "modelId": "snapdragon-710-adreno-616",
+          "score": 228
+        },
+        {
+          "modelId": "helio-p70-mali-g72-mp3",
+          "score": 209
+        },
+        {
+          "modelId": "snapdragon-670-adreno-615",
+          "score": 197
+        },
+        {
+          "modelId": "snapdragon-710-adreno-616",
+          "score": 184
+        },
+        {
+          "modelId": "helio-g88-mali-g52-mc2",
+          "score": 182
+        },
+        {
+          "modelId": "helio-g85-mali-g52-mc2",
+          "score": 181
+        },
+        {
+          "modelId": "helio-g80-mali-g52-mc2",
+          "score": 174
+        },
+        {
+          "modelId": "helio-p70m-mali-g72-mp3",
+          "score": 173
+        }
+      ]
+    }
+  }
+}

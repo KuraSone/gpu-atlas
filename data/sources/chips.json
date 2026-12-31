@@ -1,0 +1,4089 @@
+{
+  "ACM-G10": {
+    "arch": "Xe HPG",
+    "process": {
+      "value": "TSMC N6",
+      "status": "published",
+      "sources": [
+        "intel-com-890dd7ab30"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 406,
+      "status": "reference",
+      "sources": [
+        "videocardz-com-1d436fa357"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 21.7,
+      "status": "reference",
+      "sources": [
+        "videocardz-com-1d436fa357"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "ACM-G11": {
+    "arch": "Xe HPG",
+    "process": {
+      "value": "TSMC N6",
+      "status": "published",
+      "sources": [
+        "intel-com-edcf4ae67b"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 157,
+      "status": "reference",
+      "sources": [
+        "videocardz-com-1d436fa357"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 7.2,
+      "status": "reference",
+      "sources": [
+        "videocardz-com-1d436fa357"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "ACM-G12": {
+    "arch": "Xe HPG",
+    "process": {
+      "value": "TSMC N6",
+      "status": "published",
+      "sources": [
+        "intel-com-c41a60beca"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 269,
+      "status": "reference",
+      "sources": [
+        "hmc-tech-com-e4fc568609",
+        "topcpu-net-12cc4e2cbe"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 11.5,
+      "status": "reference",
+      "sources": [
+        "hmc-tech-com-e4fc568609",
+        "topcpu-net-12cc4e2cbe"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "AD102": {
+    "arch": "Ada Lovelace",
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-f7399cc083"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-8bdce78b44"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 608.5,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-8bdce78b44"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 76.3,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-c06f7e7e7f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "AD103": {
+    "arch": "Ada Lovelace",
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-24dd52725f"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 378.6,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-24dd52725f"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 45.9,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-24dd52725f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "AD104": {
+    "arch": "Ada Lovelace",
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-79343a3963"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-56a5afe9fe"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 294.5,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-56a5afe9fe"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 35.8,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-7d026149a5"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "AD106": {
+    "arch": "Ada Lovelace",
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-40-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 190,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-40-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 22.9,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-40-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "AD107": {
+    "arch": "Ada Lovelace",
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "nvidia-com-7bac61875d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 146,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-40-series",
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 18.9,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-40-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Aerith": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-391a089c45"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 163,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-391a089c45"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Aerith Plus": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "reference",
+      "sources": [
+        "notebookcheck-net-d5bc7f5c98"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Aldebaran": {
+    "arch": "CDNA 2",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-a8edf3bac9"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true
+  },
+  "Alder Lake": {
+    "arch": "Xe LP",
+    "process": {
+      "value": "Intel 7",
+      "status": "published",
+      "sources": [
+        "intel-com-7af34fcbb9"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 217,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-1761c08210"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Antares": {
+    "arch": "CDNA 3",
+    "process": {
+      "value": "TSMC 5 nm / 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d23c7ec7c3"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 146,
+      "status": "published",
+      "sources": [
+        "amd-com-d23c7ec7c3"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true
+  },
+  "Aqua Vanjaram": {
+    "arch": "CDNA 3",
+    "process": {
+      "value": "TSMC 5 nm / 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-27a1b24d9b"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 153,
+      "status": "published",
+      "sources": [
+        "amd-com-27a1b24d9b"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true
+  },
+  "Arcturus": {
+    "arch": "CDNA 1",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-74fcdaf7ee"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 750,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-e04faf9e15"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 25.6,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-e04faf9e15"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Arden": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm Enhanced",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 360.4,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 15.3,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "BMG-G21": {
+    "arch": "Xe2 HPG",
+    "process": {
+      "value": "TSMC N5",
+      "status": "published",
+      "sources": [
+        "intel-com-46e6cb701d"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 272,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-05f2a7bfd9"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 19.6,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-05f2a7bfd9"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "BMG-G31": {
+    "arch": "Xe2 HPG",
+    "process": {
+      "value": "TSMC N5",
+      "status": "published",
+      "sources": [
+        "intel-com-26ac19d5c7"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 368,
+      "status": "reference",
+      "sources": [
+        "onmsft-com-beed41d687"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 27.7,
+      "status": "reference",
+      "sources": [
+        "onmsft-com-beed41d687"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Cezanne": {
+    "arch": "GCN 5",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-edaae99c6f"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 180,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-4f243edf2e",
+        "tomshardware-com-1761c08210"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 10.7,
+      "status": "published",
+      "sources": [
+        "amd-com-edaae99c6f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "DG1": {
+    "arch": "Xe LP",
+    "process": {
+      "value": "Intel 10 nm SuperFin",
+      "status": "published",
+      "sources": [
+        "intel-com-afd3fb5add"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 95,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-baaeb5bcc5"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Fiji": {
+    "arch": "GCN 3",
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 596,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-93be2a4b4c"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 8.9,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-93be2a4b4c"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G80": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "90 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 484,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.681,
+      "status": "published",
+      "sources": [
+        "nvidia-com-227b87d493"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "G84": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "80 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 169,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.289,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G86": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "80 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 127,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.21,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G92": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "65 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 324,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.754,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G92B": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "55 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 260,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.754,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G94": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "65 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 240,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.505,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G94B": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "55 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 196,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.505,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G96": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "65 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 144,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.314,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G96C": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "55 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 121,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.314,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "G98": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "65 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 86,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.21,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GA100": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-966fddba19"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 7 nm N7",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 826,
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 54.2,
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    },
+    "noRT": true
+  },
+  "GA102": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.6",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-7d8d82a23b"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-c142947871"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 628.4,
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-c142947871"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 28.3,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-c06f7e7e7f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GA103": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.6",
+      "status": "published",
+      "sources": [
+        "nvidia-com-e293e43562"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "nvidia-com-8a53926e62"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 496,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 22,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GA104": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.6",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-150d221176"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 392.5,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-150d221176"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 17.4,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-deb36bb526"
+      ],
+      "sourceCategory": "official"
+    },
+    "noLinkSource": "nvidia-com-302edbf36e"
+  },
+  "GA106": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.6",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "nvidia-rtx-a2000"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series",
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 276,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 13.25,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series",
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GA107": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.6",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 200,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 8.7,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-30-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GA10B": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.7",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "published",
+      "sources": [
+        "nvidia-com-0b23cf2174"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-ad4865b834"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 447.8,
+      "status": "reference",
+      "sources": [
+        "kurnal-insights-com-8d20342137"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 17,
+      "status": "published",
+      "sources": [
+        "nvidianews-nvidia-com-a45acbc0da"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GA10F": {
+    "arch": "Ampere",
+    "cc": {
+      "value": "8.7",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-031ef8cf0a"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "tensor_gen": {
+      "value": "3",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-031ef8cf0a"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "process": {
+      "value": "Samsung 8N",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-031ef8cf0a"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 207,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-5e67e5ab4c",
+        "techpowerup-com-adbb27c599"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "GB10": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-57c5230e40"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 3 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-02965c1c82"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "multiDie": true
+  },
+  "GB100": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "10.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "derived",
+      "sources": [
+        "nvidia-com-9843a906d6",
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "formula": "{chips.tensor-core-generation-based-compute|Blackwell|10.0}",
+      "sourceCategory": "estimated"
+    },
+    "process": {
+      "value": "TSMC 4NP",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-87578c77c0"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 208,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-87578c77c0"
+      ],
+      "sourceCategory": "official"
+    },
+    "noRT": true,
+    "multiDie": true
+  },
+  "GB110": {
+    "arch": "Blackwell Ultra",
+    "cc": {
+      "value": "10.3",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "derived",
+      "sources": [
+        "docs-nvidia-com-418a346dc4",
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "formula": "{chips.tensor-core-generation-based-compute|Blackwell Ultra|10.3}",
+      "sourceCategory": "estimated"
+    },
+    "process": {
+      "value": "TSMC 4NP",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-87578c77c0"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 208,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-87578c77c0"
+      ],
+      "sourceCategory": "official"
+    },
+    "noRT": true,
+    "multiDie": true
+  },
+  "GB202": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-8bdce78b44"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 750,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-8bdce78b44"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 92.2,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-c06f7e7e7f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GB203": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-24dd52725f"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 378,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-24dd52725f"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 45.6,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-414827193c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GB205": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-7cbe4423ac"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-7bac61875d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-150d221176"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 263,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-150d221176"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 31.1,
+      "status": "published",
+      "sources": [
+        "images-nvidia-cn-150d221176"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GB206": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 181,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 21.9,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GB207": {
+    "arch": "Blackwell",
+    "cc": {
+      "value": "12.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 149,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 16.9,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-50-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GF100": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 529,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3,
+      "status": "published",
+      "sources": [
+        "nvidia-com-227b87d493"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 384,
+      "l2": 0.75,
+      "source": "nvidia-com-227b87d493"
+    }
+  },
+  "GF104": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 332,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.95,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 256,
+      "l2": 0.5,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF106": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 238,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.17,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 192,
+      "l2": 0.375,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF108": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 116,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.585,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 128,
+      "l2": 0.25,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF110": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 520,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3,
+      "status": "published",
+      "sources": [
+        "nvidia-com-49c077058a"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 384,
+      "l2": 0.75,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF114": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 332,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.95,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 256,
+      "l2": 0.5,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF116": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 238,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.17,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 192,
+      "l2": 0.375,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GF117": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 116,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-ecddfa4941"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 0.585,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-ecddfa4941"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "GF119": {
+    "arch": "Fermi",
+    "cc": {
+      "value": "2.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 79,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.292,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 64,
+      "l2": 0.125,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GH100": {
+    "arch": "Hopper",
+    "cc": {
+      "value": "9.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "4",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6e62ecdeb2"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 4N",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6e62ecdeb2"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 814,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6e62ecdeb2"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 80,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6e62ecdeb2"
+      ],
+      "sourceCategory": "official"
+    },
+    "noRT": true
+  },
+  "GK104": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "nvidia-com-49c077058a"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 294,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3.54,
+      "status": "published",
+      "sources": [
+        "nvidia-com-49c077058a"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 256,
+      "l2": 0.5,
+      "source": "nvidia-com-49c077058a"
+    }
+  },
+  "GK106": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 221,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 2.54,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 192,
+      "l2": 0.375,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GK107": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 118,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.27,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 128,
+      "l2": 0.25,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GK110": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 561,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 7.1,
+      "status": "published",
+      "sources": [
+        "nvidia-com-795329a4be"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 384,
+      "l2": 1.5,
+      "source": "nvidia-com-795329a4be"
+    }
+  },
+  "GK208": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 87,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.02,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 64,
+      "l2": 0.5,
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
+  },
+  "GK20A": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 28 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-b098985cd9"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GK210": {
+    "arch": "Kepler",
+    "cc": {
+      "value": "3.7",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "cache": {
+      "busBits": 384,
+      "l2": 1.5,
+      "source": "nvidia-com-795329a4be"
+    },
+    "die": {
+      "value": 606,
+      "status": "reference",
+      "sources": [
+        "kurnal-insights-com-62ea33c6da"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GM107": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-432f73ab00"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 148,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-432f73ab00"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 1.87,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-432f73ab00"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GM108": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 28 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-900-series",
+        "raw-githubusercontent-com-d494ff8e77"
+      ],
+      "sourceCategory": "community"
+    },
+    "conflictingDie": true
+  },
+  "GM200": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 601,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 8,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GM204": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-50e8706599"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 398,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-50e8706599"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 5.2,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-50e8706599"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 256,
+      "l2": 2,
+      "source": "developer-nvidia-com-50e8706599"
+    }
+  },
+  "GM206": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 227,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 2.9,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GM20B": {
+    "arch": "Maxwell",
+    "cc": {
+      "value": "5.3",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 20 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-e03b980369"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 118,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-285e8c880a"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 2,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-285e8c880a"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "GP100": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "16 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-d18c41ebbf"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 610,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-d18c41ebbf"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 15.3,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-d18c41ebbf"
+      ],
+      "sourceCategory": "official"
+    },
+    "noDP4A": true
+  },
+  "GP102": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "16 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 471,
+      "status": "published",
+      "sources": [
+        "nvidia-com-2db1235569"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 12,
+      "status": "published",
+      "sources": [
+        "nvidia-com-2db1235569"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GP104": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "16 nm",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 314,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 7.2,
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-6aa4cfb5f5"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 256,
+      "l2": 2,
+      "source": "nvidia-com-8d287bd65d"
+    }
+  },
+  "GP106": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "16 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 200,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 4.4,
+      "status": "published",
+      "sources": [
+        "nvidia-com-ce0143322f"
+      ],
+      "sourceCategory": "official"
+    },
+    "cache": {
+      "busBits": 192,
+      "l2": 1.5,
+      "source": "nvidia-com-ce0143322f"
+    }
+  },
+  "GP107": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "14 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 132,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3.3,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GP108": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.1",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "14 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 74,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.8,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-10-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GP10B": {
+    "arch": "Pascal",
+    "cc": {
+      "value": "6.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 16 nm FinFET+",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-5ffb8ae688"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 152,
+      "status": "reference",
+      "sources": [
+        "kurnal-insights-com-62ea33c6da"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GT200": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.3",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "65 nm",
+      "status": "published",
+      "sources": [
+        "nvidia-com-c80e8c173f"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 576,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.4,
+      "status": "published",
+      "sources": [
+        "nvidia-com-c80e8c173f"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GT200B": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.3",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "55 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 470,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 1.4,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GT215": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 144,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.727,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GT216": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 100,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.486,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GT218": {
+    "arch": "Tesla",
+    "cc": {
+      "value": "1.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-4ba6739f0d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "40 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 57,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 0.26,
+      "status": "reference",
+      "sources": [
+        "wikipedia-list-of-nvidia-graphics-processing-units"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "GV100": {
+    "arch": "Volta",
+    "cc": {
+      "value": "7.0",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "1",
+      "status": "derived",
+      "sources": [
+        "nvidia-com-03a28ef88c",
+        "developer-nvidia-com-e9edb860e1"
+      ],
+      "formula": "{chips.tensor-core-generation-based-architecture|7.0}",
+      "sourceCategory": "estimated"
+    },
+    "process": {
+      "value": "TSMC 12 nm FFN",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 815,
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 21.1,
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-3e9627c3e5"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "GV10B": {
+    "arch": "Volta",
+    "cc": {
+      "value": "7.2",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "1",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a951132a23"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 12 nm FFN",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-6638cce756"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 350,
+      "status": "reference",
+      "sources": [
+        "fuse-wikichip-org-e16817a143"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 9,
+      "status": "reference",
+      "sources": [
+        "fuse-wikichip-org-e16817a143"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "noRT": true
+  },
+  "Lockhart": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm Enhanced",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 197,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 8,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-1843d768be"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Lunar Lake": {
+    "arch": "Xe2 LPG",
+    "process": {
+      "value": "TSMC N3B",
+      "status": "published",
+      "sources": [
+        "intel-com-97c0651960"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Meteor Lake": {
+    "arch": "Xe LPG",
+    "process": {
+      "value": "TSMC N5",
+      "status": "reference",
+      "sources": [
+        "chipsandcheese-com-5334f5d805"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Navi 10": {
+    "arch": "RDNA 1",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 251,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-796d9ed225"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 10.3,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 12": {
+    "arch": "RDNA 1",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 14": {
+    "arch": "RDNA 1",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 158,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-796d9ed225"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 6.4,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 21": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 520,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-97552bec36"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 26.8,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 22": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-97552bec36"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 335,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-97552bec36"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 17.2,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 23": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 237,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-97552bec36"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 11.06,
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 24": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 107,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-97552bec36"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 5.4,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 31": {
+    "arch": "RDNA 3",
+    "process": {
+      "value": "TSMC 5 nm / 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 57.7,
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true,
+    "die": {
+      "value": 531,
+      "status": "derived",
+      "sources": [
+        "ir-amd-com-3f99e66233"
+      ],
+      "formula": "{chips.306-mm-compute-die-6}",
+      "sourceCategory": "estimated"
+    },
+    "fullPackage": {
+      "fields": [
+        "die"
+      ],
+      "cards": [
+        "radeon-rx-7900-xtx-desktop-24gb-gddr6",
+        "radeon-pro-w7900-dual-slot-desktop-48gb-gddr6",
+        "radeon-pro-w7900-desktop-48gb-gddr6",
+        "radeon-pro-w7800-48gb-desktop-48gb-gddr6"
+      ]
+    }
+  },
+  "Navi 32": {
+    "arch": "RDNA 3",
+    "process": {
+      "value": "TSMC 5 nm / 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 28.1,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true,
+    "die": {
+      "value": 346.1,
+      "status": "derived",
+      "sources": [
+        "en-wikipedia-org-974661b3ca"
+      ],
+      "formula": "{chips.196-mm-compute-die-4}",
+      "sourceCategory": "estimated"
+    },
+    "fullPackage": {
+      "fields": [
+        "die"
+      ],
+      "cards": [
+        "radeon-rx-7800-xt-desktop-16gb-gddr6",
+        "radeon-rx-7700-desktop-16gb-gddr6",
+        "radeon-pro-w7700-desktop-16gb-gddr6"
+      ]
+    }
+  },
+  "Navi 33": {
+    "arch": "RDNA 3",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 204,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-092845e797"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 13.3,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 44": {
+    "arch": "RDNA 4",
+    "process": {
+      "value": "TSMC 4 nm (N4P)",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-13873231ef"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 199,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-13873231ef"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 29.7,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Navi 48": {
+    "arch": "RDNA 4",
+    "process": {
+      "value": "TSMC 4 nm (N4P)",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-13873231ef"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 356.5,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-13873231ef"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 53.9,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Oberon": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-db0051ff39"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 308,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-db0051ff39"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Panther Lake": {
+    "arch": "Xe3 LPG",
+    "process": {
+      "value": "TSMC N3E",
+      "status": "published",
+      "sources": [
+        "intel-com-14f1ff95be"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 55.2,
+      "status": "derived",
+      "sources": [
+        "tomshardware-com-3d24e5ffe2"
+      ],
+      "formula": "{chips.die-shot-dimensions-8-14}",
+      "sourceCategory": "estimated"
+    }
+  },
+  "Phoenix": {
+    "arch": "RDNA 3",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-e2f75cd1b4"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 178,
+      "status": "published",
+      "sources": [
+        "amd-com-e2f75cd1b4"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 25.4,
+      "status": "reference",
+      "sources": [
+        "chipsandcheese-com-ffb4f2f9ab"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Phoenix 2": {
+    "arch": "RDNA 3",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-974661b3ca"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 137,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-f3f9c6ef62"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Polaris 10": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 232,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 5.7,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Polaris 11": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 123,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Polaris 12": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 101,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-2c21218ded"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 2.2,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-2c21218ded"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Polaris 20": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 232,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-2c21218ded"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 5.7,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Polaris 21": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-83e5b43c10"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 123,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-2c21218ded"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 3,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Polaris 23": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "14 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 103,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-d1cd5a648d"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 2.2,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-d1cd5a648d"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Polaris 30": {
+    "arch": "GCN 4",
+    "process": {
+      "value": "12 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-2c21218ded"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 232,
+      "status": "reference",
+      "sources": [
+        "computerbase-de-3870aa7e0e",
+        "techpowerup-com-6b44639790"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 5.7,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Ponte Vecchio": {
+    "arch": "Xe HPC",
+    "process": {
+      "value": "TSMC N5 / TSMC N7 / Intel 7",
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-7528b27885"
+      ],
+      "sourceCategory": "media"
+    },
+    "multiDie": true,
+    "die": {
+      "value": 2330,
+      "status": "reference",
+      "sources": [
+        "techpowerup-com-2a47fdd263"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 100,
+      "status": "published",
+      "sources": [
+        "intel-com-c363dddcb7"
+      ],
+      "sourceCategory": "official"
+    },
+    "fullPackage": {
+      "fields": [
+        "die",
+        "transistors"
+      ],
+      "cards": [
+        "intel-data-center-gpu-max-1550-oam-128gb-hbm2e",
+        "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
+      ]
+    }
+  },
+  "Rembrandt": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-eb3dc7d2e2"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 210,
+      "status": "published",
+      "sources": [
+        "amd-com-eb3dc7d2e2"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 13.1,
+      "status": "reference",
+      "sources": [
+        "technical-city-bcb227d84b"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Sephiroth": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 6 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-391a089c45",
+        "steamdeck-com-fb195b6fb2"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Strix Halo": {
+    "arch": "RDNA 3.5",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-6d3fa52ed6"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 307.6,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-6224ef0bcd"
+      ],
+      "sourceCategory": "media"
+    }
+  },
+  "Strix Point": {
+    "arch": "RDNA 3.5",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-da2546a0ff"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 232.5,
+      "status": "reference",
+      "sources": [
+        "tomshardware-com-f639549e39",
+        "en-wikipedia-org-974661b3ca"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 34,
+      "status": "reference",
+      "sources": [
+        "technical-city-e8a37bc862"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "TU102": {
+    "arch": "Turing",
+    "cc": {
+      "value": "7.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "2",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-7d8d82a23b"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "12 nm FFN",
+      "status": "published",
+      "sources": [
+        "images-nvidia-com-388ebc4e7d"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 754,
+      "status": "published",
+      "sources": [
+        "nvidia-com-2db1235569"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 18.6,
+      "status": "published",
+      "sources": [
+        "nvidia-com-2db1235569"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "TU104": {
+    "arch": "Turing",
+    "cc": {
+      "value": "7.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "2",
+      "status": "published",
+      "sources": [
+        "nvidia-ampere-whitepaper-p14"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "12 nm FFN",
+      "status": "published",
+      "sources": [
+        "nvidia-com-95530449ed"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 545,
+      "status": "published",
+      "sources": [
+        "nvidia-com-95530449ed"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 13.6,
+      "status": "published",
+      "sources": [
+        "nvidia-com-95530449ed"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "TU106": {
+    "arch": "Turing",
+    "cc": {
+      "value": "7.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "tensor_gen": {
+      "value": "2",
+      "status": "published",
+      "sources": [
+        "nvidia-com-a3098b5214"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "12 nm FFN",
+      "status": "published",
+      "sources": [
+        "nvidia-com-8273f1f153"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 445,
+      "status": "published",
+      "sources": [
+        "nvidia-com-8273f1f153"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 10.8,
+      "status": "published",
+      "sources": [
+        "nvidia-com-8273f1f153"
+      ],
+      "sourceCategory": "official"
+    },
+    "noLinkSource": "nvidia-com-5001941ecf"
+  },
+  "TU116": {
+    "arch": "Turing",
+    "cc": {
+      "value": "7.5",
+      "status": "published",
+      "sources": [
+        "nvidia-com-62c51ce925"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 12 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 284,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 6.6,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "TU117": {
+    "arch": "Turing",
+    "cc": {
+      "value": "7.5",
+      "status": "published",
+      "sources": [
+        "developer-nvidia-com-81c6e9244d"
+      ],
+      "sourceCategory": "official"
+    },
+    "process": {
+      "value": "TSMC 12 nm",
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "die": {
+      "value": 200,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 4.7,
+      "status": "reference",
+      "sources": [
+        "wikipedia-geforce-16-series"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Tonga": {
+    "arch": "GCN 3",
+    "process": {
+      "value": "28 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 359,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-93be2a4b4c"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 5,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-93be2a4b4c"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "Vega 10": {
+    "arch": "GCN 5",
+    "process": {
+      "value": "14 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 484,
+      "status": "reference",
+      "sources": [
+        "computerbase-de-ece6ac6474"
+      ],
+      "sourceCategory": "media"
+    },
+    "transistors": {
+      "value": 12.5,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Vega 20": {
+    "arch": "GCN 5",
+    "process": {
+      "value": "TSMC 7 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-d489a97f61"
+      ],
+      "sourceCategory": "official"
+    },
+    "die": {
+      "value": 331,
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-05dcb45551"
+      ],
+      "sourceCategory": "estimated"
+    },
+    "transistors": {
+      "value": 13.2,
+      "status": "published",
+      "sources": [
+        "amd-com-f3bcec0d1c"
+      ],
+      "sourceCategory": "official"
+    }
+  },
+  "Viola": {
+    "arch": "RDNA 2",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "reference",
+      "sources": [
+        "en-wikipedia-org-db0051ff39"
+      ],
+      "sourceCategory": "estimated"
+    }
+  },
+  "gfx1250": {
+    "arch": "CDNA 5",
+    "process": {
+      "value": "TSMC 2 nm / 3 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-78507b9553"
+      ],
+      "sourceCategory": "official"
+    },
+    "transistors": {
+      "value": 320,
+      "status": "published",
+      "sources": [
+        "amd-com-78507b9553"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true
+  },
+  "gfx950": {
+    "arch": "CDNA 4",
+    "process": {
+      "value": "TSMC 3 nm / 6 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-918e143f4a"
+      ],
+      "sourceCategory": "official"
+    },
+    "multiDie": true
+  },
+  "Ascend 310": {
+    "arch": "Ascend 310",
+    "process": {
+      "value": "TSMC 12 nm FFC",
+      "status": "reference",
+      "sourceCategory": "estimated",
+      "sources": [
+        "clarigital-ascend-310"
+      ]
+    }
+  },
+  "Ascend 310P": {
+    "arch": "Ascend 310P"
+  },
+  "Ascend 910": {
+    "arch": "Ascend 910",
+    "process": {
+      "value": "TSMC N7+",
+      "status": "reference",
+      "sourceCategory": "media",
+      "sources": [
+        "tomshardware-ascend-910b"
+      ]
+    },
+    "multiDie": true
+  },
+  "Ascend 910B": {
+    "arch": "Ascend 910B",
+    "process": {
+      "value": "7 nm",
+      "status": "reference",
+      "sourceCategory": "media",
+      "sources": [
+        "tomshardware-ascend-910b",
+        "cset-ascend"
+      ]
+    }
+  },
+  "Ascend 910C": {
+    "arch": "Ascend 910B",
+    "multiDie": true
+  },
+  "Ascend 950PR": {
+    "arch": "Ascend 950",
+    "multiDie": true
+  },
+  "Ascend 950DT": {
+    "arch": "Ascend 950",
+    "multiDie": true
+  },
+  "Sudi": {
+    "arch": "苏堤"
+  },
+  "Chunxiao": {
+    "arch": "春晓"
+  },
+  "Quyuan": {
+    "arch": "曲院"
+  },
+  "PH100": {
+    "arch": "平湖"
+  },
+  "Lushan": {
+    "arch": "花港"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "headings": {
+    "rendering": "游戏渲染",
+    "video": "视频输出",
+    "scope": "硬件形态",
+    "category": "产品定位",
+    "version": "改装状态",
+    "memory": "显存容量",
+    "arch": "芯片架构",
+    "vendor": "厂商"
+  },
+  "consoleBrands": {
+    "playstation": {
+      "label": "PlayStation",
+      "productIds": [
+        "playstation-5-console-16gb-gddr6",
+        "playstation-5-pro-console-16gb-gddr6"
+      ]
+    },
+    "xbox": {
+      "label": "Xbox",
+      "productIds": [
+        "xbox-series-s-console-10gb-gddr6",
+        "xbox-series-x-console-16gb-gddr6"
+      ]
+    },
+    "nintendo": {
+      "label": "Nintendo",
+      "productIds": [
+        "nintendo-switch-console-4gb-lpddr4",
+        "nintendo-switch-2-console-12gb-lpddr5x"
+      ]
+    }
+  },
+  "singleForms": {
+    "desktop": "桌面显卡",
+    "PCIe": "计算加速卡",
+    "laptop": "笔记本显卡",
+    "SXM": "SXM 模块",
+    "HGX": "HGX 平台",
+    "MXM": "MXM 模块",
+    "OAM": "OAM 模块",
+    "NPU": "NPU 模组"
+  },
+  "formHints": {
+    "desktop": "用于桌面电脑和工作站的显卡。",
+    "PCIe": "用于计算或服务器的 PCIe 加速卡，部分型号支持视频输出。",
+    "handheld": "运行 Windows 或 SteamOS 的 x86 掌机，图形核心集成在处理器内。"
+  },
+  "displayModes": {
+    "on": "默认开启",
+    "off": "默认关闭",
+    "unspecified": "默认状态未核实"
+  },
+  "memoryRanges": [
+    [
+      10,
+      11
+    ],
+    [
+      64,
+      72
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      94,
+      96
+    ],
+    [
+      141,
+      144
+    ]
+  ],
+  "hardwareForms": {
+    "a800-40gb-active-desktop-40gb-hbm2": "PCIe"
+  },
+  "minimumMemoryGroup": {
+    "max": 6,
+    "label": "6 GB 及以下"
+  },
+  "version": {
+    "all": "全部",
+    "standard": "原版",
+    "mod": "改装版"
+  },
+  "scope": {
+    "single": "全部单卡",
+    "multi": "多 GPU 显卡",
+    "superchip": "超级芯片",
+    "console": "游戏主机",
+    "handheld": "PC 掌机"
+  },
+  "video": {
+    "supported": "支持视频输出",
+    "none": "不支持视频输出",
+    "system": "视整机而定",
+    "mod": "视改装而定",
+    "unknown": "未核实"
+  },
+  "archRelease": {
+    "Blackwell Ultra": "2025-03-18",
+    "Blackwell": "2024-03-18",
+    "Hopper": "2022-03-22",
+    "Ada Lovelace": "2022-09-20",
+    "Ampere": "2020-05-14",
+    "Turing": "2018-08-13",
+    "Volta": "2017-05-10",
+    "Pascal": "2016-04-05",
+    "Maxwell": "2014-02-18",
+    "Kepler": "2012-03-22",
+    "Fermi": "2010-03-26",
+    "Tesla": "2006-11-08",
+    "RDNA 4": "2025-02-28",
+    "RDNA 3.5": "2024-06-03",
+    "RDNA 3": "2022-11-03",
+    "RDNA 2": "2020-10-28",
+    "RDNA 1": "2019-06-10",
+    "GCN": "2012-01-09/2019",
+    "GCN 5": "2017-06-27",
+    "GCN 4": "2016-06-01",
+    "GCN 3": "2015-06-16",
+    "CDNA 5": "2026-01-05",
+    "CDNA 4": "2025-06-12",
+    "CDNA 3": "2023-12-06",
+    "CDNA 2": "2021-11-08",
+    "CDNA 1": "2020-11-16",
+    "Xe3 LPG": "2025-10-09",
+    "Xe2 HPG": "2024-12-03",
+    "Xe2 LPG": "2024-09-03",
+    "Xe LPG": "2023-12-14",
+    "Xe HPG": "2022-03-30",
+    "Xe HPC": "2022-11-09",
+    "Xe LP": "2020-09-02",
+    "Gen 9 / 9.5": "2015-08-05/2017",
+    "Gen 8": "2014-09-05",
+    "Apple9 (Metal)": "2023-09-12",
+    "Apple8 (Metal)": "2021-09-14",
+    "Apple7 (Metal)": "2020-09-15",
+    "Apple6 (Metal)": "2019-09-10",
+    "Apple5 (Metal)": "2018-09-12",
+    "Apple4 (Metal)": "2017-09-12",
+    "Apple3 (Metal)": "2015-09-09",
+    "Adreno A7xx": "2021-11-30",
+    "Adreno A6xx": "2018-02",
+    "Adreno A5xx": "2015-11-10",
+    "Valhall": "2019-05-27",
+    "Bifrost": "2016-05-30",
+    "Maleoon": "2023-08-29",
+    "Ascend 950": "2026-03-20",
+    "Ascend 910B": "2023",
+    "Ascend 910": "2019-08-23",
+    "Ascend 310P": "2021",
+    "Ascend 310": "2018-10-10",
+    "花港": "2025-12-20",
+    "平湖": "2025",
+    "曲院": "2023-12-19",
+    "春晓": "2022-11-03",
+    "苏堤": "2022-03-30",
+    "MUSA（代次未公布）": "2026-12-29",
+    "TeraScale 3": "2010-12-15",
+    "TeraScale 2": "2009-09-23"
+  }
+}

@@ -1,0 +1,77 @@
+// One row per card, with the value, status, source and explanation of every field.
+export async function catalogRows(load) {
+  const { chineseText, loadChinese } = await load('/src/i18n/index.ts')
+  await loadChinese()
+  const { gpus, metrics, attributes, unit, categories } = await load('/src/catalog/data.ts')
+  const { inspectField } = await load('/src/catalog/audit.ts')
+  const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
+  const { vendorLabels, vendorOf } = await load('/src/catalog/vendors.ts')
+  const { hardwareForm, headings, options, videoStatus } = await load('/src/catalog/filters.ts')
+  const { default: display } = await load('/data/catalog/display.json')
+  const fields = Object.entries({ ...attributes, ...metrics })
+  const rows = [
+    [
+      ...[
+        display.model,
+        headings.vendor,
+        headings.category,
+        headings.arch,
+        '核心代号',
+        '核心代号来源',
+        '显存规格',
+        headings.scope,
+        headings.rendering,
+        '游戏渲染说明',
+        '游戏渲染来源',
+        headings.video,
+        '默认视频输出状态',
+        '视频输出来源',
+        '改装说明',
+      ],
+      ...fields.flatMap(([k, title]) => [
+        k in metrics ? title + ' ' + unit(k) : title,
+        ...['来源分类', '状态', '来源', '说明'].map((label) => title + ' ' + label),
+      ]),
+      '来源',
+    ],
+    ...gpus.map((g) => [
+      g.name,
+      vendorLabels[vendorOf(g)],
+      categories[g.category],
+      g.arch,
+      g.codenames.join(' / '),
+      g.evidence.codename?.join(' ') ?? '',
+      g.mem,
+      options.scope[hardwareForm(g)] ?? g.form,
+      options.rendering[g.gameRendering ?? 'unknown'],
+      g.gameRenderingReason ?? '',
+      g.gameRenderingSource ?? '',
+      options.video[g.videoOutput === '有' ? 'supported' : videoStatus(g)],
+      g.videoOutput === '有' ? (g.videoDefault ?? '默认状态未核实') : '',
+      g.videoOutputSource ?? '',
+      g.modded ? (g.notes ?? '') : '',
+      ...fields.flatMap(([k]) => {
+        const { value, kind, reason, urls, sourceCategory } = inspectField(g, k)
+        const status =
+          value == null ? (kind === '不适用' ? 'not_applicable' : 'unknown') : (g.state[k] ?? 'published')
+        return [
+          typeof value === 'string' ? value : (value ?? ''),
+          sourceCategory ? sourceCategoryLabels[sourceCategory] : '',
+          status,
+          urls.join(' '),
+          value == null || status === 'derived' || status === 'measured' ? reason : '',
+        ]
+      }),
+      g.sources.join(' '),
+    ]),
+  ]
+  return rows.map((row) => row.map((cell) => (typeof cell === 'string' ? chineseText(cell) : cell)))
+}
+
+export function csvText(data) {
+  return (
+    '\ufeff' +
+    data.map((r) => r.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n') +
+    '\r\n'
+  )
+}

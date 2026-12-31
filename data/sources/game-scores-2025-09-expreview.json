@@ -1,0 +1,125 @@
+{
+  "source": {
+    "title": "超能网显卡评测的 3DMark 成绩",
+    "author": "超能网",
+    "charts": "2025-09-25",
+    "edited": "2025-09-25",
+    "url": "https://c.m.163.com/news/a/KAAOBC2105118EDB.html",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "speedway": {
+      "desktop": [
+        {
+          "modelId": "rtx-5090-d",
+          "score": 14547,
+          "url": "https://c.m.163.com/news/a/K6PR5BTD05118EDB.html"
+        },
+        {
+          "modelId": "rtx-5090-d-v2",
+          "score": 14041,
+          "url": "https://c.m.163.com/news/a/K6PR5BTD05118EDB.html"
+        },
+        {
+          "modelId": "rtx-4090-d",
+          "score": 9815,
+          "url": "https://view.inews.qq.com/a/20250129A06JQ500"
+        },
+        {
+          "modelId": "rtx-4060-ti-8gb",
+          "score": 3275,
+          "url": "https://c.m.163.com/news/a/K00TE9R805118EDB.html"
+        },
+        {
+          "modelId": "rtx-4060-ti-16gb",
+          "score": 3253,
+          "url": "https://c.m.163.com/news/a/JT9VRP5Q05118EDB.html"
+        },
+        {
+          "modelId": "rx-7650-gre",
+          "score": 2102,
+          "url": "https://c.m.163.com/news/a/KAAOBC2105118EDB.html"
+        }
+      ]
+    },
+    "firestrike": {
+      "desktop": [
+        {
+          "modelId": "rtx-5090-d",
+          "score": 109010,
+          "url": "https://c.m.163.com/news/a/K6PR5BTD05118EDB.html"
+        },
+        {
+          "modelId": "rtx-5090-d-v2",
+          "score": 106456,
+          "url": "https://c.m.163.com/news/a/K6PR5BTD05118EDB.html"
+        },
+        {
+          "modelId": "rtx-4090-d",
+          "score": 80485,
+          "url": "https://view.inews.qq.com/a/20250129A06JQ500"
+        },
+        {
+          "modelId": "rx-9070-gre",
+          "score": 53452,
+          "url": "https://view.inews.qq.com/a/20250507A07MUT00"
+        },
+        {
+          "modelId": "rtx-3090",
+          "score": 49701,
+          "url": "https://www.sohu.com/a/752289628_121124379"
+        },
+        {
+          "modelId": "rtx-5060-ti-8gb",
+          "score": 43404,
+          "url": "https://c.m.163.com/news/a/K1850GO505118EDB.html"
+        },
+        {
+          "modelId": "rx-9060-xt-8gb",
+          "score": 39344,
+          "url": "https://c.m.163.com/news/a/K1850GO505118EDB.html"
+        },
+        {
+          "modelId": "rtx-5060",
+          "score": 37124,
+          "url": "https://c.m.163.com/news/a/K1850GO505118EDB.html"
+        },
+        {
+          "modelId": "intel-arc-b580",
+          "score": 36830,
+          "url": "https://c.m.163.com/news/a/KAAOBC2105118EDB.html"
+        },
+        {
+          "modelId": "rtx-4060-ti-16gb",
+          "score": 33636,
+          "url": "https://c.m.163.com/news/a/JT9VRP5Q05118EDB.html"
+        },
+        {
+          "modelId": "rx-7650-gre",
+          "score": 32753,
+          "url": "https://c.m.163.com/news/a/KAAOBC2105118EDB.html"
+        },
+        {
+          "modelId": "intel-arc-b570",
+          "score": 30286,
+          "url": "https://news.qq.com/rain/a/20250116A088QO00"
+        },
+        {
+          "modelId": "rtx-5050",
+          "score": 29457,
+          "url": "https://c.m.163.com/news/a/KAAOBC2105118EDB.html"
+        },
+        {
+          "modelId": "intel-arc-a770",
+          "score": 26854,
+          "url": "https://news.qq.com/rain/a/20250116A088QO00"
+        },
+        {
+          "modelId": "intel-arc-a750",
+          "score": 25035,
+          "url": "https://news.qq.com/rain/a/20250116A088QO00"
+        }
+      ]
+    }
+  }
+}

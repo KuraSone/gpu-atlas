@@ -1,0 +1,17 @@
+{
+  "mtt-s5000-oam-80gb": {
+    "sources": ["sina-s5000"],
+    "base": {
+      "memory_gb": [80, "reference"],
+      "bandwidth_GBps": [1600, "reference"],
+      "mtlink": [784, "reference"],
+      "fp8_acc32": [1000, "reference"]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bandwidth_GBps": "media",
+      "mtlink": "media",
+      "fp8_acc32": "media"
+    }
+  }
+}

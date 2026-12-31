@@ -1,0 +1,20 @@
+{
+  "source": {
+    "title": "Moore Threads MTT S180 3DMark Speed Way（发布次日的视频截图，非正式评测）",
+    "author": "Wccftech",
+    "charts": "2026-12-30",
+    "edited": "2026-12-30",
+    "url": "https://wccftech.com/moore-threads-mtt-s180-3dmark-speed-way-rtx-4060-ti/",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "speedway": {
+      "desktop": [
+        {
+          "modelId": "mtt-s180",
+          "score": 3461
+        }
+      ]
+    }
+  }
+}

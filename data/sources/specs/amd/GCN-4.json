@@ -1,0 +1,1011 @@
+{
+  "radeon-rx-590-desktop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "base_mhz": [1469, "published"],
+      "boost_mhz": [1545, "published"],
+      "fp32": [7.1, "published"],
+      "mem_rate": [8, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "msrp": [279, "reference", ["en-wikipedia-org-2c21218ded"]],
+      "power_w": [225, "reference", ["en-wikipedia-org-2c21218ded"]]
+    },
+    "overrides": {
+      "release": ["2018-11-15", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "reference", ["technical-city-51ab32b900"]],
+      "pcie": ["3.0", "reference", ["technical-city-51ab32b900"]],
+      "lanes": ["16", "reference", ["technical-city-51ab32b900"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "power_w": "estimated",
+      "release": "official",
+      "l2": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated"
+    }
+  },
+  "radeon-rx-580-desktop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "base_mhz": [1257, "published"],
+      "boost_mhz": [1340, "published"],
+      "fp32": [6.2, "published"],
+      "power_w": [185, "published"],
+      "mem_rate": [8, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [256, "published"],
+      "msrp": [229, "reference", ["en-wikipedia-org-2c21218ded"]]
+    },
+    "overrides": {
+      "release": ["2017-04-18", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "reference", ["technical-city-59d7814a33"]],
+      "pcie": ["3.0", "reference", ["technical-city-59d7814a33"]],
+      "lanes": ["16", "reference", ["technical-city-59d7814a33"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "l2": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated"
+    }
+  },
+  "radeon-rx-570-desktop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2048, "published"],
+      "compute_units": [32, "published"],
+      "base_mhz": [1168, "published"],
+      "boost_mhz": [1244, "published"],
+      "fp32": [5.1, "published"],
+      "power_w": [150, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "msrp": [169, "reference", ["en-wikipedia-org-2c21218ded"]]
+    },
+    "overrides": {
+      "release": ["2017-04-18", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [2, "reference", ["technical-city-72e121205f"]],
+      "pcie": ["3.0", "reference", ["technical-city-72e121205f"]],
+      "lanes": ["16", "reference", ["technical-city-72e121205f"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "l2": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated"
+    }
+  },
+  "radeon-rx-560-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "base_mhz": [1175, "published"],
+      "boost_mhz": [1275, "published"],
+      "fp32": [2.6, "published"],
+      "power_w": [80, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [112, "published"],
+      "msrp": [99, "reference", ["en-wikipedia-org-2c21218ded"]]
+    },
+    "overrides": {
+      "release": ["2017-04-18", "published", ["amd-com-f3bcec0d1c"]],
+      "l2": [1, "reference", ["techpowerup-com-81c15779e3"]],
+      "pcie": ["3.0", "reference", ["techpowerup-com-81c15779e3"]],
+      "lanes": ["8", "reference", ["techpowerup-com-81c15779e3"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "l2": "media",
+      "pcie": "media",
+      "lanes": "media"
+    }
+  },
+  "radeon-rx-550-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "boost_mhz": [1183, "published"],
+      "fp32": [1.2, "published"],
+      "power_w": [50, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [112, "published"],
+      "msrp": [79, "reference", ["en-wikipedia-org-2c21218ded"]],
+      "stream_processors": [512, "reference", ["en-wikipedia-org-2c21218ded"]],
+      "compute_units": [8, "reference", ["en-wikipedia-org-2c21218ded"]]
+    },
+    "overrides": {
+      "release": ["2017-04-18", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [
+        1100,
+        "reference",
+        ["en-wikipedia-org-2c21218ded", "techpowerup-com-1d7bae9757", "technical-city-099ae3ee55"]
+      ],
+      "l2": [0.5, "reference", ["techpowerup-com-1d7bae9757"]],
+      "pcie": ["3.0", "reference", ["techpowerup-com-1d7bae9757"]],
+      "lanes": ["8", "reference", ["techpowerup-com-1d7bae9757"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "stream_processors": "estimated",
+      "compute_units": "estimated",
+      "release": "official",
+      "base_mhz": "media",
+      "l2": "media",
+      "pcie": "media",
+      "lanes": "media"
+    }
+  },
+  "radeon-rx-550x-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [640, "published"],
+      "compute_units": [10, "published"],
+      "boost_mhz": [1287, "published"],
+      "fp32": [1.65, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [112, "published"]
+    },
+    "overrides": {
+      "release": ["2018-04-03", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1100, "reference", ["en-wikipedia-org-2c21218ded", "technical-city-19506e4b36"]],
+      "pcie": ["3.0", "reference", ["technical-city-19506e4b36"]],
+      "lanes": ["8", "reference", ["technical-city-19506e4b36"]],
+      "power_w": [50, "reference", ["en-wikipedia-org-2c21218ded", "technical-city-19506e4b36"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "official",
+      "base_mhz": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "power_w": "estimated"
+    }
+  },
+  "radeon-rx-540-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [512, "published"],
+      "compute_units": [8, "published"],
+      "boost_mhz": [1219, "published"],
+      "fp32": [1.2, "published"],
+      "mem_rate": [6, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "reference", ["en-wikipedia-org-2c21218ded"]],
+      "lanes": ["8", "reference", ["en-wikipedia-org-2c21218ded"]],
+      "release": ["2017-04-18", "published", ["amd-com-f3bcec0d1c"]],
+      "base_mhz": [1124, "reference", ["en-wikipedia-org-2c21218ded", "technical-city-45eafda942"]],
+      "l2": [0.5, "reference", ["technical-city-45eafda942"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "release": "official",
+      "base_mhz": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-480-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "base_mhz": [1120, "published"],
+      "boost_mhz": [1266, "published"],
+      "fp32": [5.8, "published"],
+      "power_w": [150, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "msrp": [199, "reference", ["en-wikipedia-org-83e5b43c10"]]
+    },
+    "overrides": {
+      "release": ["2016-06-29", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "pcie": ["3.0", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Polaris 10|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-470-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [2048, "published"],
+      "compute_units": [32, "published"],
+      "base_mhz": [926, "published"],
+      "boost_mhz": [1206, "published"],
+      "fp32": [4.9, "published"],
+      "power_w": [120, "published"],
+      "mem_rate": [6.6, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [211, "published"],
+      "msrp": [179, "reference", ["en-wikipedia-org-83e5b43c10"]]
+    },
+    "overrides": {
+      "release": ["2016-08-04", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "pcie": ["3.0", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Polaris 10|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-rx-460-desktop-2gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-f3bcec0d1c"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "stream_processors": [896, "published"],
+      "compute_units": [14, "published"],
+      "base_mhz": [1090, "published"],
+      "boost_mhz": [1200, "published"],
+      "fp32": [2.2, "published"],
+      "power_w": [70, "published"],
+      "mem_rate": [7, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [112, "published"],
+      "msrp": [109, "reference", ["en-wikipedia-org-83e5b43c10"]]
+    },
+    "overrides": {
+      "release": ["2016-08-08", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "pcie": ["3.0", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "lanes": ["8", "reference", ["en-wikipedia-org-83e5b43c10"]],
+      "l2": [1, "derived", ["notebookcheck-net-2c2465ff39"], "{specs.memory-bus-not-cut-down|Polaris 11|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "fp32": "official",
+      "power_w": "official",
+      "mem_rate": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-3200-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [640, "published"],
+      "compute_units": [10, "published"],
+      "fp32": [1.66, "published"],
+      "fp64": [0.104, "published"],
+      "power_w": [50, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"],
+      "msrp": [199, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2019-07-02", "reference", ["en-wikipedia-org-d1cd5a648d"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [1295, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [0.5, "reference", ["technical-city-5287fbcd39"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-3200-mobile-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [640, "published"],
+      "compute_units": [10, "published"],
+      "fp32": [1.66, "published"],
+      "fp64": [0.104, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [64, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1082, "reference", ["en-wikipedia-org-d1cd5a648d", "notebookcheck-net-7e50c060a0"]],
+      "boost_mhz": [1295, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [0.5, "derived", ["technical-city-5287fbcd39"], "{specs.recorded-mb-l2-which-same|WX 3200|0.5}"],
+      "power_w": [65, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "media",
+      "boost_mhz": "official",
+      "l2": "estimated",
+      "power_w": "estimated"
+    }
+  },
+  "radeon-pro-wx-7100-desktop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "fp32": [5.73, "published"],
+      "fp64": [0.358, "published"],
+      "power_w": [130, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [224, "published"],
+      "msrp": [799, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2016-07", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1188, "reference", ["en-wikipedia-org-d1cd5a648d", "techpowerup-com-1fa72af6c4"]],
+      "boost_mhz": [
+        1243,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "techpowerup-com-1fa72af6c4", "amd-com-d489a97f61"]
+      ],
+      "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Polaris 10|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "media",
+      "boost_mhz": "media",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-5100-desktop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [1792, "published"],
+      "compute_units": [28, "published"],
+      "fp32": [3.89, "published"],
+      "fp64": [0.243, "published"],
+      "power_w": [75, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [160, "published"],
+      "msrp": [499, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2016-07", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [713, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-de38a44655"]],
+      "boost_mhz": [
+        1086,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-de38a44655", "amd-com-d489a97f61"]
+      ],
+      "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Polaris 10|2}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-4100-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "fp32": [2.46, "published"],
+      "fp64": [0.154, "published"],
+      "power_w": [50, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"],
+      "msrp": [399, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2016-07", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1125, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-27a72d341f"]],
+      "boost_mhz": [
+        1201,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-27a72d341f", "amd-com-d489a97f61"]
+      ],
+      "l2": [1, "derived", ["notebookcheck-net-2c2465ff39"], "{specs.memory-bus-not-cut-down|Polaris 11|1}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-3100-desktop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [512, "published"],
+      "compute_units": [8, "published"],
+      "fp32": [1.25, "published"],
+      "fp64": [0.078, "published"],
+      "power_w": [50, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"],
+      "msrp": [199, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2017-06", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [925, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-72af37113a"]],
+      "boost_mhz": [
+        1219,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "technical-city-72af37113a", "amd-com-d489a97f61"]
+      ],
+      "l2": [0.5, "reference", ["technical-city-72af37113a"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-2100-desktop-2gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "stream_processors": [512, "published"],
+      "compute_units": [8, "published"],
+      "fp32": [1.25, "published"],
+      "fp64": [0.078, "published"],
+      "power_w": [35, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [48, "published"],
+      "msrp": [149, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2017-06", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["8", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [
+        925,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "techpowerup-com-c714130a26", "technical-city-2fadb77b8e"]
+      ],
+      "boost_mhz": [
+        1219,
+        "reference",
+        [
+          "en-wikipedia-org-d1cd5a648d",
+          "techpowerup-com-c714130a26",
+          "technical-city-2fadb77b8e",
+          "amd-com-d489a97f61"
+        ]
+      ],
+      "l2": [0.25, "reference", ["technical-city-2fadb77b8e"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "media",
+      "boost_mhz": "media",
+      "l2": "estimated"
+    }
+  },
+  "radeon-pro-wx-7100-mobile-laptop-8gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "stream_processors": [2304, "published"],
+      "compute_units": [36, "published"],
+      "fp32": [5.73, "published"],
+      "fp64": [0.358, "published"],
+      "power_w": [100, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [160, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [
+        1243,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "notebookcheck-net-21a01cd026", "amd-com-d489a97f61"]
+      ],
+      "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Polaris 10|2}"],
+      "release": ["2017-03-01", "reference", ["notebookcheck-net-21a01cd026"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "media",
+      "l2": "estimated",
+      "release": "media"
+    }
+  },
+  "radeon-pro-wx-4170-mobile-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [1024, "published"],
+      "compute_units": [16, "published"],
+      "fp32": [2.46, "published"],
+      "fp64": [0.154, "published"],
+      "power_w": [60, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "base_mhz": [1002, "reference", ["en-wikipedia-org-d1cd5a648d", "technical-city-205334c0b2"]],
+      "boost_mhz": [1201, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [1, "derived", ["notebookcheck-net-2c2465ff39"], "{specs.memory-bus-not-cut-down|Polaris 11|1}"],
+      "release": ["2017-03-01", "reference", ["technical-city-205334c0b2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "official",
+      "l2": "estimated",
+      "release": "estimated"
+    }
+  },
+  "radeon-pro-wx-4150-mobile-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [896, "published"],
+      "compute_units": [14, "published"],
+      "fp32": [1.89, "published"],
+      "fp64": [0.118, "published"],
+      "power_w": [45, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [
+        1053,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "notebookcheck-net-c0dc1f3f46", "amd-com-d489a97f61"]
+      ],
+      "l2": [1, "derived", ["notebookcheck-net-2c2465ff39"], "{specs.memory-bus-not-cut-down|Polaris 11|1}"],
+      "release": ["2017-03-01", "reference", ["notebookcheck-net-c0dc1f3f46"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "media",
+      "l2": "estimated",
+      "release": "media"
+    }
+  },
+  "radeon-pro-wx-4130-mobile-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [640, "published"],
+      "compute_units": [10, "published"],
+      "fp32": [1.35, "published"],
+      "fp64": [0.084, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [
+        1053,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "notebookcheck-net-d6bb0b6def", "amd-com-d489a97f61"]
+      ],
+      "l2": [1, "derived", ["notebookcheck-net-2c2465ff39"], "{specs.memory-bus-not-cut-down|Polaris 11|1}"],
+      "release": ["2017-03-01", "reference", ["notebookcheck-net-d6bb0b6def"]],
+      "power_w": [50, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "media",
+      "l2": "estimated",
+      "release": "media",
+      "power_w": "estimated"
+    }
+  },
+  "radeon-pro-wx-3100-mobile-laptop-4gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "stream_processors": [512, "published"],
+      "compute_units": [8, "published"],
+      "fp32": [1.25, "published"],
+      "fp64": [0.078, "published"],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [96, "published"]
+    },
+    "overrides": {
+      "release": ["2017-03-01", "reference", ["en-wikipedia-org-d1cd5a648d"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "l2": [0.5, "derived", ["technical-city-72af37113a"], "{specs.recorded-mb-l2-which-same|WX 3100|0.5}"],
+      "power_w": [50, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "l2": "estimated",
+      "power_w": "estimated"
+    }
+  },
+  "radeon-pro-wx-2100-mobile-laptop-2gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "stream_processors": [512, "published"],
+      "compute_units": [8, "published"],
+      "fp32": [1.25, "published"],
+      "fp64": [0.078, "published"],
+      "bus_bits": [64, "published"],
+      "bandwidth_GBps": [48, "published"]
+    },
+    "overrides": {
+      "release": ["2017-03-01", "reference", ["en-wikipedia-org-d1cd5a648d"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [
+        1219,
+        "reference",
+        ["en-wikipedia-org-d1cd5a648d", "notebookcheck-net-e5d9fda398", "amd-com-d489a97f61"]
+      ]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "release": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "media"
+    }
+  },
+  "radeon-pro-duo-polaris-multi-32gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["amd-com-d489a97f61"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "stream_processors": [4608, "published"],
+      "compute_units": [72, "published"],
+      "fp32": [11.5, "published"],
+      "fp64": [0.719, "published"],
+      "power_w": [250, "published"],
+      "bus_bits": [256, "published"],
+      "bandwidth_GBps": [448, "published"],
+      "msrp": [999, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "overrides": {
+      "release": ["2017-04", "published", ["amd-com-d489a97f61"]],
+      "pcie": ["3.0", "published", ["amd-com-d489a97f61"]],
+      "lanes": ["16", "published", ["amd-com-d489a97f61"]],
+      "boost_mhz": [1243, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
+      "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.mb-l2-two-gpus-combined|Polaris 10|2}"],
+      "mem_rate": [7, "reference", ["en-wikipedia-org-d1cd5a648d"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "stream_processors": "official",
+      "compute_units": "official",
+      "fp32": "official",
+      "fp64": "official",
+      "power_w": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "msrp": "estimated",
+      "release": "official",
+      "pcie": "official",
+      "lanes": "official",
+      "boost_mhz": "official",
+      "l2": "estimated",
+      "mem_rate": "estimated"
+    }
+  },
+  "instinct-mi6-pcie-16gb-gddr5": {
+    "memoryType": "GDDR5",
+    "sources": ["en-wikipedia-org-e04faf9e15"],
+    "base": {
+      "memory_gb": [16, "reference"],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "compute_units": [36, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "base_mhz": [1120, "reference"],
+      "boost_mhz": [1233, "reference"],
+      "fp32": [5.682, "reference"],
+      "fp16_vector": [5.682, "reference"],
+      "fp64": [0.355, "reference"],
+      "bus_bits": [256, "reference"],
+      "mem_rate": [7, "reference"],
+      "bandwidth_GBps": [224, "reference"],
+      "power_w": [150, "reference"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "reference", ["en-wikipedia-org-e04faf9e15"]],
+      "lanes": ["16", "reference", ["en-wikipedia-org-e04faf9e15"]],
+      "release": ["2017-06-20", "reference", ["en-wikipedia-org-e04faf9e15"]],
+      "stream_processors": [2304, "reference", ["en-wikipedia-org-e04faf9e15"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "estimated",
+      "l2": "official",
+      "compute_units": "official",
+      "base_mhz": "estimated",
+      "boost_mhz": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "fp64": "estimated",
+      "bus_bits": "estimated",
+      "mem_rate": "estimated",
+      "bandwidth_GBps": "estimated",
+      "power_w": "estimated",
+      "pcie": "estimated",
+      "lanes": "estimated",
+      "release": "estimated",
+      "stream_processors": "estimated"
+    }
+  }
+}

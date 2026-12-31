@@ -1,0 +1,307 @@
+.filter,
+.reset,
+.option {
+  display: flex;
+  align-items: center;
+}
+.reset {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  gap: 5px;
+}
+.option:hover {
+  background: var(--bg);
+}
+.option.active {
+  background: var(--pale);
+  color: var(--green);
+}
+.option small {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  font-size: 12px;
+}
+aside {
+  padding: 22px 19px;
+}
+.reset svg {
+  width: 14px;
+}
+input {
+  min-width: 0;
+  outline-color: var(--green);
+  accent-color: #069974;
+}
+.option {
+  width: 100%;
+  border-radius: 7px;
+  gap: 11px;
+  padding: 9px 10px;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.facet {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.facet summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 650;
+  padding: 3px 5px 6px;
+}
+.facet summary svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.facet[open] summary svg {
+  transform: rotate(180deg);
+}
+.facet .option {
+  padding-block: 7px;
+}
+.options .reported {
+  width: 100%;
+  padding-block: 3px;
+}
+.facet .option small {
+  font-weight: 400;
+  min-width: 22px;
+  text-align: right;
+  color: var(--muted);
+}
+/* Vendor rows lead their architectures, which hang from a tree line like the single-card forms. */
+.arch-group + .arch-group {
+  margin-top: 10px;
+}
+.facet .arch-parent {
+  font-weight: 650;
+}
+.facet .arch-children .option {
+  position: relative;
+  width: calc(100% - 20px);
+  margin: 0 0 0 20px;
+}
+.arch-children .option:before,
+.arch-children .option:after {
+  content: '';
+  position: absolute;
+  left: -8px;
+}
+.arch-children .option:before {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.arch-children .option:last-child:before {
+  bottom: 50%;
+}
+.arch-children .option:after {
+  top: 50%;
+  width: 8px;
+  border-top: 1px solid var(--line);
+}
+/* A fully picked vendor is highlighted once, not on every row below it. */
+.arch-parent.active + .arch-children .option.active:not(:hover) {
+  background: none;
+}
+/* Fade everything but the tree line, so an option without results reads as empty at a glance. */
+.option.none:not(.active, :hover, :focus-within) :is(span, small, svg, [role='checkbox']) {
+  opacity: 0.38;
+}
+.filter .mob {
+  display: block;
+}
+.open .mob {
+  transform: rotate(180deg);
+}
+.capacity-list {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.facet .capacity-list .option {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.capacity-list .option small {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.capacity-list .option.active small {
+  color: inherit;
+}
+.options {
+  margin-top: 14px;
+}
+.options .reported,
+.facet .option {
+  padding-inline: 5px;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.facet .option.active small {
+  color: var(--green);
+}
+.options .facet[open] > .scope-list {
+  display: block;
+}
+.scope-list .option.single-form {
+  position: relative;
+  padding-left: 27px;
+}
+.scope-list .single-form:before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: -2px;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.scope-list .single-form:after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  width: 10px;
+  top: 50%;
+  border-top: 1px solid var(--line);
+}
+.scope-list .single-form:not(:has(+ .single-form)):before {
+  bottom: 50%;
+}
+.filter svg,
+.reset svg {
+  flex: none;
+}
+.filter {
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 700;
+  gap: 7px;
+}
+.filter-title {
+  min-width: 4em;
+  text-align: left;
+}
+.reset span {
+  min-width: 36px;
+}
+.version-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  margin-bottom: 10px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.version-switch button {
+  border-radius: 6px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.version-switch button[aria-pressed='true'] {
+  background: var(--solid);
+  color: white;
+}
+@media (pointer: coarse) {
+  .facet .option {
+    min-height: 40px;
+  }
+}
+@media (min-width: 761px) {
+  aside.panel {
+    padding: 20px var(--inset);
+  }
+  aside.panel > div:first-child {
+    height: 33px;
+  }
+  .open .options {
+    display: none;
+  }
+  .filter .mob {
+    transform: rotate(180deg);
+  }
+  .open .mob {
+    transform: none;
+  }
+  .reset svg {
+    display: none;
+  }
+}
+@media (min-width: 961px) {
+  .filter {
+    gap: 6px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  aside.panel {
+    padding-inline: 10px;
+  }
+  .reset {
+    font-size: 12px;
+    gap: 2px;
+  }
+  /* The sidebar is narrow here. A smaller size keeps labels on one line in both languages. */
+  .options .option span {
+    font-size: 12px;
+    letter-spacing: -0.2px;
+  }
+}
+@media (max-width: 960px) {
+  .filter {
+    font-size: 16px;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    margin-bottom: 12px;
+    padding: 14px;
+  }
+  .options {
+    display: none;
+  }
+  .open .options {
+    display: block;
+  }
+  .option {
+    width: 50%;
+    display: inline-flex;
+    padding: 7px;
+  }
+  .facet .option {
+    width: 100%;
+    display: flex;
+  }
+  .facet[open] > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+  .facet summary {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .facet[open] > div:not(.capacity-list) {
+    display: block;
+  }
+  .facet[open] > .capacity-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 380px) {
+  .facet[open] > div {
+    display: block;
+  }
+}

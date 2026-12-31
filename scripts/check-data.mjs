@@ -1,0 +1,190 @@
+import { prepareCatalog, specFiles } from './catalog.mjs'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { readMessages } from './messages.mjs'
+
+const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'))
+const { metrics, attributes } = read('catalog/fields')
+const { visibleKeys, defaultMetric } = read('catalog/display')
+const vendors = read('catalog/vendors')
+const boardRules = read('catalog/boardRules')
+const boardSpecs = read('sources/board-specs')
+const peaks = read('sources/compute-peaks')
+const links = read('sources/links')
+const tensor = read('catalog/tensor')
+const tensorOverrides = read('sources/tensor-overrides')
+const computeCapabilities = read('catalog/computeCapabilities')
+const { tests, powerBands, powerLimits } = read('gaming/benchmarks')
+
+function source(url) {
+  assert.equal(new URL(url).protocol, 'https:', url)
+}
+function linkId(id) {
+  assert(Object.hasOwn(links, id), 'Unknown link ' + id)
+  source(links[id])
+}
+function numbers(values) {
+  for (const [field, value] of Object.entries(values)) {
+    assert(Object.hasOwn(metrics, field), 'Unknown metric ' + field)
+    assert(Number.isFinite(value) && value > 0, 'Invalid ' + field + ' ' + value)
+  }
+}
+assert(visibleKeys.includes(defaultMetric))
+assert.equal(new Set(visibleKeys).size, visibleKeys.length)
+for (const field of visibleKeys) assert(Object.hasOwn(metrics, field), field)
+// Every architecture belongs to one vendor, and vendor metrics never overlap.
+const architectures = read('catalog/architectures')
+for (const [name, profile] of Object.entries(architectures)) {
+  assert(Object.hasOwn(vendors, profile.vendor), name)
+  if (profile.ratios) numbers(profile.ratios)
+  for (const field of Object.keys(profile.defaults ?? {})) assert(['cc', 'tensor_gen'].includes(field), field)
+}
+for (const chip of Object.values(read('sources/chips')))
+  assert(Object.hasOwn(architectures, chip.arch), chip.arch)
+const exclusive = Object.values(vendors).flatMap((v) => v.fields)
+assert.equal(new Set(exclusive).size, exclusive.length)
+for (const { fields, detailKeys, aiKeys } of Object.values(vendors))
+  for (const field of [...fields, ...detailKeys, ...aiKeys])
+    assert(Object.hasOwn(metrics, field) || Object.hasOwn(attributes, field), field)
+const selectors = new Set([
+  'prefix',
+  'form',
+  'arch',
+  'chip',
+  'chipCount',
+  ...Object.keys(metrics),
+  ...Object.keys(attributes),
+])
+for (const [stage, rows] of Object.entries(boardRules)) {
+  assert(['priority', 'fallback', 'final'].includes(stage), stage)
+  for (const row of rows) {
+    assert(row.match && Object.keys(row.match).length, 'Missing board rule selector')
+    for (const key of Object.keys(row.match)) assert(selectors.has(key), key)
+    if (row.divisor != null) assert(row.divisor > 0 && row.formula)
+  }
+}
+for (const [stage, map] of Object.entries(boardSpecs)) {
+  assert(['priority', 'reference', 'fallback', 'final'].includes(stage), stage)
+  for (const rows of Object.values(map)) {
+    assert(Array.isArray(rows) && rows.length, 'Invalid board-specs rows')
+    for (const row of rows) {
+      assert(!row.match && !row.productIds, 'Per-product board spec must not use match/productIds')
+      if (row.divisor != null) assert(row.divisor > 0 && row.formula)
+    }
+  }
+}
+const allBoardRows = [
+  ...Object.values(boardRules).flat(),
+  ...Object.values(boardSpecs).flatMap((map) => Object.values(map).flat()),
+]
+for (const row of allBoardRows) {
+  linkId(row.source)
+  assert(row.values || row.pcie || row.release, row.source)
+  numbers(row.values ?? {})
+}
+for (const row of Object.values(peaks)) {
+  linkId(row.source)
+  row.inputs?.forEach(linkId)
+  numbers(row.fields)
+}
+for (const rule of [...tensor.derivedTops, ...tensor.bridgeRules]) {
+  if (rule.source) assert(Object.hasOwn(tensor.sources, rule.source), rule.source)
+  for (const arch of rule.architectures ?? []) assert(Object.hasOwn(architectures, arch), arch)
+  if (rule.input) assert(Object.hasOwn(metrics, rule.input), rule.input)
+}
+for (const rule of tensor.derivedTops) assert(rule.formula && rule.input && rule.architectures.length)
+for (const rule of tensor.bridgeRules)
+  assert.equal([rule.source, rule.input, rule.chipSource].filter(Boolean).length, 1)
+for (const row of tensorOverrides.ratings) {
+  if (row.source !== 'vendor_tensor') linkId(row.source)
+  row.refs?.forEach(linkId)
+  numbers({ [row.field]: row.value })
+}
+for (const row of tensorOverrides.headlines) row.sources.forEach(linkId)
+for (const link of Object.values(tensorOverrides.noBridge)) linkId(link)
+for (const row of Object.values(computeCapabilities)) {
+  assert(row.cores > 0)
+  if (row.paper) source(row.paper)
+  if (row.generationSource) source(row.generationSource)
+  if (row.sparsePaper) {
+    source(row.sparsePaper)
+    for (const [precision, key] of Object.entries(row.pairs))
+      assert(metrics[precision + '_sparse'] && metrics[key], precision)
+  }
+}
+assert(Object.hasOwn(tests, read('gaming/benchmarks').crossPlatform))
+assert.equal(powerBands.length, powerLimits.length + 2)
+assert(powerLimits.every((x, i) => x > 0 && (!i || x > powerLimits[i - 1])))
+for (const groups of Object.values(read('gaming/memory'))) {
+  const seen = new Set()
+  for (const group of groups) {
+    assert(group.sources.length)
+    group.sources.forEach(source)
+    for (const [name, gb] of Object.entries(group.models)) {
+      assert(!seen.has(name), 'Duplicate VRAM entry ' + name)
+      seen.add(name)
+      assert(
+        [gb].flat().every((n) => Number.isFinite(n) && n > 0),
+        name,
+      )
+    }
+  }
+}
+
+const { patterns } = read('catalog/modelRules')
+const { vendorAliases } = read('catalog/search')
+for (const pattern of Object.values(patterns)) assert(new RegExp(pattern).source)
+for (const vendor of Object.keys(vendorAliases)) assert(Object.hasOwn(vendors, vendor), vendor)
+const { anomalyTest } = read('gaming/benchmarks')
+assert(Object.hasOwn(tests, anomalyTest))
+
+// Enforce strict decoupling between silicon entities (chips.json / gpu-codenames.json) and product records.
+const siliconOnly = new Set(['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors'])
+for (const [id, spec] of specFiles().flatMap(([, entries]) => Object.entries(entries))) {
+  for (const layer of ['base', 'overrides']) {
+    for (const key of Object.keys(spec[layer] ?? {}))
+      assert(!siliconOnly.has(key), id + ' has silicon field ' + key)
+  }
+}
+const codenames = read('sources/gpu-codenames')
+for (const [code, { fullPackage }] of Object.entries(read('sources/chips')))
+  for (const id of fullPackage?.cards ?? []) assert(codenames[id]?.codes.includes(code), code + ' ' + id)
+// Explanations live in data/messages, in both languages. Data and code only refer to them.
+const messages = readMessages()
+const slots = (text) => [...new Set(text.match(/<\d>/g))].sort().join()
+for (const [id, { zh, en, ...rest }] of Object.entries(messages)) {
+  assert(zh && en && !Object.keys(rest).length, id + ' needs zh and en only')
+  assert.equal(slots(zh), slots(en), id + ' uses different arguments in each language')
+  assert(!/[{}|]/.test(zh + en), id)
+  assert.doesNotMatch(en, /[\p{Script=Han}，。]/u, id)
+}
+const textFiles = (folder, pattern) =>
+  readdirSync(folder, { recursive: true })
+    .filter((file) => pattern.test(file))
+    .map((file) => [folder + '/' + file.replaceAll('\\', '/'), readFileSync(folder + '/' + file, 'utf8')])
+const used = new Set()
+function useMessage(id, count, where) {
+  assert(Object.hasOwn(messages, id), where + ' unknown message ' + id)
+  const { zh } = messages[id]
+  assert.equal(count, slots(zh) ? slots(zh).split(',').length : 0, where + ' arguments of ' + id)
+  used.add(id)
+}
+for (const [file, text] of textFiles('data', /\.json$/)) {
+  if (/^data\/(messages|archive|schemas)\//.test(file)) continue
+  // Inner references first, so that they count as one argument.
+  let rest = text
+  while (/\{[a-z]+\.[^{}"\s]/.test(rest))
+    rest = rest.replace(/\{([a-z]+\.[^{}"|]+)((?:\|[^{}"|]*)*)\}/g, (_, id, args) => {
+      useMessage(id, args.split('|').length - 1, file)
+      return ''
+    })
+  // Labels of the page itself and titles of sources stay where they are.
+  if (/^data\/(gaming|sources\/game-)|^data\/catalog\/(display|filters)\.json/.test(file)) continue
+  assert.doesNotMatch(text, /。/, file + ' has a sentence that belongs in data/messages')
+}
+for (const [, text] of textFiles('src', /\.tsx?$/))
+  for (const [, id] of text.matchAll(/'([a-z]+\.[A-Za-z0-9.-]+)'/g))
+    if (Object.hasOwn(messages, id)) used.add(id)
+for (const id of Object.keys(messages)) assert(used.has(id), 'Unused message ' + id)
+await prepareCatalog()
+console.log('Catalog data checks passed.')

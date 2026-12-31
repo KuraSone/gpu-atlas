@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "minProperties": 1,
+  "definitions": {
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "corrections": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "oneOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              {
+                "enum": [
+                  "published",
+                  "derived",
+                  "reference"
+                ]
+              },
+              {
+                "$ref": "#/definitions/sources"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              {
+                "enum": [
+                  "published",
+                  "derived",
+                  "reference"
+                ]
+              },
+              {
+                "$ref": "#/definitions/sources"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "memoryType": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sources": {
+        "$ref": "#/definitions/sources"
+      },
+      "base": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "array",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "reference",
+                    "not_applicable",
+                    "unpublished"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "array",
+              "items": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "reference",
+                    "not_applicable",
+                    "unpublished"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/sources"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        }
+      },
+      "overrides": {
+        "$ref": "#/definitions/corrections"
+      },
+      "sourceCategories": {
+        "type": "object",
+        "additionalProperties": {
+          "enum": [
+            "official",
+            "media",
+            "community",
+            "estimated"
+          ]
+        }
+      }
+    },
+    "minProperties": 1
+  }
+}

@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict'
+import { catalogRows } from './catalogCsv.mjs'
+import { withModules } from './server.mjs'
+
+await withModules(async (load) => {
+  const { writeSpec, isOfficial } = await load('/src/catalog/specWriter.ts')
+  const { classifySource, classifyUrl } = await load('/src/catalog/sourceCategories.ts')
+  const { gpus, metrics, attributes } = await load('/src/catalog/data.ts')
+  const { inspectField } = await load('/src/catalog/audit.ts')
+  const { videoOutputFor } = await load('/src/catalog/videoOutputs.ts')
+  const { resolveSource } = await load('/src/catalog/links.ts')
+  const { default: outputs } = await load('/data/sources/video-outputs.json')
+  const { default: mods } = await load('/data/sources/modded-gpus.json')
+  const byId = new Map(gpus.map((g) => [g.id, g]))
+  const ids = new Set()
+  for (const g of gpus) {
+    assert(g.id && !ids.has(g.id), g.id)
+    ids.add(g.id)
+    assert(g.gameRenderingReason && g.gameRendering, g.id)
+    if (g.gameRendering !== 'unknown') assert(g.gameRenderingSource?.startsWith('https://'), g.id)
+    if (['L4', 'T4', 'A40', 'L40S', 'L40', 'L20', 'RTX PRO 6000 Server'].includes(g.name))
+      assert.equal(g.gameRendering, 'conditional', g.id)
+    if (['A100', 'A30'].includes(g.name)) assert.equal(g.gameRendering, 'unsupported', g.id)
+    for (const key of Object.keys({ ...metrics, ...attributes })) {
+      const { kind, reason, value, urls } = inspectField(g, key)
+      if (!g.modded && ['ai_tops', 'vendor_tensor', 'nvlink'].includes(key)) {
+        if (value != null || g.state[key] === 'not_applicable') {
+          assert(
+            urls.length && urls.every((u) => g.sources.includes(u) && /^https?:\/\//.test(u)),
+            g.id + ' ' + key,
+          )
+          assert.equal(value == null, g.state[key] === 'not_applicable', g.id + ' ' + key)
+        }
+        if (key === 'vendor_tensor' && value != null) assert.notEqual(g.state[key], 'derived', g.id)
+      }
+      if (value != null) {
+        if (key in metrics) assert(Number.isFinite(value), g.id + ' ' + key)
+        if (g.calculations?.[key])
+          assert(
+            urls.length &&
+              kind === '本站推算' &&
+              typeof reason === 'string' &&
+              reason.trim() &&
+              reason === g.calculations[key],
+            g.id + ' ' + key,
+          )
+        continue
+      }
+      assert(reason.trim() && !/undefined|null/.test(reason), g.id + ' ' + key)
+    }
+  }
+  for (const { baseId, to } of mods) {
+    const base = byId.get(baseId)
+    const card = byId.get(baseId + '-mod-' + to)
+    assert(card?.modded && !base.modded)
+    assert.equal(card.values.memory_gb, to)
+    assert.deepEqual(card.codenames, base.codenames)
+  }
+  for (const [id, expected] of Object.entries(outputs.overrides)) {
+    assert.deepEqual(videoOutputFor(byId.get(id)), { ...expected, source: resolveSource(expected.source) })
+  }
+  const sampleCard = { id: 'fixture', form: 'desktop', category: 'consumer' }
+  assert.equal(videoOutputFor(sampleCard).output, '有')
+  assert.equal(videoOutputFor({ ...sampleCard, modded: true }).output, '视改装而定')
+  assert.equal(
+    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' }).output,
+    '无',
+  )
+  const official = 'https://www.nvidia.com/example'
+  const thirdParty = 'https://example.org/board'
+  const forum = 'https://forums.developer.nvidia.com/example'
+  assert(isOfficial(official))
+  assert(!isOfficial(forum))
+  assert(isOfficial('https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html'))
+  assert(!isOfficial('https://community.amd.com/t5/example'))
+  assert(!isOfficial('https://example.org/www.amd.com/'))
+  assert(isOfficial('https://download.intel.com/newsroom/example.pdf'))
+  assert(!isOfficial('https://community.intel.com/t5/example'))
+  const sample = { id: 'fixture', values: {}, state: {}, evidence: {}, codenames: ['test'] }
+  const estimate = { value: 12, status: 'derived', sources: [official, official], formula: '6 × 2' }
+  const listing = { value: 14, status: 'published', sources: [official] }
+  const reading = { value: 13, status: 'measured', sources: [forum] }
+  assert(writeSpec(sample, 'fp32', { value: 10, status: 'reference', sources: [thirdParty] }))
+  assert(!writeSpec(sample, 'fp32', estimate))
+  assert(writeSpec(sample, 'fp32', estimate, 'official'))
+  assert.deepEqual(sample.evidence.fp32, [official])
+  assert.equal(sample.calculations.fp32, estimate.formula)
+  assert(writeSpec(sample, 'fp32', reading, 'measurement'))
+  assert.equal(sample.calculations.fp32, undefined)
+  assert.deepEqual(sample.evidence.fp32, [forum])
+  assert(writeSpec(sample, 'fp32', listing, 'official'))
+  for (const policy of ['fill', 'replaceEstimate', 'official', 'recompute', 'measurement']) {
+    assert(!writeSpec(sample, 'fp32', reading, policy))
+  }
+  assert.equal(sample.values.fp32, listing.value)
+  assert.equal(sample.state.fp32, 'published')
+  assert.deepEqual(sample.evidence.fp32, [official])
+  assert(writeSpec(sample, 'nvlink', { value: null, status: 'not_applicable', sources: [official] }))
+  for (const policy of ['fill', 'replaceEstimate', 'official', 'measurement'])
+    assert(!writeSpec(sample, 'nvlink', estimate, policy))
+  assert(!writeSpec({ ...sample, modded: true }, 'boost_mhz', reading, 'measurement'))
+  assert.throws(() => writeSpec(sample, 'codename', { ...listing, value: 'other' }, 'override'))
+  assert.throws(() => writeSpec(sample, 'power_w', { ...listing, value: NaN }))
+  assert.equal(classifyUrl(official), 'official')
+  assert.equal(classifyUrl('https://lenovopress.lenovo.com/lp1814'), 'official')
+  assert.equal(classifyUrl('https://www.notebookcheck.net/example'), 'media')
+  assert.equal(classifyUrl('https://www.bilibili.com/opus/1133185494242295830'), 'community')
+  assert.equal(classifyUrl('https://en.wikipedia.org/wiki/GeForce_40_series'), 'estimated')
+  assert.equal(classifySource({ status: 'published', urls: [official], value: 14 }), 'official')
+  assert.equal(
+    classifySource({ status: 'reference', urls: ['https://www.tomshardware.com/reviews/test'], value: 14 }),
+    'media',
+  )
+  assert.equal(classifySource({ status: 'measured', urls: [forum], value: 13 }), 'community')
+  assert.equal(classifySource({ status: 'derived', urls: [official], value: 12 }), 'estimated')
+  assert.equal(
+    classifySource({
+      status: 'reference',
+      urls: ['https://en.wikipedia.org/wiki/GeForce_40_series'],
+      value: 12,
+    }),
+    'estimated',
+  )
+  assert.equal(classifySource({ status: 'not_applicable', urls: [official], value: null }), undefined)
+  // Same-clock GeForce GPUs unify FP32 and TF32 values & official category; derived cards stay estimated.
+  const rtx4080s = byId.get('geforce-rtx-4080-super-desktop-16gb-gddr6x')
+  assert.equal(rtx4080s.values.fp32, rtx4080s.values.tf32)
+  assert.equal(rtx4080s.sourceCategories.fp32, 'official')
+  assert.equal(rtx4080s.sourceCategories.tf32, 'official')
+  const rtx5060ti = byId.get('geforce-rtx-5060-ti-desktop-16gb-gddr7')
+  assert.equal(rtx5060ti.values.fp32, rtx5060ti.values.tf32)
+  assert.equal(rtx5060ti.sourceCategories.fp32, 'estimated')
+  assert.equal(rtx5060ti.sourceCategories.tf32, 'estimated')
+  // Laptop AI TOPS can assume a clock above the listed boost. Every other precision stays at that boost.
+  for (const g of gpus.filter((g) => g.category === 'consumer' && g.form === 'laptop' && !g.modded)) {
+    const { tf32, fp16_acc32: fp16 } = g.values
+    if (tf32 && fp16) assert(Math.abs(fp16 / tf32 - 2) < 0.03, g.id + ' FP16 and TF32 use different clocks')
+  }
+  // Cards where TF32 genuinely differs from FP32 remain distinct.
+  assert.notEqual(byId.get('a100-sxm-80gb-hbm2e').values.fp32, byId.get('a100-sxm-80gb-hbm2e').values.tf32)
+  assert.notEqual(
+    byId.get('rtx-5090-d-desktop-32gb-gddr7').values.fp32,
+    byId.get('rtx-5090-d-desktop-32gb-gddr7').values.tf32,
+  )
+  // BF16 and FP16 (FP32-acc) unify and propagate official category on RDNA 3/4, while CDNA 1 MI100 stays 2:1.
+  const rx9070xt = byId.get('radeon-rx-9070-xt-desktop-16gb-gddr6')
+  assert.equal(rx9070xt.values.fp16_acc32, rx9070xt.values.bf16_acc32)
+  assert.equal(rx9070xt.sourceCategories.fp16_acc32, 'official')
+  assert.equal(rx9070xt.sourceCategories.bf16_acc32, 'official')
+  const mi100 = byId.get('instinct-mi100-pcie-32gb-hbm2')
+  assert.equal(mi100.values.fp16_acc32, 184.6)
+  assert.equal(mi100.values.bf16_acc32, 92.3)
+  for (const gpu of gpus) {
+    assert.deepEqual(gpu.sources, [...new Set(Object.values(gpu.evidence).flat())], gpu.id)
+    for (const key of Object.keys(gpu.calculations ?? {}))
+      assert.equal(gpu.state[key], 'derived', gpu.id + ' ' + key)
+  }
+  // Cards without a published chip still export.
+  const [head, ...rows] = await catalogRows(load)
+  assert.equal(rows.length, gpus.length)
+  for (const row of rows) assert.equal(row.length, head.length, row[0])
+  console.log('Specification priorities and evidence verified for', gpus.length, 'configurations.')
+})

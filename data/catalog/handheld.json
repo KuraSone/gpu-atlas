@@ -1,0 +1,48 @@
+{
+  "hosts": [
+    "steamdeck.com",
+    "rog.asus.com",
+    "psref.lenovo.com",
+    "msi.com",
+    "acer.com",
+    "ayaneo.com",
+    "onexplayerstore.com"
+  ],
+  "published": "{handheld.published}",
+  "reference": "{handheld.reference}",
+  "gaps": {
+    "msrp": "{handheld.gaps.msrp}",
+    "release": "{handheld.gaps.release}",
+    "mem_rate": "{handheld.gaps.mem_rate}",
+    "bandwidth_GBps": "{handheld.gaps.bandwidth_GBps}",
+    "die": "{handheld.gaps.die}",
+    "transistors": "{shared.sources-checked-not-list-transistor}",
+    "l2": "{handheld.gaps.l2}",
+    "fp64": "{handheld.gaps.fp64}",
+    "tf32": "{handheld.gaps.tf32}",
+    "default": "{handheld.gaps.default}"
+  },
+  "unsupported": [
+    {
+      "fields": "^(pcie|lanes)$",
+      "reason": "{handheld.gpu-built-into-processor-not}"
+    },
+    {
+      "fields": "^(infinity_fabric|xe_link)$",
+      "reason": "{handheld.handheld-one-gpu-no-gpu}"
+    },
+    {
+      "fields": "^(base_mhz|game_mhz|graphics_mhz)$",
+      "reason": "{handheld.processor-spec-pages-list-only}"
+    },
+    {
+      "fields": "^infinity_cache$",
+      "reason": "{handheld.processor-no-infinity-cache-gpu}"
+    },
+    {
+      "fields": "^system_power$",
+      "reason": "{handheld.power-row-records-processor-power}"
+    }
+  ],
+  "power": "{handheld.power}"
+}

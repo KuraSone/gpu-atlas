@@ -1,0 +1,81 @@
+.hidden-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px var(--inset) 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hidden-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.hidden-bar-label svg {
+  width: 14px;
+  height: 14px;
+}
+/* Long selections scroll instead of pushing the list down. */
+.hidden-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  max-height: 88px;
+  overflow-y: auto;
+}
+.hidden-chip.absent {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.hidden-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 220px;
+}
+.hidden-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hidden-chip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--muted);
+}
+.hidden-chip:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--pale);
+}
+.hidden-chip:hover svg {
+  color: var(--green);
+}
+.hidden-restore {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.hidden-restore:hover {
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  /* The label and the reset button share a line, and the cards get the full width below. */
+  .hidden-chips {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

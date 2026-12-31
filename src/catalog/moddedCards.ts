@@ -1,0 +1,155 @@
+import { say } from '../i18n/messages'
+import fields from '../../data/catalog/fields.json'
+import filters from '../../data/catalog/filters.json'
+import rates from '../../data/catalog/throughput.json'
+import mods from '../../data/sources/modded-gpus.json'
+import { architecture } from './architectures'
+import { memoryTypes, originals, type GPU } from './baseCards'
+import { sharedFp32Ids } from './derivedPeaks'
+import { metrics } from './fields'
+import { resolveSource } from './links'
+import { modelRules } from './modelPatterns'
+import { writeSpec } from './specWriter'
+
+const modded: Record<string, { source?: string; ratios: Record<string, number>; sparse?: boolean }> =
+  rates.modded
+const { adaPaper, ampere } = rates
+const computeMetrics = new Set(fields.computeMetrics)
+export const originalByMod = new Map<string, GPU>()
+
+function modifiedCard(m: (typeof mods)[number]): GPU {
+  const base = originals.get(m.baseId)
+  if (!base) throw Error('缺少原卡规格 ' + m.baseId)
+  const modSource = resolveSource(m.source)
+  const modSpecSource = m.specSource ? resolveSource(m.specSource) : undefined
+  const modReferenceSource = m.referenceSource ? resolveSource(m.referenceSource) : undefined
+  const modClockSource = m.clockSource ? resolveSource(m.clockSource) : undefined
+  const origin = base.form
+  const name =
+    (m.label ?? base.name.replace(modelRules.founders, '')) + ' ' + m.to + 'GB ' + filters.version.mod
+  const mem = [m.to + ' GB', m.type].filter(Boolean).join(' ')
+  const values: GPU['values'] = {},
+    state: GPU['state'] = {},
+    sourceCategories: GPU['sourceCategories'] = base.sourceCategories.codename
+      ? { codename: base.sourceCategories.codename }
+      : {},
+    evidence: GPU['evidence'] = { codename: base.evidence.codename }
+  const id = base.id + '-mod-' + m.to
+  originalByMod.set(id, base)
+  if (m.type) memoryTypes.set(id, m.type)
+  const card: GPU = {
+    ...base,
+    calculations: undefined,
+    form: origin === 'SXM' ? 'PCIe' : 'desktop',
+    id,
+    modded: true,
+    name,
+    mem,
+    values,
+    state,
+    sourceCategories,
+    evidence,
+    detail: base.arch + ' · ' + mem,
+    sources: [],
+  }
+  for (const k in metrics) {
+    values[k] = null
+    if (k === 'memory_gb' || k === 'bandwidth_GBps') {
+      const value = k === 'memory_gb' ? m.to : m.bandwidth
+      if (value != null) writeSpec(card, k, { value, status: 'reference', sources: [modSource] })
+    } else if ((computeMetrics.has(k) || k.endsWith('_sparse')) && base.values[k] != null) {
+      const scale = m.referenceFP32 ? m.referenceFP32 / base.values.fp32! : 1
+      const value = scale === 1 ? base.values[k] : Number((base.values[k] * scale).toFixed(3))
+      writeSpec(card, k, {
+        value,
+        status: 'derived',
+        sources: [
+          modSource,
+          ...(modReferenceSource ? [modReferenceSource] : []),
+          ...(modClockSource ? [modClockSource] : []),
+          ...base.evidence[k],
+        ],
+      })
+    } else if (k === 'cuda_cores' && base.values[k] != null) {
+      writeSpec(card, k, {
+        value: base.values[k],
+        status: 'reference',
+        sources: [modSource, ...base.evidence[k]],
+      })
+    }
+  }
+  for (const [source, fields] of [
+    [modSource, m.fields],
+    [modSpecSource, m.specs],
+  ] as const) {
+    if (!fields) continue
+    for (const [k, v] of Object.entries(fields)) {
+      if (!source || typeof v !== 'number' || !(k in metrics)) throw Error('无效改装规格 ' + k)
+      writeSpec(card, k, { value: v, status: 'reference', sources: [source] }, 'override')
+    }
+  }
+  function estimate(k: string, v: number, refs: string[]) {
+    writeSpec(
+      card,
+      k,
+      { value: Number(v.toFixed(3)), status: 'derived', sources: [...refs, modSource] },
+      'override',
+    )
+  }
+  // Board ratings take precedence over module or laptop reference limits.
+  if (origin !== 'desktop') {
+    for (const k of ['bandwidth_GBps', 'power_w']) {
+      if (values[k] != null || base.values[k] == null) continue
+      estimate(
+        k,
+        base.values[k],
+        k === 'bandwidth_GBps' && modReferenceSource ? [modReferenceSource] : base.evidence[k],
+      )
+    }
+  }
+  const paper =
+    base.arch === 'Ampere'
+      ? ampere + '#page=' + (base.category === 'workstation' ? 15 : 14)
+      : adaPaper + '#page=29'
+  const mod = modded[m.baseId]
+  if (mod) {
+    let peak = values.fp32!
+    let refs = evidence.fp32
+    if (mod.source) {
+      peak = (values.cuda_cores! * values.boost_mhz! * 2) / 1e6
+      refs = [...evidence.cuda_cores, ...evidence.boost_mhz, mod.source]
+      estimate('fp32', peak, refs)
+    }
+    for (const [k, r] of Object.entries(mod.ratios)) estimate(k, peak * r, [paper, ...refs])
+    if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, evidence.fp16_acc32)
+  }
+  const divisor = architecture(base.arch).modifiedFP64
+  if (values.fp64 == null && values.fp32 != null && divisor) {
+    estimate('fp64', values.fp32 / divisor, [rates.cuda, ...evidence.fp32])
+  }
+  if (architecture(base.arch).modifiedSparse) {
+    for (const [k, dense] of Object.entries(rates.sparse)) {
+      if (values[k] == null && values[dense] != null)
+        estimate(k, 2 * values[dense], [paper, ...evidence[dense]])
+    }
+  }
+  if (
+    origin === 'desktop' &&
+    !m.referenceFP32 &&
+    base.values.fp32 != null &&
+    values.cuda_cores === base.values.cuda_cores &&
+    (values.boost_mhz == null || values.boost_mhz === base.values.boost_mhz) &&
+    state.fp32 === 'derived'
+  ) {
+    writeSpec(
+      card,
+      'fp32',
+      { value: base.values.fp32, status: 'derived', sources: [modSource, ...base.evidence.fp32] },
+      'replaceEstimate',
+    )
+    sharedFp32Ids.add(id)
+  }
+  card.notes = m.note + ' ' + say('modded.starred')
+  return card
+}
+export const moddedCards = () => mods.map(modifiedCard)

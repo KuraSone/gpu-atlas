@@ -1,0 +1,634 @@
+{
+  "vendor-documents-full-die-configuration": {
+    "zh": "厂商资料写明了完整核心的规格。",
+    "en": "The vendor documents the full-die configuration."
+  },
+  "vendor-not-document-full-die": {
+    "zh": "厂商没有单独公布完整核心的规格，数值取自全部单元启用的显卡。是否为完整核心依据第三方资料。",
+    "en": "The vendor does not document the full die separately. Figures come from a card with every unit enabled, and third-party sources support that it is the full die."
+  },
+  "no-vendor-figures-full-die": {
+    "zh": "没有找到厂商公布的完整核心规格，数值以第三方资料为主。",
+    "en": "No vendor figures for the full die were found. Most values come from third-party sources."
+  },
+  "full-die-specifications-gpu-not": {
+    "zh": "尚未整理这颗核心的完整规格。",
+    "en": "The full-die specifications of this GPU have not been compiled yet."
+  },
+  "die-size-or-transistor-count": {
+    "zh": "缺少面积或晶体管数，无法计算。",
+    "en": "The die size or transistor count is missing, so density cannot be calculated."
+  },
+  "pixel-fill-clock-intel-lists": {
+    "zh": "按 Intel 列出的每周期像素填充数记录",
+    "en": "From the pixel fill per clock that Intel lists"
+  },
+  "intel-spec-page-not-list": {
+    "zh": "Intel 规格页没有列出 L2，第三方规格库有 8 MB 和 12 MB 两种说法。",
+    "en": "The Intel spec page does not list L2, and third-party databases give both 8 MB and 12 MB."
+  },
+  "die-size-transistors-come-third": {
+    "zh": "面积和晶体管数来自第三方规格库，几家数值一致但都没有注明出处，Intel 规格页没有列出。",
+    "en": "Die size and transistors come from third-party spec databases. They agree but cite no source, and the Intel spec page does not list them."
+  },
+  "sources-disagree-rops-architecture-table": {
+    "zh": "ROP 有两种说法：架构资料列 32 个，RTX 4060 的规格表列 48 个。这里取 48 个，因为整颗核心不会少于在售显卡。",
+    "en": "Sources disagree on ROPs. The architecture table lists 32, while the RTX 4060 table lists 48. This page uses 48, since a full die cannot have fewer than a shipping card."
+  },
+  "die-size-transistors-cover-whole": {
+    "zh": "面积和晶体管数为整颗 SoC 的数值，含处理器部分。",
+    "en": "Die size and transistors cover the whole SoC, including the CPU."
+  },
+  "only-technical-city-gives-figure": {
+    "zh": "只有 Technical City 写 24 亿个，和 163 mm² 的 7 纳米芯片明显不符，没有采用。",
+    "en": "Only Technical City gives a figure, 2.4 billion, which is implausible for a 163 mm² 7 nm chip, so it is not used."
+  },
+  "sources-checked-not-list-shader": {
+    "zh": "查到的资料没有列出着色器引擎数。",
+    "en": "The sources checked do not list the shader engine count."
+  },
+  "compute-units-times-4-each": {
+    "zh": "计算单元数 × 每个单元 4 个",
+    "en": "Compute units × 4 each"
+  },
+  "no-source-found-lists-die": {
+    "zh": "查到的资料没有列出核心面积。",
+    "en": "No source found lists the die size."
+  },
+  "no-source-found-lists-rop": {
+    "zh": "查到的资料没有列出 ROP 数。",
+    "en": "No source found lists the ROP count."
+  },
+  "no-source-found-lists-l2": {
+    "zh": "查到的资料没有列出 L2，也没有确认它与 Steam Deck 的处理器是否为同一颗裸片。",
+    "en": "No source found lists the L2, or confirms that it is the same die as the Steam Deck chip."
+  },
+  "counts-every-unit-both-compute": {
+    "zh": "按两颗计算裸片的全部单元记录，每颗有 112 组 CU，产品启用 104 或 110 组。MI210 只用一颗裸片。",
+    "en": "Counts every unit on both compute dies. Each has 112 CUs, with 104 or 110 enabled in products. The MI210 uses a single die."
+  },
+  "2-compute-dies-times-4": {
+    "zh": "2 颗计算裸片 × 每颗 4 个着色器引擎",
+    "en": "2 compute dies × 4 shader engines each"
+  },
+  "2-compute-dies-times-112": {
+    "zh": "2 颗计算裸片 × 每颗 112 组 CU",
+    "en": "2 compute dies × 112 CUs each"
+  },
+  "224-cus-times-64-each": {
+    "zh": "224 组 CU × 每组 64 个",
+    "en": "224 CUs × 64 each"
+  },
+  "224-cus-times-4-each": {
+    "zh": "224 组 CU × 每组 4 个",
+    "en": "224 CUs × 4 each"
+  },
+  "third-party-figures-one-die": {
+    "zh": "第三方对单颗裸片的说法从 724 到 790 mm² 不等，多为按照片估算。AMD 白皮书没有写。",
+    "en": "Third-party figures for one die range from 724 to 790 mm², mostly estimated from photos. The AMD whitepaper does not list it."
+  },
+  "die-size-covers-whole-soc": {
+    "zh": "面积为整颗 SoC 的数值，含处理器部分。Intel 对 Xe LP 不标 Xe 核心，着色器一栏记录执行单元数。",
+    "en": "Die size covers the whole SoC, including the CPU. Intel does not list Xe cores for Xe LP, so shaders are execution units."
+  },
+  "sources-checked-not-list-texture": {
+    "zh": "查到的资料没有列出纹理单元数。",
+    "en": "The sources checked do not list the texture unit count."
+  },
+  "no-source-found-lists-gpu": {
+    "zh": "查到的资料没有列出图形核心的 L2。",
+    "en": "No source found lists the GPU L2."
+  },
+  "counts-every-unit-die-each": {
+    "zh": "按裸片上的全部单元记录。每颗计算裸片有 40 组 CU，出于良率考虑只启用 38 组。",
+    "en": "Counts every unit on the die. Each compute die has 40 CUs, of which 38 are enabled for yield."
+  },
+  "6-compute-dies-times-40": {
+    "zh": "6 颗计算裸片 × 每颗 40 组 CU",
+    "en": "6 compute dies × 40 CUs each"
+  },
+  "240-cus-times-64-each": {
+    "zh": "240 组 CU × 每组 64 个",
+    "en": "240 CUs × 64 each"
+  },
+  "240-cus-times-4-each": {
+    "zh": "240 组 CU × 每组 4 个",
+    "en": "240 CUs × 4 each"
+  },
+  "6-compute-dies-times-4": {
+    "zh": "6 颗计算裸片 × 每颗 4 个着色器引擎（MI300X 为 8 颗 32 个）",
+    "en": "6 compute dies × 4 shader engines each (MI300X has 32 on 8 dies)"
+  },
+  "third-party-figures-not-agree": {
+    "zh": "第三方说法对不上：一种写合计 1017 mm²，另一种写每颗计算裸片约 115 mm²、每颗 IO 裸片约 370 mm²，合计超过 2000 mm²。AMD 白皮书没有写。",
+    "en": "Third-party figures do not agree. One gives 1017 mm² in total, another about 115 mm² per compute die and 370 mm² per IO die, which adds up to more than 2000 mm². The AMD whitepaper does not list it."
+  },
+  "8-compute-dies-times-40": {
+    "zh": "8 颗计算裸片 × 每颗 40 组 CU",
+    "en": "8 compute dies × 40 CUs each"
+  },
+  "320-cus-times-64-each": {
+    "zh": "320 组 CU × 每组 64 个",
+    "en": "320 CUs × 64 each"
+  },
+  "320-cus-times-4-each": {
+    "zh": "320 组 CU × 每组 4 个",
+    "en": "320 CUs × 4 each"
+  },
+  "120-cus-one-matrix-core": {
+    "zh": "120 组 CU，每组一个矩阵核心引擎",
+    "en": "120 CUs with one matrix core engine each"
+  },
+  "die-size-transistors-cover-whole-soc": {
+    "zh": "面积和晶体管数为整颗 SoC 的数值，含处理器部分。单元数按裸片照片分析，主机启用的数量更少。",
+    "en": "Die size and transistors cover the whole SoC, including the CPU. Unit counts come from die-shot analysis, and the console enables fewer."
+  },
+  "56-cus-times-64-each": {
+    "zh": "56 组 CU × 每组 64 个",
+    "en": "56 CUs × 64 each"
+  },
+  "56-cus-times-4-each": {
+    "zh": "56 组 CU × 每组 4 个",
+    "en": "56 CUs × 4 each"
+  },
+  "56-cus-times-1-each": {
+    "zh": "56 组 CU × 每组 1 个",
+    "en": "56 CUs × 1 each"
+  },
+  "sources-disagree-l2-pc-games": {
+    "zh": "L2 有两种说法：PC Games Hardware 列 24 MiB，TechSpot 写 16 MB，但又说比 B580 多 33%，而 B580 是 18 MB。这里取 24 MiB。",
+    "en": "Sources disagree on L2. PC Games Hardware lists 24 MiB. TechSpot writes 16 MB yet calls it 33% more than the B580, which has 18 MB. This page uses 24 MiB."
+  },
+  "die-size-transistors-cover-whole-soc-including": {
+    "zh": "面积和晶体管数为整颗 SoC 的数值，含处理器部分。Ryzen 7 5825U 使用的 Barcelo 图形规格相同，合并记录。",
+    "en": "Die size and transistors cover the whole SoC, including the CPU. Barcelo, used by the Ryzen 7 5825U, has the same graphics specs and is included here."
+  },
+  "intel-not-state-xe-cores": {
+    "zh": "Intel 对 Xe LP 不标 Xe 核心，着色器一栏记录执行单元数。",
+    "en": "Intel does not state Xe-cores for Xe LP, so the shader row holds execution units."
+  },
+  "intel-documents-not-list-transistor": {
+    "zh": "Intel 资料没有列出晶体管数，第三方也标为未知。",
+    "en": "Intel documents do not list the transistor count, and third-party tables mark it unknown."
+  },
+  "tesla-architecture-groups-units-into": {
+    "zh": "Tesla 架构按 TPC 分组，没有 GPC。L2 只缓存纹理，没有通用 L2。",
+    "en": "The Tesla architecture groups its units into TPCs and has no GPCs. Its L2 caches textures only; there is no general L2."
+  },
+  "texture-units-counted-32-addressing": {
+    "zh": "纹理单元按 32 个寻址单元记录，过滤单元为 64 个。",
+    "en": "Texture units are counted as the 32 addressing units. There are 64 filtering units."
+  },
+  "shaders-over-8-cores-sm": {
+    "zh": "着色器数 ÷ 每个 SM 的 8 个核心",
+    "en": "Shaders ÷ 8 cores per SM"
+  },
+  "55-nm-version-g92-same": {
+    "zh": "这是 G92 的 55 nm 版本，单元配置相同，面积更小。",
+    "en": "This is the 55 nm version of G92, with the same units on a smaller die."
+  },
+  "55-nm-version-g94-same": {
+    "zh": "这是 G94 的 55 nm 版本，单元配置相同，面积更小。",
+    "en": "This is the 55 nm version of G94, with the same units on a smaller die."
+  },
+  "55-nm-version-g96-same": {
+    "zh": "这是 G96 的 55 nm 版本，单元配置相同，面积更小。",
+    "en": "This is the 55 nm version of G96, with the same units on a smaller die."
+  },
+  "a100-enables-108-sms-5120": {
+    "zh": "在售的 A100 只启用 108 组 SM、5120 bit 位宽和 40 MiB L2，这里按完整核心记录。",
+    "en": "The A100 enables 108 SMs, a 5120-bit bus and 40 MiB of L2. This entry describes the full die."
+  },
+  "12-memory-controllers-times-512": {
+    "zh": "12 个 512 bit 显存控制器",
+    "en": "12 memory controllers × 512 bit"
+  },
+  "a100-40-mib-10-memory": {
+    "zh": "A100 的 40 MiB 对应 10 个显存控制器，完整核心有 12 个，按比例换算",
+    "en": "A100 has 40 MiB with 10 memory controllers, scaled to the 12 on the full die"
+  },
+  "die-size-covers-whole-soc-including": {
+    "zh": "面积为整颗 SoC 的数值，含处理器部分。",
+    "en": "Die size covers the whole SoC, including the CPU."
+  },
+  "die-shot-analysis-only-mentions": {
+    "zh": "裸片照片分析只写了 6 个 TPC，没有写 GPC 数。",
+    "en": "Die-shot analysis only mentions 6 TPCs, not the GPC count."
+  },
+  "leaked-documents-give-both-1": {
+    "zh": "外泄资料有 1 MB 和 4 MB 两种说法，没有官方数值。",
+    "en": "Leaked documents give both 1 MB and 4 MB. There is no official figure."
+  },
+  "die-size-covers-gpu-die": {
+    "zh": "面积只算图形裸片，不含处理器所在的另一颗裸片。Tensor 单元按白皮书的每个 SM 1 个记录，与其他 Blackwell 核心的每个 SM 4 个口径不同。",
+    "en": "Die size covers the GPU die only, not the separate CPU die. Tensor units follow the whitepaper, which counts one per SM instead of four as on other Blackwell dies."
+  },
+  "gpu-die-measured-12-91": {
+    "zh": "图形裸片实测 12.91 mm × 13.45 mm",
+    "en": "GPU die measured at 12.91 mm × 13.45 mm"
+  },
+  "third-party-table-lists-384": {
+    "zh": "第三方资料列 384 个，与每个 SM 4 个纹理单元的常规配置不符，白皮书没有列出。",
+    "en": "A third-party table lists 384, which does not match the usual four per SM. The whitepaper gives no figure."
+  },
+  "nvidia-whitepaper-not-list-transistor": {
+    "zh": "NVIDIA 白皮书没有列出晶体管数。",
+    "en": "The NVIDIA whitepaper does not list the transistor count."
+  },
+  "two-dies-packaged-one-gpu": {
+    "zh": "两颗裸片封装成一颗核心，数值按整颗核心合计。",
+    "en": "Two dies are packaged as one GPU. Figures cover the whole GPU."
+  },
+  "160-sms-times-128-each": {
+    "zh": "160 组 SM × 每组 128 个",
+    "en": "160 SMs × 128 each"
+  },
+  "160-sms-times-4-each": {
+    "zh": "160 组 SM × 每组 4 个",
+    "en": "160 SMs × 4 each"
+  },
+  "160-sms-times-4-each-b100": {
+    "zh": "160 组 SM × 每组 4 个（B100 为 132 组 528 个）",
+    "en": "160 SMs × 4 each (B100 has 528 on 132 SMs)"
+  },
+  "nvidia-only-gives-126-mb": {
+    "zh": "NVIDIA 只给出 GB200 启用的 126 MB，没有完整核心的容量。",
+    "en": "NVIDIA only gives the 126 MB enabled on GB200, not the full-die size."
+  },
+  "nvidia-documents-not-list-third": {
+    "zh": "NVIDIA 资料没有列出面积。第三方只说是两颗接近光刻机最大曝光面积的裸片，没有实测数值。",
+    "en": "NVIDIA documents do not list it. Third parties only describe two dies near the reticle limit, without a measurement."
+  },
+  "nvidia-documents-not-list": {
+    "zh": "NVIDIA 公开资料没有列出。",
+    "en": "NVIDIA documents do not list it."
+  },
+  "nvidia-describes-coherent-shared-l2": {
+    "zh": "NVIDIA 只说两颗裸片共享一致性 L2，没有给容量。",
+    "en": "NVIDIA describes a coherent shared L2 without giving its size."
+  },
+  "shaders-over-48-cores-sm": {
+    "zh": "着色器数 ÷ 每个 SM 的 48 个核心",
+    "en": "Shaders ÷ 48 cores per SM"
+  },
+  "same-unit-configuration-gf100": {
+    "zh": "单元配置与 GF100 相同。",
+    "en": "Same unit configuration as GF100."
+  },
+  "same-unit-configuration-gf104": {
+    "zh": "单元配置与 GF104 相同。",
+    "en": "Same unit configuration as GF104."
+  },
+  "same-unit-configuration-gf106": {
+    "zh": "单元配置与 GF106 相同。",
+    "en": "Same unit configuration as GF106."
+  },
+  "sources-disagree-bus-width-most": {
+    "zh": "显存位宽有两种说法：多数显卡和核心架构表为 64 bit，GT 620M 的一份资料为 128 bit。这里取 64 bit。",
+    "en": "Sources disagree on bus width. Most cards and the architecture table show 64 bit, while one GT 620M entry shows 128 bit. This page uses 64 bit."
+  },
+  "144-sms-times-4-each": {
+    "zh": "144 组 SM × 每组 4 个（H100 为 132 组 528 个）",
+    "en": "144 SMs × 4 each (H100 has 528 on 132 SMs)"
+  },
+  "shaders-over-192-cores-sm": {
+    "zh": "着色器数 ÷ 每个 SM 的 192 个核心",
+    "en": "Shaders ÷ 192 cores per SM"
+  },
+  "third-party-sources-give-either": {
+    "zh": "第三方资料对 GK208 的纹理单元数有 16 和 32 两种说法，NVIDIA 没有列出。",
+    "en": "Third-party sources give either 16 or 32 texture units for GK208, and NVIDIA does not list the count."
+  },
+  "nvidia-not-disclose-gpu-die": {
+    "zh": "NVIDIA 未单独公布集成 GPU 的核心面积。",
+    "en": "NVIDIA does not disclose the GPU die area separately from the SoC."
+  },
+  "nvidia-not-disclose-gpu-transistor": {
+    "zh": "NVIDIA 未单独公布集成 GPU 的晶体管数。",
+    "en": "NVIDIA does not disclose the GPU transistor count separately from the SoC."
+  },
+  "third-party-tables-list-7": {
+    "zh": "第三方资料写 71 亿，与 GK110 相同。NVIDIA 只给出 GK110 的数值，无法确认 GK210 是否一样。",
+    "en": "Third-party tables list 7.1 billion, identical to GK110. NVIDIA only gives that figure for GK110, so it is unclear whether it applies to GK210."
+  },
+  "die-size-third-party-measurement": {
+    "zh": "面积为第三方裸片实测值。另一份第三方资料写 561 mm²，与 GK110 的数值相同，这里没有采用。",
+    "en": "Die size is a third-party measurement. Another table lists 561 mm², identical to GK110, and is not used here."
+  },
+  "third-party-tables-give-both": {
+    "zh": "第三方资料对 GeForce GT 945A 有 384 个和 512 个 CUDA 核心两种记载。这里取 384 个，与其他同核心显卡一致。",
+    "en": "Third-party tables give both 384 and 512 CUDA cores for the GeForce GT 945A. This page uses 384, in line with the other cards on this die."
+  },
+  "three-third-party-tables-disagree": {
+    "zh": "三份第三方资料互相矛盾：77 mm² 和 10.2 亿、89 mm² 和 11 亿、148 mm² 和 18.7 亿。最后一组与 GM107 完全相同。没有找到 NVIDIA 的数值，所以都不采用。",
+    "en": "Three third-party tables disagree: 77 mm² with 1.02 billion, 89 mm² with 1.1 billion, and 148 mm² with 1.87 billion. The last pair is identical to GM107. No NVIDIA figure was found, so none is used."
+  },
+  "sources-disagree-l2-most-cards": {
+    "zh": "L2 有两种说法：多数显卡的资料和实测读数为 1 MiB，NVIDIA 给 Tesla M4 列的是 2 MiB。这里取 1 MiB。",
+    "en": "Sources disagree on L2. Most cards and device readings show 1 MiB, while NVIDIA lists 2 MiB for the Tesla M4. This page uses 1 MiB."
+  },
+  "p100-enables-56-sms-entry": {
+    "zh": "在售的 P100 启用 56 组 SM，这里按完整核心记录。",
+    "en": "The P100 enables 56 SMs. This entry describes the full die."
+  },
+  "nvidias-hot-chips-slides-parker": {
+    "zh": "NVIDIA 在 Hot Chips 的 Parker 资料没有列出晶体管数，第三方也标为未知。",
+    "en": "NVIDIA's Hot Chips slides on Parker do not list the transistor count, and third-party tables mark it unknown."
+  },
+  "55-nm-version-gt200-same": {
+    "zh": "这是 GT200 的 55 nm 版本，单元配置相同，面积更小。",
+    "en": "This is the 55 nm version of GT200, with the same units on a smaller die."
+  },
+  "v100-enables-80-sms-entry": {
+    "zh": "在售的 V100 启用 80 组 SM，这里按完整核心记录。",
+    "en": "The V100 enables 80 SMs. This entry describes the full die."
+  },
+  "sources-only-give-20-cus": {
+    "zh": "资料只有主机启用的 20 组 CU，没有完整核心的数量。",
+    "en": "Sources only give the 20 CUs enabled in the console, not the full count."
+  },
+  "sources-only-give-1280-enabled": {
+    "zh": "资料只有主机启用的 1280 个，没有完整核心的数量。",
+    "en": "Sources only give the 1280 enabled in the console, not the full count."
+  },
+  "sources-only-give-80-enabled": {
+    "zh": "资料只有主机启用的 80 个，没有完整核心的数量。",
+    "en": "Sources only give the 80 enabled in the console, not the full count."
+  },
+  "sources-only-give-32-enabled": {
+    "zh": "资料只有主机启用的 32 个，没有完整核心的数量。",
+    "en": "Sources only give the 32 enabled in the console, not the full count."
+  },
+  "sources-only-give-20-enabled": {
+    "zh": "资料只有主机启用的 20 个，没有完整核心的数量。",
+    "en": "Sources only give the 20 enabled in the console, not the full count."
+  },
+  "gpu-shares-compute-tile-cpu": {
+    "zh": "图形核心和处理器在同一颗计算裸片上。",
+    "en": "The GPU shares the compute tile with the CPU."
+  },
+  "no-source-found-gives-exact": {
+    "zh": "查到的资料没有给出计算裸片的具体面积。",
+    "en": "No source found gives an exact area for the compute tile."
+  },
+  "covers-graphics-tile-only-cpu": {
+    "zh": "只记录图形裸片，处理器在其他裸片上。",
+    "en": "Covers the graphics tile only. The CPU is on other tiles."
+  },
+  "no-source-found-gives-exact-area": {
+    "zh": "查到的资料没有给出图形裸片的具体面积。",
+    "en": "No source found gives an exact area for the graphics tile."
+  },
+  "sources-disagree-l2-amd-rdna": {
+    "zh": "L2 有两种说法：AMD 的 RDNA 架构资料列 4 MB，第三方架构表列 8 MB。这里取 4 MB。",
+    "en": "Sources disagree on L2. AMD RDNA material lists 4 MB, while a third-party architecture table lists 8 MB. This page uses 4 MB."
+  },
+  "radeon-pro-v520-listed-here": {
+    "zh": "本站收录的 Radeon Pro V520 只启用 36 组 CU，40 组依据采用同一核心的 Radeon Pro 5600M。",
+    "en": "The Radeon Pro V520 listed here enables 36 CUs. The figure of 40 comes from the Radeon Pro 5600M on the same die."
+  },
+  "sources-checked-not-list-die": {
+    "zh": "查到的资料没有列出面积，也没有第三方实测。",
+    "en": "The sources checked do not list the die size, and no third-party measurement was found."
+  },
+  "sources-checked-not-list-transistor": {
+    "zh": "查到的资料没有列出晶体管数，也没有第三方实测。",
+    "en": "The sources checked do not list the transistor count, and no third-party measurement was found."
+  },
+  "cards-listed-here-enable-most": {
+    "zh": "本站收录的显卡最多启用 22 组 CU，完整核心的 24 组依据第三方架构表。",
+    "en": "Cards listed here enable at most 22 CUs. The 24 of the full die come from a third-party architecture table."
+  },
+  "die-size-transistors-cover-one": {
+    "zh": "面积和晶体管数为一颗计算裸片加 6 颗缓存裸片的合计。部分显卡只启用 4 或 5 颗缓存裸片。",
+    "en": "Die size and transistors cover one compute die plus six cache dies. Some cards use only four or five cache dies."
+  },
+  "die-size-transistors-cover-one-compute": {
+    "zh": "面积和晶体管数为一颗计算裸片加 4 颗缓存裸片的合计。计算裸片的面积是第三方数值。",
+    "en": "Die size and transistors cover one compute die plus four cache dies. The compute die size is a third-party figure."
+  },
+  "40-cus-times-64-each": {
+    "zh": "40 组 CU × 每组 64 个",
+    "en": "40 CUs × 64 each"
+  },
+  "40-cus-times-4-each": {
+    "zh": "40 组 CU × 每组 4 个",
+    "en": "40 CUs × 4 each"
+  },
+  "40-cus-times-1-each": {
+    "zh": "40 组 CU × 每组 1 个",
+    "en": "40 CUs × 1 each"
+  },
+  "sources-use-different-counts-gamers": {
+    "zh": "资料口径不一致：Gamers Nexus 列 12 个采样器，Technical City 写 48 个纹理单元。",
+    "en": "Sources use different counts. Gamers Nexus lists 12 samplers and Technical City lists 48 texture units."
+  },
+  "sources-use-different-counts-gamers-nexus": {
+    "zh": "资料口径不一致：Gamers Nexus 列 4 个像素后端，Technical City 写 24 个 ROP。",
+    "en": "Sources use different counts. Gamers Nexus lists 4 pixel backends and Technical City lists 24 ROPs."
+  },
+  "die-size-transistors-cover-whole-soc-including-cpu": {
+    "zh": "面积和晶体管数为整颗 SoC 的数值，含处理器部分。Ryzen 7 8840U 和 Ryzen Z2 使用的 Hawk Point 图形规格相同，合并记录。",
+    "en": "Die size and transistors cover the whole SoC, including the CPU. Hawk Point, used by the Ryzen 7 8840U and Ryzen Z2, has the same graphics specs and is included here."
+  },
+  "third-party-sources-disagree-wikipedia": {
+    "zh": "第三方资料不一致：Wikipedia 写 24 个，Technical City 写 32 个。",
+    "en": "Third-party sources disagree. Wikipedia lists 24 and Technical City lists 32."
+  },
+  "only-wikipedia-gives-figure-8": {
+    "zh": "只有 Wikipedia 写 8 个，它对同代 780M 的 ROP 数和其他资料不一致，没有采用。",
+    "en": "Only Wikipedia gives a figure, 8, and its ROP count for the related 780M conflicts with other sources, so it is not used."
+  },
+  "cards-listed-here-enable-most-8": {
+    "zh": "本站收录的显卡最多启用 8 组 CU，完整核心的 10 组依据第三方架构资料。",
+    "en": "Cards listed here enable at most 8 CUs. The 10 of the full die come from a third-party architecture page."
+  },
+  "sources-checked-not-list-l2": {
+    "zh": "查到的资料没有列出 L2 容量。",
+    "en": "The sources checked do not list the L2 size."
+  },
+  "some-third-party-sources-call": {
+    "zh": "部分第三方资料把 WX 3200 的核心写作 Polaris 12，两者单元数相同。",
+    "en": "Some third-party sources call the WX 3200 die Polaris 12. Both have the same unit counts."
+  },
+  "covers-full-two-stack-package": {
+    "zh": "按两个堆栈的完整封装记录，面积为 47 颗有源裸片的合计，不含散热片。Max 1100 只用一个堆栈，启用 56 个 Xe 核心。Intel 只说晶体管超过 1000 亿个，晶体管数按下限记录。Chips and Cheese 指出它没有纹理单元，规格库里的 1024 个没有采用。",
+    "en": "Covers the full two-stack package. Die size is the total of the 47 active tiles, without thermal tiles. The Max 1100 uses one stack with 56 Xe-cores. Intel only says there are over 100 billion transistors, so that figure is a lower bound. Chips and Cheese found that it has no texture units, so the 1,024 listed in spec tables is not used."
+  },
+  "8-hbm2e-controllers-times-1024": {
+    "zh": "8 个 HBM2e 控制器 × 每个 1024 bit",
+    "en": "8 HBM2e controllers × 1024 bits each"
+  },
+  "only-lower-bound-known-transistors": {
+    "zh": "晶体管数只有下限，不能算出准确密度。",
+    "en": "Only a lower bound is known for transistors, so density cannot be calculated."
+  },
+  "only-claim-about-20-smaller": {
+    "zh": "只查到比 LCD 版小约两成的说法，没有具体面积。",
+    "en": "Only a claim of about 20% smaller than the LCD chip was found, with no exact area."
+  },
+  "die-size-covers-only-i": {
+    "zh": "面积只算带图形核心的 I/O 裸片，处理器裸片另计。",
+    "en": "Die size covers only the I/O die that holds the GPU, not the CPU dies."
+  },
+  "technical-city-gives-34-billion": {
+    "zh": "Technical City 给出的 340 亿个与 Strix Point 完全相同，无法确认是哪颗裸片，没有采用。",
+    "en": "Technical City gives 34 billion, identical to its Strix Point figure. It is unclear which die that covers, so it is not used."
+  },
+  "third-party-sources-disagree-wikipedia-lists": {
+    "zh": "第三方资料不一致：Wikipedia 写 80 个，Technical City 写 64 个。",
+    "en": "Third-party sources disagree. Wikipedia lists 80 and Technical City lists 64."
+  },
+  "die-size-transistors-cover-whole-soc-including-cpu-gorgon": {
+    "zh": "面积和晶体管数为整颗 SoC 的数值，含处理器部分。Ryzen AI 9 HX 470 使用的 Gorgon Point 是同系列的升频版，合并记录。",
+    "en": "Die size and transistors cover the whole SoC, including the CPU. Gorgon Point, used by the Ryzen AI 9 HX 470, is a higher-clocked version and is included here."
+  },
+  "page-58-whitepaper-mentions-368": {
+    "zh": "白皮书第 58 页的正文写 368 个 Tensor 核心，与同一份资料里 Quadro RTX 5000 的 384 个不符。这里取 384 个，等于 48 组 SM × 每组 8 个。",
+    "en": "Page 58 of the whitepaper mentions 368 Tensor Cores, but its Quadro RTX 5000 table lists 384. This page uses 384, or 48 SMs × 8."
+  },
+  "sources-disagree-l2-architecture-table": {
+    "zh": "L2 有两种说法：架构资料列 1 MiB，MX550 的第三方规格列 2 MiB。这里取 1 MiB，与其他同核心显卡一致。",
+    "en": "Sources disagree on L2. The architecture table lists 1 MiB, while a third-party MX550 entry lists 2 MiB. This page uses 1 MiB, in line with the other cards on this die."
+  },
+  "die-384-bit-memory-interface": {
+    "zh": "核心带有 384 bit 显存接口，但没有产品启用，在售显卡最高 256 bit。这一说法由媒体转述 AMD 的确认。",
+    "en": "The die has a 384-bit memory interface that no product enables. Shipping cards use at most 256 bit. This is a press report of AMD confirming it."
+  },
+  "amd-did-not-disclose-cache": {
+    "zh": "AMD 发布时没有透露 Tonga 的缓存配置，之后也没有查到可靠数值。",
+    "en": "AMD did not disclose the cache configuration of Tonga at launch, and no reliable figure was found since."
+  },
+  "third-party-figures-die-size": {
+    "zh": "面积的第三方数值有 486、495 和 510 mm² 等几种。这里取 484 mm²，依据是 AMD 图形部门负责人 Raja Koduri 说它小于 500，并且是最接近的平方数。",
+    "en": "Third-party figures for die size range over 486, 495 and 510 mm². This page uses 484 mm², because Raja Koduri, then head of AMD graphics, said it is under 500 and the closest perfect square."
+  },
+  "sources-only-list-60-cus": {
+    "zh": "资料只有主机启用的 60 组 CU，没有完整核心的数量。",
+    "en": "Sources only list the 60 CUs enabled on the console, not the full-die count."
+  },
+  "sources-only-list-3-840": {
+    "zh": "资料只有主机启用的 3840 个，没有完整核心的数量。",
+    "en": "Sources only list the 3,840 enabled on the console, not the full-die count."
+  },
+  "sources-checked-not-list-rop": {
+    "zh": "查到的资料没有列出光栅单元数。",
+    "en": "The sources checked do not list the ROP count."
+  },
+  "sources-only-list-60-enabled": {
+    "zh": "资料只有主机启用的 60 个，没有完整核心的数量。",
+    "en": "Sources only list the 60 enabled on the console, not the full-die count."
+  },
+  "integrates-custom-pssr-matrix-acceleration": {
+    "zh": "主机集成定制 PSSR 矩阵加速单元，未公开核心数量。",
+    "en": "Integrates custom PSSR matrix acceleration hardware; the unit count is not disclosed."
+  },
+  "sources-checked-not-list-l2-cache": {
+    "zh": "查到的资料没有列出 L2 缓存容量。",
+    "en": "The sources checked do not list the L2 cache size."
+  },
+  "8-compute-dies-times-2": {
+    "zh": "8 颗计算裸片 × 每颗 2 个着色器引擎",
+    "en": "8 compute dies × 2 shader engines each"
+  },
+  "12-hbm4-stacks-times-2048": {
+    "zh": "12 组 HBM4 × 每组 2048 bit",
+    "en": "12 HBM4 stacks × 2048 bit each"
+  },
+  "8-compute-dies-times-34": {
+    "zh": "8 颗计算裸片 × 每颗 34 个工作组处理器",
+    "en": "8 compute dies × 34 workgroup processors each"
+  },
+  "sources-only-give-number-workgroup": {
+    "zh": "资料只有工作组处理器的数量，没有写明每个处理器包含多少个。",
+    "en": "Sources only give the number of workgroup processors, not how many of these each one contains."
+  },
+  "amd-documents-not-list-texture": {
+    "zh": "AMD 资料没有列出纹理单元数。",
+    "en": "AMD documents do not list texture units."
+  },
+  "amd-says-not-disclosing-die": {
+    "zh": "AMD 表示不公布 MI455X 各颗裸片的面积。",
+    "en": "AMD says it is not disclosing the die sizes of the MI455X."
+  },
+  "compute-units-counted-workgroup-processors": {
+    "zh": "计算单元一栏记录工作组处理器（WGP）。每颗计算裸片有 34 个，产品启用 32 个。",
+    "en": "Compute units are counted as workgroup processors (WGPs). Each compute die has 34, of which products enable 32."
+  },
+  "counts-every-unit-eight-compute": {
+    "zh": "按 8 颗计算裸片的全部单元记录。每颗有 36 组 CU，出于良率考虑只启用 32 组。MI350P 只有 4 颗计算裸片。",
+    "en": "Counts every unit on eight compute dies. Each has 36 CUs, of which 32 are enabled for yield. The MI350P has only four compute dies."
+  },
+  "8-compute-dies-times-4": {
+    "zh": "8 颗计算裸片 × 每颗 4 个着色器引擎",
+    "en": "8 compute dies × 4 shader engines each"
+  },
+  "8-compute-dies-times-36": {
+    "zh": "8 颗计算裸片 × 每颗 36 组 CU",
+    "en": "8 compute dies × 36 CUs each"
+  },
+  "288-cus-times-64-each": {
+    "zh": "288 组 CU × 每组 64 个",
+    "en": "288 CUs × 64 each"
+  },
+  "288-cus-times-4-each": {
+    "zh": "288 组 CU × 每组 4 个",
+    "en": "288 CUs × 4 each"
+  },
+  "only-about-110-mm-compute": {
+    "zh": "只查到每颗计算裸片约 110 mm²，没有 IO 裸片的面积，算不出合计。",
+    "en": "Only about 110 mm² per compute die was found. Without the IO die size, no total can be given."
+  },
+  "8-atlas-300i-over-4": {
+    "zh": "Atlas 300I 整卡 8 个 ÷ 4 颗芯片",
+    "en": "8 on the Atlas 300I ÷ 4 chips"
+  },
+  "512-bits-board-over-4": {
+    "zh": "整卡 512 bit ÷ 4 颗芯片",
+    "en": "512 bits for the board ÷ 4 chips"
+  },
+  "huawei-not-publish-figure-no": {
+    "zh": "华为没有公布这一项，也没有找到可核对的第三方数值。",
+    "en": "Huawei does not publish this figure, and no verifiable third-party value was found."
+  },
+  "compute-die-about-456-mm": {
+    "zh": "计算裸片约 456 mm²，封装内还有 IO 裸片，没有找到官方合计面积。",
+    "en": "The compute die is about 456 mm². The package also holds an I/O die, and no official total was found."
+  },
+  "full-die-recorded-25-ai": {
+    "zh": "完整核心按 25 个 AI Core 记录，目前的产品启用 20 或 24 个。",
+    "en": "The full die is recorded with 25 AI Cores. Current products enable 20 or 24."
+  },
+  "ai-core-row-counts-cube": {
+    "zh": "AI Core 一栏记录 Cube Core 数量，每个 Cube Core 配两个 Vector Core。",
+    "en": "The AI Core row counts Cube Cores. Each Cube Core is paired with two Vector Cores."
+  },
+  "moore-threads-not-publish-figure": {
+    "zh": "摩尔线程没有公布这一项，也没有找到可核对的第三方数值。",
+    "en": "Moore Threads does not publish this figure, and no verifiable third-party value was found."
+  },
+  "moore-threads-not-publish-full": {
+    "zh": "摩尔线程没有公布完整核心的规格。MTT S50 启用 2048 个 MUSA 核心，MTT S2000 整卡合计 4096 个。",
+    "en": "Moore Threads does not publish the full die. The MTT S50 enables 2048 MUSA cores, and the MTT S2000 has 4096 on the whole board."
+  },
+  "tensor-core-generation-based-compute": {
+    "zh": "按 <1> 架构与计算能力 <2> 匹配 Tensor Core 代数。",
+    "en": "Tensor Core generation based on <1> and compute capability <2>."
+  },
+  "tensor-core-generation-based-architecture": {
+    "zh": "按官方计算能力 <1> 对应的架构确定 Tensor Core 代数。",
+    "en": "Tensor Core generation based on the architecture of official compute capability <1>."
+  },
+  "306-mm-compute-die-6": {
+    "zh": "计算裸片 306 mm² + 6 颗缓存裸片 × 37.5 mm²",
+    "en": "306 mm² compute die + 6 cache dies × 37.5 mm²"
+  },
+  "196-mm-compute-die-4": {
+    "zh": "计算裸片 196 mm² + 4 颗缓存裸片 × 37.52 mm²",
+    "en": "196 mm² compute die + 4 cache dies × 37.52 mm²"
+  },
+  "die-shot-dimensions-8-14": {
+    "zh": "按裸片照片的尺寸 8.14 × 6.78 mm 换算，只算图形裸片。",
+    "en": "From the die-shot dimensions of 8.14 × 6.78 mm. Graphics tile only."
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "intel-iris-xe-max-laptop-4gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["intel-com-876f5933ca"],
+    "base": {
+      "memory_gb": [4, "published", ["intel-com-84d7f22f4c"]],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [68, "published"],
+      "mem_rate": [4.267, "published", ["intel-com-84d7f22f4c"]],
+      "xve": [96, "published"],
+      "boost_mhz": [1650, "published"],
+      "power_w": [25, "reference", ["en-wikipedia-org-29a76edca3"]],
+      "l2": [16, "published", ["intel-com-84d7f22f4c"]]
+    },
+    "overrides": {
+      "memory_type": ["LPDDR4X", "reference", ["en-wikipedia-org-29a76edca3"]],
+      "pcie": ["4.0", "published", ["intel-com-876f5933ca"]],
+      "lanes": ["4", "published", ["intel-com-876f5933ca"]],
+      "release": ["2020-10-31", "published", ["intel-com-afd3fb5add"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "xve": "official",
+      "boost_mhz": "official",
+      "power_w": "estimated",
+      "l2": "official",
+      "memory_type": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "release": "official"
+    }
+  },
+  "intel-iris-xe-dedicated-desktop-4gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["intel-com-d26ac19e4e"],
+    "base": {
+      "memory_gb": [4, "published", ["intel-com-a7dfd54096"]],
+      "bus_bits": [128, "published"],
+      "bandwidth_GBps": [68, "published"],
+      "mem_rate": [4.267, "published", ["intel-com-84d7f22f4c"]],
+      "xve": [80, "published"],
+      "boost_mhz": [1500, "published"],
+      "power_w": [28, "published"]
+    },
+    "overrides": {
+      "memory_type": ["LPDDR4X", "reference", ["en-wikipedia-org-29a76edca3"]],
+      "pcie": ["4.0", "published", ["intel-com-d26ac19e4e"]],
+      "lanes": ["4", "published", ["intel-com-d26ac19e4e"]],
+      "release": ["2021-01-26", "published", ["intel-com-a7dfd54096"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "xve": "official",
+      "boost_mhz": "official",
+      "power_w": "official",
+      "memory_type": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "release": "official"
+    }
+  },
+  "intel-server-gpu-xg310-x4-multi-32gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["intel-co-uk-3f8fee95ed"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bus_bits": [128, "published"],
+      "mem_rate": [4.267, "published", ["intel-com-84d7f22f4c"]],
+      "power_w": [150, "published"],
+      "base_mhz": [900, "published", ["intel-com-c48e61a10b"]],
+      "boost_mhz": [1100, "published", ["intel-com-c48e61a10b"]]
+    },
+    "overrides": {
+      "memory_type": ["LPDDR4X", "reference", ["techpowerup-com-baaeb5bcc5"]],
+      "release": ["2020-11-11", "reference", ["hothardware-com-e00b9dbacf"]],
+      "bandwidth_GBps": [272, "derived", ["intel-co-uk-3f8fee95ed"], "{specs.68-gb-s-dg1-times}"],
+      "pcie": ["3.0", "published", ["intel-co-uk-3f8fee95ed"]],
+      "lanes": ["16", "published", ["intel-co-uk-3f8fee95ed"]],
+      "xve": [384, "derived", ["intel-com-c48e61a10b"], "{specs.intel-lists-96-execution-units}"],
+      "l2": [64, "derived", ["intel-com-c48e61a10b"], "{specs.intel-lists-16-mb-last}"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "power_w": "official",
+      "base_mhz": "official",
+      "boost_mhz": "official",
+      "memory_type": "media",
+      "release": "media",
+      "bandwidth_GBps": "estimated",
+      "pcie": "official",
+      "lanes": "official",
+      "xve": "estimated",
+      "l2": "estimated"
+    }
+  },
+  "gpd-win-max-2-1260p-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-a9c39a06b2"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-7af34fcbb9"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [5.2, "reference", ["liliputing-com-a9c39a06b2"]],
+      "bandwidth_GBps": [
+        83.2,
+        "derived",
+        ["liliputing-com-a9c39a06b2", "intel-com-7af34fcbb9"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1400, "published", ["intel-com-7af34fcbb9"]],
+      "xve": [96, "published", ["intel-com-7af34fcbb9"]],
+      "power_w": [28, "reference", ["liliputing-com-a9c39a06b2"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "official",
+      "power_w": "media"
+    }
+  },
+  "onexplayer-mini-1260p-handheld-16gb-lpddr5": {
+    "memoryType": "LPDDR5",
+    "sources": ["liliputing-com-1b26e9a744"],
+    "base": {
+      "memory_gb": [16, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-7af34fcbb9"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [5.2, "reference", ["liliputing-com-1b26e9a744"]],
+      "bandwidth_GBps": [
+        83.2,
+        "derived",
+        ["liliputing-com-1b26e9a744", "intel-com-7af34fcbb9"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1400, "published", ["intel-com-7af34fcbb9"]],
+      "xve": [96, "published", ["intel-com-7af34fcbb9"]],
+      "power_w": [28, "reference", ["liliputing-com-1b26e9a744"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "official",
+      "power_w": "media"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "msi-claw-7-ai-plus-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["msi-com-f6cb31cb33"],
+    "base": {
+      "memory_gb": [32, "published"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-97c0651960"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [8.533, "published", ["msi-com-f6cb31cb33"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["msi-com-f6cb31cb33", "intel-com-97c0651960"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1950, "published", ["intel-com-97c0651960"]],
+      "xve": [64, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xe_cores": [8, "published", ["intel-com-97c0651960"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-7639a19988"]],
+      "rt_units": [8, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xmx": [64, "derived", ["intel-com-97c0651960"], "{shared.int8-peak-over-512-operations}"],
+      "int8": [64, "published", ["intel-com-97c0651960"]],
+      "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
+      "power_w": [37, "published", ["intel-com-97c0651960"]],
+      "msrp": [799, "reference", ["tomshardware-com-62431b0394"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "media",
+      "xmx": "estimated",
+      "int8": "official",
+      "l2": "media",
+      "power_w": "official",
+      "msrp": "media"
+    }
+  },
+  "msi-claw-8-ai-plus-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["msi-com-f6cb31cb33"],
+    "base": {
+      "memory_gb": [32, "published"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-97c0651960"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [8.533, "published", ["msi-com-f6cb31cb33"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["msi-com-f6cb31cb33", "intel-com-97c0651960"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1950, "published", ["intel-com-97c0651960"]],
+      "xve": [64, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xe_cores": [8, "published", ["intel-com-97c0651960"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-7639a19988"]],
+      "rt_units": [8, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xmx": [64, "derived", ["intel-com-97c0651960"], "{shared.int8-peak-over-512-operations}"],
+      "int8": [64, "published", ["intel-com-97c0651960"]],
+      "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
+      "power_w": [37, "published", ["intel-com-97c0651960"]],
+      "msrp": [899, "reference", ["tomshardware-com-62431b0394"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "estimated",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "media",
+      "xmx": "estimated",
+      "int8": "official",
+      "l2": "media",
+      "power_w": "official",
+      "msrp": "media"
+    }
+  },
+  "onexplayer-x1-air-handheld-32gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["liliputing-com-03d6212225"],
+    "base": {
+      "memory_gb": [32, "reference"]
+    },
+    "overrides": {
+      "bus_bits": [
+        128,
+        "derived",
+        ["intel-com-97c0651960"],
+        "{shared.two-memory-channels-listed-processors}"
+      ],
+      "mem_rate": [8.533, "reference", ["liliputing-com-03d6212225"]],
+      "bandwidth_GBps": [
+        136.5,
+        "derived",
+        ["liliputing-com-03d6212225", "intel-com-97c0651960"],
+        "{specs.memory-speed-gbps-times-bus}"
+      ],
+      "boost_mhz": [1950, "published", ["intel-com-97c0651960"]],
+      "xve": [64, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xe_cores": [8, "published", ["intel-com-97c0651960"]],
+      "render_slices": [2, "reference", ["chipsandcheese-com-7639a19988"]],
+      "rt_units": [8, "reference", ["tomshardware-com-321a3ac81d"]],
+      "xmx": [64, "derived", ["intel-com-97c0651960"], "{shared.int8-peak-over-512-operations}"],
+      "int8": [64, "published", ["intel-com-97c0651960"]],
+      "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
+      "power_w": [37, "reference", ["liliputing-com-03d6212225"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "media",
+      "bus_bits": "estimated",
+      "mem_rate": "media",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "xve": "media",
+      "xe_cores": "official",
+      "render_slices": "media",
+      "rt_units": "media",
+      "xmx": "estimated",
+      "int8": "official",
+      "l2": "media",
+      "power_w": "media"
+    }
+  }
+}

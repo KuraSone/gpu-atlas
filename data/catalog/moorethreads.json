@@ -1,0 +1,136 @@
+{
+  "unsupported": [
+    {
+      "architectures": [
+        "苏堤",
+        "春晓"
+      ],
+      "fields": "^(tf32|fp16_acc32|bf16_acc32|fp8_acc32|fp6_acc32|fp4_acc32|int4)$",
+      "reason": "{moorethreads.moore-threads-added-tensor-cores}"
+    },
+    {
+      "architectures": [
+        "曲院"
+      ],
+      "fields": "^(fp8_|fp6_|fp4_)",
+      "reason": "{moorethreads.moore-threads-supports-fp8-fourth}"
+    }
+  ],
+  "dotProduct": "{moorethreads.dotProduct}",
+  "gaps": {
+    "default": "{moorethreads.gaps.default}",
+    "msrp": "{moorethreads.gaps.msrp}",
+    "process": "{moorethreads.gaps.process}",
+    "release": "{shared.no-official-release-date-was}",
+    "codename": "{moorethreads.gaps.codename}"
+  },
+  "groups": [],
+  "findings": [
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "fp32",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "fp64",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "tf32",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "fp16_acc32",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "bf16_acc32",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "chips": [
+        "PH100"
+      ],
+      "field": "int8",
+      "reason": "{moorethreads.product-page-lists-support-format}"
+    },
+    {
+      "productIds": [
+        "mtt-s6000-oam-144gb-hbm3e"
+      ],
+      "field": "fp32",
+      "reason": "{moorethreads.fp4-fp64-supported-but-only}"
+    },
+    {
+      "productIds": [
+        "mtt-s6000-oam-144gb-hbm3e"
+      ],
+      "field": "fp64",
+      "reason": "{moorethreads.fp4-fp64-supported-but-only}"
+    },
+    {
+      "productIds": [
+        "mtt-s6000-oam-144gb-hbm3e"
+      ],
+      "field": "tf32",
+      "reason": "{moorethreads.fp4-fp64-supported-but-only}"
+    },
+    {
+      "productIds": [
+        "mtt-s6000-oam-144gb-hbm3e"
+      ],
+      "field": "fp8_acc32",
+      "reason": "{moorethreads.fp4-fp64-supported-but-only}"
+    },
+    {
+      "productIds": [
+        "mtt-s6000-oam-144gb-hbm3e"
+      ],
+      "field": "fp4_acc32",
+      "reason": "{moorethreads.fp4-fp64-supported-but-only}"
+    }
+  ],
+  "published": "{moorethreads.published}",
+  "reference": "{moorethreads.reference}",
+  "rendering": [
+    {
+      "architecturePrefix": "苏堤",
+      "category": "consumer",
+      "status": "conditional",
+      "reason": "{moorethreads.office-graphics-card-product-page}",
+      "source": "https://www.mthreads.com/product/S30"
+    },
+    {
+      "category": "consumer",
+      "status": "supported",
+      "reason": "{moorethreads.supports-directx-vulkan-opengl-see}",
+      "source": "https://www.mthreads.com/product/S80"
+    },
+    {
+      "category": "workstation",
+      "status": "conditional",
+      "reason": "{moorethreads.professional-graphics-card-opengl-vulkan}",
+      "source": "https://www.mthreads.com/product/X300"
+    },
+    {
+      "category": "datacenter",
+      "status": "conditional",
+      "reason": "{moorethreads.server-gpu-graphics-support-cloud}",
+      "source": "https://www.mthreads.com/product/S3000"
+    }
+  ]
+}

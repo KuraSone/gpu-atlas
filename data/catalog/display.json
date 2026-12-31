@@ -1,0 +1,159 @@
+{
+  "model": "显卡型号",
+  "legend": "* 本站推算　† 第三方参考　‡ 用户实测",
+  "notes": [
+    [
+      "算力",
+      "默认按 TF32 Tensor Core 峰值排序。FP32 单独列出常规单精度峰值。FP16 和 BF16 按 FP32 累加口径展示。各项均为稠密理论峰值，实际训练和推理速度取决于模型、精度和算子。"
+    ],
+    [
+      "不同厂商",
+      "各家的算力单元不同，核心数量不能跨厂商比较。FP16、BF16 等栏对 NVIDIA 记录 Tensor Core 峰值，对 AMD 记录 AI 加速器或矩阵核心、对 Intel 记录 XMX 引擎、对华为昇腾 950 记录 Cube 单元的稠密矩阵峰值。AMD 没有单列累加精度，跨厂商比较仅供参考。RDNA 3 和 RDNA 4 的 FP32 已计入双发射。Intel Arc 的 FP32 按图形频率换算，低于最高频率下的峰值。算力天梯默认按 TF32 排序，切换到 BF16、FP16、FP32 或显存带宽即可查看 AMD、Intel 和华为的显卡及加速卡的跨厂商排名。"
+    ],
+    [
+      "显存",
+      "容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。"
+    ],
+    [
+      "来源与标记",
+      "数据来源在详情中分为四类：官方（原厂及合作厂商资料）、媒体实测（科技媒体评测与规格库）、社区实测（用户设备读数与社区跑分）、推测（按规格公式推算或待核实聚合资料）。* 表示本站推算（含换算），† 表示第三方参考，‡ 表示用户实测。算力天梯只列有值的配置，可在规格库点击型号查看详情。"
+    ],
+    [
+      "游戏渲染",
+      "按图形驱动和图形 API 支持情况归类。能否直接连接显示器请看视频输出。渲染能力不代表游戏帧率或反作弊兼容性。"
+    ],
+    [
+      "游戏天梯",
+      "成绩是 3DMark 测试分数，优先取自 2025 年 11 月的 B 站天梯图，没有覆盖的测试和型号沿用 2023 年 10 月的天梯图。Speed Way 的桌面显卡主要取自 ComputerBase 的统一平台测试，笔记本取 Notebookcheck 评测机的中位数，不标功耗。它们不是本站实测，也不是游戏帧率。2023 年的部分笔记本、核显和 Wild Life Extreme 成绩由作者从网络收集。同一型号的功耗档不同，分数也不同。Fire Strike 用来比较老显卡，最早收录到 GTX 400 和 HD 5000 系列，新卡取自 LanOC 和超能网评测，老卡取自 technical.city 汇总，仅供参考。"
+    ]
+  ],
+  "defaultMetric": "tf32",
+  "visibleKeys": [
+    "tf32",
+    "bf16_acc32",
+    "bandwidth_GBps",
+    "fp32",
+    "fp16_acc32",
+    "memory_gb"
+  ],
+  "names": [
+    "算力天梯",
+    "规格库",
+    "显卡对比",
+    "游戏天梯",
+    "图形核心"
+  ],
+  "titles": [
+    "显卡算力天梯",
+    "显卡规格库",
+    "显卡对比",
+    "游戏显卡天梯",
+    "图形核心规格"
+  ],
+  "tabs": [
+    0,
+    3,
+    1,
+    4,
+    2
+  ],
+  "specColumns": [
+    "memory_gb",
+    "bandwidth_GBps"
+  ],
+  "ladders": {
+    "compute": {
+      "architectures": [
+        "Blackwell Ultra",
+        "Blackwell",
+        "Hopper",
+        "Ada Lovelace",
+        "Ampere",
+        "Turing",
+        "Volta",
+        "Pascal",
+        "Maxwell",
+        "CDNA 5",
+        "CDNA 4",
+        "CDNA 3",
+        "CDNA 2",
+        "CDNA 1",
+        "RDNA 4",
+        "RDNA 3",
+        "Xe HPC",
+        "Xe2 HPG",
+        "Xe HPG",
+        "Ascend 950",
+        "Ascend 910B",
+        "Ascend 910",
+        "Ascend 310P",
+        "Ascend 310",
+        "MUSA（代次未公布）",
+        "花港",
+        "平湖",
+        "曲院",
+        "春晓",
+        "苏堤"
+      ],
+      "categories": [
+        "consumer",
+        "workstation",
+        "datacenter"
+      ],
+      "forms": [
+        "desktop",
+        "laptop",
+        "PCIe",
+        "MXM",
+        "SXM",
+        "OAM",
+        "HGX",
+        "multi",
+        "superchip",
+        "NPU"
+      ],
+      "excludeChips": [
+        "GM20B",
+        "GP10B",
+        "GV10B",
+        "GA10B",
+        "GA10F"
+      ]
+    },
+    "game": {
+      "devices": [
+        "desktop",
+        "laptop",
+        "integrated",
+        "soc"
+      ],
+      "excludeArchitectures": [
+        "Tesla",
+        "TeraScale"
+      ]
+    }
+  },
+  "share": {
+    "pageSizes": [
+      5,
+      10,
+      20
+    ],
+    "defaultSize": 10,
+    "colors": {
+      "consumer": "#12b28b",
+      "nvidia": "#12b28b",
+      "datacenter": "#578af1",
+      "intel": "#578af1",
+      "workstation": "#9870e5",
+      "amd": "#e8604f",
+      "huawei": "#9870e5",
+      "qualcomm": "#d1588f",
+      "apple": "#8d98a5",
+      "mediatek": "#ee9a35",
+      "samsung": "#2fa3c4",
+      "google": "#d3b42c",
+      "moorethreads": "#f0922b"
+    }
+  }
+}

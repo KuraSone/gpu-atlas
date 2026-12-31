@@ -1,0 +1,62 @@
+{
+  "moore-threads-added-tensor-cores": {
+    "zh": "摩尔线程从第三代架构曲院开始配备 Tensor 核心，这一代没有对应算力。",
+    "en": "Moore Threads added Tensor cores with its third architecture, Quyuan, so this generation has no such rating."
+  },
+  "moore-threads-supports-fp8-fourth": {
+    "zh": "摩尔线程从第四代架构平湖开始支持 FP8，这一代没有对应算力。",
+    "en": "Moore Threads supports FP8 from its fourth architecture, Pinghu, on, so this generation has no such rating."
+  },
+  "dotProduct": {
+    "zh": "摩尔线程没有单列着色器的 INT8 点积算力。",
+    "en": "Moore Threads does not list a shader INT8 dot-product rate."
+  },
+  "gaps.default": {
+    "zh": "摩尔线程公开规格没有列出这一项。",
+    "en": "Not listed in the public Moore Threads specifications."
+  },
+  "gaps.msrp": {
+    "zh": "摩尔线程按人民币定价，没有美元建议价。",
+    "en": "Moore Threads prices its cards in yuan, with no US dollar price."
+  },
+  "gaps.process": {
+    "zh": "摩尔线程没有公布这颗芯片的制程，第三方说法不一。",
+    "en": "Moore Threads does not publish the process of this chip, and third-party reports disagree."
+  },
+  "gaps.codename": {
+    "zh": "官方还没有公布这颗核心的代号。",
+    "en": "The codename of this chip has not been announced."
+  },
+  "product-page-lists-support-format": {
+    "zh": "官网只写明支持，没有公布这一精度的算力，第三方估算互相矛盾。",
+    "en": "The product page lists support for this format without a figure, and third-party estimates disagree."
+  },
+  "fp4-fp64-supported-but-only": {
+    "zh": "官方写明支持 FP4 至 FP64，但只公布了 FP16 和 BF16 的算力。",
+    "en": "FP4 to FP64 are supported, but only the FP16 and BF16 figures are published."
+  },
+  "published": {
+    "zh": "现有字段引用摩尔线程资料，可按链接核对具体规格。",
+    "en": "Taken from Moore Threads documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "摩尔线程官网没有列出，采用第三方资料记录。",
+    "en": "Not listed by Moore Threads; taken from a third-party source."
+  },
+  "office-graphics-card-product-page": {
+    "zh": "办公显卡，官网列出 OpenGL 和 Vulkan 支持，没有列出 DirectX 游戏支持。",
+    "en": "An office graphics card. The product page lists OpenGL and Vulkan support, but no DirectX game support."
+  },
+  "supports-directx-vulkan-opengl-see": {
+    "zh": "支持 DirectX、Vulkan 和 OpenGL，兼容的游戏以摩尔线程驱动说明为准。",
+    "en": "Supports DirectX, Vulkan and OpenGL. See the Moore Threads driver notes for compatible games."
+  },
+  "professional-graphics-card-opengl-vulkan": {
+    "zh": "专业图形卡，支持 OpenGL 和 Vulkan，游戏兼容性未逐款核实。",
+    "en": "A professional graphics card with OpenGL and Vulkan support. Game compatibility is not verified per title."
+  },
+  "server-gpu-graphics-support-cloud": {
+    "zh": "服务器用全功能 GPU，图形渲染面向云桌面和云渲染，需要对应的服务器环境。",
+    "en": "A server GPU with graphics support for cloud desktops and cloud rendering. It needs a matching server environment."
+  }
+}

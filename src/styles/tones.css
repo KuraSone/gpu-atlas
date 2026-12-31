@@ -1,0 +1,59 @@
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin: 0 2px;
+}
+.consumer {
+  --tone: #12b28b;
+  fill: var(--tone);
+}
+.workstation {
+  --tone: #9870e5;
+  fill: var(--tone);
+}
+.datacenter {
+  --tone: #578af1;
+  fill: var(--tone);
+}
+/* Gaming page: 3DMark scores, coloured by brand. */
+.nvidia {
+  --tone: #12b28b;
+  fill: var(--tone);
+}
+.amd {
+  --tone: #e8604f;
+  fill: var(--tone);
+}
+.intel {
+  --tone: #578af1;
+  fill: var(--tone);
+}
+.moorethreads {
+  --tone: #f0922b;
+  fill: var(--tone);
+}
+.qualcomm {
+  --tone: #d1588f;
+  fill: var(--tone);
+}
+.apple {
+  --tone: #8d98a5;
+  fill: var(--tone);
+}
+.mediatek {
+  --tone: #ee9a35;
+  fill: var(--tone);
+}
+.samsung {
+  --tone: #2fa3c4;
+  fill: var(--tone);
+}
+.huawei {
+  --tone: #9870e5;
+  fill: var(--tone);
+}
+.google {
+  --tone: #d3b42c;
+  fill: var(--tone);
+}

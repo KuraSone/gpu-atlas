@@ -1,0 +1,42 @@
+import { architecture } from './architectures'
+import config from '../../data/catalog/vendors.json'
+
+export type Vendor = keyof typeof config
+type Profile = {
+  label: string
+  // Domains that publish the vendor's own documents, and their user-written areas.
+  hosts: string[]
+  userHosts: string[]
+  // Metrics that only exist on this vendor's hardware.
+  fields: string[]
+  // Extra rows of the detail table, shown when the card has a value.
+  detailKeys: string[]
+  // Metrics grouped in the AI section of the detail dialog.
+  aiKeys: string[]
+}
+export const vendors: Record<Vendor, Profile> = config
+const entries = Object.entries(vendors) as [Vendor, Profile][]
+export const vendorLabels: Record<string, string> = Object.fromEntries(entries.map(([k, v]) => [k, v.label]))
+
+const byField = new Map(entries.flatMap(([id, v]) => v.fields.map((field) => [field, id] as const)))
+
+export function vendorOf(g: { arch: string }): Vendor {
+  return architecture(g.arch).vendor
+}
+export const isNvidia = (g: { arch: string }) => vendorOf(g) === 'nvidia'
+// The vendor a metric belongs to, when it is exclusive to one.
+export const fieldOwner = (k: string) => byField.get(k)
+
+export const within = (host: string, domain: string) => host === domain || host.endsWith('.' + domain)
+export function publishes(vendor: Vendor, url: string) {
+  if (!URL.canParse(url)) return false
+  const { hostname } = new URL(url)
+  return vendors[vendor].hosts.some((domain) => within(hostname, domain))
+}
+// Forum posts live on vendor subdomains but are written by users.
+export function isOfficialSource(url: string) {
+  return entries.some(
+    ([id, { userHosts }]) =>
+      publishes(id, url) && !userHosts.some((domain) => within(new URL(url).hostname, domain)),
+  )
+}

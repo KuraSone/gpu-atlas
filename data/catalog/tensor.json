@@ -1,0 +1,235 @@
+{
+  "sources": {
+    "bridge": "https://www.nvidia.com/en-us/products/workstations/nvlink-bridges/",
+    "compare": "https://gcp-cdnx.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+    "turing": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+    "mx": "https://www.notebookcheck.net/NVIDIA-GeForce-MX570-GPU-Benchmarks-and-Specs.586934.0.html",
+    "ada": "https://www.techpowerup.com/299107/jensen-confirms-nvlink-support-in-ada-lovelace-is-gone",
+    "teslaV100": "https://www.nvidia.com/en-us/data-center/v100./",
+    "pascal": "https://developer.nvidia.com/blog/inside-pascal/",
+    "quadroMobile": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf#page=2",
+    "adaWorkstation": "https://www.nvidia.com/en-us/products/workstations/rtx-6000/",
+    "adaException": "https://www.nvidia.com/en-us/products/workstations/rtx-4000/",
+    "ampereWorkstation": "https://www.nvidia.com/en-us/products/workstations/rtx-a400/"
+  },
+  "formats": [
+    [
+      "fp4_sparse",
+      "FP4 (2:4)"
+    ],
+    [
+      "fp8_sparse",
+      "FP8 (2:4)"
+    ],
+    [
+      "fp16_sparse",
+      "FP16 (2:4)"
+    ],
+    [
+      "fp16_acc32",
+      "FP16"
+    ]
+  ],
+  "unsupportedTensor": [
+    "Maxwell",
+    "Pascal",
+    "Kepler",
+    "Fermi",
+    "Tesla"
+  ],
+  "uncertainFields": [
+    "tensor",
+    "rt",
+    "vendor_tensor",
+    "ai_tops",
+    "tf32",
+    "bf16_acc32",
+    "fp16_acc32",
+    "int8",
+    "int4",
+    "tf32_sparse",
+    "bf16_sparse",
+    "fp16_sparse",
+    "int8_sparse",
+    "int4_sparse"
+  ],
+  "excludedHeadlineIds": [
+    "rtx-4000-ada-generation-desktop-20gb-gddr6"
+  ],
+  "uncertainIds": [
+    "mx570-laptop-2gb-gddr6",
+    "mx570-laptop-4gb-gddr6"
+  ],
+  "unsupportedIds": [
+    "geforce-gtx-1660-ti-desktop-6gb-gddr6",
+    "geforce-gtx-1660-super-desktop-6gb-gddr6",
+    "geforce-gtx-1660-desktop-6gb-gddr5",
+    "geforce-gtx-1650-super-desktop-4gb-gddr6",
+    "geforce-gtx-1650-desktop-4gb-gddr5",
+    "geforce-gtx-1650-desktop-4gb-gddr6",
+    "geforce-gtx-1630-desktop-4gb-gddr6",
+    "t1000-desktop-4gb-gddr6",
+    "t1000-desktop-8gb-gddr6",
+    "t600-desktop-4gb-gddr6",
+    "t400-desktop-2gb-gddr6",
+    "t400-desktop-4gb-gddr6",
+    "gtx-1650-laptop-4gb-gddr5",
+    "gtx-1650-max-q-laptop-4gb-gddr5",
+    "gtx-1650-ti-max-q-laptop-4gb-gddr6",
+    "gtx-1650-ti-laptop-4gb-gddr6",
+    "gtx-1660-ti-max-q-laptop-6gb-gddr6",
+    "gtx-1660-ti-laptop-6gb-gddr6",
+    "mx450-laptop-2gb-gddr5",
+    "mx450-laptop-2gb-gddr6",
+    "mx550-laptop-2gb-gddr6",
+    "mx550-laptop-4gb-gddr6",
+    "quadro-t500-laptop-2gb-gddr6",
+    "quadro-t500-laptop-4gb-gddr6",
+    "quadro-t550-laptop-4gb-gddr6",
+    "quadro-t600-laptop-4gb-gddr6",
+    "quadro-t1000-laptop-4gb-gddr6",
+    "quadro-t1200-laptop-4gb-gddr6",
+    "quadro-t2000-laptop-4gb-gddr6",
+    "quadro-t2000-max-q-laptop-4gb-gddr5"
+  ],
+  "derivedTops": [
+    {
+      "architectures": [
+        "Ada Lovelace"
+      ],
+      "category": "workstation",
+      "form": "desktop",
+      "input": "fp8_sparse",
+      "source": "adaWorkstation",
+      "excludeHeadline": true,
+      "formula": "{formula.estimated-rated-sparse-fp8-peak}"
+    },
+    {
+      "architectures": [
+        "Turing"
+      ],
+      "requireTensor": true,
+      "input": "int8",
+      "source": "turing",
+      "formula": "{formula.estimated-dense-int8-tensor-throughput}"
+    },
+    {
+      "architectures": [
+        "Ampere"
+      ],
+      "requireTensor": true,
+      "input": "int8_sparse",
+      "source": "ampereWorkstation",
+      "formula": "{formula.estimated-sparse-int8-tensor-throughput}"
+    },
+    {
+      "architectures": [
+        "Ada Lovelace",
+        "Hopper"
+      ],
+      "category": "datacenter",
+      "input": "fp8_sparse",
+      "formula": "{formula.converted-sparse-fp8-tensor-peak}"
+    },
+    {
+      "architectures": [
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "category": "datacenter",
+      "alternateForm": "superchip",
+      "input": "fp4_sparse",
+      "formula": "{formula.estimated-sparse-fp4-tensor-throughput}"
+    }
+  ],
+  "excludedTensorPeakIds": [
+    "a800-40gb-active-desktop-40gb-hbm2"
+  ],
+  "bridgeRules": [
+    {
+      "architectures": [
+        "Ada Lovelace"
+      ],
+      "exceptForm": "desktop",
+      "source": "ada"
+    },
+    {
+      "productIds": [
+        "tesla-v100-pcie-16gb-hbm2",
+        "tesla-v100-pcie-32gb-hbm2",
+        "tesla-v100s-pcie-32gb-hbm2",
+        "tesla-v100-sxm-16gb-hbm2-mod-16",
+        "tesla-v100-sxm-32gb-hbm2-mod-32"
+      ],
+      "source": "teslaV100"
+    },
+    {
+      "architectures": [
+        "Pascal"
+      ],
+      "exceptChip": "GP100",
+      "source": "pascal"
+    },
+    {
+      "productIds": [
+        "tesla-p100-sxm-16gb-hbm2",
+        "tesla-p100-pcie-12gb-hbm2",
+        "tesla-p100-pcie-16gb-hbm2"
+      ],
+      "form": "PCIe",
+      "source": "pascal"
+    },
+    {
+      "chipSource": true
+    },
+    {
+      "category": "workstation",
+      "form": "desktop",
+      "architectures": [
+        "Ada Lovelace"
+      ],
+      "excludedIds": [
+        "rtx-2000-ada-generation-desktop-16gb-gddr6"
+      ],
+      "input": "fp8_sparse"
+    },
+    {
+      "category": "workstation",
+      "form": "desktop",
+      "architectures": [
+        "Turing",
+        "Ampere"
+      ],
+      "source": "bridge"
+    },
+    {
+      "category": "workstation",
+      "form": "laptop",
+      "architectures": [
+        "Turing",
+        "Ampere"
+      ],
+      "source": "quadroMobile"
+    },
+    {
+      "architectures": [
+        "Maxwell",
+        "Tesla",
+        "Fermi",
+        "Kepler"
+      ],
+      "source": "pascal"
+    },
+    {
+      "category": "consumer",
+      "form": "desktop",
+      "architectures": [
+        "Ada Lovelace",
+        "Blackwell",
+        "Turing",
+        "Ampere"
+      ],
+      "source": "compare"
+    }
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "defaults": {
+    "desktop": {
+      "output": "有",
+      "source": "{video.based-board-type-individual-model}"
+    },
+    "accelerator": {
+      "output": "无",
+      "source": "{video.based-board-type-individual-model}"
+    },
+    "system": {
+      "output": "视整机而定",
+      "source": "{video.check-specific-system-or-modification}"
+    },
+    "modified": {
+      "output": "视改装而定",
+      "source": "{video.check-specific-system-or-modification}"
+    }
+  },
+  "rules": [
+    {
+      "modded": true,
+      "use": "modified",
+      "forms": [
+        "desktop"
+      ]
+    },
+    {
+      "forms": [
+        "laptop",
+        "MXM",
+        "HGX",
+        "superchip"
+      ],
+      "use": "system"
+    },
+    {
+      "forms": [
+        "PCIe",
+        "SXM",
+        "OAM",
+        "NPU"
+      ],
+      "use": "accelerator"
+    },
+    {
+      "forms": [
+        "multi"
+      ],
+      "category": "datacenter",
+      "use": "accelerator"
+    },
+    {
+      "forms": [
+        "desktop",
+        "multi"
+      ],
+      "use": "desktop"
+    }
+  ],
+  "overrides": {
+    "geforce-rtx-5090-desktop-32gb-gddr7": {
+      "output": "有",
+      "source": "nvidia-com-7653dbe80f"
+    },
+    "rtx-6000-ada-generation-desktop-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认开启"
+    },
+    "rtx-5000-ada-generation-desktop-32gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认开启"
+    },
+    "a800-40gb-active-desktop-40gb-hbm2": {
+      "output": "无",
+      "source": "nvidia-a800"
+    },
+    "rtx-a6000-desktop-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认开启"
+    },
+    "rtx-a5500-desktop-24gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认开启"
+    },
+    "rtx-a5000-desktop-24gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认开启"
+    },
+    "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": {
+      "output": "有",
+      "source": "lenovopress-lenovo-com-2de1aa3b1d",
+      "defaultMode": "默认关闭"
+    },
+    "h200-nvl-pcie-141gb-hbm3e": {
+      "output": "无",
+      "source": "shop-schneider-digital-com-1f72ba785e"
+    },
+    "l40s-pcie-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认关闭"
+    },
+    "l40-pcie-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认关闭"
+    },
+    "a40-pcie-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认关闭"
+    },
+    "l20-pcie-48gb-gddr6": {
+      "output": "有",
+      "source": "developer-download-nvidia-com-c340a2067b",
+      "defaultMode": "默认关闭"
+    },
+    "rtx-pro-4500-server-pcie-32gb-gddr7": {
+      "output": "无",
+      "source": "lenovopress-lenovo-com-96f9f2ef72"
+    },
+    "nvs-810-x2-multi-4gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-cc52416ca1"
+    },
+    "nintendo-switch-console-4gb-lpddr4": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-26f460ed40"
+    },
+    "nintendo-switch-2-console-12gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-031ef8cf0a"
+    },
+    "playstation-5-console-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-db0051ff39"
+    },
+    "xbox-series-s-console-10gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-1843d768be"
+    },
+    "xbox-series-x-console-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-1843d768be"
+    },
+    "radeon-rx-9070-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-13873231ef"
+    },
+    "radeon-rx-9070-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-13873231ef"
+    },
+    "radeon-rx-9060-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-13873231ef"
+    },
+    "radeon-rx-9060-xt-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-13873231ef"
+    },
+    "radeon-rx-7900-xtx-desktop-24gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7900-xt-desktop-20gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7900-gre-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7800-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7700-xt-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7600-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-7600-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-092845e797"
+    },
+    "radeon-rx-6950-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6900-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6800-xt-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6800-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6750-xt-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6750-gre-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6750-gre-desktop-10gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6700-xt-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6700-desktop-10gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6650-xt-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6600-xt-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6600-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6500-xt-desktop-4gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-rx-6400-desktop-4gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-97552bec36"
+    },
+    "radeon-pro-v710-pcie-28gb-gddr6": {
+      "output": "无",
+      "source": "amd-com-d489a97f61"
+    },
+    "firepro-s9300-x2-multi-8gb-hbm": {
+      "output": "无",
+      "source": "amd-com-d489a97f61"
+    },
+    "firepro-s7150-x2-multi-16gb-gddr5": {
+      "output": "无",
+      "source": "amd-com-d489a97f61"
+    },
+    "firepro-s7150-pcie-8gb-gddr5": {
+      "output": "无",
+      "source": "amd-com-d489a97f61"
+    },
+    "intel-arc-b580-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-46e6cb701d"
+    },
+    "intel-arc-b570-desktop-10gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-5d99f8ad9c"
+    },
+    "intel-arc-a770-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-890dd7ab30"
+    },
+    "intel-arc-a770-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-e1fc7520ea"
+    },
+    "intel-arc-a750-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-c5df3a5942"
+    },
+    "intel-arc-a580-desktop-8gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-328340df6c"
+    },
+    "intel-arc-a380-desktop-6gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-edcf4ae67b"
+    },
+    "intel-arc-a310-desktop-4gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-e97baa2900"
+    },
+    "intel-arc-pro-b70-desktop-32gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-26ac19d5c7"
+    },
+    "intel-arc-pro-b65-super-desktop-32gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-384366a27c"
+    },
+    "intel-arc-pro-b65-desktop-32gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-e43d77d9ed"
+    },
+    "intel-arc-pro-b60-desktop-24gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-dc49b20195"
+    },
+    "intel-arc-pro-b50-desktop-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-1044a66402"
+    },
+    "intel-arc-pro-a60-desktop-12gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-c41a60beca"
+    },
+    "intel-arc-pro-a50-desktop-6gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-a66f6c6e0d"
+    },
+    "intel-arc-pro-a40-desktop-6gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-7c40321d05"
+    },
+    "intel-iris-xe-dedicated-desktop-4gb-lpddr4x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "intel-com-d26ac19e4e"
+    },
+    "intel-server-gpu-xg310-x4-multi-32gb-lpddr4x": {
+      "output": "无",
+      "source": "intel-co-uk-3f8fee95ed"
+    },
+    "intel-data-center-gpu-flex-170-pcie-16gb-gddr6": {
+      "output": "无",
+      "source": "intel-com-a0d186fb6c"
+    },
+    "intel-data-center-gpu-flex-140-x2-multi-12gb-gddr6": {
+      "output": "无",
+      "source": "intel-com-4a7ce7e81e"
+    },
+    "intel-data-center-gpu-flex-170v-pcie-16gb-gddr6": {
+      "output": "无",
+      "source": "intel-com-13806848a5"
+    },
+    "intel-data-center-gpu-max-1550-oam-128gb-hbm2e": {
+      "output": "无",
+      "source": "intel-com-5b7965d282"
+    },
+    "intel-data-center-gpu-max-1450-oam-128gb-hbm2e": {
+      "output": "无",
+      "source": "intel-com-c363dddcb7"
+    },
+    "intel-data-center-gpu-max-1100-pcie-48gb-hbm2e": {
+      "output": "无",
+      "source": "intel-com-86923acec2"
+    },
+    "quadro-410-desktop-0-5gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k600-desktop-1gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k2000-desktop-2gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k2000d-desktop-2gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k4000-desktop-3gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k5000-desktop-4gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k6000-desktop-12gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k420-desktop-1gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k420-desktop-2gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k4200-desktop-4gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "quadro-k5200-desktop-8gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "nvs-510-desktop-2gb-ddr3": {
+      "output": "有",
+      "source": "nvidia-com-36df7aa904"
+    },
+    "grid-k1-x4-multi-16gb-ddr3": {
+      "output": "无",
+      "source": "nvidia-com-a8aa9558ac"
+    },
+    "grid-k2-x2-multi-8gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-6014038d71"
+    },
+    "tesla-c870-pcie-1-5gb-gddr3": {
+      "output": "无",
+      "source": "nvidia-com-b826feb2e4"
+    },
+    "tesla-c1060-pcie-4gb-gddr3": {
+      "output": "无",
+      "source": "nvidia-com-3d190ed86f"
+    },
+    "tesla-c2050-pcie-3gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-890c9c4e43"
+    },
+    "tesla-c2070-pcie-6gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-890c9c4e43"
+    },
+    "tesla-c2075-pcie-6gb-gddr5": {
+      "output": "有",
+      "source": "nvidia-com-4fa6327c7a"
+    },
+    "tesla-m2050-pcie-3gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-43ae881708"
+    },
+    "tesla-m2070-pcie-6gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-43ae881708"
+    },
+    "tesla-m2075-pcie-6gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-8c657babfe"
+    },
+    "tesla-m2090-pcie-6gb-gddr5": {
+      "output": "无",
+      "source": "la-nvidia-com-7143946d9d"
+    },
+    "tesla-k10-x2-multi-8gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-5e275ebcd9"
+    },
+    "tesla-k20-pcie-5gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-94f6d96fec"
+    },
+    "tesla-k20x-pcie-6gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-07b7e0caff"
+    },
+    "tesla-k80-x2-multi-24gb-gddr5": {
+      "output": "无",
+      "source": "nvidia-com-cc9b4168ff"
+    },
+    "steam-deck-lcd-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-391a089c45"
+    },
+    "steam-deck-oled-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "steamdeck-com-fb195b6fb2"
+    },
+    "rog-ally-z1-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-6a3808f31c"
+    },
+    "rog-ally-z1-extreme-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-6a3808f31c"
+    },
+    "rog-ally-x-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "rog-asus-com-e0a88db8e0"
+    },
+    "rog-xbox-ally-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "rog-asus-com-404bddce6d"
+    },
+    "rog-xbox-ally-x-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "rog-asus-com-8c60d1e49d"
+    },
+    "rog-xbox-ally-x20-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "rog-asus-com-810a6c1a8e"
+    },
+    "legion-go-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "psref-lenovo-com-7a987128b7"
+    },
+    "legion-go-s-z2-go-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "psref-lenovo-com-076d281c7e"
+    },
+    "legion-go-s-z1-extreme-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "psref-lenovo-com-7e04dffabc"
+    },
+    "legion-go-2-z2-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "psref-lenovo-com-58313df68e"
+    },
+    "legion-go-2-z2-extreme-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "psref-lenovo-com-cb60d1bd7f"
+    },
+    "msi-claw-a1m-ultra-5-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-908b315924"
+    },
+    "msi-claw-a1m-ultra-7-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "storage-asset-msi-com-a9a30cafb5"
+    },
+    "msi-claw-7-ai-plus-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "msi-com-f6cb31cb33"
+    },
+    "msi-claw-8-ai-plus-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "msi-com-f6cb31cb33"
+    },
+    "msi-claw-a8-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "notebookcheck-net-bf273b9e16"
+    },
+    "msi-claw-8-ex-ai-plus-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "us-msi-com-4968678d98"
+    },
+    "acer-nitro-blaze-7-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "news-acer-com-9654afa481"
+    },
+    "acer-nitro-blaze-8-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "news-acer-com-650abc3af2"
+    },
+    "acer-nitro-blaze-11-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "news-acer-com-650abc3af2"
+    },
+    "acer-predator-atlas-8-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "hothardware-com-58256aab6f"
+    },
+    "zotac-zone-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-cddd3c18ab"
+    },
+    "ayn-loki-max-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-806b463519"
+    },
+    "gpd-win-4-6800u-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-931750012d"
+    },
+    "gpd-win-4-2023-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-144652a6f3"
+    },
+    "gpd-win-4-2025-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-fed6c99f98"
+    },
+    "gpd-win-max-2-1260p-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-a9c39a06b2"
+    },
+    "gpd-win-max-2-6800u-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-a9c39a06b2"
+    },
+    "gpd-win-max-2-2023-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-a385d7deb9"
+    },
+    "gpd-win-max-2-2025-handheld-64gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-8c81307a32"
+    },
+    "gpd-win-mini-2023-handheld-32gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-7d6d221a8f"
+    },
+    "gpd-win-mini-2025-8840u-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-21e61a029d"
+    },
+    "gpd-win-mini-2025-hx-370-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-21e61a029d"
+    },
+    "gpd-win-5-max-385-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-ae94cfe3ea"
+    },
+    "gpd-win-5-max-plus-395-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-ae94cfe3ea"
+    },
+    "ayaneo-next-handheld-16gb-lpddr4x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "ayaneo-com-e3347804e4"
+    },
+    "ayaneo-air-handheld-16gb-lpddr4x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "ayaneo-com-0f04f4aecc"
+    },
+    "ayaneo-air-plus-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-8d628aa913"
+    },
+    "ayaneo-air-1s-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-dc3a93c31d"
+    },
+    "ayaneo-2-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-3f6c1dc8e6"
+    },
+    "ayaneo-geek-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-3f6c1dc8e6"
+    },
+    "ayaneo-2s-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-b5aa3130c5"
+    },
+    "ayaneo-geek-1s-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-b5aa3130c5"
+    },
+    "ayaneo-kun-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-4bb1498e4b"
+    },
+    "ayaneo-slide-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-99a0e2850e"
+    },
+    "ayaneo-flip-kb-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-22e850cf89"
+    },
+    "ayaneo-flip-ds-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-22e850cf89"
+    },
+    "ayaneo-3-8840u-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "ayaneo-com-8f3c6f0a50"
+    },
+    "ayaneo-3-hx-370-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "ayaneo-com-8f3c6f0a50"
+    },
+    "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-f86a4aadc6"
+    },
+    "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-f86a4aadc6"
+    },
+    "konkr-fit-hx-370-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-bfecbb70f3"
+    },
+    "konkr-fit-hx-470-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-bfecbb70f3"
+    },
+    "ayaneo-next-2-max-385-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-efde768be5"
+    },
+    "ayaneo-next-2-max-plus-395-handheld-64gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-efde768be5"
+    },
+    "onexplayer-mini-1260p-handheld-16gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-1b26e9a744"
+    },
+    "onexplayer-2-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-dd45e42997"
+    },
+    "onexplayer-2-pro-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-b64481198a"
+    },
+    "onexfly-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-7aae09472b"
+    },
+    "onexfly-f1-pro-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-8e3ef7735b"
+    },
+    "onexfly-apex-max-385-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-5d5f3010e4"
+    },
+    "onexfly-apex-max-plus-395-handheld-48gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-5d5f3010e4"
+    },
+    "onexplayer-x1-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-8580b2d2fd"
+    },
+    "onexplayer-x1-mini-8840u-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-f955c3aa21"
+    },
+    "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-4851d5cc1f"
+    },
+    "onexplayer-x1-pro-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-cd598d66d2"
+    },
+    "onexplayer-x1-air-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-03d6212225"
+    },
+    "onexplayer-g1-8840u-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-fadd437bb7"
+    },
+    "onexplayer-g1-hx-370-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-fadd437bb7"
+    },
+    "onexplayer-x2-handheld-48gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-f16d53e023"
+    },
+    "onexplayer-x2-mini-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "guru3d-com-8c6840b231"
+    },
+    "onexplayer-x2-mini-pro-handheld-64gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-249809d135"
+    },
+    "onexplayer-3-handheld-24gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "wccftech-com-f06335e710"
+    },
+    "aokzoe-a1-handheld-16gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-61537a89c1"
+    },
+    "aokzoe-a1-pro-handheld-32gb-lpddr5": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-de340b333c"
+    },
+    "aokzoe-a2-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-afa5b1ccef"
+    },
+    "aokzoe-a1x-handheld-32gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "liliputing-com-d392b9858c"
+    },
+    "playstation-5-pro-console-16gb-gddr6": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "en-wikipedia-org-db0051ff39"
+    },
+    "mtt-s3000-pcie-32gb-gddr6": {
+      "output": "有",
+      "source": "mthreads-s3000"
+    },
+    "mtt-s4000-pcie-48gb-gddr6": {
+      "output": "有",
+      "source": "mthreads-s4000"
+    }
+  }
+}

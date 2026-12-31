@@ -1,0 +1,50 @@
+{
+  "atlas-300t-pcie-32gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["huawei-300t-guide"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "fp16_acc32": [220, "published"],
+      "power_w": [300, "published"],
+      "ai_cores": [30, "published"],
+      "bandwidth_GBps": [1228, "reference", ["cset-ascend"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["huawei-300t-guide"]],
+      "lanes": ["16", "published", ["huawei-300t-guide"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "fp16_acc32": "official",
+      "power_w": "official",
+      "ai_cores": "official",
+      "bandwidth_GBps": "estimated",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  },
+  "atlas-300t-pro-pcie-32gb-hbm": {
+    "memoryType": "HBM",
+    "sources": ["huawei-300tpro-guide"],
+    "base": {
+      "memory_gb": [32, "published", ["huawei-atlas-datasheet"]],
+      "fp16_acc32": [280, "published"],
+      "power_w": [300, "published", ["huawei-atlas-datasheet"]],
+      "ai_cores": [32, "published", ["huawei-atlas-datasheet"]],
+      "bandwidth_GBps": [1228, "reference", ["cset-ascend"]]
+    },
+    "overrides": {
+      "pcie": ["4.0", "published", ["huawei-300tpro-guide"]],
+      "lanes": ["16", "published", ["huawei-300tpro-guide"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "fp16_acc32": "official",
+      "power_w": "official",
+      "ai_cores": "official",
+      "bandwidth_GBps": "estimated",
+      "pcie": "official",
+      "lanes": "official"
+    }
+  }
+}

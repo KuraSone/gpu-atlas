@@ -1,0 +1,88 @@
+.arch-group:has(.series-info) .arch-parent small {
+  margin-right: 21px;
+}
+.options .architecture-option {
+  display: flex;
+  gap: 0;
+  padding-block: 0;
+  padding-right: 0;
+}
+.architecture-option label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  padding-block: 7px;
+  overflow-wrap: anywhere;
+}
+.series-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
+  width: 26px;
+  height: 34px;
+  flex: none;
+  cursor: pointer;
+}
+.series-info svg {
+  width: 14px;
+  height: 14px;
+}
+.series-info:focus-visible,
+.series-info[aria-expanded='true'] {
+  color: var(--green);
+}
+.options [data-radix-popper-content-wrapper]:has(.series-tip) {
+  pointer-events: none;
+}
+.series-release {
+  flex: 1 0 100%;
+  font-weight: 600;
+  opacity: 0.92;
+}
+.series-caption {
+  flex: 1 0 100%;
+  opacity: 0.7;
+}
+.series-tip > span:not(:has(svg)) {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--card) 10%, transparent);
+  border-radius: 4px;
+}
+.series-tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  z-index: 10;
+  max-width: min(328px, 82vw);
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: var(--card);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 4px 14px #071c3026;
+  pointer-events: none;
+}
+.series-tip svg {
+  fill: var(--ink);
+}
+@media (pointer: coarse) {
+  .arch-group:has(.series-info) .arch-parent small {
+    margin-right: 35px;
+  }
+  .series-info {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (hover: hover) {
+  .series-info:hover {
+    color: var(--green);
+  }
+}

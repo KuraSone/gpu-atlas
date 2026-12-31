@@ -1,0 +1,62 @@
+{
+  "unofficial-11-gb-22-gb": {
+    "zh": "非官方扩容，11 GB → 22 GB。功耗参考 PC Games Hardware 测试的 22 GB 样卡，算力参考原版 FE。",
+    "en": "Unofficial 11 GB to 22 GB upgrade. Power follows the PC Games Hardware sample and compute follows the original FE."
+  },
+  "unofficial-10-gb-20-gb": {
+    "zh": "非官方扩容，10 GB → 20 GB。带宽和功耗参考 Fengpo 20 GB 版。",
+    "en": "Unofficial 10 GB to 20 GB upgrade. Bandwidth and power follow the Fengpo 20 GB card."
+  },
+  "unofficial-16-gb-32-gb": {
+    "zh": "非官方扩容，16 GB → 32 GB。以 Blackstone Repair 的 32 GB 扩容方案为例。",
+    "en": "Unofficial 16 GB to 32 GB upgrade based on the Blackstone Repair modification."
+  },
+  "unofficial-24-gb-48-gb": {
+    "zh": "非官方扩容，24 GB → 48 GB。带宽参考云端 48 GB 版，功耗与核心频率参考中关村在线收录的涡轮版。两者可能采用不同显存设置。",
+    "en": "Unofficial 24 GB to 48 GB upgrade. Bandwidth follows the Yunduan 48 GB model. Power and clocks follow the blower model listed by ZOL. Memory settings may differ."
+  },
+  "unofficial-24-gb-48-gb-upgrade": {
+    "zh": "非官方扩容，24 GB → 48 GB。带宽和功耗采用 XYXTEM 涡轮版，厂商带宽标称 1.01 TB/s。",
+    "en": "Unofficial 24 GB to 48 GB upgrade. Power and bandwidth follow the XYXTEM blower model rated at 1.01 TB/s."
+  },
+  "unofficial-16-gb-32-gb-upgrade": {
+    "zh": "非官方扩容，16 GB → 32 GB。以 MiyaGadget 测试的 32 GB 样卡为例，带宽为标称理论值，功耗为固件上限。",
+    "en": "Unofficial 16 GB to 32 GB upgrade based on the MiyaGadget sample. Bandwidth is theoretical and power is the firmware limit."
+  },
+  "single-slot-low-profile-laptop": {
+    "zh": "移动版 GPU 改为桌面显卡。单槽半高版，功耗为报道中的样卡标称值。 带宽和算力参考同为 60 W、8 GB 的研华 SKY-MXM-A2000-8SDA，Tensor 算力按专业卡吞吐比例估算。",
+    "en": "Single-slot low-profile laptop conversion. Power follows the reported sample. Bandwidth and compute use the 60 W, 8 GB Advantech SKY-MXM-A2000-8SDA and professional Tensor ratios."
+  },
+  "6-gb-laptop-conversion-compute": {
+    "zh": "移动版 GPU 改为桌面显卡。按报道中的 6 GB 桌面改装卡记录。 算力参考移动版最高 Boost 频率 1703 MHz。功耗采用 Tom’s Hardware 报道的 80 W 样卡。",
+    "en": "6 GB laptop conversion. Compute uses the 1703 MHz laptop boost clock. Power follows the 80 W sample reported by Tom’s Hardware."
+  },
+  "laptop-conversion-sold-desktops-sometimes": {
+    "zh": "移动版 GPU 改为桌面显卡。按市售移动核心桌面显卡记录，部分版本为矿用板卡。 算力参考移动版最高 Boost 频率 1620 MHz。功耗引用第三方 8 GB 改桌面显卡 VBIOS 记录，带宽参考移动版，具体以板卡为准。",
+    "en": "Laptop conversion sold for desktops and sometimes mining. Compute uses 1620 MHz laptop boost. Power follows a third-party 8 GB VBIOS record and bandwidth follows the laptop version. Boards vary."
+  },
+  "laptop-conversion-different-specs-desktop": {
+    "zh": "移动版 GPU 改为桌面显卡。采用移动版核心，不能与原厂桌面 RTX 4080 混用规格。 算力参考移动版最高 Boost 频率 2280 MHz。带宽和功耗取移动版规格，150 W 为原卡功耗档上限，改装卡的功率限制尚未核实。",
+    "en": "Laptop conversion with different specs from the desktop RTX 4080. Compute uses 2280 MHz boost. Laptop bandwidth and the original 150 W limit are shown. The modified limit is unverified."
+  },
+  "16-gb-laptop-conversion-compute": {
+    "zh": "移动版 GPU 改为桌面显卡。按报道中的 16 GB 桌面改装卡记录。 算力参考移动版最高 Boost 频率 2040 MHz。采用智锐通 16GD6 3PH 的 150 W TDP，最大 240 W。厂商另列 44.5 TFLOPS，与其 2040 MHz 频率不符，排行按频率估算。",
+    "en": "16 GB laptop conversion. Compute uses 2040 MHz laptop boost. The 16GD6 3PH is rated at 150 W TDP and 240 W maximum. The vendor's 44.5 TFLOPS conflicts with the clock, so rankings use the clock estimate."
+  },
+  "triple-fan-sxm2-pcie-conversion": {
+    "zh": "SXM2 模组转 PCIe 加速卡。三风扇转接成品，容量依据卖家标注。带宽和功耗引用原 SXM2 模组额定值，未计转接板及散热器，改装固件可能限功率。",
+    "en": "Triple-fan SXM2 to PCIe conversion. Capacity follows the seller. Bandwidth and power use SXM2 ratings excluding adapter and cooler. Firmware may limit power."
+  },
+  "16-gb-sxm2-pcie-conversion": {
+    "zh": "SXM2 模组转 PCIe 加速卡。采用 16 GB SXM2 模组，散热与供电随转接套件变化。带宽和功耗引用原 SXM2 模组额定值，未计转接板及散热器，改装固件可能限功率。",
+    "en": "16 GB SXM2 to PCIe conversion. Cooling and power delivery vary by adapter. Bandwidth and power use SXM2 ratings excluding adapter and cooler. Firmware may limit power."
+  },
+  "blower-style-sxm2-pcie-conversion": {
+    "zh": "SXM2 模组转 PCIe 加速卡。涡轮散热转接成品，容量依据卖家标注。带宽和功耗引用原 SXM2 模组额定值，未计转接板及散热器，改装固件可能限功率。",
+    "en": "Blower-style SXM2 to PCIe conversion. Capacity follows the seller. Bandwidth and power use SXM2 ratings excluding adapter and cooler. Firmware may limit power."
+  },
+  "starred": {
+    "zh": "星号算力为参考峰值，未经改装卡实测。实际频率和功耗随改装方案变化。",
+    "en": "Starred peaks are untested estimates. Actual clocks and power vary by modification."
+  }
+}

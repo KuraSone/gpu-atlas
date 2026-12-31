@@ -1,0 +1,42 @@
+{
+  "firmware-drivers-can-vary-check": {
+    "zh": "改装板卡的固件和驱动可能不同，需核实具体改装方案。",
+    "en": "Firmware and drivers can vary. Check the specific modification."
+  },
+  "nvidia-states-gpu-not-support": {
+    "zh": "NVIDIA 明确注明该型号不支持图形工作负载。",
+    "en": "NVIDIA states that this GPU does not support graphics workloads."
+  },
+  "rendering-requires-compatible-graphics-vgpu": {
+    "zh": "可通过兼容的图形 vGPU 配置渲染。需匹配平台、驱动版本和授权，部分旧卡仅支持历史版本。",
+    "en": "Rendering requires a compatible graphics vGPU setup with a supported platform, driver and license. Older cards may require a legacy release."
+  },
+  "based-geforce-or-titan-graphics": {
+    "zh": "按 GeForce 或 TITAN 系列图形驱动支持归类，旧型号可能需要历史驱动。",
+    "en": "Based on GeForce or TITAN graphics driver support. Older models may require legacy drivers."
+  },
+  "dedicated-console-graphics-hardware-native": {
+    "zh": "游戏主机专用图形硬件，原生支持实时 3D 游戏渲染。",
+    "en": "Dedicated console graphics hardware with native real-time 3D game rendering."
+  },
+  "classified-amd-radeon-graphics-driver": {
+    "zh": "按 AMD Radeon 图形驱动支持归类，未逐卡实测。",
+    "en": "Classified by AMD Radeon graphics driver support; not individually tested."
+  },
+  "compatible-graphics-driver-or-virtual": {
+    "zh": "尚未核实该配置可用的游戏图形驱动或虚拟图形环境。",
+    "en": "A compatible graphics driver or virtual graphics environment has not been verified for this configuration."
+  },
+  "classified-geforce-quadro-nvs-families": {
+    "zh": "按 NVIDIA 旧版名录中的 GeForce、Quadro 和 NVS 系列归类，需要历史驱动，未逐卡核实。",
+    "en": "Classified by the GeForce, Quadro and NVS families in the legacy NVIDIA list. Requires legacy drivers. Not verified card by card."
+  },
+  "board-made-graphics-virtualization-needs": {
+    "zh": "这是面向图形虚拟化的板卡，需要匹配的服务器平台、历史驱动和授权。",
+    "en": "This board is made for graphics virtualization and needs a matching server platform, legacy drivers and a license."
+  },
+  "processors-integrated-gpu-runs-pc": {
+    "zh": "掌机处理器自带的图形核心，用标准图形驱动运行 PC 游戏，未逐台实测。",
+    "en": "The processor's integrated GPU runs PC games with standard graphics drivers. Not tested per device."
+  }
+}

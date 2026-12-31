@@ -1,0 +1,54 @@
+{
+  "huawei-supports-fp8-fp4-ascend": {
+    "zh": "华为从昇腾 950 系列开始支持 FP8 和 FP4，这一代没有对应算力。",
+    "en": "Huawei supports FP8 and FP4 from the Ascend 950 series on, so this generation has no such rating."
+  },
+  "huawei-not-publish-ai-core": {
+    "zh": "华为不公布昇腾加速卡的 AI Core 频率。",
+    "en": "Huawei does not publish AI Core clocks for Ascend accelerators."
+  },
+  "dotProduct": {
+    "zh": "INT8（DP4A）是 GPU 着色器的点积算力，昇腾处理器看 INT8。",
+    "en": "INT8 (DP4A) is a dot-product rate of GPU shaders. See INT8 for Ascend processors."
+  },
+  "gaps.default": {
+    "zh": "华为公开规格没有列出这一项。",
+    "en": "Not listed in the public Huawei specifications."
+  },
+  "gaps.tf32": {
+    "zh": "华为没有为该型号单列 Cube 单元的 FP32 峰值。",
+    "en": "Huawei does not list a Cube unit FP32 peak for this model."
+  },
+  "gaps.bf16_acc32": {
+    "zh": "华为公开规格没有列出该型号的 BF16 峰值，不用 FP16 数值代替。",
+    "en": "The public Huawei specifications do not list a BF16 peak for this model, and FP16 is not used in its place."
+  },
+  "gaps.power_w": {
+    "zh": "华为只公布整机功耗，没有列出单颗功耗。",
+    "en": "Huawei publishes system power only, not the power of a single chip."
+  },
+  "gaps.process": {
+    "zh": "华为没有公布这颗芯片的制程，第三方说法不一。",
+    "en": "Huawei does not publish the process of this chip, and third-party reports disagree."
+  },
+  "gaps.msrp": {
+    "zh": "华为不公布昇腾加速卡的零售建议价。",
+    "en": "Huawei does not publish retail prices for Ascend accelerators."
+  },
+  "published": {
+    "zh": "现有字段引用华为资料，可按链接核对具体规格。",
+    "en": "Taken from Huawei documents. Check the linked page for details."
+  },
+  "reference": {
+    "zh": "华为官方资料没有列出，采用第三方资料记录。",
+    "en": "Not listed in Huawei documents; taken from a third-party source."
+  },
+  "mirrored": {
+    "zh": "华为彩页或用户指南的转载件，内容为华为原件。",
+    "en": "A copy of a Huawei brochure or user guide hosted on another site. The content is the Huawei original."
+  },
+  "ascend-ai-compute-processor-without": {
+    "zh": "昇腾是 AI 计算处理器，没有图形渲染管线。",
+    "en": "Ascend is an AI compute processor without a graphics pipeline."
+  }
+}

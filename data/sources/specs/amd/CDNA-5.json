@@ -1,0 +1,50 @@
+{
+  "instinct-mi455x-oam-432gb-hbm4": {
+    "memoryType": "HBM4",
+    "sources": ["amd-com-78507b9553"],
+    "base": {
+      "memory_gb": [432, "published"],
+      "boost_mhz": [2400, "published"],
+      "fp4_acc32": [40300, "published"],
+      "fp6_acc32": [20100, "published"],
+      "fp8_acc32": [20100, "published"],
+      "fp16_vector": [315, "published"],
+      "fp16_acc32": [5000, "published"],
+      "fp16_sparse": [10100, "published"],
+      "bf16_acc32": [5000, "published"],
+      "bf16_sparse": [10100, "published"],
+      "int8": [5000, "published"],
+      "int8_sparse": [10100, "published"],
+      "fp32": [315, "published"],
+      "fp32_matrix": [315, "published"],
+      "fp64": [5, "published"],
+      "fp64_matrix": [5, "published"],
+      "l2": [192, "published"],
+      "bandwidth_GBps": [23300, "published"]
+    },
+    "overrides": {
+      "release": ["2026-07-23", "published", ["amd-com-78507b9553"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "boost_mhz": "official",
+      "fp4_acc32": "official",
+      "fp6_acc32": "official",
+      "fp8_acc32": "official",
+      "fp16_vector": "official",
+      "fp16_acc32": "official",
+      "fp16_sparse": "official",
+      "bf16_acc32": "official",
+      "bf16_sparse": "official",
+      "int8": "official",
+      "int8_sparse": "official",
+      "fp32": "official",
+      "fp32_matrix": "official",
+      "fp64": "official",
+      "fp64_matrix": "official",
+      "l2": "official",
+      "bandwidth_GBps": "official",
+      "release": "official"
+    }
+  }
+}

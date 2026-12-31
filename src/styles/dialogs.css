@@ -1,0 +1,234 @@
+.dialog a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.dialog .comparison tr > th:first-child {
+  width: 39%;
+}
+.dialog .comparison tr > :is(th, td):first-child {
+  padding-left: 10px;
+}
+.dialog-body p,
+.dialog a {
+  margin-top: 14px;
+}
+.dialog td {
+  padding: 7px 10px;
+}
+.dialog th {
+  padding: 10px;
+}
+.dialog a.ref {
+  display: inline-block;
+  margin: 0 0 0 5px;
+  font-size: 11px;
+  vertical-align: super;
+}
+.dialog a.ref:hover {
+  text-decoration: underline;
+}
+.source-audit {
+  margin: 14px 0;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+}
+.source-audit summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog .source-audit p {
+  margin: 0 0 10px;
+}
+.audit-row {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.audit-row span {
+  margin-left: 6px;
+  color: var(--muted);
+}
+.audit-row div + div {
+  margin-top: 3px;
+}
+.dialog {
+  /* Matches the DialogHeader inset so titles and body text share one edge. */
+  --pad: 1.25rem;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+/* html already reserves the scrollbar gutter, so the scroll lock must not add its own
+   compensation margin, which would shift the page sideways while a dialog is open. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+/* The overlay cannot cover the reserved gutter; tint it to match. */
+html:has(body[data-scroll-locked]) {
+  background: color-mix(in srgb, var(--background) 55%, black);
+}
+.dialog a:not(.ref) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dialog a:not(.ref) svg {
+  flex: none;
+}
+.source-audit summary::-webkit-details-marker {
+  display: none;
+}
+.source-audit summary svg {
+  flex: none;
+  margin-right: 2px;
+}
+.source-audit[open] summary svg {
+  transform: rotate(180deg);
+}
+.dialog-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px var(--pad) 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  scroll-padding-block: 14px;
+}
+.dialog table {
+  margin: 0;
+}
+.dialog .comparison {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.dialog .comparison :is(th, td) {
+  padding: 9px 12px;
+}
+.dialog .comparison th {
+  font-size: 13px;
+}
+.dialog-body p {
+  line-height: 1.75;
+}
+.dialog h3 {
+  margin: 16px 0 8px;
+  color: var(--green);
+}
+.note:first-child h3 {
+  margin-top: 0;
+}
+.note p {
+  margin: 0 0 10px;
+}
+.dialog .legend,
+.dialog .source-audit p,
+.audit-row div + div {
+  color: var(--muted);
+  font-size: 13px;
+}
+.dialog .ref {
+  font-weight: 600;
+}
+.dialog .ref:hover {
+  text-decoration: underline;
+}
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.dialog .source-list a {
+  margin: 0;
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 9px;
+  font-size: 12px;
+}
+.dialog .source-list a:hover {
+  background: var(--pale);
+  color: var(--green);
+}
+.source-list a span {
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  font-weight: bold;
+}
+.source-list a svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  color: var(--muted);
+}
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.source-list .source-tag {
+  margin-left: auto;
+  flex: none;
+}
+.source-tag.official {
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+  color: var(--green);
+}
+.source-tag.media {
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+  color: #2563eb;
+}
+.source-tag.community {
+  background: color-mix(in srgb, #8b5cf6 14%, transparent);
+  color: #7c3aed;
+}
+.source-tag.estimated {
+  background: color-mix(in srgb, #d97706 14%, transparent);
+  color: #b45309;
+}
+.dark .source-tag.media {
+  color: #60a5fa;
+}
+.dark .source-tag.community {
+  color: #a78bfa;
+}
+.dark .source-tag.estimated {
+  color: #fbbf24;
+}
+.share-panel .dialog-body {
+  /* The image arrives a moment later. Keep the panel from jumping. */
+  min-height: min(60vh, 560px);
+  background: var(--bg);
+  padding: 12px;
+}
+@media (max-width: 760px) {
+  .dialog th,
+  .dialog td {
+    white-space: normal;
+  }
+}
+@media (max-width: 560px) {
+  .dialog-body {
+    font-size: 13px;
+  }
+  .source-list {
+    grid-template-columns: 1fr;
+  }
+  .dialog .comparison td:first-child small {
+    white-space: nowrap;
+  }
+}

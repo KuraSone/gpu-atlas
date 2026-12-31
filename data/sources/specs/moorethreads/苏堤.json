@@ -1,0 +1,124 @@
+{
+  "mtt-s50-desktop-8gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s50"],
+    "base": {
+      "memory_gb": [8, "published"],
+      "bus_bits": [256, "published"],
+      "power_w": [85, "published"],
+      "fp32": [5.2, "published"],
+      "musa_cores": [2048, "published"]
+    },
+    "overrides": {
+      "int8": [20.8, "published", ["mthreads-s50-doc"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "musa_cores": "official",
+      "int8": "official"
+    }
+  },
+  "mtt-s30-desktop-4gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["mthreads-s30"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "bus_bits": [128, "published"],
+      "power_w": [40, "published"],
+      "fp32": [2.6, "published"],
+      "boost_mhz": [1300, "published"],
+      "musa_cores": [1024, "published"],
+      "mem_rate": [4.266, "published"]
+    },
+    "overrides": {
+      "bandwidth_GBps": [68.256, "derived", ["mthreads-s30"], "128 bit × 4.266 Gbps ÷ 8"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "musa_cores": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated"
+    }
+  },
+  "mtt-s30-desktop-2gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["mthreads-s30"],
+    "base": {
+      "memory_gb": [2, "published"],
+      "bus_bits": [64, "published"],
+      "power_w": [35, "published"],
+      "fp32": [2.6, "published"],
+      "boost_mhz": [1300, "published"],
+      "musa_cores": [1024, "published"],
+      "mem_rate": [4.266, "published"]
+    },
+    "overrides": {
+      "bandwidth_GBps": [34.128, "derived", ["mthreads-s30"], "64 bit × 4.266 Gbps ÷ 8"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "musa_cores": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated"
+    }
+  },
+  "mtt-s10-desktop-4gb-lpddr4x": {
+    "memoryType": "LPDDR4X",
+    "sources": ["mthreads-s30"],
+    "base": {
+      "memory_gb": [4, "published"],
+      "bus_bits": [128, "published"],
+      "power_w": [40, "published"],
+      "fp32": [2, "published"],
+      "boost_mhz": [1000, "published"],
+      "musa_cores": [1024, "published"],
+      "mem_rate": [4.266, "published"]
+    },
+    "overrides": {
+      "bandwidth_GBps": [68.256, "derived", ["mthreads-s30"], "128 bit × 4.266 Gbps ÷ 8"]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "boost_mhz": "official",
+      "musa_cores": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated"
+    }
+  },
+  "mtt-s2000-pcie-32gb-gddr6": {
+    "memoryType": "GDDR6",
+    "sources": ["mthreads-s2000"],
+    "base": {
+      "memory_gb": [32, "published"],
+      "bus_bits": [256, "published"],
+      "power_w": [150, "published"],
+      "fp32": [10.4, "published"],
+      "musa_cores": [4096, "published"]
+    },
+    "overrides": {
+      "pcie": ["3.0", "published", ["mthreads-s2000"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "power_w": "official",
+      "fp32": "official",
+      "musa_cores": "official",
+      "pcie": "official"
+    }
+  }
+}

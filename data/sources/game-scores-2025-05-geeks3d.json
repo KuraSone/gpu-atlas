@@ -1,0 +1,28 @@
+{
+  "source": {
+    "title": "Moore Threads MTT S80 Graphics Card Tested (3DMark, FurMark)",
+    "author": "Geeks3D",
+    "charts": "2025-05-21",
+    "edited": "2025-05-21",
+    "url": "https://www.geeks3d.com/20241017/moore-threads-mtt-s80-graphics-card-tested-graphics-benchmarks/",
+    "sourceCategory": "media"
+  },
+  "scores": {
+    "timespy": {
+      "desktop": [
+        {
+          "modelId": "mtt-s80",
+          "score": 3455
+        }
+      ]
+    },
+    "steelnomad": {
+      "desktop": [
+        {
+          "modelId": "mtt-s80",
+          "score": 1204
+        }
+      ]
+    }
+  }
+}

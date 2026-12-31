@@ -169,7 +169,8 @@ test('the filters stay short, and say what is picked', async ({ page }) => {
     page.locator('.facet', { has: page.locator('summary', { hasText: title }) })
   const [arch, memory] = [group('芯片架构'), group('显存容量')]
   const bar = page.locator('.filter-bar')
-  expect((await boxOf(page.locator('aside'))).height).toBeLessThan(1600)
+  // Ten vendors and three console brands are listed, one row each.
+  expect((await boxOf(page.locator('aside'))).height).toBeLessThan(1700)
   await expect(arch).not.toHaveAttribute('open')
   await expect(bar).toHaveText('未加筛选条件')
   await group('厂商').locator('.option', { hasText: 'AMD' }).click()

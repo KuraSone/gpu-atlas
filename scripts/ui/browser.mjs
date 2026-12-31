@@ -27,6 +27,9 @@ export async function withBrowser(task) {
 
 export const pages = { compute: 0, games: 1, library: 2, dies: 3, compare: 4 }
 export const openPage = async (page, name) => {
-  await page.locator('nav button').nth(pages[name]).click()
+  const tab = page.locator('nav button').nth(pages[name])
+  await tab.click()
+  // The previous page has a toolbar too, so wait until it is gone.
+  await tab.and(page.locator('[aria-current=page]')).waitFor()
   await page.locator('.toolbar').waitFor()
 }

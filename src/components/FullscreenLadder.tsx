@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BarChart3, Info, Rows3, X } from 'lucide-react'
+import { load, save } from '../lib/stored'
 import { Button } from './ui/button'
 import GradualRows from './GradualRows'
 import { barStyle, formatCount } from './gpuDisplay'
@@ -74,6 +75,13 @@ function Entry({ item, horizontal }: { item: Item; horizontal: boolean }) {
   )
 }
 
+const widths = { narrow: '窄', medium: '中', wide: '宽' }
+type Width = keyof typeof widths
+function savedWidth(): Width {
+  const saved = load('visits', 'width')
+  return typeof saved === 'string' && Object.hasOwn(widths, saved) ? (saved as Width) : 'medium'
+}
+
 export type Stage = {
   horizontal: boolean
   setHorizontal: (horizontal: boolean) => void
@@ -102,6 +110,8 @@ export default function FullscreenLadder({
   t: (text: string) => string
   explain?: () => void
 }) {
+  const [width, setWidth] = useState(savedWidth)
+  useEffect(() => save('visits', 'width', width), [width])
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = scroller.current
@@ -121,7 +131,7 @@ export default function FullscreenLadder({
     { on: true, label: t('横向展示'), icon: <BarChart3 /> },
   ]
   return (
-    <section className={'fs ' + (horizontal ? 'fs-columns' : 'fs-rows')} aria-label={title}>
+    <section className={'fs ' + (horizontal ? 'fs-columns' : 'fs-rows ' + width)} aria-label={title}>
       <header className="fs-head">
         <h2>
           {title}
@@ -143,6 +153,15 @@ export default function FullscreenLadder({
           </ul>
         )}
         <div className="fs-tools">
+          {!horizontal && (
+            <div className="fs-switch fs-widths" role="group" aria-label={t('内容宽度')}>
+              {(Object.keys(widths) as Width[]).map((id) => (
+                <button key={id} type="button" aria-pressed={width === id} onClick={() => setWidth(id)}>
+                  {t(widths[id])}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="fs-switch">
             {layouts.map(({ on, label, icon }) => (
               <button

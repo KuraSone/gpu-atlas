@@ -111,6 +111,27 @@ const checks = {
       }),
     )
   },
+  async 'the fullscreen rows have three widths, kept between visits'(browser, url) {
+    const page = await open(browser, url, { viewport: { width: 1100, height: 800 } })
+    const rowWidth = async () => {
+      const box = await page.locator('.fs-entry').first().boundingBox()
+      return box.width
+    }
+    await page.locator('.tool.expand').click()
+    const choices = page.locator('.fs-widths button')
+    const seen = []
+    for (const choice of await choices.all()) {
+      await choice.click()
+      seen.push(await rowWidth())
+    }
+    assert(seen[1] - seen[0] > 100 && seen[2] - seen[1] > 100, seen.join(' '))
+    await choices.first().click()
+    await page.reload()
+    await page.locator('.tool.expand').click()
+    assert.equal(await rowWidth(), seen[0])
+    await page.locator('.fs-switch button').last().click()
+    assert.equal(await choices.count(), 0)
+  },
   async 'a gaming choice follows the test'(browser, url) {
     const page = await open(browser, url, { viewport: { width: 390, height: 664 }, hasTouch: true })
     await openPage(page, 'games')

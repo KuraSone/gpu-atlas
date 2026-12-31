@@ -78,7 +78,7 @@ async function visit(browser, url, [width, colorScheme, lang]) {
   await press()
   await page.locator('.tool.expand').click()
   await save('fullscreen')
-  await page.locator('.fs-switch button').nth(1).click()
+  await page.locator('.fs-switch button').last().click()
   await save('columns')
   await page.locator('.fs-exit').click()
   for (const name of ['games', 'library', 'dies', 'compare']) {

@@ -146,7 +146,18 @@ button.fs-entry:hover b {
 /* Rows: the value sits right after its bar, so no empty rail is needed. */
 .fs-rows .fs-list {
   overflow-y: auto;
-  padding: 0 max(var(--inset) - 12px, 50% - 700px) calc(24px + env(safe-area-inset-bottom));
+  padding: 0 max(var(--inset) - 12px, (100% - max(660px, var(--width))) / 2)
+    calc(24px + env(safe-area-inset-bottom));
+}
+/* Shares of the screen, so the three differ on a laptop as well as on a large display. */
+.fs-rows.narrow {
+  --width: 50%;
+}
+.fs-rows.medium {
+  --width: 74%;
+}
+.fs-rows.wide {
+  --width: 100%;
 }
 .fs-rows .fs-entry {
   display: grid;
@@ -260,6 +271,15 @@ button.fs-entry:hover b {
 }
 .fs-columns .fs-label small {
   font-size: 11px;
+}
+/* No room for a choice of widths, nor much to choose between. */
+@media (max-width: 1000px) {
+  .fs-widths {
+    display: none;
+  }
+  .fs-rows:is(.narrow, .medium) {
+    --width: 100%;
+  }
 }
 @media (max-height: 500px) {
   .fs-head {

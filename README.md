@@ -4,7 +4,7 @@
 
 **[打开网站 →](https://kurasone.github.io/gpu-atlas/)**
 
-[![GPU Atlas 游戏天梯](./docs/screenshot.webp)](https://kurasone.github.io/gpu-atlas/)
+[![GPU Atlas 算力天梯](./docs/screenshot.webp)](https://kurasone.github.io/gpu-atlas/)
 
 - **算力天梯**：按 AI 算力、显存容量或带宽排名
 - **游戏天梯**：按 3DMark 成绩排名，老显卡看 Fire Strike

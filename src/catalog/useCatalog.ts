@@ -49,8 +49,10 @@ function matchesQuery(g: ListedGPU, query: string) {
   return index.get(g)!.includes(query)
 }
 
-type SharedFilters = Omit<Record<Group, string[]>, 'scope' | 'version'> & { query: string }
-type Filters = SharedFilters & { scope: string[]; version: string[] }
+// The ladder and the library open on different cards, so each keeps these filters to itself.
+type OwnFilters = { scope: string[]; vendor: string[]; version: string }
+type SharedFilters = Omit<Record<Group, string[]>, keyof OwnFilters> & { query: string }
+type Filters = Record<Group, string[]> & { query: string }
 
 export function filterCatalog(filters: Filters, key: string, ranking: boolean) {
   const query = compactText(filters.query)
@@ -89,12 +91,17 @@ function savedChoices(): Record<number, Shown> {
   const saved = (load('visits', 'shown') ?? {}) as Record<number, unknown>
   return Object.fromEntries([0, 1].map((page) => [page, restoreShown(saved[page], (id) => byId.has(id))]))
 }
-// The ladder opens on original single cards. Widen that when a saved choice needs more.
-function firstFilters({ only, ids }: Shown) {
+const everyCard: OwnFilters = { scope: [], vendor: [], version: 'all' }
+const ladderStart: OwnFilters = display.ladders.compute.start
+// Widen the start of the ladder when a saved choice needs more.
+function firstFilters({ only, ids }: Shown): OwnFilters {
   const cards = only ? cardsOf(ids) : []
+  const fits = (group: Group, id: string) => cards.every((g) => matchesOption(g, group, id))
+  const { scope, vendor, version } = ladderStart
   return {
-    scope: cards.every((g) => matchesOption(g, 'scope', 'single')) ? ['single'] : [],
-    version: cards.every((g) => matchesOption(g, 'version', 'standard')) ? 'standard' : 'all',
+    scope: scope.every((id) => fits('scope', id)) ? scope : [],
+    vendor: vendor.every((id) => fits('vendor', id)) ? vendor : [],
+    version: fits('version', version) ? version : 'all',
   }
 }
 
@@ -103,23 +110,24 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   // The ladder and the library each keep their own choice of cards.
   const [shownBy, setShownBy] = useState(savedChoices)
   useEffect(() => save('visits', 'shown', shownBy), [shownBy])
-  const [first] = useState(() => firstFilters(shownBy[0] ?? everything))
-  const [rankScope, setRankScope] = useState<string[]>(first.scope)
-  const [specScope, setSpecScope] = useState<string[]>(libraryScope)
-  const [rankVersion, setRankVersion] = useState(first.version)
-  const [specVersion, setSpecVersion] = useState(initialScope === 'mod' ? 'mod' : 'all')
+  const [ladder, setLadder] = useState(() => firstFilters(shownBy[0] ?? everything))
+  const [library, setLibrary] = useState<OwnFilters>({
+    ...everyCard,
+    scope: libraryScope,
+    version: initialScope === 'mod' ? 'mod' : 'all',
+  })
   const shown = shownBy[page] ?? everything
   const setShown = useCallback(
     (next: (prev: Shown) => Shown) =>
       setShownBy((prev) => ({ ...prev, [page]: next(prev[page] ?? everything) })),
     [page],
   )
-  const version = page === 0 ? rankVersion : specVersion
-  const setVersion = page === 0 ? setRankVersion : setSpecVersion
-  const scope = page === 0 ? rankScope : specScope
+  const own = page === 0 ? ladder : library
+  const setOwn = page === 0 ? setLadder : setLibrary
+  const { version } = own
   const filters = useMemo(
-    () => ({ ...shared, scope, version: version === 'all' ? [] : [version] }),
-    [shared, scope, version],
+    () => ({ ...shared, ...own, version: own.version === 'all' ? [] : [own.version] }),
+    [shared, own],
   )
   const q = filters.query
   const search = (query: string) => update((prev) => ({ ...prev, query }))
@@ -127,9 +135,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   const showAll = () => setShown(() => everything)
   const resetFilters = () => {
     update(emptyFilters)
-    setVersion(page === 0 ? 'standard' : 'all')
-    if (page === 0) setRankScope(['single'])
-    else setSpecScope([])
+    setOwn(page === 0 ? ladderStart : everyCard)
   }
   const reset = () => {
     resetFilters()
@@ -137,7 +143,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   }
   const filterCount = groups.reduce((n, k) => n + filters[k].length, Number(!!q.trim()))
   function select(group: Group, id: string) {
-    if (group === 'version') return setVersion(id)
+    if (group === 'version') return setOwn((prev) => ({ ...prev, version: id }))
     const toggleOption = (prev: string[]) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id)
       const parent = group === 'scope' ? 'single' : group === 'video' ? 'supported' : null
@@ -147,7 +153,8 @@ export function useCatalog(page: number, key: string, asc: boolean) {
         : prev
       return [...keep, id]
     }
-    if (group === 'scope') return (page === 0 ? setRankScope : setSpecScope)(toggleOption)
+    if (group === 'scope' || group === 'vendor')
+      return setOwn((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
     update((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
   }
   const result = useMemo(
@@ -189,9 +196,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     hasMatches: result?.hasMatches,
     resetHome: () => {
       resetFilters()
-      const needed = firstFilters(shownBy[0] ?? everything)
-      setRankScope(needed.scope)
-      setRankVersion(needed.version)
+      setLadder(firstFilters(shownBy[0] ?? everything))
     },
   }
 }

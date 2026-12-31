@@ -113,7 +113,6 @@ export function matchesOption(g: ListedGPU, group: Group, id: string) {
   return group === 'scope' && id === 'single' ? isSingle(item) : item === id
 }
 export const emptyFilters = {
-  vendor: [],
   rendering: [],
   video: [],
   category: [],

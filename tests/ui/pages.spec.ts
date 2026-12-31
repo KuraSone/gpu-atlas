@@ -53,6 +53,21 @@ test.describe('switching the language moves no control', () => {
     })
 })
 
+test('the compute ladder opens on NVIDIA cards, the library on all', async ({ page }) => {
+  const checked = page.locator('aside').getByRole('checkbox', { checked: true })
+  const vendor = page.locator('.facet .option', { hasText: 'NVIDIA' }).first()
+  const count = async () => Number(await page.locator('.toolbar h2 > :last-child').innerText())
+  await expect(checked).toHaveCount(1)
+  await expect(checked).toHaveAccessibleName('NVIDIA')
+  const nvidia = await count()
+  await vendor.click()
+  await expect.poll(count).toBeGreaterThan(nvidia)
+  await vendor.click()
+  await expect.poll(count).toBe(nvidia)
+  await openPage(page, 'library')
+  await expect(checked).toHaveCount(0)
+})
+
 test('a choice of cards lasts until it is cleared', async ({ page }) => {
   await choose(page, ['H100', '4090'], '只看选中')
   await expect(cards(page)).toHaveCount(2)
@@ -256,10 +271,12 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
     await page.locator('.share-sizes button').last().click()
     await expect(page.locator('.share-pages')).toHaveCount(0)
     await expect(pane).toHaveAttribute('aria-busy', 'false', { timeout: 20_000 })
-    const pixels = await pane
+    const [width, height] = await pane
       .locator('img')
-      .evaluate((img: HTMLImageElement) => img.naturalWidth * img.naturalHeight)
-    expect(pixels).toBeLessThan(2 ** 24)
+      .evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight] as const)
+    expect(width * height).toBeLessThan(2 ** 24)
+    expect(height).toBeLessThan(2 ** 14)
+    expect(height, 'a list reads from top to bottom').toBeGreaterThan(width * 4)
     const all = page.waitForEvent('download')
     await page.getByRole('button', { name: '保存图片' }).click()
     expect((await all).suggestedFilename()).toBe(`GPU-Atlas-1-${count}.png`)

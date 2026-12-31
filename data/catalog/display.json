@@ -32,6 +32,7 @@
   "specColumns": ["memory_gb", "bandwidth_GBps"],
   "ladders": {
     "compute": {
+      "start": { "scope": [], "vendor": ["nvidia"], "version": "standard" },
       "architectures": [
         "Blackwell Ultra",
         "Blackwell",
@@ -77,10 +78,11 @@
     "pageSizes": [10, 20, 50],
     "defaultSize": 20,
     "dense": {
-      "above": 20,
-      "aspect": 0.8,
+      "above": 50,
+      "maxHeight": 15600,
       "maxPixels": 13000000,
-      "ranking": { "width": 540, "height": 42, "cell": 130 },
+      "minScale": 0.58,
+      "ranking": { "width": 760, "height": 42, "cell": 130 },
       "table": { "width": 840, "height": 38, "cell": 150 }
     },
     "colors": {

@@ -80,7 +80,11 @@ test('modified cards are found by any of their names', () => {
   const modified = gpus.filter((g) => g.modded).map((g) => g.id)
   assert(modified.length > 0)
   for (const query of ['改装版', '魔改', 'Modified']) {
-    const { rows } = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    const { rows } = filterCatalog(
+      { ...emptyFilters, scope: [], vendor: [], version: [], query },
+      'fp32',
+      false,
+    )
     assert.deepEqual(
       rows.map((g) => g.id),
       modified,
@@ -90,7 +94,7 @@ test('modified cards are found by any of their names', () => {
 })
 // Naming the maker narrows the list, and full product names find the short catalog name.
 const search = (query: string) =>
-  filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false).rows
+  filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'fp32', false).rows
 
 test('makers and full product names find their cards', () => {
   for (const [query, vendor] of Object.entries({
@@ -128,13 +132,21 @@ test('console nicknames find consoles, but not in the compute ladder', () => {
     SW2: ['nintendo-switch-2-console-12gb-lpddr5x'],
     NS2: ['nintendo-switch-2-console-12gb-lpddr5x'],
   })) {
-    const specHit = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    const specHit = filterCatalog(
+      { ...emptyFilters, scope: [], vendor: [], version: [], query },
+      'fp32',
+      false,
+    )
     assert.deepEqual(
       specHit.rows.map((g) => g.id),
       expected,
       query,
     )
-    const rankHit = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
+    const rankHit = filterCatalog(
+      { ...emptyFilters, scope: [], vendor: [], version: [], query },
+      'fp32',
+      true,
+    )
     assert.deepEqual(rankHit.rows, [], 'Console must not appear in compute ladder: ' + query)
   }
 })
@@ -161,13 +173,19 @@ test('handhelds stay out of the compute ladder', () => {
   const handhelds = gpus.filter((g) => g.form === 'handheld').map((g) => g.id)
   assert(handhelds.length > 0)
   assert.deepEqual(
-    filterCatalog({ ...emptyFilters, scope: ['handheld'], version: [] }, 'fp32', false).rows.map((g) => g.id),
+    filterCatalog({ ...emptyFilters, scope: ['handheld'], vendor: [], version: [] }, 'fp32', false).rows.map(
+      (g) => g.id,
+    ),
     handhelds,
   )
   for (const query of ['Steam Deck', 'Radeon 780M', '8840U', 'ROG Ally']) {
-    const { rows } = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', false)
+    const { rows } = filterCatalog(
+      { ...emptyFilters, scope: [], vendor: [], version: [], query },
+      'fp32',
+      false,
+    )
     assert(rows.length > 0 && rows.every((g) => g.form === 'handheld'), query)
-    const rank = filterCatalog({ ...emptyFilters, scope: [], version: [], query }, 'fp32', true)
+    const rank = filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'fp32', true)
     assert.deepEqual(rank.rows, [], 'Handheld must not appear in compute ladder: ' + query)
   }
 })
@@ -192,7 +210,7 @@ test('facet counts match an independent count', () => {
   for (const ranking of [false, true])
     for (const key of ['tf32', 'fp32', 'memory_gb'])
       for (const choice of cases) {
-        const filters = { ...emptyFilters, scope: [], version: [], ...choice }
+        const filters = { ...emptyFilters, scope: [], vendor: [], version: [], ...choice }
         const result = filterCatalog(filters, key, ranking)
         const candidates = gpus
         const matches = (g: ListedGPU, skip?: Group) =>

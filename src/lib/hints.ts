@@ -9,7 +9,8 @@ bubble.popover = 'manual'
 bubble.ariaHidden = 'true'
 
 let target: HTMLElement | undefined
-let timer = 0
+// Follows the pointer until the bubble shows. Ends with `hide`.
+let waiting: AbortController | undefined
 let hiddenAt = -Infinity
 
 const isOpen = () => bubble.matches(':popover-open')
@@ -39,7 +40,7 @@ const changes = new MutationObserver((list) => {
 })
 
 function hide() {
-  clearTimeout(timer)
+  waiting?.abort()
   if (!isOpen()) return
   bubble.hidePopover()
   hiddenAt = performance.now()
@@ -82,16 +83,16 @@ export function showHints() {
     // Going from one hint to the next shows it at once.
     const soon = performance.now() - hiddenAt < 300
     let x = event.clientX
-    const follow = (move: PointerEvent) => (x = move.clientX)
-    target.addEventListener('pointermove', follow)
-    const current = target
-    timer = window.setTimeout(
+    const { signal } = (waiting = new AbortController())
+    target.addEventListener('pointermove', (move) => (x = move.clientX), { signal })
+    const timer = setTimeout(
       () => {
-        current.removeEventListener('pointermove', follow)
+        waiting?.abort()
         show(x)
       },
       soon ? 0 : wait,
     )
+    signal.addEventListener('abort', () => clearTimeout(timer))
   })
   document.documentElement.addEventListener('pointerleave', () => {
     hide()

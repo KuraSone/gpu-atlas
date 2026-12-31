@@ -518,22 +518,24 @@ test('the fullscreen rows have three widths, kept between visits', async ({ page
   await expect(choices).toHaveCount(0)
 })
 
+/** Pulls the open sheet down with a finger. */
+async function pull(page: Page, way: number) {
+  const { x, y, width } = await boxOf(page.getByRole('dialog'))
+  const touch = await page.context().newCDPSession(page)
+  const at = (dy: number) => [{ x: x + width / 2, y: y + 30 + dy }]
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) })
+  for (let step = 1; step <= 8; step++) {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at((way * step) / 8) })
+    await page.waitForTimeout(30)
+  }
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
 test.describe('with a finger', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   test('a dialog sits at the bottom edge and can be pulled down', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const dialog = page.getByRole('dialog')
-    const pull = async (way: number) => {
-      const { x, y, width } = await boxOf(dialog)
-      const touch = await page.context().newCDPSession(page)
-      const at = (dy: number) => [{ x: x + width / 2, y: y + 30 + dy }]
-      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) })
-      for (let step = 1; step <= 8; step++) {
-        await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at((way * step) / 8) })
-        await page.waitForTimeout(30)
-      }
-      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-    }
     const bottom = async () => {
       const { y, height } = await boxOf(dialog)
       return Math.round(y + height)
@@ -541,11 +543,37 @@ test.describe('with a finger', () => {
     await page.locator('.ranking-row .name').first().click()
     await page.locator('.source-audit').first().waitFor()
     await expect.poll(bottom).toBe(844)
-    await pull(60)
+    await pull(page, 60)
     await expect.poll(bottom).toBe(844)
-    await pull(500)
+    await pull(page, 500)
     await expect(dialog).toHaveCount(0)
     await expect(page.locator('.leaving')).toHaveCount(0)
+  })
+  test('a throw that keeps the sheet does not speed up its next closing', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const dialog = page.getByRole('dialog')
+    const closing = async () => {
+      const motion = await page.evaluate(() => {
+        document.querySelector<HTMLElement>('[data-slot="dialog-close"]')!.click()
+        return new Promise((done) =>
+          setTimeout(() =>
+            done(document.querySelector('.dialog.leaving')!.getAnimations()[0]!.effect!.getTiming().easing),
+          ),
+        )
+      })
+      await expect(page.locator('.leaving')).toHaveCount(0)
+      return motion
+    }
+    await page.locator('.tool.share').click()
+    const usual = await closing()
+    await page.locator('.tool.share').click()
+    await dialog.locator('.pick-gpus').click()
+    await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
+    // Leads back from the choice of cards to the picture.
+    await pull(page, 400)
+    await expect(dialog.locator('.pick-gpus')).toBeVisible()
+    await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
+    expect(await closing()).toBe(usual)
   })
   test('every button reacts within 44px, and the cards start high', async ({ page }) => {
     const missed = () =>
@@ -1234,4 +1262,83 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
     await page.getByRole('button', { name: '保存图片' }).click()
     expect((await all).suggestedFilename()).toBe(`GPU-Atlas-1-${count}.png`)
   }
+})
+
+// Steps that end late, after the reader has moved on.
+test('leaving fullscreen before the browser is in it leaves nothing behind', async ({ page }) => {
+  await page.evaluate(() => {
+    let full: Element | null = null
+    const change = (next: Element | null) => {
+      full = next
+      document.dispatchEvent(new Event('fullscreenchange'))
+    }
+    Object.defineProperty(document, 'fullscreenElement', { get: () => full })
+    document.exitFullscreen = () => Promise.resolve(change(null))
+    document.documentElement.requestFullscreen = () =>
+      new Promise((done) =>
+        setTimeout(() => {
+          change(document.documentElement)
+          document.documentElement.dataset.granted = ''
+          done()
+        }, 400),
+      )
+  })
+  await page.getByRole('button', { name: '全屏展示排行' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('html[data-granted]')).toHaveCount(1)
+  await expect(page.locator('.fullscreen-mode')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true)
+})
+
+test('a copied image does not mark the next one as copied', async ({ page }) => {
+  await page.evaluate(() => {
+    navigator.clipboard.write = () =>
+      new Promise((done) =>
+        setTimeout(() => {
+          document.documentElement.dataset.copied = ''
+          done()
+        }, 400),
+      )
+  })
+  await page.locator('.tool.share').click()
+  const copy = page.locator('.share-buttons button', { hasText: /复制/ })
+  await expect(copy).toBeEnabled()
+  await copy.click()
+  await page.getByRole('button', { name: '下一页' }).click()
+  await expect(page.locator('html[data-copied]')).toHaveCount(1)
+  await expect(copy).toBeEnabled()
+  await expect(copy).toHaveText('复制图片')
+  await copy.click()
+  await expect(copy).toHaveText('已复制')
+})
+
+test('passing over a hint leaves no listener behind', async ({ page }) => {
+  await page.evaluate(() => {
+    const count = (by: number) => {
+      const { dataset } = document.documentElement
+      dataset.listeners = String(Number(dataset.listeners ?? 0) + by)
+    }
+    const { addEventListener: add, removeEventListener: remove } = HTMLElement.prototype
+    HTMLElement.prototype.addEventListener = function (
+      this: HTMLElement,
+      type: string,
+      run: never,
+      options?: AddEventListenerOptions,
+    ) {
+      if (type === 'pointermove') {
+        count(1)
+        options?.signal?.addEventListener('abort', () => count(-1))
+      }
+      add.call(this, type, run, options)
+    } as never
+    HTMLElement.prototype.removeEventListener = function (this: HTMLElement, type: string, run: never) {
+      if (type === 'pointermove') count(-1)
+      remove.call(this, type, run)
+    } as never
+  })
+  for (let i = 0; i < 4; i++) {
+    await page.locator('.theme').hover()
+    await page.mouse.move(5, 400)
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-listeners', '0')
 })

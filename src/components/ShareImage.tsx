@@ -72,18 +72,23 @@ function selectedData(source: ShareData, ids: Set<string>): ShareData {
   return { ...source, sections }
 }
 
-type Shot = { url: string; file: File; of: unknown[] }
+// What the picture shows. Every result names its view, so one that comes late says nothing about the next picture.
+type View = { data: ShareData; start: number; size: number }
+type Shot = { of: View; url: string; file: File }
+type Notice = { of: View; kind: 'copied' } | { of: View; kind: 'error'; text: string }
 
 function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; close: () => void }) {
   const source = prepared.data
-  const [data, setData] = useState(source)
+  const [view, setView] = useState<View>({ data: source, start: 0, size: defaultSize })
+  const { data, start, size } = view
   const [choosing, setChoosing] = useState(false)
   const pane = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState(defaultSize)
-  const [start, setStart] = useState(0)
   const [shot, setShot] = useState<Shot>()
-  const [error, setError] = useState('')
-  const [copied, setCopied] = useState(false)
+  const [lastNotice, setNotice] = useState<Notice>()
+  const notice = lastNotice?.of === view ? lastNotice : undefined
+  const error = notice?.kind === 'error' && notice.text
+  const copied = notice?.kind === 'copied'
+  const fail = (text: string) => setNotice({ of: view, kind: 'error', text })
   const [zoomed, setZoomed] = useState(false)
   const total = firstSection(data).rows.length
   const end = Math.min(total, start + size)
@@ -91,45 +96,40 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
   useEffect(() => {
     let cancelled = false
     async function generate() {
+      const { data, start, size } = view
+      const total = firstSection(data).rows.length
       const first = data === prepared.data && !start && size === defaultSize
       const blob = await (first ? prepared.image : renderImage(data, start, size, isDark()))
       if (cancelled) return
       const name = 'GPU-Atlas-' + (start + 1) + '-' + Math.min(total, start + size) + '.png'
       const file = new File([blob], name, { type: 'image/png' })
       pane.current?.scrollTo(0, 0)
-      setShot({ url: URL.createObjectURL(file), file, of: [data, start, size] })
+      setShot({ url: URL.createObjectURL(file), file, of: view })
     }
     generate().catch(() => {
-      if (!cancelled) setError('图片生成失败')
+      if (!cancelled) setNotice({ of: view, kind: 'error', text: '图片生成失败' })
     })
     return () => {
       cancelled = true
     }
-  }, [data, start, size, total, prepared])
+  }, [view, prepared])
   useEffect(() => () => void (shot && URL.revokeObjectURL(shot.url)), [shot])
   // The last image stays in view until the next one is drawn, so the dialog does not flicker.
-  const ready = shot && [data, start, size].every((part, i) => part === shot.of[i]) ? shot : undefined
-  function change(nextStart: number, nextSize = size, nextData = data) {
-    setError('')
-    setCopied(false)
-    setStart(nextStart)
-    setSize(nextSize)
-    setData(nextData)
-  }
+  const ready = shot?.of === view ? shot : undefined
+  const change = (next: Partial<View>) => setView({ ...view, start: 0, ...next })
   async function share(file: File) {
     try {
       await navigator.share({ files: [file], title: data.title })
     } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) setError('分享失败，请保存图片后分享')
+      if (!(e instanceof DOMException && e.name === 'AbortError')) fail('分享失败，请保存图片后分享')
     }
   }
   async function copy(file: File) {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })])
-      setError('')
-      setCopied(true)
+      setNotice({ of: view, kind: 'copied' })
     } catch {
-      setError('复制失败，请保存图片后分享')
+      fail('复制失败，请保存图片后分享')
     }
   }
   const canCopy = 'clipboard' in navigator && typeof ClipboardItem !== 'undefined'
@@ -145,7 +145,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
             label={t('每张显示')}
             options={sizes.map((n) => ({ id: String(n), label: n === Infinity ? t('全部') : String(n) }))}
             value={String(sizes.includes(size) ? size : Infinity)}
-            pick={(n) => change(0, Number(n))}
+            pick={(n) => change({ size: Number(n) })}
           />
         </section>
       )}
@@ -153,13 +153,21 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
         <section>
           <h3>{t('排名范围')}</h3>
           <div className="share-pages">
-            <button aria-label={t('上一页')} disabled={!start} onClick={() => change(start - size)}>
+            <button
+              aria-label={t('上一页')}
+              disabled={!start}
+              onClick={() => change({ start: start - size })}
+            >
               <ChevronLeft />
             </button>
             <span aria-live="polite">
               {start + 1}–{end} <small>/ {total}</small>
             </span>
-            <button aria-label={t('下一页')} disabled={end >= total} onClick={() => change(start + size)}>
+            <button
+              aria-label={t('下一页')}
+              disabled={end >= total}
+              onClick={() => change({ start: start + size })}
+            >
               <ChevronRight />
             </button>
           </div>
@@ -169,7 +177,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
         <h3>
           {t('图中显卡')}
           {data !== source && (
-            <button className="share-all" onClick={() => change(0, defaultSize, source)}>
+            <button className="share-all" onClick={() => change({ size: defaultSize, data: source })}>
               {t('恢复全部')}
             </button>
           )}
@@ -215,7 +223,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
                 label: '预览图片',
                 primary: true,
                 run: (ids) => {
-                  change(0, Infinity, selectedData(source, new Set(ids)))
+                  change({ size: Infinity, data: selectedData(source, new Set(ids)) })
                   setChoosing(false)
                 },
               },

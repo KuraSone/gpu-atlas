@@ -23,20 +23,18 @@ const layers: Layer[] = []
 // Where the history stands. It follows `layers` and `page` a moment later, see settle.
 let step: Step = { page: 0, depth: 0 }
 let page = 0
-let returning = false
-let scheduled = false
+// `scheduled` waits for the end of this step, `returning` for the browser, which goes back in its own time.
+let state: 'resting' | 'scheduled' | 'returning' = 'resting'
 
 function push(next: Step, route?: string) {
   step = next
   history.pushState(next, '', '#' + slugOf(next.page) + (route ? '/' + encodeURIComponent(route) : ''))
 }
 function settle() {
-  scheduled = false
-  // The browser goes back in its own time, and calls again when it is there.
-  if (returning) return
+  state = 'resting'
   const depth = page === step.page ? layers.length : 0
   if (step.depth > depth) {
-    returning = true
+    state = 'returning'
     return history.go(depth - step.depth)
   }
   if (page !== step.page) push({ page, depth: 0 })
@@ -44,8 +42,10 @@ function settle() {
 }
 // One dialog may replace another in the same step.
 function schedule() {
-  if (!scheduled) queueMicrotask(settle)
-  scheduled = true
+  // On the way back, everything is settled on arrival.
+  if (state !== 'resting') return
+  state = 'scheduled'
+  queueMicrotask(settle)
 }
 
 /** Something that covers the page. The back button calls `close`. */
@@ -73,17 +73,14 @@ export function startNavigation(first: number, follow: (route: Route) => void) {
   history.replaceState(step, '', opened && !step.depth ? '#' + slugOf(first) : undefined)
   if (opened?.detail) follow(opened)
   else schedule()
-  const onPopState = ({ state }: PopStateEvent) => {
+  const onPopState = ({ state: saved }: PopStateEvent) => {
     const route = routeOf()
     // An address typed by hand has no state.
-    step = (state as Step | null) ?? { page: route?.page ?? page, depth: 0 }
-    if (!state) history.replaceState(step, '')
-    if (returning) {
-      returning = false
-      return settle()
-    }
+    step = (saved as Step | null) ?? { page: route?.page ?? page, depth: 0 }
+    if (!saved) history.replaceState(step, '')
+    if (state === 'returning') return settle()
     for (const layer of layers.slice(step.depth).toReversed()) layer.close()
-    if (step.page !== page || (route?.detail && step.depth > layers.length) || (!state && route?.detail)) {
+    if (step.page !== page || (route?.detail && step.depth > layers.length) || (!saved && route?.detail)) {
       page = step.page
       follow({ page, detail: route?.detail })
     }

@@ -76,15 +76,12 @@ function leave(dialog: HTMLElement, overlay: Element | null, origin: Element | u
 
 /** Lets a finger pull the sheet down, from its top or from content that is scrolled to its start. */
 function pull(dialog: HTMLElement, signal: AbortSignal) {
-  let start: { x: number; y: number; at: number } | undefined
-  let way = 0
-  const place = (y: number) => {
-    way = y
-    dialog.style.transform = y ? `translateY(${y}px)` : ''
-  }
+  // The finger that may pull the sheet. `way` is how far it did.
+  let finger: { x: number; y: number; at: number; way: number } | undefined
   const settle = () => {
     const from = dialog.style.transform
-    place(0)
+    finger = undefined
+    dialog.style.transform = ''
     if (from && !reduced.matches) dialog.animate([{ transform: from }, { transform: resting }], spring(0.35))
   }
   const on = <K extends 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel'>(
@@ -92,29 +89,35 @@ function pull(dialog: HTMLElement, signal: AbortSignal) {
     run: (e: TouchEvent) => void,
   ) => dialog.addEventListener(type, run, { signal, passive: true })
   on('touchstart', ({ touches, target }) => {
-    start = undefined
-    if (way) settle()
+    settle()
     if (!sheet.matches || touches.length > 1) return
     for (let e = target as Element | null; e && e !== dialog; e = e.parentElement) if (e.scrollTop > 0) return
-    start = { x: touches[0]!.clientX, y: touches[0]!.clientY, at: performance.now() }
+    finger = { x: touches[0]!.clientX, y: touches[0]!.clientY, at: performance.now(), way: 0 }
   })
   on('touchmove', ({ touches }) => {
-    if (!start) return
-    const x = Math.abs(touches[0]!.clientX - start.x)
-    const y = touches[0]!.clientY - start.y
+    if (!finger) return
+    const x = Math.abs(touches[0]!.clientX - finger.x)
+    const y = touches[0]!.clientY - finger.y
     // Upwards or sideways is a scroll, and stays one until the finger lifts.
-    if (!way && (y < 0 || x > Math.abs(y))) start = undefined
-    else if (way || y > 8) place(Math.max(0, y))
+    if (!finger.way && (y < 0 || x > Math.abs(y))) finger = undefined
+    else if (finger.way || y > 8) {
+      finger.way = Math.max(0, y)
+      dialog.style.transform = `translateY(${finger.way}px)`
+    }
   })
   on('touchend', () => {
-    if (!start || !way) return
-    const speed = way / (performance.now() - start.at)
-    start = undefined
+    if (!finger?.way) return settle()
+    const { way, at } = finger
+    const speed = way / (performance.now() - at)
+    finger = undefined
     if (way < dialog.offsetHeight / 4 && !(way > 40 && speed > 0.5)) return settle()
     thrown = Math.min(12, (speed * 1000) / Math.max(1, dialog.offsetHeight - way))
     dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
     // Closing may only lead one step back, which keeps the dialog.
-    setTimeout(() => dialog.isConnected && settle())
+    setTimeout(() => {
+      thrown = 0
+      if (dialog.isConnected) settle()
+    })
   })
   on('touchcancel', settle)
 }

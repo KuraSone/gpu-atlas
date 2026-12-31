@@ -1,6 +1,6 @@
 {
   "moore-threads-added-tensor-cores": {
-    "zh": "摩尔线程从第三代架构曲院开始配备 Tensor 核心，这一代没有对应算力。",
+    "zh": "摩尔线程从第三代架构曲院开始配备 Tensor Core，这一代没有对应算力。",
     "en": "Moore Threads added Tensor cores with its third architecture, Quyuan, so this generation has no such rating."
   },
   "moore-threads-supports-fp8-fourth": {

@@ -36,7 +36,7 @@
     "en": "This board is made for graphics virtualization and needs a matching server platform, legacy drivers and a license."
   },
   "processors-integrated-gpu-runs-pc": {
-    "zh": "掌机处理器自带的图形核心，用标准图形驱动运行 PC 游戏，未逐台实测。",
+    "zh": "掌机处理器自带的 GPU 核心，用标准图形驱动运行 PC 游戏，未逐台实测。",
     "en": "The processor's integrated GPU runs PC games with standard graphics drivers. Not tested per device."
   }
 }

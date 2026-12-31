@@ -96,7 +96,7 @@
     "en": "The sources checked do not list the texture unit count."
   },
   "no-source-found-lists-gpu": {
-    "zh": "查到的资料没有列出图形核心的 L2。",
+    "zh": "查到的资料没有列出 GPU 核心的 L2。",
     "en": "No source found lists the GPU L2."
   },
   "counts-every-unit-die-each": {
@@ -364,7 +364,7 @@
     "en": "Sources only give the 20 enabled in the console, not the full count."
   },
   "gpu-shares-compute-tile-cpu": {
-    "zh": "图形核心和处理器在同一颗计算裸片上。",
+    "zh": "GPU 核心和处理器在同一颗计算裸片上。",
     "en": "The GPU shares the compute tile with the CPU."
   },
   "no-source-found-gives-exact": {
@@ -468,7 +468,7 @@
     "en": "Only a claim of about 20% smaller than the LCD chip was found, with no exact area."
   },
   "die-size-covers-only-i": {
-    "zh": "面积只算带图形核心的 I/O 裸片，处理器裸片另计。",
+    "zh": "面积只算带 GPU 核心的 I/O 裸片，处理器裸片另计。",
     "en": "Die size covers only the I/O die that holds the GPU, not the CPU dies."
   },
   "technical-city-gives-34-billion": {
@@ -484,7 +484,7 @@
     "en": "Die size and transistors cover the whole SoC, including the CPU. Gorgon Point, used by the Ryzen AI 9 HX 470, is a higher-clocked version and is included here."
   },
   "page-58-whitepaper-mentions-368": {
-    "zh": "白皮书第 58 页的正文写 368 个 Tensor 核心，与同一份资料里 Quadro RTX 5000 的 384 个不符。这里取 384 个，等于 48 组 SM × 每组 8 个。",
+    "zh": "白皮书第 58 页的正文写 368 个 Tensor Core，与同一份资料里 Quadro RTX 5000 的 384 个不符。这里取 384 个，等于 48 组 SM × 每组 8 个。",
     "en": "Page 58 of the whitepaper mentions 368 Tensor Cores, but its Quadro RTX 5000 table lists 384. This page uses 384, or 48 SMs × 8."
   },
   "sources-disagree-l2-architecture-table": {

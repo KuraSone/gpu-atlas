@@ -48,7 +48,7 @@
     "en": "FP32 ÷ 16, the double-precision ratio of AMD cards on this architecture."
   },
   "rdna-2-one-ray-accelerator": {
-    "zh": "RDNA 2 每个计算单元有 1 个光线加速器，按计算单元数换算。",
+    "zh": "RDNA 2 每个计算单元有 1 个光追加速器，按计算单元数换算。",
     "en": "RDNA 2 has one ray accelerator per compute unit."
   },
   "rdna-2-twice-many-vector": {
@@ -244,11 +244,11 @@
     "en": "The PNY RTX A4500 MXM module with the same GA104 die uses x16."
   },
   "one-rt-core-sm-generation": {
-    "zh": "该代每个 SM 配置 1 个 RT 核心，由官方列出的 <1> 个 RT 核心确定 SM 数。",
+    "zh": "该代每个 SM 配置 1 个 RT Core，由官方列出的 <1> 个 RT Core 确定 SM 数。",
     "en": "One RT core per SM in this generation. The SM count follows from <1> official RT cores."
   },
   "official-rt-cores-correspond-sms": {
-    "zh": "由官方列出的 <1> 个 RT 核心确定 <2> 个 SM，每个 SM 含 <3> 个 <4> 核心。",
+    "zh": "由官方列出的 <1> 个 RT Core 确定 <2> 个 SM，每个 SM 含 <3> 个 <4> 核心。",
     "en": "<1> official RT cores correspond to <2> SMs, each with <3> <4> cores."
   },
   "nvidia-datasheet-lists-four-times": {

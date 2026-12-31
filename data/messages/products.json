@@ -408,171 +408,171 @@
     "en": "The core clock ranges from <1> to <2> MHz. The base clock records the lower end, and throughput uses the upper end."
   },
   "nvidia-lists-4-29-tflops": {
-    "zh": "NVIDIA 按基础频率列出 4.29 TFLOPS 单精度和 1.43 TFLOPS 双精度，按 875 MHz Boost 频率列出 5.04 TFLOPS 单精度。这里取 Boost 频率的数值。",
+    "zh": "NVIDIA 按基础频率列出 4.29 TFLOPS 单精度和 1.43 TFLOPS 双精度，按 875 MHz 加速频率列出 5.04 TFLOPS 单精度。这里取加速频率的数值。",
     "en": "NVIDIA lists 4.29 TFLOPS single precision and 1.43 TFLOPS double precision at the base clock, and 5.04 TFLOPS single precision at the 875 MHz boost clock. The boost figure is used here."
   },
   "uses-steam-deck-apu-rdna": {
-    "zh": "搭载 Steam Deck APU，图形核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。Valve 现在的规格页只列 OLED 版的 6 纳米处理器，LCD 版沿用同一套图形规格。",
+    "zh": "搭载 Steam Deck APU，GPU 核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。Valve 现在的规格页只列 OLED 版的 6 纳米处理器，LCD 版沿用同一套图形规格。",
     "en": "Uses the Steam Deck APU with RDNA 2 (8 CU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM. Valve now lists only the 6 nm processor of the OLED model. The LCD model has the same graphics configuration."
   },
   "uses-steam-deck-oled-apu": {
-    "zh": "搭载 Steam Deck OLED APU，图形核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Steam Deck OLED APU，GPU 核心为 RDNA 2（8 CU）。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Steam Deck OLED APU with RDNA 2 (8 CU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z1-radeon-graphics": {
-    "zh": "搭载 Ryzen Z1，图形核心为 Radeon Graphics。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z1，GPU 核心为 Radeon Graphics。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z1 with Radeon Graphics graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z1-extreme-radeon": {
-    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
+    "zh": "搭载 Ryzen Z1 Extreme，GPU 核心为 Radeon Graphics。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
     "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM. ASUS quotes 8.6 TFLOPS, which matches 2.8 GHz. This entry uses the 2.9 GHz AMD lists today."
   },
   "uses-ryzen-z1-extreme-radeon-graphics": {
-    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
+    "zh": "搭载 Ryzen Z1 Extreme，GPU 核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。华硕标称 8.6 TFLOPS，对应 2.8 GHz。这里按 AMD 现在列出的 2.9 GHz 换算。",
     "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. ASUS quotes 8.6 TFLOPS, which matches 2.8 GHz. This entry uses the 2.9 GHz AMD lists today."
   },
   "uses-ryzen-z2-radeon-graphics": {
-    "zh": "搭载 Ryzen Z2 A，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z2 A，GPU 核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z2 A with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-z2-extreme": {
-    "zh": "搭载 Ryzen AI Z2 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI Z2 Extreme，GPU 核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI Z2 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z1-extreme-radeon-graphics-graphics": {
-    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。另有 Ryzen Z1 版。",
+    "zh": "搭载 Ryzen Z1 Extreme，GPU 核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。另有 Ryzen Z1 版。",
     "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. A Ryzen Z1 version also exists."
   },
   "uses-ryzen-z2-go-radeon": {
-    "zh": "搭载 Ryzen Z2 Go，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。按 16 GB 的 SteamOS 版记录，32 GB 的 Windows 版在 2025 年初先上市。",
+    "zh": "搭载 Ryzen Z2 Go，GPU 核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。按 16 GB 的 SteamOS 版记录，32 GB 的 Windows 版在 2025 年初先上市。",
     "en": "Uses the Ryzen Z2 Go with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Recorded for the 16 GB SteamOS model. A 32 GB Windows model launched earlier in 2025."
   },
   "uses-ryzen-z1-extreme-radeon-graphics-graphics-32": {
-    "zh": "搭载 Ryzen Z1 Extreme，图形核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z1 Extreme，GPU 核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z1 Extreme with Radeon Graphics graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z2-radeon-graphics-graphics": {
-    "zh": "搭载 Ryzen Z2，图形核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z2，GPU 核心为 Radeon Graphics。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z2 with Radeon Graphics graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z2-extreme-radeon": {
-    "zh": "搭载 Ryzen Z2 Extreme，图形核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z2 Extreme，GPU 核心为 Radeon Graphics。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z2 Extreme with Radeon Graphics graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-core-ultra-5-135h": {
-    "zh": "搭载 Core Ultra 5 135H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Core Ultra 5 135H，GPU 核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Core Ultra 5 135H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-core-ultra-7-155h": {
-    "zh": "搭载 Core Ultra 7 155H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Core Ultra 7 155H，GPU 核心为 Intel Arc（8 Xe）。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Core Ultra 7 155H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-core-ultra-7-258v": {
-    "zh": "搭载 Core Ultra 7 258V，图形核心为 Arc 140V。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Core Ultra 7 258V，GPU 核心为 Arc 140V。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Core Ultra 7 258V with Arc 140V graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-z2-extreme-radeon-graphics": {
-    "zh": "搭载 Ryzen Z2 Extreme，图形核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen Z2 Extreme，GPU 核心为 Radeon Graphics。24 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen Z2 Extreme with Radeon Graphics graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-arc-g3-extreme-arc": {
-    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Arc G3 Extreme，GPU 核心为 Arc B390。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-8840hs-radeon": {
-    "zh": "搭载 Ryzen 7 8840HS，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 8840HS，GPU 核心为 Radeon 780M。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 8840HS with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-arc-g3-extreme-arc-b390": {
-    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。24 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Arc G3 Extreme，GPU 核心为 Arc B390。24 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 24 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-8840u-radeon": {
-    "zh": "搭载 Ryzen 7 8840U，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 8840U，GPU 核心为 Radeon 780M。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 8840U with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-6800u-radeon": {
-    "zh": "搭载 Ryzen 7 6800U，图形核心为 Radeon 680M。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 6800U，GPU 核心为 Radeon 680M。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 6800U with Radeon 680M graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-7840u-radeon": {
-    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 7840U，GPU 核心为 Radeon 780M。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-9-hx": {
-    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI 9 HX 370，GPU 核心为 Radeon 890M。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-core-i7-1260p-iris": {
-    "zh": "搭载 Core i7-1260P，图形核心为 Iris Xe（96 EU）。16 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Core i7-1260P，GPU 核心为 Iris Xe（96 EU）。16 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Core i7-1260P with Iris Xe (96 EU) graphics. The 16 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-9-hx-370": {
-    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI 9 HX 370，GPU 核心为 Radeon 890M。64 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-7840u-radeon-780m": {
-    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。32 GB LPDDR5 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 7840U，GPU 核心为 Radeon 780M。32 GB LPDDR5 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 32 GB of LPDDR5 is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-max-385": {
-    "zh": "搭载 Ryzen AI Max 385，图形核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI Max 385，GPU 核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI Max 385 with Radeon 8050S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-max-395": {
-    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI Max+ 395，GPU 核心为 Radeon 8060S。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-5825u-radeon": {
-    "zh": "搭载 Ryzen 7 5825U，图形核心为 Radeon Graphics（8 CU）。16 GB LPDDR4X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 5825U，GPU 核心为 Radeon Graphics（8 CU）。16 GB LPDDR4X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 5825U with Radeon Graphics (8 CU) graphics. The 16 GB of LPDDR4X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-5-5560u-radeon": {
-    "zh": "搭载 Ryzen 5 5560U，图形核心为 Radeon Graphics（6 CU）。16 GB LPDDR4X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 5 5560U，GPU 核心为 Radeon Graphics（6 CU）。16 GB LPDDR4X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 5 5560U with Radeon Graphics (6 CU) graphics. The 16 GB of LPDDR4X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-7840u-radeon-780m-graphics": {
-    "zh": "搭载 Ryzen 7 7840U，图形核心为 Radeon 780M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 7840U，GPU 核心为 Radeon 780M。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 7840U with Radeon 780M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-9-hx-370-radeon": {
-    "zh": "搭载 Ryzen AI 9 HX 370，图形核心为 Radeon 890M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。处理器官方支持到 LPDDR5X-8000，8533 是报道中的内存规格。",
+    "zh": "搭载 Ryzen AI 9 HX 370，GPU 核心为 Radeon 890M。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。处理器官方支持到 LPDDR5X-8000，8533 是报道中的内存规格。",
     "en": "Uses the Ryzen AI 9 HX 370 with Radeon 890M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. The processor officially supports up to LPDDR5X-8000. 8533 is the memory rating in the report."
   },
   "uses-ryzen-ai-9-hx-470": {
-    "zh": "搭载 Ryzen AI 9 HX 470，图形核心为 Radeon 890M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI 9 HX 470，GPU 核心为 Radeon 890M。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI 9 HX 470 with Radeon 890M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-max-395-radeon": {
-    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen AI Max+ 395，GPU 核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-6800u-radeon-680m": {
-    "zh": "搭载 Ryzen 7 6800U，图形核心为 Radeon 680M。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 6800U，GPU 核心为 Radeon 680M。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 6800U with Radeon 680M graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-max-385-radeon": {
-    "zh": "搭载 Ryzen AI Max 385，图形核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
+    "zh": "搭载 Ryzen AI Max 385，GPU 核心为 Radeon 8050S。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
     "en": "Uses the Ryzen AI Max 385 with Radeon 8050S graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
   },
   "uses-ryzen-ai-max-395-radeon-8060s": {
-    "zh": "搭载 Ryzen AI Max+ 395，图形核心为 Radeon 8060S。48 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
+    "zh": "搭载 Ryzen AI Max+ 395，GPU 核心为 Radeon 8060S。48 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。功耗为风冷版上限，液冷版可到 120 W。",
     "en": "Uses the Ryzen AI Max+ 395 with Radeon 8060S graphics. The 48 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
   },
   "uses-core-ultra-7-155h-intel": {
-    "zh": "搭载 Core Ultra 7 155H，图形核心为 Intel Arc（8 Xe）。16 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Core Ultra 7 155H，GPU 核心为 Intel Arc（8 Xe）。16 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Core Ultra 7 155H with Intel Arc (8 Xe) graphics. The 16 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-7-8840u-radeon-780m": {
-    "zh": "搭载 Ryzen 7 8840U，图形核心为 Radeon 780M。32 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Ryzen 7 8840U，GPU 核心为 Radeon 780M。32 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Ryzen 7 8840U with Radeon 780M graphics. The 32 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-arc-g3-extreme-arc-b390-graphics": {
-    "zh": "搭载 Arc G3 Extreme，图形核心为 Arc B390。48 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。",
+    "zh": "搭载 Arc G3 Extreme，GPU 核心为 Arc B390。48 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。",
     "en": "Uses the Arc G3 Extreme with Arc B390 graphics. The 48 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM."
   },
   "uses-ryzen-ai-max-388": {
-    "zh": "搭载 Ryzen AI Max+ 388，图形核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和图形核心共用，没有独立显存。按 64 GB 版记录，起步版为 48 GB。功耗为风冷版上限，液冷版可到 120 W。",
+    "zh": "搭载 Ryzen AI Max+ 388，GPU 核心为 Radeon 8060S。64 GB LPDDR5X 由处理器和 GPU 核心共用，没有独立显存。按 64 GB 版记录，起步版为 48 GB。功耗为风冷版上限，液冷版可到 120 W。",
     "en": "Uses the Ryzen AI Max+ 388 with Radeon 8060S graphics. The 64 GB of LPDDR5X is shared by the CPU and GPU. There is no dedicated VRAM. Recorded for the 64 GB version. The base model has 48 GB. Power is the limit of the air-cooled model. The liquid-cooled model reaches 120 W."
   },
   "recorded-model-3010-four-ascend": {

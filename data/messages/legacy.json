@@ -8,11 +8,11 @@
     "en": "CUDA cores × shader clock × 2."
   },
   "peaks.Kepler.formula": {
-    "zh": "按 CUDA 核心数 × Boost 频率 × 2 换算。",
+    "zh": "按 CUDA 核心数 × 加速频率 × 2 换算。",
     "en": "CUDA cores × boost clock × 2."
   },
   "baseFormula": {
-    "zh": "按 CUDA 核心数 × 核心频率 × 2 换算。资料没有列出该型号的 Boost 频率，支持 Boost 时实际峰值会更高。",
+    "zh": "按 CUDA 核心数 × 核心频率 × 2 换算。资料没有列出该型号的加速频率，支持 Boost 时实际峰值会更高。",
     "en": "CUDA cores × core clock × 2. The sources list no boost clock for this model. If it supports boost, the real peak is higher."
   },
   "professional-desktop-cards-chip-run": {
@@ -156,7 +156,7 @@
     "en": "NVIDIA announced only a Q2 2010 launch. The July 2011 date from third parties contradicts it, so none is recorded."
   },
   "boost-clocks-third-parties-give": {
-    "zh": "第三方列出的 Boost 频率算出的 FP32 低于 NVIDIA 产品线表，没有收录。",
+    "zh": "第三方列出的加速频率算出的 FP32 低于 NVIDIA 产品线表，没有收录。",
     "en": "The boost clocks from third parties give a lower FP32 than the NVIDIA line card, so none is recorded."
   },
   "third-party-sources-give-values": {

@@ -92,11 +92,11 @@
     "en": "Total CUDA cores ÷ <1> cores per SM (compute capability <2>)."
   },
   "tensor": {
-    "zh": "按每个 SM 配置 <1> 个 Tensor 核心换算。",
+    "zh": "按每个 SM 配置 <1> 个 Tensor Core 换算。",
     "en": "Based on <1> Tensor Cores per SM."
   },
   "rt": {
-    "zh": "按该系列每个 SM 配置 1 个 RT 核心换算。",
+    "zh": "按该系列每个 SM 配置 1 个 RT Core 换算。",
     "en": "Based on one RT core per SM for this series."
   },
   "seriesRatio": {
@@ -136,7 +136,7 @@
     "en": "Half of the dense FP4 peak. FP6 runs at the FP8 rate on GB20x dies."
   },
   "officialFp32": {
-    "zh": "按官方 CUDA 核心数 × 官方 Boost 频率 × 2 换算。",
+    "zh": "按官方 CUDA 核心数 × 官方加速频率 × 2 换算。",
     "en": "Official CUDA core count × official boost clock × 2."
   },
   "whitepaperRatio": {
@@ -144,7 +144,7 @@
     "en": "FP32 × <1> using the ratio in the NVIDIA architecture whitepaper. This precision is not listed for the model."
   },
   "boostClockRatio": {
-    "zh": "按官方 Boost 频率的 FP32 × <1> 换算，比例取自 NVIDIA 架构白皮书。官方 AI TOPS 对应的频率更高，未用于换算。",
+    "zh": "按官方加速频率的 FP32 × <1> 换算，比例取自 NVIDIA 架构白皮书。官方 AI TOPS 对应的频率更高，未用于换算。",
     "en": "FP32 at the official boost clock × <1>, using the ratio in the NVIDIA architecture whitepaper. The official AI TOPS assumes a higher clock and is not used here."
   },
   "aiTopsRatio": {
@@ -168,7 +168,7 @@
     "en": "Official CUDA core count ÷ <1> cores per SM."
   },
   "officialTensor": {
-    "zh": "按每个 SM 配置 <1> 个 Tensor 核心换算，SM 数由官方资料确定。",
+    "zh": "按每个 SM 配置 <1> 个 Tensor Core 换算，SM 数由官方资料确定。",
     "en": "<1> Tensor Cores per SM, with the SM count from NVIDIA data."
   },
   "officialTensorGeneration": {
@@ -176,7 +176,7 @@
     "en": "Tensor Core generation based on the architecture of official compute capability <1>."
   },
   "officialRt": {
-    "zh": "该代每个 SM 配置 1 个 RT 核心，SM 数由官方资料确定。",
+    "zh": "该代每个 SM 配置 1 个 RT Core，SM 数由官方资料确定。",
     "en": "One RT core per SM in this generation, with the SM count from NVIDIA data."
   },
   "officialFp64": {

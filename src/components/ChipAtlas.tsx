@@ -1,6 +1,6 @@
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
-import { useState, type Dispatch, type SetStateAction } from 'react'
+import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { ArchitectureGroups } from './ArchitectureFilter'
@@ -10,6 +10,7 @@ import Choices from './Choices'
 import ChipDialog from './ChipDialog'
 import GradualRows from './GradualRows'
 import { ChipValue, chipFieldTitle, chipText } from './chipDisplay'
+import { localUnit } from './gpuDisplay'
 import { chipList, chipUnit, sortIds, sortKeys, type Chip, type SortKey } from '../catalog/chipCatalog'
 import { vendorLabels } from '../catalog/vendors'
 import { brandedNames, compactText } from '../catalog/search'
@@ -17,6 +18,7 @@ import { consoleBrandOf, headings, vendorOptions } from '../catalog/filters'
 import { architectures, attributes, categories, type ListedGPU } from '../catalog/data'
 import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
+import { useRowSlide } from '../lib/motion'
 import { flip } from '../lib/utils'
 
 const groups = ['vendor', 'arch', 'category'] as const
@@ -97,6 +99,8 @@ export default function ChipAtlas({
       const y = b.cells[key].value
       return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
     })
+  const list = useRef<HTMLElement>(null)
+  useRowSlide(list, rows)
   const count = groups.reduce((n, k) => n + view[k].length, Number(!!query))
   const title = (k: SortKey) => chipFieldTitle(t, sortKeys[k], k)
   const detail = (c: Chip) =>
@@ -106,12 +110,12 @@ export default function ChipAtlas({
     title: t(at(display.titles, sections.dies)),
     sections: [
       {
-        labels: [t('图形核心'), ...shareKeys.map(title)],
+        labels: [t('GPU 核心'), ...shareKeys.map(title)],
         rows: rows.map((c) => ({
           id: c.code,
           name: c.code,
           detail: [t(c.arch), c.spec.process?.value].filter(Boolean).join(' · '),
-          cells: shareKeys.map((k) => chipText(c.cells[k], t)),
+          cells: shareKeys.map((k) => chipText(c.cells[k], t, k)),
         })),
       },
     ],
@@ -162,7 +166,7 @@ export default function ChipAtlas({
           )
         })}
       </FilterPanel>
-      <article className="panel">
+      <article className="panel" ref={list}>
         <Toolbar
           t={t}
           title={t('完整核心规格')}
@@ -182,12 +186,12 @@ export default function ChipAtlas({
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>{t('图形核心')}</TableHead>
+                  <TableHead>{t('GPU 核心')}</TableHead>
                   <TableHead>{t(attributes.process)}</TableHead>
                   {sortIds.map((k) => (
                     <TableHead key={k} aria-sort={key === k ? (asc ? 'ascending' : 'descending') : undefined}>
                       {t(sortKeys[k])}
-                      <small>{t(chipUnit(k))}</small>
+                      <small>{localUnit(t, chipUnit(k)).label}</small>
                     </TableHead>
                   ))}
                 </TableRow>
@@ -208,7 +212,7 @@ export default function ChipAtlas({
                       <TableCell data-label={t(attributes.process)}>{c.spec.process?.value ?? '—'}</TableCell>
                       {sortIds.map((k) => (
                         <TableCell key={k} data-label={title(k)} className={key === k ? 'sorted' : undefined}>
-                          <ChipValue cell={c.cells[k]} t={t} />
+                          <ChipValue field={k} cell={c.cells[k]} t={t} />
                         </TableCell>
                       ))}
                     </TableRow>
@@ -219,7 +223,7 @@ export default function ChipAtlas({
           </div>
         ) : (
           <div className="empty">
-            {t('没有匹配的图形核心')}
+            {t('没有匹配的 GPU 核心')}
             <br />
             <Button className="primary" onClick={reset}>
               {t('重置筛选')}

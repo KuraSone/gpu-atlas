@@ -90,7 +90,7 @@ export default function ChipDialog({
                   <TableRow key={k}>
                     <TableCell>{chipFieldTitle(t, fieldLabel(chip, k), k)}</TableCell>
                     <TableCell>
-                      <ChipValue cell={cells[k]} t={t} withReason>
+                      <ChipValue field={k} cell={cells[k]} t={t} withReason>
                         {cells[k].sourceCategory && (
                           <Badge variant="secondary" className={'source-tag ' + cells[k].sourceCategory}>
                             {t(sourceCategoryLabels[cells[k].sourceCategory])}

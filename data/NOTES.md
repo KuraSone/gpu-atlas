@@ -19,7 +19,7 @@
 - 记稠密理论峰值。TF32 是 Tensor Core 峰值，FP16 和 BF16 按 FP32 累加。
 - 只公布稀疏峰值的，按一半换算成稠密值。
 - `ai_tops` 优先用型号单列值，否则换算：Turing 用稠密 INT8，Ampere 用稀疏 INT8，Ada 和 Hopper 用稀疏 FP8，Blackwell 用稀疏 FP4。
-- 部分 RTX 50 系和 RTX 4090 笔记本的 AI TOPS 用了高于官方 Boost 的频率，它们的其他精度改按 Boost 频率的 FP32 换算。
+- 部分 RTX 50 系和 RTX 4090 笔记本的 AI TOPS 用了高于官方 Boost 的频率，它们的其他精度改按加速频率的 FP32 换算。
 - `vendor_tensor` 只收厂商标称值，不用估算值代填。没注明累加精度的，不能当作 FP32 累加。
 - `nvlink` 是 GPU 间双向带宽（GB/s）。双 GPU 超级芯片按模组合计，不含 CPU 与 GPU 之间的 NVLink-C2C。
 

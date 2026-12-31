@@ -28,19 +28,19 @@
     "en": "Single-slot low-profile laptop conversion. Power follows the reported sample. Bandwidth and compute use the 60 W, 8 GB Advantech SKY-MXM-A2000-8SDA and professional Tensor ratios."
   },
   "6-gb-laptop-conversion-compute": {
-    "zh": "移动版 GPU 改为桌面显卡。按报道中的 6 GB 桌面改装卡记录。 算力参考移动版最高 Boost 频率 1703 MHz。功耗采用 Tom’s Hardware 报道的 80 W 样卡。",
+    "zh": "移动版 GPU 改为桌面显卡。按报道中的 6 GB 桌面改装卡记录。 算力参考移动版最高加速频率 1703 MHz。功耗采用 Tom’s Hardware 报道的 80 W 样卡。",
     "en": "6 GB laptop conversion. Compute uses the 1703 MHz laptop boost clock. Power follows the 80 W sample reported by Tom’s Hardware."
   },
   "laptop-conversion-sold-desktops-sometimes": {
-    "zh": "移动版 GPU 改为桌面显卡。按市售移动核心桌面显卡记录，部分版本为矿用板卡。 算力参考移动版最高 Boost 频率 1620 MHz。功耗引用第三方 8 GB 改桌面显卡 VBIOS 记录，带宽参考移动版，具体以板卡为准。",
+    "zh": "移动版 GPU 改为桌面显卡。按市售移动核心桌面显卡记录，部分版本为矿用板卡。 算力参考移动版最高加速频率 1620 MHz。功耗引用第三方 8 GB 改桌面显卡 VBIOS 记录，带宽参考移动版，具体以板卡为准。",
     "en": "Laptop conversion sold for desktops and sometimes mining. Compute uses 1620 MHz laptop boost. Power follows a third-party 8 GB VBIOS record and bandwidth follows the laptop version. Boards vary."
   },
   "laptop-conversion-different-specs-desktop": {
-    "zh": "移动版 GPU 改为桌面显卡。采用移动版核心，不能与原厂桌面 RTX 4080 混用规格。 算力参考移动版最高 Boost 频率 2280 MHz。带宽和功耗取移动版规格，150 W 为原卡功耗档上限，改装卡的功率限制尚未核实。",
+    "zh": "移动版 GPU 改为桌面显卡。采用移动版核心，不能与原厂桌面 RTX 4080 混用规格。 算力参考移动版最高加速频率 2280 MHz。带宽和功耗取移动版规格，150 W 为原卡功耗档上限，改装卡的功率限制尚未核实。",
     "en": "Laptop conversion with different specs from the desktop RTX 4080. Compute uses 2280 MHz boost. Laptop bandwidth and the original 150 W limit are shown. The modified limit is unverified."
   },
   "16-gb-laptop-conversion-compute": {
-    "zh": "移动版 GPU 改为桌面显卡。按报道中的 16 GB 桌面改装卡记录。 算力参考移动版最高 Boost 频率 2040 MHz。采用智锐通 16GD6 3PH 的 150 W TDP，最大 240 W。厂商另列 44.5 TFLOPS，与其 2040 MHz 频率不符，排行按频率估算。",
+    "zh": "移动版 GPU 改为桌面显卡。按报道中的 16 GB 桌面改装卡记录。 算力参考移动版最高加速频率 2040 MHz。采用智锐通 16GD6 3PH 的 150 W TDP，最大 240 W。厂商另列 44.5 TFLOPS，与其 2040 MHz 频率不符，排行按频率估算。",
     "en": "16 GB laptop conversion. Compute uses 2040 MHz laptop boost. The 16GD6 3PH is rated at 150 W TDP and 240 W maximum. The vendor's 44.5 TFLOPS conflicts with the clock, so rankings use the clock estimate."
   },
   "triple-fan-sxm2-pcie-conversion": {

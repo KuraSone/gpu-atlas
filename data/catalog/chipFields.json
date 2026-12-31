@@ -4,14 +4,14 @@
       "clusters": "GPC",
       "units": "SM",
       "shaders": "CUDA 核心",
-      "rt": "RT 核心",
-      "tensor": "Tensor 核心"
+      "rt": "RT Core",
+      "tensor": "Tensor Core"
     },
     "amd": {
       "clusters": "着色器引擎",
       "units": "计算单元（CU）",
       "shaders": "流处理器",
-      "rt": "光线加速器",
+      "rt": "光追加速器",
       "tensor": "AI 加速器 / 矩阵核心",
       "l3": "Infinity Cache"
     },
@@ -27,7 +27,7 @@
     },
     "moorethreads": {
       "shaders": "MUSA 核心",
-      "tensor": "Tensor 核心"
+      "tensor": "Tensor Core"
     }
   },
   "fields": {

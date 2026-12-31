@@ -8,14 +8,19 @@ import { metrics as catalogMetrics, unit, type ListedGPU } from '../catalog/data
 export const defaultMetric = display.defaultMetric
 export const visibleKeys = display.visibleKeys
 export const metrics = Object.fromEntries(visibleKeys.map((k) => [k, at(catalogMetrics, k)]))
+type Translate = (text: string) => string
 const numbers = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
 export const formatCount = (n: number) => numbers.format(n)
 export const fmt = (g: ListedGPU, k: string) => {
   const value = g.values[k]
   return value == null ? (g.missing?.[k] ?? '') : formatCount(value)
 }
+// Transistors are recorded in billions. Chinese counts them in units of 100 million.
+export function localUnit(t: Translate, name: string) {
+  const inChinese = name === '十亿' && t(name) === name
+  return inChinese ? { label: '亿', factor: 10 } : { label: t(name), factor: 1 }
+}
 export const chipName = (g: ListedGPU) => g.codenames.join(' / ') || '—'
-type Translate = (text: string) => string
 export const metricTitle = (t: Translate, k: string) => t(at(metrics, k)) + ' (' + unit(k) + ')'
 function texts(t: Translate, nameOf: (g: ListedGPU) => string) {
   return { t, nameOf, subtitle: (g: ListedGPU) => t(g.detail).replace(/(\d) GB/g, '$1 GB') }

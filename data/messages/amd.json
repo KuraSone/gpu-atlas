@@ -44,7 +44,7 @@
     "en": "This architecture has no AI accelerators or matrix cores, so it has no matrix peak at this precision."
   },
   "architecture-no-ray-accelerators": {
-    "zh": "该架构没有光线加速器。",
+    "zh": "该架构没有光追加速器。",
     "en": "This architecture has no ray accelerators."
   },
   "architecture-no-infinity-cache": {

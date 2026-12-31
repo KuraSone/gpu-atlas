@@ -20,7 +20,7 @@ import { inspectField, isVendorListing } from '../catalog/audit'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { visibleKeys, chipName, fmt as listedValue } from './gpuDisplay'
+import { visibleKeys, chipName, fmt as listedValue, formatCount, localUnit } from './gpuDisplay'
 
 const notes = display.notes as [title: string, text: string][]
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
@@ -113,10 +113,13 @@ export default function GpuDialog({
                 g.codenames.map((code) => {
                   const chip = chips[code]
                   if (!chip) return null
+                  const scale = localUnit(t, unit('transistors'))
                   const parts = [
                     chip.process?.value ?? '',
                     chip.die ? `${chip.die.value} ${t(unit('die'))}` : '',
-                    chip.transistors ? `${chip.transistors.value} ${t(unit('transistors'))}` : '',
+                    chip.transistors
+                      ? formatCount(chip.transistors.value * scale.factor) + ' ' + scale.label
+                      : '',
                   ].filter(Boolean)
                   return (
                     <small className="block" key={code}>

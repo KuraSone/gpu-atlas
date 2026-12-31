@@ -28,7 +28,7 @@
     "en": "No source found gives an exact area for this die."
   },
   "gaps.l2": {
-    "zh": "查到的资料没有列出图形核心的 L2 缓存。",
+    "zh": "查到的资料没有列出 GPU 核心的 L2 缓存。",
     "en": "No source found lists the GPU L2 cache."
   },
   "gaps.fp64": {
@@ -44,19 +44,19 @@
     "en": "No source found lists this item."
   },
   "gpu-built-into-processor-not": {
-    "zh": "图形核心集成在处理器内，不通过 PCIe 插槽连接。",
+    "zh": "GPU 核心集成在处理器内，不通过 PCIe 插槽连接。",
     "en": "The GPU is built into the processor and does not use a PCIe slot."
   },
   "handheld-one-gpu-no-gpu": {
-    "zh": "掌机只有一颗图形核心，没有 GPU 间互联。",
+    "zh": "掌机只有一颗 GPU 核心，没有 GPU 间互联。",
     "en": "A handheld has one GPU and no GPU-to-GPU link."
   },
   "processor-spec-pages-list-only": {
-    "zh": "处理器规格页只标图形核心的最高频率，没有单列基础、游戏或典型频率。",
+    "zh": "处理器规格页只标 GPU 核心的最高频率，没有单列基础、游戏或典型频率。",
     "en": "Processor spec pages list only the peak graphics clock, with no base, game or typical clock."
   },
   "processor-no-infinity-cache-gpu": {
-    "zh": "这颗处理器没有为图形核心配置 Infinity Cache。",
+    "zh": "这颗处理器没有为 GPU 核心配置 Infinity Cache。",
     "en": "This processor has no Infinity Cache for its GPU."
   },
   "power-row-records-processor-power": {
@@ -64,7 +64,7 @@
     "en": "The power row records the processor power limit. Whole-system power is not listed separately."
   },
   "power": {
-    "zh": "掌机按处理器的可设功耗上限记录，包含处理器核心，不是图形核心单独的功耗。",
+    "zh": "掌机按处理器的可设功耗上限记录，包含处理器核心，不是 GPU 核心单独的功耗。",
     "en": "Handheld power is the configurable limit of the whole processor, including the CPU cores, not of the GPU alone."
   }
 }

@@ -28,7 +28,7 @@
     "en": "Compute units × 64."
   },
   "one-ray-accelerator-compute-unit": {
-    "zh": "该架构每个计算单元有 1 个光线加速器，按计算单元数换算。",
+    "zh": "该架构每个计算单元有 1 个光追加速器，按计算单元数换算。",
     "en": "One ray accelerator per compute unit on this architecture."
   },
   "two-memory-channels-listed-processors": {
@@ -52,7 +52,7 @@
     "en": "Two AI accelerators per compute unit on this architecture."
   },
   "same-gpu-configuration-lcd-model": {
-    "zh": "图形核心配置与 LCD 版相同，沿用 LCD 版处理器的 L2。",
+    "zh": "GPU 核心配置与 LCD 版相同，沿用 LCD 版处理器的 L2。",
     "en": "Same GPU configuration as the LCD model, so its L2 applies."
   }
 }

@@ -36,7 +36,7 @@
     "en": "The default base clock is required. Boost is an upper limit."
   },
   "scope.boost_mhz": {
-    "zh": "需要该功耗档的 Boost 频率，不能用基础频率代替。",
+    "zh": "需要该功耗档的加速频率，不能用基础频率代替。",
     "en": "The boost clock must match this power profile. Base clock alone is insufficient."
   },
   "scope.power_w": {
@@ -48,11 +48,11 @@
     "en": "The active SM count is missing and has not been inferred from CUDA cores."
   },
   "scope.tensor": {
-    "zh": "需要启用的 Tensor 核心数，不能用 AI TOPS 代表数量。",
+    "zh": "需要启用的 Tensor Core 数，不能用 AI TOPS 代表数量。",
     "en": "AI TOPS does not specify the active Tensor Core count."
   },
   "scope.rt": {
-    "zh": "需要启用的 RT 核心数，不能用光追算力代替。",
+    "zh": "需要启用的 RT Core 数，不能用光追算力代替。",
     "en": "Ray tracing throughput does not specify the active RT core count."
   },
   "scope.l2": {
@@ -116,7 +116,7 @@
     "en": "No GPU-to-GPU NVLink on this configuration. PCIe, SLI and CPU links are excluded."
   },
   "consoleClock": {
-    "zh": "主机只公布图形核心的最高频率，没有基础频率或游戏频率。",
+    "zh": "主机只公布 GPU 核心的最高频率，没有基础频率或游戏频率。",
     "en": "The console maker publishes only the peak GPU clock, with no base or game clock."
   },
   "consoleNoCache": {
@@ -124,7 +124,7 @@
     "en": "The console chip has no Infinity Cache."
   },
   "consolePower": {
-    "zh": "主机厂商只公布整机或电源功耗，没有单列图形核心的功耗。",
+    "zh": "主机厂商只公布整机或电源功耗，没有单列 GPU 核心的功耗。",
     "en": "The console maker publishes only system or power supply figures, not GPU power."
   },
   "consoleNoPcie": {
@@ -168,7 +168,7 @@
     "en": "GP100 has compute capability 6.0. DP4A requires 6.1 or later."
   },
   "noRT": {
-    "zh": "该系列没有独立 RT 核心。",
+    "zh": "该系列没有独立 RT Core。",
     "en": "This series has no dedicated RT cores."
   },
   "sparseAndTF32": {
@@ -600,7 +600,7 @@
     "en": "Sources give 1064 or 1126 MHz for the base clock, and 1178, 1216 or 1266 MHz for boost."
   },
   "neither-notebookcheck-nor-other-tables": {
-    "zh": "Notebookcheck 和其他规格表都没有写 Boost 频率。",
+    "zh": "Notebookcheck 和其他规格表都没有写加速频率。",
     "en": "Neither Notebookcheck nor other tables list a boost clock."
   },
   "third-party-667-mhz-gives": {

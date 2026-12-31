@@ -132,7 +132,7 @@
     "en": "Xe LPG has no XMX engines and no matrix peak at this precision. See the DP4A row for INT8."
   },
   "dotProduct": {
-    "zh": "INT8（DP4A）只收录没有 XMX 引擎的 Xe LP 和 Xe LPG 图形核心，其他架构看 INT8。",
+    "zh": "INT8（DP4A）只收录没有 XMX 引擎的 Xe LP 和 Xe LPG GPU 核心，其他架构看 INT8。",
     "en": "INT8 (DP4A) is recorded only for Xe LP and Xe LPG graphics, which have no XMX engines. See INT8 for other architectures."
   },
   "gaps.default": {

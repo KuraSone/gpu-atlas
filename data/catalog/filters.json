@@ -36,16 +36,16 @@
     "desktop": "桌面显卡",
     "PCIe": "计算加速卡",
     "laptop": "笔记本显卡",
-    "SXM": "SXM 模块",
+    "SXM": "SXM 模组",
     "HGX": "HGX 平台",
-    "MXM": "MXM 模块",
-    "OAM": "OAM 模块",
+    "MXM": "MXM 模组",
+    "OAM": "OAM 模组",
     "NPU": "NPU 模组"
   },
   "formHints": {
     "desktop": "用于桌面电脑和工作站的显卡。",
     "PCIe": "用于计算或服务器的 PCIe 加速卡，部分型号支持视频输出。",
-    "handheld": "运行 Windows 或 SteamOS 的 x86 掌机，图形核心集成在处理器内。"
+    "handheld": "运行 Windows 或 SteamOS 的 x86 掌机，GPU 核心集成在处理器内。"
   },
   "displayModes": {
     "on": "默认开启",

@@ -88,7 +88,7 @@ export default function CardPicker({
         />
         {!rows.length && <p>{t(only ? '还没有选择显卡' : '没有匹配的显卡')}</p>}
       </div>
-      <div className="share-actions">
+      <div className="picker-actions">
         <span aria-live="polite">
           {t('已选')} {ids.size}
         </span>

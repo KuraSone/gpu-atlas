@@ -1,7 +1,8 @@
 import display from '../../data/catalog/display.json'
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Copy, Download, ListChecks, Share2 } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Copy, Download, ListChecks, Share2 } from 'lucide-react'
 import CardPicker from './CardPicker'
+import Choices from './Choices'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import { firstSection, renderImage, type ShareData } from '../lib/shareImage'
@@ -71,45 +72,45 @@ function selectedData(source: ShareData, ids: Set<string>): ShareData {
   return { ...source, sections }
 }
 
+type Shot = { url: string; file: File; of: unknown[] }
+
 function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; close: () => void }) {
   const source = prepared.data
   const [data, setData] = useState(source)
   const [choosing, setChoosing] = useState(false)
-  const bodyRef = useRef<HTMLDivElement>(null)
+  const pane = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState(defaultSize)
   const [start, setStart] = useState(0)
-  const [image, setImage] = useState<{ url: string; file: File }>()
+  const [shot, setShot] = useState<Shot>()
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
   const total = firstSection(data).rows.length
+  const end = Math.min(total, start + size)
+  const paged = data.sections.length === 1
   useEffect(() => {
     let cancelled = false
-    let url = ''
-    if (bodyRef.current) bodyRef.current.scrollTop = 0
     async function generate() {
       const first = data === prepared.data && !start && size === defaultSize
       const blob = await (first ? prepared.image : renderImage(data, start, size, isDark()))
       if (cancelled) return
-      url = URL.createObjectURL(blob)
-      const file = new File(
-        [blob],
-        'GPU-Atlas-' + (start + 1) + '-' + Math.min(total, start + size) + '.png',
-        { type: 'image/png' },
-      )
-      setImage({ url, file })
+      const name = 'GPU-Atlas-' + (start + 1) + '-' + Math.min(total, start + size) + '.png'
+      const file = new File([blob], name, { type: 'image/png' })
+      pane.current?.scrollTo(0, 0)
+      setShot({ url: URL.createObjectURL(file), file, of: [data, start, size] })
     }
     generate().catch(() => {
       if (!cancelled) setError('图片生成失败')
     })
     return () => {
       cancelled = true
-      if (url) URL.revokeObjectURL(url)
     }
   }, [data, start, size, total, prepared])
-  function changePage(nextStart: number, nextSize = size, nextData = data) {
+  useEffect(() => () => void (shot && URL.revokeObjectURL(shot.url)), [shot])
+  // The last image stays in view until the next one is drawn, so the dialog does not flicker.
+  const ready = shot && [data, start, size].every((part, i) => part === shot.of[i]) ? shot : undefined
+  function change(nextStart: number, nextSize = size, nextData = data) {
     setError('')
     setCopied(false)
-    setImage(undefined)
     setStart(nextStart)
     setSize(nextSize)
     setData(nextData)
@@ -130,6 +131,56 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
       setError('复制失败，请保存图片后分享')
     }
   }
+  const canCopy = 'clipboard' in navigator && typeof ClipboardItem !== 'undefined'
+  const canShare = !!shot && !!navigator.canShare?.({ files: [shot.file] })
+  const sizes = pageSizes.filter((_, i) => !i || total > pageSizes[i - 1]!)
+  const settings = (
+    <div className="share-settings">
+      {paged && sizes.length > 1 && (
+        <section>
+          <h3>{t('每张显示')}</h3>
+          <Choices
+            className="share-sizes"
+            label={t('每张显示')}
+            options={sizes.map((n) => ({ id: String(n), label: String(n) }))}
+            value={String(sizes.includes(size) ? size : sizes.at(-1))}
+            pick={(n) => change(0, Number(n))}
+          />
+        </section>
+      )}
+      {paged && total > size && (
+        <section>
+          <h3>{t('排名范围')}</h3>
+          <div className="share-pages">
+            <button aria-label={t('上一页')} disabled={!start} onClick={() => change(start - size)}>
+              <ChevronLeft />
+            </button>
+            <span aria-live="polite">
+              {start + 1}–{end} <small>/ {total}</small>
+            </span>
+            <button aria-label={t('下一页')} disabled={end >= total} onClick={() => change(start + size)}>
+              <ChevronRight />
+            </button>
+          </div>
+        </section>
+      )}
+      <section>
+        <h3>
+          {t('图中显卡')}
+          {data !== source && (
+            <button className="share-all" onClick={() => change(0, defaultSize, source)}>
+              {t('恢复全部')}
+            </button>
+          )}
+        </h3>
+        <Button variant="outline" className="pick-gpus" onClick={() => setChoosing(true)}>
+          <ListChecks />
+          {t('选择显卡')}
+          <small>{data === source ? t('全部') : total}</small>
+        </Button>
+      </section>
+    </div>
+  )
   return (
     <Dialog
       open
@@ -140,15 +191,12 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
         }
       }}
     >
-      <DialogContent className="dialog share-panel p-0" closeLabel={t('关闭')}>
-        <DialogHeader className="flex-row items-center justify-between gap-2">
+      <DialogContent
+        className={'dialog share-panel p-0' + (choosing ? '' : ' share-preview')}
+        closeLabel={t('关闭')}
+      >
+        <DialogHeader>
           <DialogTitle>{t(choosing ? '选择显卡' : '分享图片')}</DialogTitle>
-          {!choosing && (
-            <Button variant="outline" size="sm" className="pick-gpus" onClick={() => setChoosing(true)}>
-              <ListChecks />
-              {t('选择显卡')}
-            </Button>
-          )}
         </DialogHeader>
         {choosing ? (
           <CardPicker
@@ -156,7 +204,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
               id,
               name,
               detail,
-              value: source.sections.length === 1 && cells.length === 1 ? cells[0] : undefined,
+              value: paged && cells.length === 1 ? cells[0] : undefined,
             }))}
             t={t}
             initial={data === source ? [] : firstSection(data).rows.map((row) => row.id)}
@@ -166,7 +214,7 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
                 label: '预览图片',
                 primary: true,
                 run: (ids) => {
-                  changePage(
+                  change(
                     0,
                     ids.length > defaultSize ? Math.max(...pageSizes) : defaultSize,
                     selectedData(source, new Set(ids)),
@@ -177,64 +225,47 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
             ]}
           />
         ) : (
-          <>
-            {data.sections.length === 1 && total > 5 && (
-              <div className="share-controls">
-                <select
-                  aria-label={t('每张条数')}
-                  value={size}
-                  onChange={(e) => changePage(0, Number(e.target.value))}
-                >
-                  {pageSizes
-                    .filter((n) => n <= defaultSize || total > defaultSize)
-                    .map((n) => (
-                      <option key={n} value={n}>
-                        {n} {t('条/张')}
-                      </option>
-                    ))}
-                </select>
-                <div className="share-pages">
-                  <button aria-label={t('上一页')} disabled={!start} onClick={() => changePage(start - size)}>
-                    <ChevronLeft />
-                  </button>
-                  <span>
-                    {start + 1}–{Math.min(total, start + size)} / {total}
-                  </span>
-                  <button
-                    aria-label={t('下一页')}
-                    disabled={start + size >= total}
-                    onClick={() => changePage(start + size)}
-                  >
-                    <ChevronRight />
-                  </button>
-                </div>
-              </div>
-            )}
-            <div ref={bodyRef} className="dialog-body" aria-busy={!image && !error}>
-              {image ? <img src={image.url} alt={data.title} /> : !error && t('正在生成图片')}
+          <div className="share-body">
+            <div ref={pane} className={'share-pane' + (paged ? '' : ' long')} aria-busy={!ready && !error}>
+              {shot ? <img src={shot.url} alt={data.title} /> : !error && <p>{t('正在生成图片')}</p>}
             </div>
-            {error && <p role="alert">{t(error)}</p>}
-            {image && (
-              <div className="share-actions">
-                {navigator.clipboard && typeof ClipboardItem !== 'undefined' && (
-                  <Button variant="outline" className="tool" onClick={() => copy(image.file)}>
-                    <Copy />
-                    {t(copied ? '已复制' : '复制图片')}
-                  </Button>
-                )}
-                <a className="primary" href={image.url} download={image.file.name}>
-                  <Download />
-                  {t('保存图片')}
-                </a>
-                {navigator.canShare?.({ files: [image.file] }) && (
-                  <Button className="primary" onClick={() => share(image.file)}>
-                    <Share2 />
-                    {t('分享')}
-                  </Button>
-                )}
-              </div>
-            )}
-          </>
+            {settings}
+            <div className="share-buttons">
+              {error && <p role="alert">{t(error)}</p>}
+              {canShare && (
+                <Button className="primary" disabled={!ready} onClick={() => ready && share(ready.file)}>
+                  <Share2 />
+                  {t('分享')}
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                className={canShare ? 'tool' : 'primary'}
+                disabled={!ready}
+                onClick={() => {
+                  if (!ready) return
+                  const link = document.createElement('a')
+                  link.href = ready.url
+                  link.download = ready.file.name
+                  link.click()
+                }}
+              >
+                <Download />
+                {t('保存图片')}
+              </Button>
+              {canCopy && (
+                <Button
+                  variant="outline"
+                  className={'tool' + (copied ? ' done' : '')}
+                  disabled={!ready}
+                  onClick={() => ready && copy(ready.file)}
+                >
+                  {copied ? <Check /> : <Copy />}
+                  {t(copied ? '已复制' : '复制图片')}
+                </Button>
+              )}
+            </div>
+          </div>
         )}
       </DialogContent>
     </Dialog>

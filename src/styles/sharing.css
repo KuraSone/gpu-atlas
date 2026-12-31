@@ -1,95 +1,195 @@
-.share-panel img {
+/* The preview on the left, what to show and what to do with it on the right. A phone stacks them. */
+.app .share-preview,
+.share-preview {
+  width: min(900px, 94vw);
+}
+.share-body {
+  display: grid;
+  grid-template: 'pane settings' 1fr 'pane buttons' auto / minmax(0, 1fr) 264px;
+  min-height: 0;
+}
+/* A fixed size, so that nothing moves when the image changes its shape. */
+.share-pane {
+  grid-area: pane;
+  display: grid;
+  place-items: center;
+  height: min(620px, 86dvh - 60px);
+  padding: 20px;
+  overflow: auto;
+  background: var(--bg);
+}
+.share-pane img {
   display: block;
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #0f1e2a24;
+  transition: opacity 0.15s;
 }
-.share-controls,
-.share-actions {
+/* A comparison has a chart per metric. It would be unreadable at the height of the dialog. */
+.share-pane.long {
+  place-items: start center;
+}
+.share-pane.long img {
+  max-height: none;
+}
+.share-pane[aria-busy='true'] img {
+  opacity: 0.55;
+}
+.share-settings {
+  grid-area: settings;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: 20px;
+  border-left: 1px solid var(--line);
+}
+.share-settings h3 {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.share-controls {
+  justify-content: space-between;
+  margin: 0 0 8px;
+  color: var(--muted);
   font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.share-all {
+  color: var(--green);
+}
+.share-sizes {
+  --highlight: var(--card);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--rail);
+}
+.share-sizes button {
+  height: 32px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.share-controls select {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px;
-  background: var(--card);
-}
-.share-controls button {
-  padding: 6px;
-}
-.share-controls button:disabled {
-  opacity: 0.35;
-}
-.share-panel .share-actions .primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  justify-content: center;
-  color: white;
-  margin: 0;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-.share-panel [role='alert'] {
-  text-align: center;
-  padding: 8px;
+.share-sizes [aria-pressed='true'] {
+  color: var(--green);
+  font-weight: 650;
 }
 .share-pages {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.share-actions .tool {
-  height: 40px;
+.share-pages button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 100%;
+}
+.share-pages button:disabled {
+  opacity: 0.3;
+}
+.share-pages svg {
+  width: 18px;
 }
 .share-panel .pick-gpus {
-  display: flex;
-  width: auto;
-  gap: 6px;
+  justify-content: flex-start;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  box-shadow: none;
+  font-size: 14px;
+}
+.pick-gpus small {
   margin-left: auto;
-  padding: 0 10px;
-  color: var(--green);
-  background: var(--pale);
   font-size: 13px;
 }
-@media (width <= 480px) {
-  .share-controls,
-  .share-actions {
-    padding: 8px 4px;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .share-controls select {
-    max-width: 42%;
-  }
-  .share-pages {
-    gap: 0;
-  }
-  .share-panel .share-actions :is(.primary, .tool) {
-    font-size: 12px;
-    padding: 0 7px;
-  }
-  .share-panel .share-actions svg {
-    display: none;
-  }
+.share-buttons {
+  grid-area: buttons;
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-left: 1px solid var(--line);
 }
-@media (width <= 420px) {
-  .share-panel .pick-gpus {
-    padding: 0 6px;
+.share-buttons [role='alert'] {
+  color: var(--destructive);
+  font-size: 13px;
+}
+.share-panel :is(.share-buttons, .picker-actions) button {
+  height: 42px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.share-panel .primary {
+  border-color: transparent;
+  color: white;
+}
+.app .share-buttons .done,
+.share-buttons .done {
+  color: var(--green);
+}
+.picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px var(--pad);
+}
+.picker-actions span {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.picker-actions button {
+  padding: 0 18px;
+}
+@media (width <= 760px) {
+  .share-body {
+    grid-template: 'pane' auto 'settings' auto 'buttons' auto / minmax(0, 1fr);
+    overflow-y: auto;
   }
-  .share-panel .share-actions {
-    font-size: 12px;
+  .share-pane {
+    height: min(88vw, 46dvh);
+    padding: 14px;
+  }
+  .share-settings {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+    padding: 14px var(--pad) 0;
+    border: 0;
+  }
+  /* An odd one out takes the whole row. */
+  .share-settings section:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .share-settings h3 {
+    margin-bottom: 6px;
+  }
+  .share-buttons {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px var(--pad);
+    border: 0;
+  }
+  .share-buttons [role='alert'] {
+    grid-column: 1 / -1;
+  }
+  .share-panel :is(.share-buttons, .picker-actions) button {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .share-panel .share-buttons button {
+    padding: 0 4px;
+    font-size: 13px;
   }
 }

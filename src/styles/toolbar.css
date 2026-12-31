@@ -64,6 +64,7 @@
 .metrics.tests {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
 }
 .metrics.tests button {
   flex: 1 0 auto;
@@ -79,6 +80,12 @@
 @container ladder (width <= 700px) {
   .metrics.tests button {
     min-width: 22%;
+  }
+}
+/* The last test has a row to itself here. It stays in the middle, about as wide as the others. */
+@container ladder (width <= 400px) {
+  .metrics.tests button:last-child {
+    max-width: 11em;
   }
 }
 @container ladder (width <= 340px) {

@@ -185,6 +185,23 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.units')).toHaveCount(0)
 })
 
+test('every row of tests is centred', async ({ page }) => {
+  await openPage(page, 'games')
+  for (const width of [320, 360, 390, 430, 502, 768, 1000, 1300]) {
+    await page.setViewportSize({ width, height: 800 })
+    const off = await page.locator('.metrics.tests').evaluate((bar) => {
+      const { left, right } = bar.getBoundingClientRect()
+      const rows = new Map<number, DOMRect[]>()
+      for (const button of bar.children) {
+        const box = button.getBoundingClientRect()
+        rows.set(box.top, [...(rows.get(box.top) ?? []), box])
+      }
+      return [...rows.values()].map((row) => Math.abs(row[0]!.left - left - (right - row.at(-1)!.right)))
+    })
+    expect(Math.max(...off), 'at ' + width).toBeLessThan(2)
+  }
+})
+
 test('every metric is in view, on one line each', async ({ page }) => {
   for (const lang of ['zh-CN', 'en'] as const) {
     if (lang === 'en') await switchLanguage(page, lang)

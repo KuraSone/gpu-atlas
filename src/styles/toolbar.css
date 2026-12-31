@@ -35,14 +35,14 @@
 }
 .metrics button {
   padding: 0;
-  font-size: 14px;
+  font-size: var(--t-strong);
 }
 /* These share a row with the title, so they are only as wide as their names. */
 .variants {
   grid-auto-columns: auto;
 }
 .variants button {
-  font-size: 12px;
+  font-size: var(--t-note);
 }
 .toolbar .variants {
   margin: -1px auto -1px 6px;
@@ -72,7 +72,7 @@
 }
 @container ladder (width <= 860px) {
   .metrics.tests button {
-    font-size: 13px;
+    font-size: var(--t-text);
   }
 }
 /* Four to a row at most, so that no single test is left over. */
@@ -83,7 +83,7 @@
 }
 @container ladder (width <= 340px) {
   .metrics.tests button {
-    font-size: 12px;
+    font-size: var(--t-note);
   }
 }
 /* The title and the variants keep a row of their own, so the buttons below never move. */
@@ -120,8 +120,8 @@
 }
 @container ladder (width <= 340px) {
   .toolbar .units button {
-    padding: 0 3px;
-    font-size: 11px;
+    padding: 0 2px;
+    letter-spacing: -0.4px;
   }
 }
 @container ladder (width <= 320px) {
@@ -137,7 +137,7 @@
 }
 .toolbar h2 {
   white-space: nowrap;
-  font-size: 18px;
+  font-size: var(--t-title);
   line-height: 1;
   letter-spacing: 0;
   font-weight: 700;
@@ -154,7 +154,7 @@
 }
 @media (width <= 960px) {
   .toolbar h2 {
-    font-size: 16px;
+    font-size: var(--t-title);
     gap: 4px;
   }
 }
@@ -176,12 +176,12 @@
     margin-bottom: 14px;
   }
   .metrics button {
-    font-size: 13px;
+    font-size: var(--t-text);
     height: 36px;
   }
   .tool {
     padding: 0 7px;
-    font-size: 12px;
+    font-size: var(--t-note);
   }
 }
 @media (width <= 380px) {
@@ -191,7 +191,7 @@
     gap: 3px;
   }
   .metrics button {
-    font-size: 12px;
+    font-size: var(--t-note);
   }
   .toolbar-actions {
     gap: 5px;
@@ -203,7 +203,7 @@
     height: 14px;
   }
   .toolbar h2 {
-    font-size: 15px;
+    font-size: var(--t-strong);
   }
 }
 @media (width <= 340px) {

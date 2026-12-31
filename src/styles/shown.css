@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 2px var(--inset) 14px;
-  font-size: 12px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .hidden-bar-label {
@@ -39,7 +39,7 @@
   border-radius: var(--r-control);
   background: var(--rail);
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--t-note);
   line-height: 1.5;
   max-width: 220px;
 }
@@ -64,7 +64,7 @@
 .hidden-restore {
   margin-left: auto;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--t-note);
 }
 .hidden-restore:hover {
   color: var(--green);

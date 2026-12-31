@@ -15,6 +15,10 @@ for (const file of readdirSync(dir)) {
   sheet.walkDecls('border-radius', ({ value, source }) => {
     if (/\dpx/.test(value)) problems.push(file + ':' + source?.start?.line + ': use a --r-* radius')
   })
+  sheet.walkDecls(/^font(-size)?$/, ({ value, source }) => {
+    if (/[1-9]\d*(\.\d+)?(px|rem|em|vw)/.test(value))
+      problems.push(file + ':' + source?.start?.line + ': use a --t-* text size')
+  })
   sheet.walkRules((rule) => {
     const media: string[] = []
     for (let p: Node | undefined = rule.parent; p; p = p.parent)

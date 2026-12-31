@@ -31,12 +31,12 @@
 .fs-head h2 {
   align-items: baseline;
   gap: 8px;
-  font-size: 24px;
+  font-size: var(--t-large);
   line-height: 1.25;
   letter-spacing: -0.3px;
 }
 .fs-head h2 small {
-  font-size: 14px;
+  font-size: var(--t-text);
   font-weight: 500;
 }
 .fs-head h2 button {
@@ -47,7 +47,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  font-size: 13px;
+  font-size: var(--t-text);
   color: var(--muted);
 }
 .fs-legend li {
@@ -96,7 +96,7 @@ button.fs-entry:hover b {
   outline-offset: -2px;
 }
 .fs-rank {
-  font-size: 14px;
+  font-size: var(--t-text);
   font-weight: 600;
   color: var(--muted);
 }
@@ -150,13 +150,13 @@ button.fs-entry:hover b {
   min-width: 0;
 }
 .fs-rows .fs-label b {
-  font-size: 15px;
+  font-size: var(--t-strong);
 }
 .fs-rows .fs-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--t-strong);
 }
 /* Columns: the grid lies behind the scrolling list and shares its scale. */
 .fs-columns {
@@ -171,7 +171,7 @@ button.fs-entry:hover b {
 .fs-grid {
   position: absolute;
   inset: var(--headroom) 0 calc(var(--meta) + var(--foot));
-  font-size: 12px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .fs-grid span {
@@ -225,7 +225,7 @@ button.fs-entry:hover b {
   line-height: 22px;
   border-radius: var(--r-control);
   background: var(--card);
-  font-size: 14px;
+  font-size: var(--t-text);
 }
 .fs-columns .fs-bar i {
   width: 34px;
@@ -240,7 +240,7 @@ button.fs-entry:hover b {
   overflow: hidden;
 }
 .fs-columns .fs-label b {
-  font-size: 13px;
+  font-size: var(--t-text);
   margin: 2px 0 3px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -248,7 +248,7 @@ button.fs-entry:hover b {
   overflow-wrap: anywhere;
 }
 .fs-columns .fs-label small {
-  font-size: 11px;
+  font-size: var(--t-note);
 }
 /* No room for a choice of widths, nor much to choose between. */
 @media (width <= 1000px) {
@@ -280,10 +280,10 @@ button.fs-entry:hover b {
     padding-block: calc(12px + env(safe-area-inset-top)) 10px;
   }
   .fs-head h2 {
-    font-size: 18px;
+    font-size: var(--t-title);
   }
   .fs-head h2 small {
-    font-size: 12px;
+    font-size: var(--t-note);
   }
   /* Only the icon is seen. The name stays for screen readers. */
   .fs-switch button {
@@ -294,7 +294,7 @@ button.fs-entry:hover b {
   .fs-legend {
     order: 1;
     width: 100%;
-    font-size: 12px;
+    font-size: var(--t-note);
     column-gap: 14px;
   }
   .fs-rows .fs-list {
@@ -310,7 +310,7 @@ button.fs-entry:hover b {
   }
   .fs-rows .fs-bar {
     grid-column: 2;
-    font-size: 14px;
+    font-size: var(--t-text);
   }
   .fs-rows .fs-bar i {
     height: 10px;

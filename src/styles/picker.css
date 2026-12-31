@@ -7,7 +7,7 @@
   padding: 10px var(--pad);
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .picker-tools label {
   margin-right: auto;
@@ -35,14 +35,14 @@
   width: 100%;
   margin: 0;
   gap: 12px;
-  padding: 10px 5px;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
+  padding: 10px 12px;
+  margin-block: 2px;
+  border-radius: var(--r-nested);
   content-visibility: auto;
   contain-intrinsic-height: auto 62px;
 }
 .picker-list .option:has([data-state='checked']) {
-  background: var(--pale);
+  background: var(--rail);
 }
 .picker-list .option small {
   display: block;
@@ -58,6 +58,6 @@
 }
 @media (width <= 420px) {
   .picker-tools {
-    font-size: 12px;
+    font-size: var(--t-note);
   }
 }

@@ -1,6 +1,6 @@
 /* The look of every control. Other files only place them. */
 
-/* One of several: a pale pill marks the current one. */
+/* One of several: a grey pill marks the current one. Green is for the choice that decides what a page shows. */
 .choices {
   position: relative;
   /* Keeps the highlight below every label, also while it slides. */
@@ -19,7 +19,7 @@
   padding: 0 12px;
   border-radius: var(--r-control);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--t-text);
   font-weight: 550;
   line-height: 1;
   white-space: nowrap;
@@ -29,6 +29,9 @@
   color: var(--ink);
 }
 .choices button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.metrics button[aria-pressed='true'] {
   color: var(--green);
 }
 .choices [aria-pressed='true']::before {
@@ -37,6 +40,9 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
+  background: var(--rail);
+}
+.metrics [aria-pressed='true']::before {
   background: var(--pale);
 }
 .choices button:focus-visible {
@@ -54,12 +60,31 @@
   background: var(--rail);
   box-shadow: none;
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 :is(.app, .dialog) .tool:enabled:hover,
 :is(.app, .dialog) .tool[aria-pressed='true'] {
   background: var(--pale);
   color: var(--green);
+}
+
+/* A finger needs 44px. The icons keep their size, only the area around them reacts. */
+@media (pointer: coarse) {
+  .app .add {
+    position: relative;
+    width: 32px;
+    height: 32px;
+  }
+  .add::after,
+  [data-slot='dialog-close']::after {
+    content: '';
+    position: absolute;
+    /* 6px and the border. */
+    inset: -7px;
+  }
+  .app .row-actions {
+    gap: 12px;
+  }
 }
 
 /* Text to type. */
@@ -90,7 +115,7 @@
   .share-pane img,
   .dialog .comparison,
   .dialog .source-list a,
-  [data-slot='dialog-content'] {
+  .dialog {
     corner-shape: squircle;
   }
 }

@@ -6,7 +6,7 @@
 }
 .reset {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--t-text);
   line-height: 1;
   gap: 5px;
 }
@@ -14,13 +14,12 @@
   background: var(--bg);
 }
 .option.active {
-  background: var(--pale);
-  color: var(--green);
+  background: var(--rail);
 }
 .option small {
   font-variant-numeric: tabular-nums;
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--t-note);
 }
 aside {
   padding: 22px 19px;
@@ -38,13 +37,14 @@ input {
   border-radius: var(--r-control);
   gap: 11px;
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: var(--t-text);
   margin-top: 2px;
 }
 .facet {
-  border-top: 1px solid var(--line);
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 26px;
+}
+.options > .facet:first-child {
+  margin-top: 0;
 }
 .facet summary {
   display: flex;
@@ -131,7 +131,7 @@ input {
   cursor: pointer;
 }
 .capacity-list .option small {
-  font-size: 12px;
+  font-size: var(--t-note);
   white-space: nowrap;
   color: var(--muted);
 }
@@ -145,11 +145,8 @@ input {
 .facet .option {
   padding-inline: 5px;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--t-text);
   line-height: 20px;
-}
-.facet .option.active small {
-  color: var(--green);
 }
 .options .facet[open] > .scope-list {
   display: block;
@@ -182,7 +179,9 @@ input {
   flex: none;
 }
 .filter {
-  font-size: 18px;
+  /* As high as the count, which comes and goes. */
+  min-height: 24px;
+  font-size: var(--t-title);
   line-height: 1;
   letter-spacing: 0;
   font-weight: 700;
@@ -233,18 +232,18 @@ input {
     padding-inline: 10px;
   }
   .reset {
-    font-size: 12px;
+    font-size: var(--t-note);
     gap: 2px;
   }
   /* The sidebar is narrow here. A smaller size keeps labels on one line in both languages. */
   .options .option span {
-    font-size: 12px;
+    font-size: var(--t-note);
     letter-spacing: -0.2px;
   }
 }
 @media (width <= 960px) {
   .filter {
-    font-size: 16px;
+    font-size: var(--t-title);
     gap: 4px;
   }
 }

@@ -27,30 +27,48 @@ test('the notice to AI crawlers is served but not shown', async ({ page, request
   await expect(page.locator('#ai-notice')).toBeHidden()
 })
 
-test.describe('switching the language moves no control', () => {
-  const controls = 'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter'
+test.describe('nothing moves', () => {
+  const controls =
+    'nav button, header .ml-auto > *, .hero, .tool, .metrics button, .item, aside .filter, .panel'
+  // Moving things are measured where they come to rest, without the wait.
   const positions = (page: Page) =>
     page.evaluate((selector) => {
-      const visible = [...document.querySelectorAll(selector)].map(
-        (e) => [e, e.getBoundingClientRect()] as const,
-      )
-      return visible
+      for (const animation of document.getAnimations()) animation.finish()
+      return [...document.querySelectorAll(selector)]
+        .map((e) => [e, e.getBoundingClientRect()] as const)
         .filter(([, r]) => r.width && r.top < innerHeight)
         .map(([e, r]) => [e.classList[0] ?? e.tagName, Math.round(r.x / 2), Math.round(r.y / 2)].join(' '))
     }, controls)
-  for (const width of [320, 360, 390, 430, 768, 800, 1000, 1300])
-    test('at ' + width, async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 })
-      for (const name of pageNames) {
-        await openPage(page, name)
-        const before = await positions(page)
-        await switchLanguage(page, 'en')
-        await expect.poll(() => positions(page), name).toEqual(before)
-        await switchLanguage(page, 'zh-CN')
-      }
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-      expect(overflow).toBeLessThanOrEqual(0)
-    })
+  // Folded filters are laid out in one way with motion and in another without, so both are measured.
+  for (const reducedMotion of ['no-preference', 'reduce'] as const)
+    for (const width of [320, 360, 390, 486, 768, 800, 1000, 1300]) {
+      test(`when the language changes, at ${width}, ${reducedMotion}`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion })
+        await page.setViewportSize({ width, height: 800 })
+        for (const name of pageNames) {
+          await openPage(page, name)
+          const before = await positions(page)
+          await switchLanguage(page, 'en')
+          await expect.poll(() => positions(page), name).toEqual(before)
+          await switchLanguage(page, 'zh-CN')
+        }
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+        expect(overflow).toBeLessThanOrEqual(0)
+      })
+      test(`when another metric is picked, at ${width}, ${reducedMotion}`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion })
+        await page.setViewportSize({ width, height: 800 })
+        for (const name of ['compute', 'games'] as const) {
+          await openPage(page, name)
+          const before = await positions(page)
+          for (const button of await page.locator('.metrics button').all()) {
+            await button.click()
+            await expect(button).toHaveAttribute('aria-pressed', 'true')
+            await expect.poll(() => positions(page), await button.innerText()).toEqual(before)
+          }
+        }
+      })
+    }
 })
 
 test('the compute ladder opens on NVIDIA cards, the library on all', async ({ page }) => {
@@ -276,6 +294,73 @@ test('the fullscreen rows have three widths, kept between visits', async ({ page
   await expect.poll(rowWidth).toBe(narrowest)
   await page.locator('.fs-switch button').last().click()
   await expect(choices).toHaveCount(0)
+})
+
+test.describe('with a finger', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  test('a dialog sits at the bottom edge and can be pulled down', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const dialog = page.getByRole('dialog')
+    const pull = async (way: number) => {
+      const { x, y, width } = await boxOf(dialog)
+      const touch = await page.context().newCDPSession(page)
+      const at = (dy: number) => [{ x: x + width / 2, y: y + 30 + dy }]
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) })
+      for (let step = 1; step <= 8; step++) {
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at((way * step) / 8) })
+        await page.waitForTimeout(30)
+      }
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    const bottom = async () => {
+      const { y, height } = await boxOf(dialog)
+      return Math.round(y + height)
+    }
+    await page.locator('.ranking-row .name').first().click()
+    await page.locator('.source-audit').first().waitFor()
+    await expect.poll(bottom).toBe(844)
+    await pull(60)
+    await expect.poll(bottom).toBe(844)
+    await pull(500)
+    await expect(dialog).toHaveCount(0)
+    await expect(page.locator('.leaving')).toHaveCount(0)
+  })
+  test('the small buttons of a row react within 44px, without overlap', async ({ page }) => {
+    for (const name of ['compute', 'games', 'library'] as const) {
+      await openPage(page, name)
+      const hits = await page
+        .locator('.add')
+        .first()
+        .evaluate((first) => {
+          const buttons = [...(first.closest('.row-actions, .row')?.querySelectorAll('.add') ?? [])]
+          return buttons.map((button) => {
+            button.scrollIntoView({ block: 'center' })
+            const { x, y, width, height } = button.getBoundingClientRect()
+            const [cx, cy] = [x + width / 2, y + height / 2]
+            const reach = [
+              [-21, 0],
+              [21, 0],
+              [0, -21],
+              [0, 21],
+            ] as const
+            return reach.every(
+              ([dx, dy]) => document.elementFromPoint(cx + dx, cy + dy)?.closest('.add') === button,
+            )
+          })
+        })
+      expect(hits.length, name).toBeGreaterThan(0)
+      expect(hits, name).not.toContain(false)
+    }
+  })
+})
+
+test('a closed dialog leaves nothing behind', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.locator('.ranking-row .name').nth(2).click()
+  await page.locator('.source-audit').first().waitFor()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('.leaving')).toHaveCount(0)
 })
 
 test.describe('on a phone', () => {

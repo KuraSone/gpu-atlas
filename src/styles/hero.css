@@ -24,7 +24,7 @@
   z-index: -1;
 }
 h1 {
-  font-size: 32px;
+  font-size: var(--t-huge);
   font-weight: 750;
   letter-spacing: -0.9px;
 }
@@ -54,7 +54,7 @@ h1 {
     max-width: 52%;
   }
   :lang(en) .hero h1 {
-    font-size: 25px;
+    font-size: var(--t-large);
     line-height: 48px;
   }
 }
@@ -77,14 +77,14 @@ h1 {
     right: 0;
   }
   .hero p {
-    font-size: 12px;
+    font-size: var(--t-note);
     min-height: 36px;
     max-width: 63%;
     text-wrap: pretty;
   }
   /* One line of the same height in both languages, so the banner keeps its size. */
   .hero h1 {
-    font-size: clamp(18px, 5.6vw, 22px);
+    font-size: var(--t-large);
     line-height: 33px;
     white-space: nowrap;
   }
@@ -92,7 +92,7 @@ h1 {
     display: block;
   }
   :lang(en) .hero h1 {
-    font-size: clamp(15px, 4.7vw, 19px);
+    font-size: var(--t-title);
     letter-spacing: -0.5px;
   }
 }

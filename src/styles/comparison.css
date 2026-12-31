@@ -76,7 +76,7 @@
 @media (width <= 960px) {
   .comparison :is(th, td) {
     padding: 10px;
-    font-size: 13px;
+    font-size: var(--t-text);
   }
 }
 @container (width <= 760px) {

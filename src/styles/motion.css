@@ -1,4 +1,4 @@
-/* Every animation of the page, apart from the ones in src/lib/motion.ts. Readers who ask for less motion get none. */
+/* Every animation of the page, apart from the ones in src/lib/motion.ts and dialogMotion.ts. Readers who ask for less motion get none. */
 @keyframes grow-right {
   from {
     transform: scaleX(0);
@@ -57,12 +57,8 @@
   [data-slot='dialog-overlay'] {
     animation: fade 0.18s ease-out;
   }
-  [data-slot='dialog-content'] {
-    animation: open 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
   /* The details are usually there within a frame. Only a slow download shows that it is loading. */
-  [data-slot='dialog-overlay']:has(+ .loading),
-  .loading {
+  [data-slot='dialog-overlay']:has(+ .loading) {
     animation-delay: 0.15s;
     animation-fill-mode: backwards;
   }
@@ -101,7 +97,8 @@
   }
   /* A folded panel keeps its layout but no height, so that it can unfold from there. */
   aside.panel .options {
-    display: block;
+    /* Without this the margin of the first group would leak out and push the page down. */
+    display: flow-root;
     overflow: clip;
     overflow-clip-margin: 6px;
     transition:

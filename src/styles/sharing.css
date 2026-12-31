@@ -62,7 +62,7 @@
   justify-content: space-between;
   margin: 0 0 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--t-text);
   font-weight: 600;
   line-height: 18px;
 }
@@ -76,7 +76,7 @@
   height: 34px;
   border-radius: var(--r-control);
   background: var(--rail);
-  font-size: 14px;
+  font-size: var(--t-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -100,7 +100,7 @@
 }
 .pick-gpus small {
   margin-left: auto;
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .share-buttons {
   grid-area: buttons;
@@ -111,12 +111,12 @@
 }
 .share-buttons [role='alert'] {
   color: var(--destructive);
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .share-panel :is(.share-buttons, .picker-actions) button {
   height: 42px;
   border-radius: var(--r-control);
-  font-size: 14px;
+  font-size: var(--t-text);
 }
 .share-panel .primary {
   border-color: transparent;
@@ -135,7 +135,7 @@
 .picker-actions span {
   margin-right: auto;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--t-text);
   font-variant-numeric: tabular-nums;
 }
 .picker-actions button {
@@ -179,6 +179,6 @@
   }
   .share-panel .share-buttons button {
     padding: 0 4px;
-    font-size: 13px;
+    font-size: var(--t-text);
   }
 }

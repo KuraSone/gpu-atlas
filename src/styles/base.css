@@ -28,6 +28,13 @@ html {
   --solid: #007d60;
   /* Corners follow Apple's three shapes. Controls are capsules. Panels and dialogs have a fixed radius, which
      grows with their size. What they hold is concentric: the outer radius less the gap. See controls.css. */
+  /* Six sizes of text. */
+  --t-note: 12px;
+  --t-text: 13px;
+  --t-strong: 15px;
+  --t-title: 18px;
+  --t-large: 24px;
+  --t-huge: 32px;
   --r-control: 999px;
   --r-panel: 22px;
   --r-dialog: 30px;
@@ -48,7 +55,7 @@ html {
   background: var(--background);
   color: var(--foreground);
   font:
-    14px/1.5 Inter,
+    var(--t-text) / 1.5 Inter,
     Arial,
     'Microsoft YaHei',
     sans-serif;
@@ -112,12 +119,12 @@ svg.lucide {
 h2 {
   display: flex;
   align-items: center;
-  font-size: 19px;
+  font-size: var(--t-title);
   font-weight: 700;
   gap: 10px;
 }
 em {
-  font-size: 12px;
+  font-size: var(--t-note);
   font-weight: 600;
   background: var(--rail);
   color: var(--muted);
@@ -174,7 +181,7 @@ html.still * {
   color: white;
 }
 small {
-  font-size: 12px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 /* Shared alignment and numeric spacing */
@@ -216,7 +223,7 @@ a:focus-visible {
     width: 94%;
   }
   h2 {
-    font-size: 16px;
+    font-size: var(--t-title);
   }
   html {
     scroll-padding-top: 102px;

@@ -54,10 +54,11 @@
 }
 .headings {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--t-note);
   border-top: 1px solid var(--line);
   min-height: 40px;
   padding-block: 10px 4px;
+  white-space: nowrap;
 }
 .headings svg {
   width: 14px;
@@ -71,7 +72,7 @@
   padding-block: 8px;
 }
 .rank {
-  font-size: 15px;
+  font-size: var(--t-strong);
   font-weight: 700;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -81,7 +82,7 @@
   overflow-wrap: anywhere;
 }
 .name b {
-  font-size: 15px;
+  font-size: var(--t-strong);
   line-height: 1.25;
   display: block;
   word-break: keep-all;
@@ -95,7 +96,7 @@
   text-wrap: pretty;
 }
 .foot {
-  font-size: 12px;
+  font-size: var(--t-note);
   color: var(--muted);
   padding: 18px var(--inset);
 }
@@ -115,7 +116,7 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
 }
 .chart strong {
-  font-size: 15px;
+  font-size: var(--t-strong);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -182,12 +183,6 @@ sup {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@media (pointer: coarse) {
-  .add {
-    width: 32px;
-    height: 32px;
-  }
-}
 @media (width <= 960px) {
   .row {
     grid-template-columns: 32px 31% 1fr 64px;
@@ -196,7 +191,7 @@ sup {
 }
 @media (width <= 760px) {
   .row {
-    grid-template-columns: 26px 1fr 64px;
+    grid-template-columns: 26px 1fr 76px;
     gap: 4px 7px;
     padding-block: 10px;
   }
@@ -213,16 +208,16 @@ sup {
     grid-column: 2;
   }
   .chart strong {
-    font-size: 13px;
+    font-size: var(--t-text);
   }
   .headings {
     justify-content: space-between;
     display: grid;
     grid-template-columns: 30px auto 1fr 52px;
-    font-size: 11px;
+    font-size: var(--t-note);
   }
   .name b {
-    font-size: 14px;
+    font-size: var(--t-strong);
   }
   .name small {
     margin-top: 1px;

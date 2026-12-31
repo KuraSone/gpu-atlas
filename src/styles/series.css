@@ -64,7 +64,7 @@
   color: var(--card);
   padding: 8px;
   border-radius: var(--r-nested);
-  font-size: 12px;
+  font-size: var(--t-note);
   line-height: 1.5;
   box-shadow: 0 4px 14px #071c3026;
   pointer-events: none;

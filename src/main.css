@@ -43,6 +43,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --text-xs: var(--t-note);
+  --text-sm: var(--t-text);
+  --text-lg: var(--t-title);
   --radius-md: var(--r-control);
   --radius-xl: var(--r-dialog);
 }

@@ -36,7 +36,7 @@
 }
 .specs th {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--t-note);
   font-weight: 500;
   background: none;
 }
@@ -103,7 +103,7 @@
     padding: 0;
     border: 0;
     text-align: left;
-    font-size: 13px;
+    font-size: var(--t-text);
   }
   .specs tr td:first-child {
     grid-column: 1/-1;
@@ -122,7 +122,7 @@
     content: attr(data-label);
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--t-note);
     font-weight: 400;
     margin-bottom: 2px;
   }

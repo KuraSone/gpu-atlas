@@ -1,4 +1,5 @@
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Maximize2 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import type { ShareData } from '../lib/shareImage'
 import { ChooseCards, type Choice } from './CardPicker'
 import ShareImage from './ShareImage'
@@ -15,6 +16,7 @@ export default function Toolbar({
   choice,
   build,
   onFullscreen,
+  children,
 }: {
   title: string
   count: number
@@ -24,6 +26,7 @@ export default function Toolbar({
   choice?: Choice
   build: () => ShareData
   onFullscreen?: () => void
+  children?: ReactNode
 }) {
   return (
     <div className="toolbar flex items-center justify-between">
@@ -31,6 +34,7 @@ export default function Toolbar({
         <span className="toolbar-title">{title}</span>
         <Badge variant="secondary">{count}</Badge>
       </h2>
+      {children}
       <div className="toolbar-actions flex gap-2">
         {sort && (
           <Button variant="outline" className="tool sort" onClick={() => sort(!asc)}>

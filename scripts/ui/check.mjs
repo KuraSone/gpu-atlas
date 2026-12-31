@@ -89,12 +89,14 @@ const checks = {
         const before = await height()
         await bar.getByText('Steel Nomad').click()
         for (const api of ['Vulkan', 'DX12']) {
-          await bar.getByText(api).click()
+          await page.locator('.variants button:visible', { hasText: api }).click()
           assert.equal(await height(), before, api + ' at ' + width)
           assert.match(await page.locator('.game-row.headings').innerText(), new RegExp(api))
         }
         const last = await bar.evaluate(
-          (e) => e.getBoundingClientRect().right - e.lastElementChild.getBoundingClientRect().right,
+          (e) =>
+            e.getBoundingClientRect().right -
+            Math.max(...[...e.children].map((c) => c.getBoundingClientRect().right)),
         )
         assert(last >= 0 && last <= 24, 'a ragged last row at ' + width)
       }),

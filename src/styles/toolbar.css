@@ -71,44 +71,54 @@
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-/* The tests fill one row, or a grid of equal cells whose last one is kept for the variants. */
+/* The tests spread over one row, with their variants by the title.
+   A narrow panel shows a grid of equal cells instead, whose last one is kept for the variants. */
 .game-panel {
   container: game-panel / inline-size;
 }
 .metrics.tests {
-  gap: 2px;
+  justify-content: space-between;
 }
-.metrics.tests button {
-  padding: 0 10px;
-}
-.metrics.tests .variants {
+.variants {
   display: flex;
-  margin-left: auto;
   padding: 3px;
   border-radius: 17px;
   background: var(--rail);
 }
-.metrics.tests .variants button {
+.toolbar .variants {
+  margin: -1px auto -1px 6px;
+}
+.metrics.tests .variants {
+  display: none;
+}
+.app .variants button {
   flex: 1;
   height: 28px;
-  padding: 0 9px;
+  padding: 0 12px;
+  border-radius: 14px;
   font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  color: var(--muted);
 }
-.metrics.tests .variants [aria-pressed='true'] {
+.app .variants [aria-pressed='true'] {
   background: var(--card);
   color: var(--green);
 }
 @container game-panel (max-width: 910px) {
   .metrics.tests {
-    gap: 4px;
     display: grid;
+    justify-content: stretch;
     grid-template-columns: repeat(4, 1fr);
   }
   .metrics.tests button {
     padding: 0 4px;
   }
+  .toolbar .variants {
+    display: none;
+  }
   .metrics.tests .variants {
-    margin: 0;
+    display: flex;
   }
 }
 @container game-panel (max-width: 560px) {

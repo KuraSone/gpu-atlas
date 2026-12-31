@@ -98,6 +98,15 @@ export default function GameLadder({
     ],
   }
   const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
+  const variants = openFamily.variants.length > 1 && (
+    <div className="variants">
+      {openFamily.variants.map(({ id, api }) => (
+        <button key={id} aria-pressed={view.test === id} onClick={() => pickTest(id)}>
+          {api}
+        </button>
+      ))}
+    </div>
+  )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const shareData = () => ({
     title: t(display.titles[sections.games]),
@@ -162,7 +171,9 @@ export default function GameLadder({
           choice={choice}
           build={shareData}
           onFullscreen={onFullscreen}
-        />
+        >
+          {variants}
+        </Toolbar>
         <div className="metrics tests">
           {testFamilies.map((family) => (
             <button
@@ -174,15 +185,7 @@ export default function GameLadder({
               {family.name}
             </button>
           ))}
-          {openFamily.variants.length > 1 && (
-            <div className="variants">
-              {openFamily.variants.map(({ id, api }) => (
-                <button key={id} aria-pressed={view.test === id} onClick={() => pickTest(id)}>
-                  {api}
-                </button>
-              ))}
-            </div>
-          )}
+          {variants}
         </div>
 
         <ShownBar

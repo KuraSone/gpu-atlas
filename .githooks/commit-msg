@@ -12,6 +12,11 @@ if ! printf '%s\n' "$title" | grep -Eq '^(Merge |Revert "|(fixup|squash|amend)! 
     echo '提交要有正文：空一行，再写为什么改。' >&2
     exit 1
   fi
+  # A fixed bug leaves a test behind, so that it cannot come back unseen.
+  if printf '%s\n' "$title" | grep -q '^fix(' && ! git diff --cached --quiet && ! git diff --cached --name-only | grep -Eq '^(tests/|scripts/check-)'; then
+    echo '修 bug 要同时提交一个测试：先写能复现它的测试，看到失败，再改代码。' >&2
+    exit 1
+  fi
 fi
 # GitHub counts a commit for its co-authors too, so work done by an AI also counts for the owner.
 git interpret-trailers --in-place --if-exists addIfDifferent \

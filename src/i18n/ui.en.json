@@ -1,4 +1,7 @@
 {
+  "稠密 <1>，<2> 累加": "Dense <1> with <2> accumulation",
+  "稠密 <1>，<2> 累加（部分厂商未公布累加类型）": "Dense <1> with <2> accumulation (some vendors do not disclose theirs)",
+  "稠密 <1>，未公布累加类型": "Dense <1>, accumulator undisclosed",
   "游戏天梯": "Gaming",
   "游戏显卡天梯": "Gaming GPU Rankings",
   "按 3DMark 分数排名，涵盖独立显卡、核显和 SoC": "Discrete, integrated and SoC GPUs ranked by 3DMark",
@@ -132,7 +135,7 @@
   "未核实表示缺少同口径资料": "Unverified fields lack comparable data.",
   "参考来源": "References",
   "算力": "Compute",
-  "默认按 TF32 Tensor Core 峰值排序。FP32 单独列出常规单精度峰值。FP16 和 BF16 按 FP32 累加口径展示。各项均为稠密理论峰值，实际训练和推理速度取决于模型、精度和算子。": "Rankings default to peak TF32 Tensor Core throughput. FP32 shows standard single-precision performance. FP16 and BF16 use FP32 accumulation. All are theoretical dense peaks. Training and inference speeds depend on the model, precision and operators.",
+  "默认按 TF32 Tensor Core 峰值排序。FP32 单独列出常规单精度峰值。TF32、BF16 和 FP16 按 FP32 累加口径展示，部分厂商未公布累加类型。各项均为稠密理论峰值，实际训练和推理速度取决于模型、精度和算子。": "Rankings default to peak TF32 Tensor Core throughput. FP32 shows standard single-precision performance. TF32, BF16 and FP16 use FP32 accumulation, though some vendors do not disclose theirs. All are theoretical dense peaks. Training and inference speeds depend on the model, precision and operators.",
   "容量和带宽按对应配置记录。多 GPU 板卡按整板统计，各 GPU 显存独立。": "Capacity and bandwidth refer to the listed configuration. Multi-GPU totals cover the entire board. Each GPU has its own memory.",
   "来源与标记": "Sources and symbols",
   "官方": "Official",

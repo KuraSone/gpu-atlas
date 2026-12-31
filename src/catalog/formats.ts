@@ -23,6 +23,16 @@ const matches = (rule: Rule, vendor: Vendor, arch: string, k: string) =>
   rule.fields.includes(k) &&
   (!rule.architectures || rule.architectures.includes(arch))
 
+/** What a column of figures counts, over all of its cards. `open` tells that some vendors leave the accumulator out. */
+export function countedIn(cards: { arch: string; values: Record<string, number | null> }[], k: string) {
+  const metric = metrics[k]
+  const listed = new Map(cards.filter((g) => g.values[k] != null).map((g) => [g.arch, g]))
+  if (!metric || !listed.size) return undefined
+  const accumulators = new Set([...listed.values()].map((g) => formatOf(g, k)!.accumulator))
+  const open = accumulators.delete(null)
+  return { ...metric, accumulators: [...accumulators], open }
+}
+
 /** What a figure counts: its input, how it adds up, whether it is sparse, and which part of the chip does it. */
 export function formatOf(g: { arch: string }, k: string) {
   const metric = metrics[k]

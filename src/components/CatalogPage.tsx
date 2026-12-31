@@ -1,9 +1,10 @@
 import { at } from '../lib/at'
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
-import { categories, type ListedGPU } from '../catalog/data'
-import { groups, headings, options } from '../catalog/filters'
+import { categories, gpus, type ListedGPU } from '../catalog/data'
+import { groups, headings, matchesOption, options } from '../catalog/filters'
+import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
 import { maxPicked } from '../catalog/usePicked'
@@ -67,6 +68,21 @@ export default function CatalogPage({
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf } = useMeasure()
   const list = useRef<HTMLElement>(null)
+  const { vendor } = catalog.filters
+  const counted = useMemo(() => {
+    const cards = gpus.filter((g) => !vendor.length || vendor.some((id) => matchesOption(g, 'vendor', id)))
+    return Object.fromEntries(Object.keys(metrics).map((k) => [k, countedIn(cards, k)]))
+  }, [vendor])
+  const hint = (k: string) => {
+    const format = counted[k]
+    if (!format) return undefined
+    const text = !format.accumulators.length
+      ? '稠密 <1>，未公布累加类型'
+      : format.open
+        ? '稠密 <1>，<2> 累加（部分厂商未公布累加类型）'
+        : '稠密 <1>，<2> 累加'
+    return t(text).replace('<1>', format.input).replace('<2>', format.accumulators.join(' / '))
+  }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
@@ -197,7 +213,7 @@ export default function CatalogPage({
       <div className="row headings">
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
-        <button onClick={() => show('info')}>
+        <button title={hint(metric)} onClick={() => show('info')}>
           {t(at(metrics, metric))} ({unitOf(metric)}) <Info />
         </button>
         <span>{t('操作')}</span>
@@ -240,7 +256,7 @@ export default function CatalogPage({
         </Toolbar>
         <Choices
           className="metrics"
-          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
+          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label), title: hint(id) }))}
           value={metric}
           pick={setMetric}
         />

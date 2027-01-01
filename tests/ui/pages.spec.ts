@@ -1010,10 +1010,17 @@ for (const name of ['games', 'library', 'dies'] as const)
     )
     expect(replayed).toBe(0)
     // At first every row, also one that goes, is where it was.
-    for (const box of await seen('.gone')) expect(before).toContainEqual(box)
-    const names = new Map(before.map((box) => [box[0], box]))
-    for (const box of await seen(row + ':not(.gone)'))
-      if (names.has(box[0])) expect(box).toEqual(names.get(box[0]))
+    const places = new Map(before.map(([name, ...box]) => [name, box]))
+    for (const [name, top, width] of await seen('.gone')) {
+      // Half a pixel may be rounded either way.
+      expect(Math.abs(top - places.get(name)![0]), name).toBeLessThanOrEqual(1)
+      expect(width, name).toBe(places.get(name)![1])
+    }
+    for (const [name, top, width] of await seen(row + ':not(.gone)')) {
+      if (!places.has(name)) continue
+      expect(Math.abs(top - places.get(name)![0]), name).toBeLessThanOrEqual(1)
+      expect(width, name).toBe(places.get(name)![1])
+    }
     await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
     await expect(page.locator('.gone')).toHaveCount(0)
   })

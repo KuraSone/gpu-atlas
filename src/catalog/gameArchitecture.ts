@@ -17,9 +17,10 @@ export const seriesOfArchitecture = (arch: string): readonly string[] => [
 // Generations that the game ladder shows as one family.
 const groups: Record<string, string> = architecture.groups
 
+export const unverifiedArchitecture = '架构未核实'
 export function architectureOf(s: Score) {
   const arch = s.gpu?.arch ?? s.model.arch
-  return arch ? (groups[arch] ?? arch) : '架构未核实'
+  return arch ? (groups[arch] ?? arch) : unverifiedArchitecture
 }
 
 // The designer of the GPU, which can differ from the brand of the chip. Samsung and MediaTek license theirs.

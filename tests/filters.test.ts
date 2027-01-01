@@ -117,7 +117,7 @@ test('a card with unlocked cores gains units and keeps the memory of the origina
       assert.equal(g.values[key], base.values[key], g.id + ' ' + key)
     assert(ratio > 1, g.id)
     for (const key of ['codename', 'cuda_cores', 'sm'])
-      assert.equal(inspectField(detailed(g), key).kind, '用户实测', g.id + ' ' + key)
+      assert.equal(inspectField(detailed(g), key).kind, 'measured', g.id + ' ' + key)
     assert.equal(g.codenames.length, 1, g.id)
     for (const key of ['sm', 'fp32', 'fp64']) grows(key, ratio)
     for (const key of Object.keys(g.values).filter((key) => key.endsWith('_sparse')))

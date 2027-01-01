@@ -1,3 +1,4 @@
+import type { Status } from './status'
 import { architecture } from './architectures'
 import rawChips from '../../data/sources/chips.json'
 import { skipDieIds } from '../../data/catalog/nvidia.json'
@@ -8,7 +9,7 @@ import type { GPU } from './data'
 
 export type ChipField<T extends string | number> = {
   value: T
-  status: string
+  status: Status
   sources: string[]
   formula?: string
 }

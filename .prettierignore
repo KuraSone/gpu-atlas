@@ -1,0 +1,14 @@
+# Tables of the catalog keep one value per line, so that a diff shows what changed.
+/data/catalog/
+/data/gaming/
+/data/schemas/
+/data/sources/*.json
+!/data/sources/*.d.json.ts
+/src/i18n/*.json
+/*.json
+*.md
+/dist/
+/outputs/
+/work/
+/public/
+/test-results/

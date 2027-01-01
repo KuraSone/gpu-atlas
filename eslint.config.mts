@@ -20,6 +20,11 @@ export default defineConfig([
             "CallExpression[callee.property.name=/^(sort|reverse)$/][callee.object.callee.property.name='slice']",
           message: 'Use toSorted() or toReversed().',
         },
+        {
+          selector:
+            ':matches(BinaryExpression[operator=/^[!=]==$/], SwitchCase) > Literal[value=/[\\u4e00-\\u9fff]/]',
+          message: 'Compare an id. Labels are only for display.',
+        },
       ],
     },
   },

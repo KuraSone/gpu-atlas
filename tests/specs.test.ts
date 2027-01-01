@@ -86,7 +86,7 @@ test('every field has a source or a reason', () => {
         if (g.calculations?.[key])
           assert(
             urls.length &&
-              ['本站推算', '解锁后峰值'].includes(kind) &&
+              ['derived', 'unlocked'].includes(kind) &&
               typeof reason === 'string' &&
               reason.trim() &&
               reason === g.calculations[key],
@@ -114,11 +114,11 @@ test('video outputs follow the rules and exceptions', () => {
     assert.deepEqual(videoOutputFor(card(id)), { ...expected, source: resolveSource(expected.source) })
   }
   const sampleCard = { id: 'fixture', form: 'desktop', category: 'consumer' }
-  assert.equal(videoOutputFor(sampleCard)?.output, '有')
-  assert.equal(videoOutputFor({ ...sampleCard, modded: true })?.output, '视改装而定')
+  assert.equal(videoOutputFor(sampleCard).output, 'unspecified')
+  assert.equal(videoOutputFor({ ...sampleCard, modded: true }).output, 'mod')
   assert.equal(
-    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' })?.output,
-    '无',
+    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' }).output,
+    'none',
   )
 })
 const official = 'https://www.nvidia.com/example'
@@ -147,9 +147,9 @@ test('better sources replace weaker ones, never the other way round', () => {
     attrs: undefined,
     codenames: ['test'],
   }
-  const estimate = { value: 12, status: 'derived', sources: [official, official], formula: '6 × 2' }
-  const listing = { value: 14, status: 'published', sources: [official] }
-  const reading = { value: 13, status: 'measured', sources: [forum] }
+  const estimate = { value: 12, status: 'derived' as const, sources: [official, official], formula: '6 × 2' }
+  const listing = { value: 14, status: 'published' as const, sources: [official] }
+  const reading = { value: 13, status: 'measured' as const, sources: [forum] }
   assert(writeSpec(sample, 'fp32', { value: 10, status: 'reference', sources: [thirdParty] }))
   assert(!writeSpec(sample, 'fp32', estimate))
   assert(writeSpec(sample, 'fp32', estimate, 'official'))

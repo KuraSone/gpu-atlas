@@ -14,7 +14,6 @@ const listed = [
   'values',
   'gameRendering',
   'videoOutput',
-  'videoDefault',
   'modded',
   'unlocked',
   'unlockedCores',
@@ -77,8 +76,8 @@ export function attachDetails(
     const listedCard = at(gpus, i)
     Object.assign(listedCard, card, {
       values: { ...listedCard.values, ...Object.fromEntries(columns.map((key, n) => [key, values[n]])) },
-      state: fields(state),
-      sourceCategories: fields(sourceCategories),
+      state: fields(state) as GPU['state'],
+      sourceCategories: fields(sourceCategories) as GPU['sourceCategories'],
       ...(calculations && { calculations: fields(calculations) }),
       sources: sources.map(text),
       evidence: Object.fromEntries(evidence.map(([key, ids]) => [text(key), ids.map(text)])),

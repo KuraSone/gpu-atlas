@@ -77,7 +77,7 @@ export const Measure = createContext(measureIn(defaultUnits))
 export const useMeasure = () => use(Measure)
 // Transistors are recorded in billions. Chinese counts them in units of 100 million.
 export function localUnit(t: Translate, name: string) {
-  const inChinese = name === '十亿' && t(name) === name
+  const inChinese = name === unit('transistors') && t(name) === name
   return inChinese ? { label: '亿', factor: 10 } : { label: t(name), factor: 1 }
 }
 export const chipName = (g: ListedGPU) => g.codenames.join(' / ') || '—'

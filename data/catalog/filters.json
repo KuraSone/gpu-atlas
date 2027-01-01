@@ -64,12 +64,18 @@
     "console": "游戏主机",
     "handheld": "PC 掌机"
   },
+  "scopeInDetail": {
+    "multi": "整板合计",
+    "superchip": "超级芯片",
+    "console": "游戏主机",
+    "handheld": "PC 掌机",
+    "apu": "APU"
+  },
   "video": {
     "supported": "支持视频输出",
     "none": "不支持视频输出",
     "system": "视整机而定",
-    "mod": "视改装而定",
-    "unknown": "未核实"
+    "mod": "视改装而定"
   },
   "archRelease": {
     "Blackwell Ultra": "2025-03-18",

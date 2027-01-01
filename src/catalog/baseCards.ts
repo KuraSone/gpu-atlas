@@ -1,4 +1,6 @@
+import type { Status } from './status'
 import supplements from '../../data/sources/compute-peaks.json'
+import { scopeInDetail } from '../../data/catalog/filters.json'
 import products from '../../data/sources/products.json'
 import { at } from '../lib/at'
 import { chips } from './chipSpecs'
@@ -10,6 +12,7 @@ import { inGroup } from './modelPatterns'
 import { productSpecs } from './productSpecs'
 import type { RenderingStatus } from './rendering'
 import { classifySource, type SourceCategory } from './sourceCategories'
+import type { VideoStatus } from './videoOutputs'
 import { writeSpec } from './specWriter'
 
 export type Supplement = {
@@ -21,12 +24,13 @@ export type Supplement = {
 const consumerNames = new RegExp(nvidiaRules.consumer)
 
 export const memoryTypes = new Map<string, string>()
+const scopes: Record<string, string> = scopeInDetail
 function hydrate(p: (typeof products)[number]) {
   const { id, name, category, form } = p
   const values: Record<string, number | null> = {}
   const spec = productSpecs(id)
   if (spec.memoryType) memoryTypes.set(id, spec.memoryType)
-  const state: Record<string, string> = spec.state
+  const state: Record<string, Status> = spec.state
   const chip = chipMapping(id)
   const arch = chip.arch ?? at(chips, chip.codes[0]).arch
   if (chip.codes.some((code) => at(chips, code).arch !== arch)) throw Error('候选核心架构不一致 ' + id)
@@ -47,20 +51,7 @@ function hydrate(p: (typeof products)[number]) {
     }
   }
   const mem = values.memory_gb ? [values.memory_gb + ' GB', spec.memoryType].filter(Boolean).join(' ') : ''
-  const scope =
-    form === 'multi'
-      ? '整板合计'
-      : form === 'superchip'
-        ? '超级芯片'
-        : form === 'console'
-          ? '游戏主机'
-          : form === 'handheld'
-            ? 'PC 掌机'
-            : form === 'apu'
-              ? 'APU'
-              : category === 'datacenter'
-                ? form
-                : ''
+  const scope = scopes[form] ?? (category === 'datacenter' ? form : '')
   const sources: string[] = []
   return {
     name,
@@ -92,8 +83,7 @@ export type GPU = ReturnType<typeof hydrate> & {
   gameRendering?: RenderingStatus
   gameRenderingReason?: string
   gameRenderingSource?: string
-  videoOutput?: string
-  videoDefault?: string
+  videoOutput?: VideoStatus
   videoOutputSource?: string
   // Why a listed metric is blank, as a short label.
   missing?: Record<string, string>

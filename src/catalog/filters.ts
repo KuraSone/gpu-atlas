@@ -45,21 +45,7 @@ export const vendorOptions: Record<string, string> = {
   ...Object.fromEntries(consoleBrands.map(([id, { label }]) => [id, label])),
 }
 const displayModes = config.displayModes
-export const isDisplayMode = (id: string) => Object.hasOwn(displayModes, id)
-export function videoStatus(g: ListedGPU) {
-  switch (g.videoOutput) {
-    case '有':
-      return g.videoDefault === '默认开启' ? 'on' : g.videoDefault === '默认关闭' ? 'off' : 'unspecified'
-    case '无':
-      return 'none'
-    case '视整机而定':
-      return 'system'
-    case '视改装而定':
-      return 'mod'
-    default:
-      return 'unknown'
-  }
-}
+export const isDisplayMode = (id = '') => Object.hasOwn(displayModes, id)
 export const isSingle = (id: string) => Object.hasOwn(singleForms, id)
 const capacities = gpus.flatMap((g) => g.values.memory_gb ?? [])
 const { memoryLimits, memoryEnds } = config
@@ -94,7 +80,6 @@ export const options: Record<Group, Record<string, string>> = {
     none: config.video.none,
     system: config.video.system,
     mod: config.video.mod,
-    ...(gpus.some((g) => videoStatus(g) === 'unknown') ? { unknown: config.video.unknown } : {}),
   },
   version: config.version,
   vendor: vendorOptions,
@@ -108,7 +93,7 @@ export const options: Record<Group, Record<string, string>> = {
 }
 function value(g: ListedGPU, group: Group) {
   if (group === 'scope') return hardwareForm(g)
-  if (group === 'video') return videoStatus(g)
+  if (group === 'video') return g.videoOutput ?? ''
   if (group === 'rendering') return g.gameRendering ?? 'unknown'
   if (group === 'version') return g.unlocked ? 'unlocked' : g.modded ? 'mod' : 'standard'
   if (group === 'vendor') return vendorOf(g)

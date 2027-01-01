@@ -1,3 +1,4 @@
+import type { Status } from './status'
 import config from '../../data/catalog/sources.json'
 import { isOfficial, within } from './vendors'
 
@@ -28,17 +29,11 @@ export function classifySource({
   sources = [],
   value,
 }: {
-  status?: string
+  status?: Status | undefined
   sources?: string[]
   value: unknown
 }): SourceCategory | undefined {
-  if (
-    value == null ||
-    value === '' ||
-    status === 'not_applicable' ||
-    status === 'missing' ||
-    status === 'unpublished'
-  )
+  if (value == null || value === '' || status === 'not_applicable' || status === 'unpublished')
     return undefined
   if (status === 'derived') return 'estimated'
   if (status === 'measured') return 'community'

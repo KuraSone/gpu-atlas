@@ -61,7 +61,7 @@ function enrich(g: GPU) {
       k,
       {
         value,
-        status: String(status),
+        status,
         sources: resolveSources(sourceIds),
         formula: formula ? String(formula) : undefined,
       },
@@ -82,10 +82,9 @@ function addOutputs(g: GPU) {
   g.gameRendering = render.status
   g.gameRenderingReason = render.reason
   g.gameRenderingSource = render.source
-  const entry = videoOutputFor(g)
-  g.videoOutput = entry?.output ?? '未核实'
-  g.videoDefault = entry?.defaultMode
-  g.videoOutputSource = entry?.source
+  const { output, source } = videoOutputFor(g)
+  g.videoOutput = output
+  g.videoOutputSource = source
 }
 function addLimitedTf32(g: GPU) {
   const base = g.modded ? originalByMod.get(g.id) : g
@@ -184,7 +183,7 @@ function collectSources(g: GPU) {
 // The lists show this label without loading the audit rules.
 function labelBlanks(g: GPU) {
   const blank = display.visibleKeys.filter((k) => g.values[k] == null)
-  if (blank.length) g.missing = Object.fromEntries(blank.map((k) => [k, inspectField(g, k).kind]))
+  if (blank.length) g.missing = Object.fromEntries(blank.map((k) => [k, inspectField(g, k).label]))
 }
 
 export const gpus: GPU[] = [...standard.map(enrich), ...moddedCards().map(enrich)]

@@ -1,4 +1,25 @@
 {
+  "kinds": {
+    "vendor": "<vendor> 来源",
+    "vendorChip": "<vendor> 芯片资料",
+    "followsCapacity": "随容量引用",
+    "severalSources": "多来源待核",
+    "disputed": "官方资料有差异",
+    "peakUnverified": "<vendor> 峰值待核",
+    "device": "设备厂商",
+    "external": "外站资料",
+    "thirdParty": "第三方参考",
+    "conflict": "来源冲突",
+    "measured": "用户实测",
+    "sameClock": "同频峰值",
+    "derived": "本站推算",
+    "unlocked": "解锁后峰值",
+    "original": "原卡参考",
+    "modification": "改装记录",
+    "modifiedUnverified": "改装未核实",
+    "unverified": "未核实",
+    "notApplicable": "不适用"
+  },
   "scope": {
     "fp32": "{audit.scope.fp32}",
     "fp64": "{audit.scope.fp64}",

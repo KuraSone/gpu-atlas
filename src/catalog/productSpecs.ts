@@ -1,8 +1,10 @@
+import type { ChipField } from './chipSpecs'
+import type { Status } from './status'
 import packages from '../../data/sources/chip-packages.json'
 import chipConfigs from '../../data/sources/chip-configs.json'
 
-type Reading<T> = [value: T, status: string, sourceIds: string[], formula?: string]
-type Base = [value: number | null, status: string, sourceIds?: string[]]
+type Reading<T> = [value: T, status: Status, sourceIds: string[], formula?: string]
+type Base = [value: number | null, status: Status, sourceIds?: string[]]
 export type Specs = {
   memoryType?: string
   sources?: string[]
@@ -18,7 +20,8 @@ const specs: Record<string, Specs> = Object.assign({}, ...Object.values(files))
 // The same silicon can be sold in several package sizes. Only explicit matches inherit a total.
 const transistorCounts = new Map<string, Base>()
 for (const { chip, cards, transistors } of packages) {
-  const ref = transistors.useFullChip ? chipConfigs[chip]?.fields.transistors : transistors
+  const ref = (transistors.useFullChip ? chipConfigs[chip]?.fields.transistors : transistors) as
+    Partial<ChipField<number>> | undefined
   if (!ref || ref.value == null || !ref.status) throw Error('缺少封装规格 ' + chip)
   for (const id of cards) {
     if (transistorCounts.has(id)) throw Error('重复封装记录 ' + id)

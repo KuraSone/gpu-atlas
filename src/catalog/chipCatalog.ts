@@ -1,3 +1,4 @@
+import type { Status } from './status'
 import config from '../../data/catalog/chipFields.json'
 import rawConfigs from '../../data/sources/chip-configs.json'
 import { resolveSources } from './links'
@@ -6,7 +7,8 @@ import { gpus, categories, unit as cardUnit, type ListedGPU } from './data'
 import { vendorOf, type Vendor } from './vendors'
 import { classifySource, type SourceCategory } from './sourceCategories'
 
-type Gap = { kind: string; reason: string }
+type GapKind = keyof typeof config.missingLabels
+type Gap = { kind: GapKind; reason: string }
 export type ChipConfig = {
   basis: string
   note?: string
@@ -16,7 +18,7 @@ export type ChipConfig = {
 }
 export type ChipCell = {
   value: number | null
-  status: string
+  status: Status | 'missing'
   sources: string[]
   sourceCategory?: SourceCategory
   reason?: string
@@ -72,13 +74,12 @@ export function enabledShaders(chip: Chip, card: ListedGPU) {
   return ['multi', 'superchip'].includes(card.form) ? null : { value, full }
 }
 
-const missingLabels: Record<string, string> = config.missingLabels
-const missing = (reason: string, kind = 'notfound'): ChipCell => ({
+const missing = (reason: string, kind: GapKind = 'notfound'): ChipCell => ({
   value: null,
   status: 'missing',
   sources: [],
   reason,
-  label: missingLabels[kind],
+  label: config.missingLabels[kind],
 })
 const gapCell = (gap?: Gap) => (gap ? missing(gap.reason, gap.kind) : missing(config.missing.config))
 // A config can supply a die figure that must not be inherited by every card on the chip.

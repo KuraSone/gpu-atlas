@@ -1,3 +1,4 @@
+import type { Status } from './status'
 import type { GPU } from './data'
 import { classifySource } from './sourceCategories'
 import { isOfficial } from './vendors'
@@ -19,7 +20,7 @@ export function valueIsOfficial(g: GPU, k: string) {
 type Policy = 'fill' | 'replaceEstimate' | 'official' | 'measurement' | 'recompute' | 'override'
 type Entry = {
   value: number | string | null
-  status: string
+  status: Status
   sources: string[]
   formula?: string
 }

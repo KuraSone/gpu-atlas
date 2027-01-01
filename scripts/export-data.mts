@@ -29,10 +29,10 @@ await withModules(async (load) => {
   ]
   const summary: Record<string, number> = {}
   for (const g of gpus) {
-    for (const [key, label] of fields) {
-      const { kind, reason, value, urls } = inspectField(g, key)
+    for (const [key, title] of fields) {
+      const { label, reason, value, urls } = inspectField(g, key)
       if (value != null) continue
-      summary[kind] = (summary[kind] ?? 0) + 1
+      summary[label] = (summary[label] ?? 0) + 1
       rows.push([
         g.name,
         options.scope[hardwareForm(g)] ?? g.form,
@@ -41,8 +41,8 @@ await withModules(async (load) => {
         g.codenames.join('/'),
         g.id,
         key,
+        title,
         label,
-        kind,
         chineseText(reason),
         urls.join(' '),
       ])

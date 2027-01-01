@@ -1,3 +1,4 @@
+import type { Status } from './status'
 import rawCodenames from '../../data/sources/gpu-codenames.json'
 import { resolveSources } from './links'
 
@@ -5,7 +6,7 @@ export type CodenameEntry = {
   // Empty when the vendor has not named the chip. The entry then states the architecture itself.
   codes: string[]
   arch?: string
-  status?: string
+  status?: Status
   sources: string[]
 }
 

@@ -2,15 +2,7 @@ import { spawn } from 'node:child_process'
 
 // The checks only read files, so they run side by side.
 const checks: Record<string, [file: string, ...args: string[]]> = {
-  format: [
-    'prettier',
-    '--check',
-    'src/**/*.{ts,tsx,css}',
-    '{scripts,tests}/**/*.{ts,mts}',
-    '*.{ts,mts,html}',
-    'data/{messages,sources/specs}/**/*.json',
-    'data/**/*.ts',
-  ],
+  format: ['prettier', '--check', '.'],
   lint: ['eslint', '.', '--max-warnings', '0'],
   types: ['tsc'],
   'script types': ['tsc', '--project', 'scripts'],

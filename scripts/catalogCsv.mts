@@ -11,7 +11,7 @@ export async function catalogRows(load: Load) {
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
   const { vendorLabels, vendorOf } = await load('/src/catalog/vendors.ts')
-  const { hardwareForm, headings, options, videoStatus } = await load('/src/catalog/filters.ts')
+  const { hardwareForm, headings, isDisplayMode, options } = await load('/src/catalog/filters.ts')
   const display = read('catalog/display')
   const fields = Object.entries({ ...attributes, ...metrics })
   const rows = [
@@ -51,14 +51,18 @@ export async function catalogRows(load: Load) {
       at(options.rendering, g.gameRendering ?? 'unknown'),
       g.gameRenderingReason ?? '',
       g.gameRenderingSource ?? '',
-      at(options.video, g.videoOutput === '有' ? 'supported' : videoStatus(g)),
-      g.videoOutput === '有' ? (g.videoDefault ?? '默认状态未核实') : '',
+      at(options.video, isDisplayMode(g.videoOutput) ? 'supported' : (g.videoOutput ?? '')),
+      isDisplayMode(g.videoOutput) ? at(options.video, g.videoOutput ?? '') : '',
       g.videoOutputSource ?? '',
       g.modded ? (g.notes ?? '') : '',
       ...fields.flatMap(([k]) => {
         const { value, kind, reason, urls, sourceCategory } = inspectField(g, k)
         const status =
-          value == null ? (kind === '不适用' ? 'not_applicable' : 'unknown') : (g.state[k] ?? 'published')
+          value == null
+            ? kind === 'notApplicable'
+              ? 'not_applicable'
+              : 'unknown'
+            : (g.state[k] ?? 'published')
         return [
           typeof value === 'string' ? value : (value ?? ''),
           sourceCategory ? sourceCategoryLabels[sourceCategory] : '',

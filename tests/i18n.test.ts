@@ -9,6 +9,7 @@ import {
   pcSeries,
   seriesOfArchitecture,
   gameVendorOf,
+  unverifiedArchitecture,
   gameVendorLabels,
 } from '../src/catalog/gameArchitecture'
 import { gameValues, seriesOf } from '../src/catalog/gameFilters'
@@ -72,14 +73,13 @@ test('every card is explained in English', () => {
       gpu.id,
     )
     check(translate(gpu.gameRenderingReason ?? ''))
-    check(translate(gpu.videoOutput ?? '未核实'))
     check(translate(gpu.videoOutputSource ?? ''))
     check(modelName(gpu.name))
     check(translate(gpu.detail))
     check(translate(gpu.notes ?? ''))
     for (const key of Object.keys(fields)) {
-      const { kind, value, reason } = inspectField(gpu, key)
-      check(translate(kind))
+      const { label, value, reason } = inspectField(gpu, key)
+      check(translate(label))
       check(translate(reason))
       assert.doesNotMatch(chineseText(reason) + translate(reason), /[{}<>|]|undefined/, gpu.id + ' ' + key)
       if (typeof value === 'string') check(translate(value))
@@ -102,7 +102,7 @@ test('scores have English texts', () => {
   for (const s of scores) for (const value of Object.values(gameValues)) check(translate(value(s)))
   for (const score of scores) {
     const arch = gameValues.arch(score)
-    if (score.test === 'wildlifeextreme' || arch === '架构未核实') continue
+    if (score.test === 'wildlifeextreme' || arch === unverifiedArchitecture) continue
     assert.ok(pcSeries[arch]?.length, 'Missing PC series for ' + arch)
   }
 })
@@ -110,7 +110,7 @@ test('scores have English texts', () => {
 test('every architecture names its release, series and vendor', () => {
   // Every architecture offered by a filter must explain its release year and product series.
   for (const arch of new Set([...gpus.map((g) => g.arch), ...scores.map(gameValues.arch)])) {
-    if (arch === '架构未核实') continue
+    if (arch === unverifiedArchitecture) continue
     const line = seriesOfArchitecture(arch)
     assert.ok(archRelease[arch], 'Missing release year for ' + arch)
     assert.ok(line.length, 'Missing product series for ' + arch)

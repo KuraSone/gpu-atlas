@@ -1,3 +1,4 @@
+import type { Status } from '../catalog/status'
 import display from '../../data/catalog/display.json'
 import { ExternalLink } from 'lucide-react'
 import { Badge } from './ui/badge'
@@ -41,7 +42,7 @@ export default function ChipDialog({
         [{sources.indexOf(url) + 1}]
       </a>
     ))
-  const text = (label: string, field?: { value: string; status: string; sources: string[] }) => {
+  const text = (label: string, field?: { value: string; status: Status; sources: string[] }) => {
     if (!field) return null
     const category = classifySource(field)
     return (

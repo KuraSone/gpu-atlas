@@ -17,8 +17,8 @@ import {
   type GPU,
   type ListedGPU,
 } from '../catalog/data'
-import { headings, options, videoStatus } from '../catalog/filters'
-import { inspectField, isVendorListing } from '../catalog/audit'
+import { headings, isDisplayMode, options } from '../catalog/filters'
+import { inspectField } from '../catalog/audit'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
@@ -28,10 +28,10 @@ import { chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
 function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
   if (g.values[k] == null) {
-    const { kind, reason } = inspectField(g, k)
+    const { label, reason } = inspectField(g, k)
     return (
       <span>
-        {t(kind)}
+        {t(label)}
         <small className="block">{t(reason)}</small>
       </span>
     )
@@ -176,8 +176,8 @@ export default function GpuDialog({
           <TableRow>
             <TableCell>{t(headings.video)}</TableCell>
             <TableCell>
-              {g.videoOutput === '有' && t(at(options.video, 'supported')) + ' · '}
-              {t(at(options.video, videoStatus(g)))}
+              {isDisplayMode(g.videoOutput) && t(at(options.video, 'supported')) + ' · '}
+              {t(at(options.video, g.videoOutput ?? ''))}
               {g.videoOutputSource?.startsWith('https://') ? (
                 <a className="ref" href={g.videoOutputSource} target="_blank" rel="noreferrer">
                   {t('来源')}
@@ -218,7 +218,7 @@ export default function GpuDialog({
                 <>
                   <p>{t('AI TOPS 的精度和稀疏性因型号而异。2:4 表示结构化稀疏。不同口径不能直接比较。')}</p>
                   {aiKeys.map((k) => {
-                    const { value, kind, reason, sourceCategory } = inspectField(modal, k)
+                    const { value, kind, label, reason, sourceCategory } = inspectField(modal, k)
                     return (
                       <div className="audit-row" key={k}>
                         <div>
@@ -233,10 +233,10 @@ export default function GpuDialog({
                               {t(sourceCategoryLabels[sourceCategory])}
                             </Badge>
                           )}{' '}
-                          <Badge variant="secondary">{t(kind)}</Badge>
+                          <Badge variant="secondary">{t(label)}</Badge>
                           {refs(modal, k)}
                         </div>
-                        {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
+                        {kind !== 'vendor' && <div>{t(reason)}</div>}
                       </div>
                     )
                   })}
@@ -256,7 +256,7 @@ export default function GpuDialog({
                   codename: '核心代号',
                   ...Object.fromEntries(rowKeys(modal).map((k) => [k, titles[k]])),
                 }).map(([k, title]) => {
-                  const { kind, reason, urls, sourceCategory } = inspectField(modal, k)
+                  const { kind, label, reason, urls, sourceCategory } = inspectField(modal, k)
                   return (
                     <div className="audit-row" key={k}>
                       <div>
@@ -266,10 +266,10 @@ export default function GpuDialog({
                             {t(sourceCategoryLabels[sourceCategory])}
                           </Badge>
                         )}
-                        <span>{t(kind)}</span>
+                        <span>{t(label)}</span>
                         {urls.length > 0 && refs(modal, k)}
                       </div>
-                      {!isVendorListing(modal, kind) && <div>{t(reason)}</div>}
+                      {kind !== 'vendor' && <div>{t(reason)}</div>}
                     </div>
                   )
                 })}
@@ -281,12 +281,12 @@ export default function GpuDialog({
               <>
                 {Object.entries({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
                   if (cardKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
-                  const { value, kind, reason } = inspectField(modal, k)
+                  const { value, label, reason } = inspectField(modal, k)
                   if (value != null) return null
                   return (
                     <div className="audit-row" key={k}>
                       <div>
-                        <strong>{t(title)}</strong> <span>{t(kind)}</span>
+                        <strong>{t(title)}</strong> <span>{t(label)}</span>
                       </div>
                       <div>{t(reason)}</div>
                     </div>

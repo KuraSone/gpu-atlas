@@ -12,7 +12,7 @@ export const chipText = (cell: ChipCell, t: Translate, key: string) =>
     ? t(cell.status === 'not_applicable' ? '不适用' : (cell.label ?? '未核实'))
     : formatCount(cell.value * localUnit(t, chipUnit(key)).factor)
 
-const marks: Record<string, [string, string]> = {
+const marks: Partial<Record<ChipCell['status'], [string, string]>> = {
   derived: ['*', '按规格推算'],
   reference: ['†', '第三方参考'],
   measured: ['‡', '用户实测'],

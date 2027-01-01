@@ -85,8 +85,7 @@
     "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },
     "gameRenderingReason": { "$ref": "#/definitions/text" },
     "gameRenderingSource": { "type": "string", "pattern": "^https://" },
-    "videoOutput": { "enum": ["有", "无", "视整机而定", "视改装而定"] },
-    "videoDefault": { "enum": ["默认开启", "默认关闭"] },
+    "videoOutput": { "enum": ["on", "off", "unspecified", "none", "system", "mod"] },
     "videoOutputSource": { "$ref": "#/definitions/text" }
   }
 }

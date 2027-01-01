@@ -163,6 +163,8 @@ function calculation(g: GPU, k: string) {
   if (inGroup(g, 'workstation')) return say('audit.workstation')
   return say('audit.derived')
 }
+// These come from the report on the unlocked card. The rest still describes the original.
+const unlockReportFields = new Set(['codename', 'cuda_cores', 'sm'])
 const unofficial = new Set(['未核实', '第三方参考', '设备厂商', '外站资料', '来源冲突'])
 export const isVendorListing = (g: GPU, kind: string) => kind === vendorLabels[vendorOf(g)] + ' 来源'
 // Say which NVIDIA documents were read whenever the value is missing or comes from elsewhere.
@@ -194,6 +196,8 @@ function classifyField(g: GPU, k: string) {
     return result('来源冲突', requirement(g, k))
   // The peak is calculated, and the state and formula of the field say so. It is not a source category.
   if (isUnlockedPeak(g, k)) return { ...result('解锁后峰值', calculation(g, k)), sourceCategory: undefined }
+  if (g.unlockedCores && g.state[k] === 'reference' && unlockReportFields.has(k))
+    return result('用户实测', say('unlocked.coresReport'))
   if (g.state[k] === 'measured') return result('用户实测', measuredReason(g, k))
   if (g.state[k] === 'same_clock') return result('同频峰值', say('audit.sameClock'))
   if (g.state[k] === 'derived') return result('本站推算', calculation(g, k))

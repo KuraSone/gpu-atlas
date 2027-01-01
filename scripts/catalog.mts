@@ -234,10 +234,12 @@ export async function prepareCatalog() {
         assert(!rest.length && after! > before! * 1.3 && after! < before! * 2.1, baseId + ' ' + key)
     }
   }
-  for (const { baseId, sources, specs: unlocked, tests } of read('sources/unlocked-cores')) {
-    register('unlocked-cores.' + baseId, sources)
-    assert(unlocked.cuda_cores === unlocked.sm * 64, 'Unlocked units of ' + baseId)
-    for (const [before, after] of Object.values(tests)) assert(after! > before! * 1.3, baseId)
+  for (const { baseId, chip, sources, specs: unlocked, tests } of read('sources/unlocked-cores')) {
+    const name = baseId + ' ' + chip
+    register('unlocked-cores.' + name, sources)
+    assert([64, 128].includes(unlocked.cuda_cores / unlocked.sm), 'Unlocked units of ' + name)
+    // A smaller gain is within the variation between two runs.
+    for (const [before, after] of Object.values(tests)) assert(after! > before! * 1.04, name)
   }
   const tensorOverrides = read('sources/tensor-overrides')
   for (const row of tensorOverrides.ratings) {

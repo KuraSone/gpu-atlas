@@ -20,35 +20,63 @@
     "en": "No sparse results after unlocking are available."
   },
   "cores": {
-    "zh": "只有用 <1> 核心的 <2> 能这样解锁，由 nv-uefi-unlocker 在开机时打开出厂屏蔽的单元。CUDA 核心从 <3> 个增加到 <4> 个，RT Core 和 Tensor Core 也随之启用。显存和位宽不变，功耗上限仍是这一版出厂的 <5> W。目前只有一张卡解锁到全部核心，另一张只到 1536 个，能开多少看芯片体质。每次冷启动都要重新解锁，长期稳定性没有验证。",
-    "en": "Only a <2> built on the <1> chip can be unlocked this way. nv-uefi-unlocker turns on units disabled at the factory each time the computer starts. CUDA cores go from <3> to <4>, and the RT and Tensor Cores come on with them. Memory and bus width do not change, and the power limit stays at the <5> W of this version. So far one card has reached every core and another stopped at 1,536, so results depend on the chip. The unlock must be repeated after every cold start, and long-term stability is untested."
+    "zh": "由 nv-uefi-unlocker 打开出厂屏蔽的单元，CUDA 核心从 <1> 个增加到 <2> 个。",
+    "en": "nv-uefi-unlocker turns on units disabled at the factory. CUDA cores go from <1> to <2>."
+  },
+  "coresChip": {
+    "zh": "只适用于用 <1> 核心的 <2>。",
+    "en": "Applies only to a <2> built on the <1> chip."
+  },
+  "coresEnabled": {
+    "zh": "RT Core 和 Tensor Core 也随之启用。",
+    "en": "The RT and Tensor Cores come on with them."
+  },
+  "coresFullRate": {
+    "zh": "张量核心的半速限制也一并解除。",
+    "en": "The half-speed limit of the tensor cores is removed as well."
+  },
+  "coresPower": {
+    "zh": "功耗上限仍是这一版出厂的 <1> W。",
+    "en": "The power limit stays at the <1> W of this version."
+  },
+  "coresRisk": {
+    "zh": "显存和位宽不变。每颗芯片能打开的单元数不同，有的一个也打不开，这里是其中一张卡的结果。断电后要重新解锁，长期稳定性没有验证。",
+    "en": "Memory and bus width do not change. The number of units that can be turned on differs from chip to chip and can be zero. This is the result of one card. The unlock must be repeated after the power is cut, and long-term stability is untested."
   },
   "coresFp32": {
     "zh": "<1> 个 CUDA 核心 × 2 × 原卡加速频率 <2> MHz。",
     "en": "<1> CUDA cores × 2 × the <2> MHz boost clock of the original card."
   },
-  "coresFp16": {
-    "zh": "FP32 的 8 倍。同一张卡用 FP16 和 FP32 累加的实测速度相近，说明解锁后没有 FP32 累加的半速限制。",
-    "en": "8 × FP32. One card measured nearly the same speed with FP16 and FP32 accumulation, so the half-speed limit on FP32 accumulation does not apply after the unlock."
+  "coresRate": {
+    "zh": "FP32 峰值的 <1> 倍，即张量核心全速运行时的比例。",
+    "en": "<1> × the FP32 peak, the ratio of tensor cores at full speed."
   },
   "coresRatio": {
-    "zh": "按同核心的 <1> 换算，与 FP32 的比例相同。",
-    "en": "Uses the same ratio to FP32 as the <1>, which has the same chip."
-  },
-  "coresUnits": {
-    "zh": "与同核心、同为 <2> 个 SM 的 <1> 相同。",
-    "en": "Same as the <1>, which has the same chip and <2> SMs."
+    "zh": "FP32 峰值的 <1> 倍，与 <2> 核心的其他显卡比例相同。",
+    "en": "<1> × the FP32 peak, the same ratio as on other <2> cards."
   },
   "coresFp64": {
-    "zh": "按 Turing 的比例，FP32 ÷ 32。",
-    "en": "FP32 ÷ 32, the Turing ratio."
+    "zh": "FP32 峰值 ÷ <1>，与 <2> 核心的其他显卡比例相同。",
+    "en": "The FP32 peak ÷ <1>, the same ratio as on other <2> cards."
+  },
+  "coresUnits": {
+    "zh": "<1> 个 SM × 每个 SM <2> 个。",
+    "en": "<1> SMs × <2> per SM."
   },
   "coresTest": {
-    "zh": "同一张卡实测 <1> 峰值：<2> → <3> TFLOPS，受 90 W 功耗上限限制。",
-    "en": "Measured <1> peak on one card: <2> → <3> TFLOPS, held back by its 90 W power limit."
+    "zh": "同一张卡实测 <1>：<2> → <3> TFLOPS。",
+    "en": "Measured <1> on one card: <2> → <3> TFLOPS."
   },
-  "coresTops": {
-    "zh": "取稠密 INT8 峰值，与其他 Turing 显卡口径相同。",
-    "en": "The dense INT8 peak, as for other Turing cards."
+  "coresTestFullRate": {
+    "zh": "同一张卡实测 <1>：<2> → <3> TFLOPS，两次都已解除半速限制。",
+    "en": "Measured <1> on one card: <2> → <3> TFLOPS, both without the half-speed limit."
+  },
+  "coresClock": {
+    "zh": "实测高于峰值，因为实际频率高于标称加速频率。",
+    "en": "The measurement is above the peak because the card ran above its rated boost clock."
+  },
+  "coresReport": {
+    "zh": "来自 nv-uefi-unlocker 的解锁报告，由用户在自己的显卡上读出。",
+    "en": "From an unlock report in nv-uefi-unlocker. The user read it from their own card."
   }
 }

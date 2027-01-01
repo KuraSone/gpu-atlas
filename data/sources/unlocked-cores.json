@@ -1,5 +1,128 @@
 [
   {
+    "baseId": "geforce-rtx-4080-desktop-16gb-gddr6x",
+    "chip": "AD103",
+    "specs": {
+      "cuda_cores": 10240,
+      "sm": 80
+    },
+    "fullRateBefore": true,
+    "tests": {
+      "fp16_acc32": [160.9, 171.7],
+      "bf16_acc32": [173.4, 190.2]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-4080-ad103"]
+  },
+  {
+    "baseId": "geforce-rtx-4060-ti-desktop-16gb-gddr6",
+    "chip": "AD106",
+    "specs": {
+      "cuda_cores": 4608,
+      "sm": 36
+    },
+    "tests": {
+      "fp32": [12.425, 15.752],
+      "fp16_acc32": [43.722, 61.968],
+      "bf16_acc32": [44.09, 63.103]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-4060-ti-16gb"]
+  },
+  {
+    "baseId": "geforce-rtx-4060-ti-desktop-8gb-gddr6",
+    "chip": "AD104",
+    "specs": {
+      "cuda_cores": 4608,
+      "sm": 36
+    },
+    "tests": {
+      "fp32": [12.49, 14.76],
+      "fp16_acc32": [44.82, 66.15],
+      "bf16_acc32": [45.31, 67.38],
+      "tf32": [22.1, 35.26]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-4060-ti-8gb-ad104"]
+  },
+  {
+    "baseId": "geforce-rtx-4050-laptop-gpu-laptop-6gb-gddr6",
+    "chip": "AD107",
+    "specs": {
+      "cuda_cores": 3072,
+      "sm": 24
+    },
+    "tests": {
+      "fp32": [6.12, 6.42],
+      "fp16_acc32": [23.07, 40.25],
+      "bf16_acc32": [23.21, 41.37],
+      "tf32": [10.93, 19.89],
+      "fp8_acc32": [44.39, 75.92]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-4050-laptop"]
+  },
+  {
+    "baseId": "geforce-rtx-2070-super-desktop-8gb-gddr6",
+    "chip": "TU104",
+    "specs": {
+      "cuda_cores": 2944,
+      "sm": 46
+    },
+    "tests": {
+      "fp32": [9.125, 10.2],
+      "fp16_acc32": [38.639, 64.702]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-2070-super"]
+  },
+  {
+    "baseId": "geforce-rtx-2060-desktop-6gb-gddr6",
+    "chip": "TU104",
+    "specs": {
+      "cuda_cores": 2816,
+      "sm": 44
+    },
+    "tests": {
+      "fp32": [7.88, 11.48],
+      "fp16_acc32": [31.74, 88.98]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-2060-tu104"]
+  },
+  {
+    "baseId": "geforce-rtx-2060-desktop-6gb-gddr6",
+    "chip": "TU106",
+    "specs": {
+      "cuda_cores": 2176,
+      "sm": 34
+    },
+    "tests": {
+      "fp32": [6.27, 6.82],
+      "fp16_acc32": [26.14, 43.21]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-2060-tu106"]
+  },
+  {
+    "baseId": "rtx-2060-laptop-6gb-gddr6",
+    "chip": "TU106",
+    "specs": {
+      "cuda_cores": 2176,
+      "sm": 34
+    },
+    "tests": {
+      "fp32": [3.66, 4.22],
+      "fp16_acc32": [17.7, 22.97]
+    },
+    "sources": ["nv-uefi-unlocker-rtx-2060-laptop"]
+  },
+  {
+    "baseId": "geforce-gtx-1660-super-desktop-6gb-gddr6",
+    "chip": "TU116",
+    "specs": {
+      "cuda_cores": 1536,
+      "sm": 24
+    },
+    "tests": {
+      "fp32": [4.635, 4.939]
+    },
+    "sources": ["nv-uefi-unlocker-gtx-1660-super"]
+  },
+  {
     "baseId": "geforce-gtx-1650-desktop-4gb-gddr6",
     "referenceId": "geforce-rtx-2070-desktop-8gb-gddr6",
     "chip": "TU106",

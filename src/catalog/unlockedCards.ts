@@ -58,68 +58,89 @@ function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base
   return g
 }
 
-// Fields that described the smaller chips or the disabled units of the original.
-const replaced = ['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors', 'vendor_tensor', 'l2']
+// Fields that described the other chips of the original, or its own disabled units.
+const replaced = ['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors', 'vendor_tensor']
 
-/** A card whose maker disabled part of a larger chip. The reference card has all of that chip. */
-function unlockedCoreCard(row: (typeof unlockedCores)[number], base: GPU, reference: GPU): GPU {
+type CoreRow = {
+  baseId: string
+  /** A card with the same chip, for an original without any tensor cores of its own. */
+  referenceId?: string
+  chip: string
+  specs: { cuda_cores: number; sm: number; power_w?: number }
+  /** The first measurement was already made without the half-speed limit. */
+  fullRateBefore?: boolean
+  tests: Partial<Record<'fp32' | keyof typeof unlockedPeaks, number[]>>
+  sources: string[]
+}
+
+/** A card whose maker disabled part of its chip. The model has the ratios between the peaks. */
+function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
   const { chip, specs, tests } = row
   const reports = resolveSources(row.sources)
+  const otherChip = base.codenames.join() !== chip
   const g: GPU = {
     ...structuredClone(base),
-    id: base.id + '-unlocked',
+    id: [base.id, chip.toLowerCase(), 'unlocked-cores'].join('-'),
     unlocked: base.id,
     unlockedCores: true,
-    name: [base.name, chip, filters.version.unlocked].join(' '),
+    name: [base.name, ...(otherChip ? [chip] : []), '核心' + filters.version.unlocked].join(' '),
     codenames: [chip],
   }
-  without(g, replaced)
+  without(g, [...replaced, ...Object.keys(g.values).filter((k) => k.endsWith('_sparse'))])
+  if (model !== base) without(g, ['l2'])
   writeSpec(g, 'codename', { value: chip, status: 'reference', sources: reports }, 'override')
   applyChipSpecs(g)
   for (const [k, value] of Object.entries(specs))
     writeSpec(g, k, { value, status: 'reference', sources: reports }, 'override')
-  const derive = (k: string, value: number, formula: string, sources: string[]) =>
+  const test = (k: string) => {
+    const result = tests[k as keyof typeof tests]
+    const label = k === 'fp32' ? 'FP32' : unlockedPeaks[k as keyof typeof unlockedPeaks]
+    return result
+      ? say(row.fullRateBefore ? 'unlocked.coresTestFullRate' : 'unlocked.coresTest', label, ...result)
+      : ''
+  }
+  const derive = (k: string, value: number, formula: string, source: GPU, field = k) => {
+    const faster = (tests[k as keyof typeof tests]?.[1] ?? 0) > value
     writeSpec(
       g,
       k,
-      { value: +value.toFixed(3), status: 'derived', sources: [...reports, ...sources], formula },
+      {
+        value: +value.toFixed(3),
+        status: 'derived',
+        sources: [...reports, ...at(source.evidence, field)],
+        formula: formula + test(k) + (faster ? say('unlocked.coresClock') : ''),
+      },
       'override',
     )
-  const tested = (k: keyof typeof tests, label: string) => say('unlocked.coresTest', label, ...tests[k])
-  for (const k of ['tensor', 'rt'])
-    derive(
-      k,
-      at(reference.values, k)!,
-      say('unlocked.coresUnits', reference.name, specs.sm),
-      at(reference.evidence, k),
-    )
+  }
   const clock = at(base.values, 'boost_mhz')!
   const fp32 = (specs.cuda_cores * 2 * clock) / 1e6
-  const clockSources = at(base.evidence, 'boost_mhz')
-  derive(
-    'fp32',
-    fp32,
-    say('unlocked.coresFp32', specs.cuda_cores, clock) + tested('fp32', 'FP32'),
-    clockSources,
-  )
-  derive('fp64', fp32 / 32, say('unlocked.coresFp64'), clockSources)
-  derive('fp16_acc32', fp32 * 8, say('unlocked.coresFp16') + tested('fp16_acc32', 'FP16'), clockSources)
-  for (const k of ['int8', 'int4'])
-    derive(
-      k,
-      fp32 * Math.round(at(reference.values, k)! / at(reference.values, 'fp32')!),
-      say('unlocked.coresRatio', reference.name),
-      at(reference.evidence, k),
-    )
-  derive('ai_tops', at(g.values, 'int8')!, say('unlocked.coresTops'), at(reference.evidence, 'int8'))
-  g.notes = say(
-    'unlocked.cores',
-    chip,
-    base.name,
-    at(base.values, 'cuda_cores')!,
-    specs.cuda_cores,
-    specs.power_w,
-  )
+  derive('fp32', fp32, say('unlocked.coresFp32', specs.cuda_cores, clock), base, 'boost_mhz')
+  const modelFp32 = at(model.values, 'fp32')!
+  const slower = Math.round(modelFp32 / at(model.values, 'fp64')!)
+  derive('fp64', fp32 / slower, say('unlocked.coresFp64', slower, chip), model)
+  for (const k of ['tensor', 'rt']) {
+    const units = model.values[k]
+    if (units == null) continue
+    const perSm = units / at(model.values, 'sm')!
+    derive(k, specs.sm * perSm, say('unlocked.coresUnits', specs.sm, perSm), model)
+  }
+  for (const k of ['int8', 'int4', 'ai_tops', ...Object.keys(unlockedPeaks)]) {
+    const peak = model.values[k]
+    if (peak == null) continue
+    const limited = k in unlockedPeaks
+    const ratio = Math.round(peak / modelFp32) * (limited ? 2 : 1)
+    const formula = limited ? say('unlocked.coresRate', ratio) : say('unlocked.coresRatio', ratio, chip)
+    derive(k, fp32 * ratio, formula, model)
+  }
+  g.notes = [
+    otherChip ? say('unlocked.coresChip', chip, base.name) : '',
+    say('unlocked.cores', at(base.values, 'cuda_cores')!, specs.cuda_cores),
+    model !== base ? say('unlocked.coresEnabled') : base.values.tensor ? say('unlocked.coresFullRate') : '',
+    specs.power_w ? say('unlocked.coresPower', specs.power_w) : '',
+    say('unlocked.coresRisk'),
+    ...Object.keys(tests).map(test),
+  ].join('')
   return g
 }
 
@@ -132,6 +153,8 @@ export function unlockedCards(gpus: GPU[]) {
   }
   return [
     ...unlocked.map((row) => unlockedCard(row, card(row.baseId))),
-    ...unlockedCores.map((row) => unlockedCoreCard(row, card(row.baseId), card(row.referenceId))),
+    ...unlockedCores.map((row: CoreRow) =>
+      unlockedCoreCard(row, card(row.baseId), card(row.referenceId ?? row.baseId)),
+    ),
   ]
 }

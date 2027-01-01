@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { inspectField } from '../src/catalog/audit'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/data'
 import { detailed } from '../src/catalog/details'
@@ -106,23 +107,44 @@ test('unlocked cards are twice as fast where the tensor cores were limited, and 
   assert(standard.rows.every((g) => !g.unlocked))
 })
 
-test('a card with unlocked cores has the units of the full chip and the memory of the original', () => {
+test('a card with unlocked cores gains units and keeps the memory of the original', () => {
   const cards = gpus.filter((g) => g.unlockedCores)
   assert(cards.length > 0)
   for (const g of cards) {
     const base = gpus.find(({ id }) => id === g.unlocked)!
-    for (const key of ['memory_gb', 'bandwidth_GBps', 'boost_mhz'])
+    const ratio = g.values.cuda_cores! / base.values.cuda_cores!
+    const grows = (key: string, factor: number) =>
+      assert(Math.abs(g.values[key]! / (base.values[key]! * factor) - 1) < 0.015, g.id + ' ' + key)
+    for (const key of ['memory_gb', 'bandwidth_GBps', 'bus_bits', 'boost_mhz'])
       assert.equal(g.values[key], base.values[key], g.id + ' ' + key)
-    for (const key of ['cuda_cores', 'fp32', 'fp64'])
-      assert(g.values[key]! > base.values[key]!, g.id + ' ' + key)
-    for (const key of ['fp16_acc32', 'int8']) assert(g.values[key]! > 0 && base.values[key] == null, key)
-    assert.equal(g.codenames.length, 1)
-    // Boards with the larger chip can have another power limit than the listed card.
-    assert.equal(g.values.power_w, 90, g.id)
-    // A measurement above the calculated peak means that the peak is wrong.
-    const measured = detailed(g).calculations!.fp16_acc32!.match(/coresTest\|FP16\|[\d.]+\|([\d.]+)/)!
-    assert(+measured[1]! <= g.values.fp16_acc32! && +measured[1]! > g.values.fp16_acc32! * 0.9, g.id)
+    assert(ratio > 1, g.id)
+    for (const key of ['codename', 'cuda_cores', 'sm'])
+      assert.equal(inspectField(detailed(g), key).kind, '用户实测', g.id + ' ' + key)
+    assert.equal(g.codenames.length, 1, g.id)
+    for (const key of ['sm', 'fp32', 'fp64']) grows(key, ratio)
+    for (const key of Object.keys(g.values).filter((key) => key.endsWith('_sparse')))
+      assert.equal(g.values[key], null, g.id + ' ' + key)
+    if (base.values.tensor) {
+      for (const key of ['tensor', 'rt', 'int8', 'int4', 'ai_tops']) grows(key, ratio)
+      for (const key of ['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
+        if (base.values[key] == null) assert.equal(g.values[key], null, g.id + ' ' + key)
+        else grows(key, 2 * ratio)
+    }
+    // A card can run above its rated boost clock, but a larger gap means that the peak is wrong.
+    for (const [key, formula] of Object.entries(detailed(g).calculations!)) {
+      const measured = formula.match(/coresTest(?:FullRate)?\|\w+\|[\d.]+\|([\d.]+)/)
+      if (measured) assert(+measured[1]! <= g.values[key]! * 1.25, g.id + ' ' + key)
+    }
   }
+})
+
+test('a card that gets the tensor cores of a larger chip ranks by their full speed', () => {
+  const g = gpus.find((g) => g.unlockedCores && g.unlocked === 'geforce-gtx-1650-desktop-4gb-gddr6')!
+  const model = gpus.find(({ id }) => id === 'geforce-rtx-2070-desktop-8gb-gddr6')!
+  for (const key of ['cuda_cores', 'sm', 'tensor', 'rt']) assert.equal(g.values[key], model.values[key], key)
+  assert(Math.abs(g.values.fp16_acc32! / g.values.fp32! - 8) < 0.01)
+  // Boards with the larger chip have another power limit than the listed card.
+  assert.equal(g.values.power_w, 90)
 })
 
 test('processors with large shared memory rank beside graphics cards', () => {

@@ -123,6 +123,11 @@ tr.gone {
   }
   header nav [data-slot='badge'],
   .in-comparison,
+  .select-bar {
+    transition:
+      translate 0.42s cubic-bezier(0.22, 1, 0.3, 1),
+      visibility 0.42s;
+  }
   [data-slot='checkbox'] svg {
     animation: pop 0.28s ease-out;
   }

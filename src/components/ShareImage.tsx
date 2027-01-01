@@ -235,16 +235,11 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
             t={t}
             initial={data === source ? [] : firstSection(data).rows.map((row) => row.id)}
             cancel={() => setChoosing(false)}
-            actions={[
-              {
-                label: '预览图片',
-                primary: true,
-                run: (ids) => {
-                  change({ size: Infinity, data: selectedData(source, new Set(ids)) })
-                  setChoosing(false)
-                },
-              },
-            ]}
+            label="预览图片"
+            run={(ids) => {
+              change({ size: Infinity, data: selectedData(source, new Set(ids)) })
+              setChoosing(false)
+            }}
           />
         ) : (
           <div className="share-body">

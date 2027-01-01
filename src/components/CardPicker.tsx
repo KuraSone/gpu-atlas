@@ -1,26 +1,14 @@
 import { memo, useCallback, useState } from 'react'
-import { ListChecks, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import GradualRows from './GradualRows'
 import { Button } from './ui/button'
 import { Checkbox } from './ui/checkbox'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import { Input } from './ui/input'
 import { compactText } from '../catalog/search'
-import type { ListedGPU } from '../catalog/data'
-import { maxPicked } from '../catalog/usePicked'
-import type { Shown } from '../catalog/shown'
 import { flip } from '../lib/utils'
 
 type Translate = (text: string) => string
-export type Card = { id: string; name: string; detail: string; value?: string }
-type Action = {
-  label: string
-  primary?: boolean
-  /** Whether it can take these cards, and what it says when it cannot. */
-  fits?: (ids: string[]) => boolean
-  limit?: string
-  run: (ids: string[]) => void
-}
+type Card = { id: string; name: string; detail: string; value?: string }
 
 // Memoized, so ticking one card does not draw the whole list again.
 const CardOption = memo(function CardOption({
@@ -44,19 +32,21 @@ const CardOption = memo(function CardOption({
   )
 })
 
-// A searchable checklist. It fills a dialog, and the actions say what happens to the ticked cards.
+// A searchable checklist. It fills a dialog, and `label` says what happens to the ticked cards.
 export default function CardPicker({
   rows: cards,
   initial,
   t,
-  actions,
+  label,
+  run,
   cancel,
 }: {
   rows: Card[]
   initial: string[]
   t: Translate
-  actions: Action[]
-  cancel?: () => void
+  label: string
+  run: (ids: string[]) => void
+  cancel: () => void
 }) {
   const [ids, setIds] = useState(() => new Set(initial))
   const toggle = useCallback((id: string) => setIds((ids) => new Set(flip([...ids], id))), [])
@@ -110,87 +100,13 @@ export default function CardPicker({
         {!rows.length && <p>{t(only ? '还没有选择显卡' : '没有匹配的显卡')}</p>}
       </div>
       <div className="picker-actions">
-        {cancel && (
-          <Button variant="outline" className="tool" onClick={cancel}>
-            {t('取消')}
-          </Button>
-        )}
-        {actions.map(({ label, primary, fits, limit, run }) => (
-          <Button
-            key={label}
-            variant={primary ? 'default' : 'outline'}
-            disabled={!ids.size || fits?.([...ids]) === false}
-            title={limit && t(limit)}
-            className={primary ? 'primary' : 'tool'}
-            onClick={() => run([...ids])}
-          >
-            {t(label)}
-          </Button>
-        ))}
+        <Button variant="outline" className="tool" onClick={cancel}>
+          {t('取消')}
+        </Button>
+        <Button className="primary" disabled={!ids.size} onClick={() => run([...ids])}>
+          {t(label)}
+        </Button>
       </div>
-    </>
-  )
-}
-
-export type Choice = {
-  // Every card the filters allow, including hidden ones.
-  cards: () => Card[]
-  shown: Shown
-  apply: (only: boolean, ids: string[]) => void
-  /** Those of the cards that have specifications to compare. */
-  comparable: (ids: string[]) => ListedGPU[]
-  compare: (cards: ListedGPU[]) => void
-}
-
-export function ChooseCards({ t, cards, shown, apply, comparable, compare }: Choice & { t: Translate }) {
-  const [rows, setRows] = useState<Card[]>()
-  const close = () => setRows(undefined)
-  const run = (only: boolean) => (ids: string[]) => {
-    apply(only, ids)
-    close()
-  }
-  return (
-    <>
-      <Button
-        variant="outline"
-        className="tool choose"
-        title={t('选择要显示、隐藏或对比的显卡')}
-        aria-pressed={shown.only}
-        onClick={() => setRows(cards())}
-      >
-        <ListChecks />
-        <span>{t('选卡')}</span>
-      </Button>
-      {rows && (
-        <Dialog open onOpenChange={(open) => !open && close()}>
-          <DialogContent className="dialog share-panel p-0" closeLabel={t('关闭')}>
-            <DialogHeader>
-              <DialogTitle>{t('选择显卡')}</DialogTitle>
-            </DialogHeader>
-            <CardPicker
-              rows={rows}
-              initial={shown.only ? shown.ids : []}
-              t={t}
-              actions={[
-                { label: '隐藏选中', run: run(false) },
-                {
-                  label: '对比选中',
-                  fits: (ids) => {
-                    const { length } = comparable(ids)
-                    return length === ids.length && length > 1 && length <= maxPicked
-                  },
-                  limit: '选 2 到 4 款有规格资料的显卡来对比',
-                  run: (ids) => {
-                    close()
-                    compare(comparable(ids))
-                  },
-                },
-                { label: '只看选中', primary: true, run: run(true) },
-              ]}
-            />
-          </DialogContent>
-        </Dialog>
-      )}
     </>
   )
 }

@@ -1,4 +1,4 @@
-// How dialogs come and go. A wide screen grows them out of the row or button that was clicked, and shrinks them back into it.
+// How dialogs come and go. A wide screen swells them up in its middle, whatever was clicked, so the eye has one place to look at.
 // A phone slides them up from the bottom edge, where they can be pulled down again. dialogs.css draws both shapes.
 import { addLayer } from './navigation'
 import { spring } from './spring'
@@ -11,43 +11,20 @@ const sheet = matchMedia('(width <= 47.5rem)')
 const opening = () => (sheet.matches ? spring(0.42) : spring(0.4, 0.8))
 const closing = (velocity = 0) => spring(sheet.matches ? 0.38 : 0.32, 1, velocity)
 
-// A row opens the same card wherever it is clicked, so the card comes from the row and not from a part of it.
-// Safari does not focus a clicked button, so the focus cannot tell what opened a dialog.
-let clicked: Element | undefined
-addEventListener(
-  'click',
-  ({ target }) => {
-    if (target instanceof Element)
-      clicked = target.closest('.item, tr, li') ?? target.closest('button, a') ?? undefined
-  },
-  true,
-)
-
 const resting = 'none'
 const below = 'translateY(100%)'
-const faint = 'scale(0.9)'
-
-/** The dialog moved and shrunk onto its origin. Only transforms and opacity, which phones draw without the main thread. */
-function placeOver(origin: Element | undefined, dialog: HTMLElement): string {
-  const from = origin?.getBoundingClientRect()
-  if (!from?.width || from.bottom < 0 || from.top > innerHeight) return faint
-  // Its own place, also while it is still on the move.
-  const box = getComputedStyle(dialog)
-  const [width, height] = [parseFloat(box.width), parseFloat(box.height)]
-  const scale = Math.min(0.9, Math.max(0.2, from.width / width, from.height / height))
-  const x = from.left + from.width / 2 - document.documentElement.clientWidth / 2
-  const y = from.top + from.height / 2 - innerHeight / 2
-  return `translate(${x}px, ${y}px) scale(${scale})`
-}
+const faint = 'scale(0.92)'
+/** Where a dialog comes from and goes to. */
+const away = () => (sheet.matches ? below : faint)
 
 // How fast a finger threw the sheet down, in sheets per second.
 let thrown = 0
 
 /** React takes a closed dialog away at once, so a copy of it leaves the screen. */
-function leave(dialog: HTMLElement, overlay: Element | null, origin: Element | undefined) {
+function leave(dialog: HTMLElement, overlay: Element | null) {
   const parent = dialog.parentElement
   if (!parent) return
-  const end = sheet.matches ? below : placeOver(origin?.isConnected ? origin : undefined, dialog)
+  const end = away()
   // It may close while it still opens, or below a finger, and goes on from there.
   const { transform: start, opacity } = getComputedStyle(dialog)
   const timing = { ...closing(thrown), fill: 'forwards' } as const
@@ -128,7 +105,6 @@ let replaced = false
 /** The ref of every dialog. It also puts the dialog into the browser's history. */
 export function dialogMotion(dialog: HTMLElement | null) {
   if (!dialog) return
-  const origin = clicked
   // By the time the dialog leaves, its overlay is gone.
   const overlay = dialog.previousElementSibling
   const close = () => dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
@@ -138,9 +114,8 @@ export function dialogMotion(dialog: HTMLElement | null) {
   if (!reduced.matches && !replaced) {
     // The details are usually there within a frame. Only a slow download shows that it is loading.
     const delay = dialog.classList.contains('loading') ? 150 : 0
-    const start = sheet.matches ? below : placeOver(origin, dialog)
     startMoving(dialog)
-    dialog.animate([{ transform: start }, { transform: resting }], {
+    dialog.animate([{ transform: away() }, { transform: resting }], {
       ...opening(),
       delay,
       fill: 'backwards',
@@ -153,6 +128,6 @@ export function dialogMotion(dialog: HTMLElement | null) {
     stopMoving(dialog)
     replaced = true
     queueMicrotask(() => (replaced = false))
-    if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, overlay, origin)
+    if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, overlay)
   }
 }

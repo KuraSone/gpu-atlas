@@ -1,6 +1,7 @@
-import { wrapAfterDots } from '../lib/utils'
+import { cn, wrapAfterDots } from '../lib/utils'
 import { memo, type MouseEvent } from 'react'
 import { Check } from 'lucide-react'
+import { Tick } from './ui/checkbox'
 import { TableCell, TableRow } from './ui/table'
 import { openGpuDialog } from '../lib/pages'
 import type { ListedGPU } from '../catalog/data'
@@ -8,7 +9,7 @@ import { barStyle, chipName, textsFor, useMeasure } from './gpuDisplay'
 
 // Rows are memoized, so a dialog, the theme or one picked card does not redraw a long list.
 // `show` has to be stable.
-type Picked = { picked: boolean }
+type Picked = { picked: boolean; ticked: boolean | undefined }
 
 // A click anywhere in a row opens the card, unless it ends a selection of text.
 export const openRow = (open: () => void) => (e: MouseEvent) => {
@@ -16,10 +17,15 @@ export const openRow = (open: () => void) => (e: MouseEvent) => {
 }
 
 type Common = { g: ListedGPU; english: boolean; show: (g: ListedGPU) => void }
-function Name({ g, english, show, picked }: Common & Picked) {
+function Name({ g, english, show, picked, ticked }: Common & Picked) {
   const { t, nameOf, subtitle } = textsFor(english)
   return (
-    <button className="name" title={nameOf(g) + ' · ' + subtitle(g)} onClick={() => show(g)}>
+    <button
+      className="name"
+      title={nameOf(g) + ' · ' + subtitle(g)}
+      aria-pressed={ticked}
+      onClick={() => show(g)}
+    >
       <b>
         {nameOf(g)}
         {picked && <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />}
@@ -62,16 +68,21 @@ export function MetricBar({ g, english, show, metric, top }: Common & { metric: 
   )
 }
 
+/** While cards are ticked, the box takes the place of the rank. */
+export function Rank({ rank, ticked }: { rank: string; ticked: boolean | undefined }) {
+  return <div className="rank">{ticked === undefined ? rank : <Tick on={ticked} />}</div>
+}
+
 export const RankingRow = memo(function RankingRow({
   rank,
   metric,
   top,
   ...common
 }: Common & Picked & { rank: string; metric: string; top: number }) {
-  const { g, show } = common
+  const { g, show, ticked } = common
   return (
-    <div className="row item ranking-row opens" onClick={openRow(() => show(g))}>
-      <div className="rank">{rank}</div>
+    <div className={cn('row item ranking-row opens', ticked && 'ticked')} onClick={openRow(() => show(g))}>
+      <Rank rank={rank} ticked={ticked} />
       <Name {...common} />
       <MetricBar {...common} metric={metric} top={top} />
     </div>
@@ -80,12 +91,13 @@ export const RankingRow = memo(function RankingRow({
 
 // `specs` is a comma-separated list, because a new array would defeat the memo.
 export const SpecRow = memo(function SpecRow({ specs, ...common }: Common & Picked & { specs: string }) {
-  const { g, english, show } = common
+  const { g, english, show, ticked } = common
   const { t } = textsFor(english)
   const { metricTitle } = useMeasure()
   return (
-    <TableRow className="opens" onClick={openRow(() => show(g))}>
+    <TableRow className={cn('opens', ticked && 'ticked')} onClick={openRow(() => show(g))}>
       <TableCell>
+        {ticked !== undefined && <Tick on={ticked} />}
         <Name {...common} />
       </TableCell>
       <TableCell data-label={t('核心代号')}>{chipName(g)}</TableCell>

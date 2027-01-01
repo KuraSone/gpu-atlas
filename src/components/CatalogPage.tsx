@@ -1,5 +1,5 @@
 import { at } from '../lib/at'
-import { useMemo, useRef } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
@@ -9,6 +9,7 @@ import { sections } from '../catalog/sections'
 import { cardsOf, type useCatalog } from '../catalog/useCatalog'
 import type { ShareData } from '../lib/shareImage'
 import { RowSlide } from '../lib/motion'
+import { cn } from '../lib/utils'
 import CatalogFilters from './CatalogFilters'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
@@ -18,6 +19,7 @@ import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
 import { chipName, defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
+import SelectBar from './SelectBar'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -66,7 +68,7 @@ export default function CatalogPage({
   setBase: (g?: ListedGPU) => void
 }) {
   const ranking = page === sections.compute
-  const { rows, allRows, shown, chosen, max, hasMatches, reset } = catalog
+  const { rows, allRows, shown, selection, chosen, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf, amount, isRelative, base } = useMeasure()
   const relative = isRelative(metric)
@@ -98,30 +100,19 @@ export default function CatalogPage({
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
   const listed = new Set(shown.only ? rows : chosen)
   const chosenItems = chosen.map((g) => ({ id: g.id, label: nameOf(g), absent: !listed.has(g) }))
-  // Cards chosen earlier stay on the checklist when the filters or the metric leave them out.
-  const choice = {
-    shown,
-    apply: catalog.apply,
-    comparable: cardsOf,
-    compare: compareCards,
-    cards: () =>
-      [...allRows, ...chosen.filter((g) => shown.only && !listed.has(g))].map((g) => ({
-        id: g.id,
-        name: nameOf(g),
-        detail: subtitle(g),
-        value: t(fmt(g, metric)),
-      })),
-  }
   const baseChip = base && {
     name: nameOf(base),
     detail: subtitle(base),
     missing: !relative,
     clear: () => setBase(),
   }
+  const { ids, toggle } = selection
+  const tick = useCallback((g: ListedGPU) => toggle(g.id), [toggle])
   const rowProps = (g: ListedGPU, index: number) => ({
     g,
     english: englishRow(index),
-    show,
+    show: ids ? tick : show,
+    ticked: ids?.has(g.id),
     picked: picked.includes(g),
   })
   const shareLadder = (): ShareData => ({
@@ -252,7 +243,7 @@ export default function CatalogPage({
     <div className="layout">
       <CatalogFilters catalog={catalog} t={t} compact={compact} open={filtersOpen} expand={expandFilters} />
       <article
-        className="panel"
+        className={cn('panel', ids && 'selecting')}
         ref={list}
         style={
           ranking
@@ -269,7 +260,7 @@ export default function CatalogPage({
           digits={ranking ? 3 : 4}
           asc={asc}
           sort={sort}
-          choice={choice}
+          selection={selection}
           build={ranking ? shareLadder : shareLibrary}
           onFullscreen={ranking ? toggleFullscreen : undefined}
         >
@@ -301,7 +292,7 @@ export default function CatalogPage({
         />
         <ShownBar
           only={shown.only}
-          items={chosenItems}
+          items={ids && shown.only ? [] : chosenItems}
           t={t}
           remove={catalog.remove}
           clear={catalog.showAll}
@@ -315,6 +306,14 @@ export default function CatalogPage({
           <div className="empty">{empty}</div>
         )}
       </article>
+      <SelectBar
+        selection={selection}
+        listed={rows.map((g) => g.id)}
+        apply={catalog.apply}
+        comparable={cardsOf}
+        compare={compareCards}
+        t={t}
+      />
     </div>
   )
 }

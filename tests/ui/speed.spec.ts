@@ -4,13 +4,15 @@ import { expect, openPage, test, type PageName } from './site'
 // Clicks one button of every kind, on every page and in whatever opens, on a processor four times slower than this one.
 // Nobody has to list a new button here. The time runs until the next picture is on the screen.
 const budget = 350
+/** While a dialog is on the move, no picture may take longer. */
+const stutter = 120
 const slowdown = 4
 /** What this fixed piece of work took, slowed down, on the machine the budget was set on. */
 const usualWork = 87
 
 type Kind = { key: string; name: string }
 /** The top one of these holds the buttons that can be reached. */
-const scopes = ['[role=dialog]:not(.leaving)', '.fs', '.app']
+const scopes = ['[role=dialog]:not(.leaving)', '.fs', '.select-bar.on', '.app']
 
 const kinds = (page: Page) =>
   page.evaluate((scopes) => {
@@ -64,18 +66,34 @@ const work = () => {
   return sum && performance.now() - start
 }
 
-/** Milliseconds from the click to the picture that follows it. */
+/** Milliseconds from the click to the picture that follows it, and the longest wait for one while a dialog moves. */
 async function timeOf(page: Page, cpu: CDPSession, key: string, rate: number) {
   await cpu.send('Emulation.setCPUThrottlingRate', { rate })
   const time = await page.evaluate((key) => {
     const target = document.querySelector<HTMLElement>('[data-kind="' + key + '"]')!
-    return new Promise<number>((done) => {
+    return new Promise<{ first: number; worst: number }>((done) => {
       const start = performance.now()
       if (target instanceof HTMLInputElement && target.type !== 'checkbox') {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(target, '4')
         target.dispatchEvent(new Event('input', { bubbles: true }))
       } else target.click()
-      requestAnimationFrame(() => requestAnimationFrame(() => done(performance.now() - start)))
+      const arrived = () => {
+        const first = performance.now() - start
+        let last = performance.now()
+        let worst = 0
+        const watch = () => {
+          const moving = document
+            .querySelector('[data-slot=dialog-content]:not(.loading)')
+            ?.getAnimations()
+            .some((a) => a.playState === 'running')
+          worst = Math.max(worst, performance.now() - last)
+          last = performance.now()
+          if (moving) requestAnimationFrame(watch)
+          else done({ first, worst })
+        }
+        watch()
+      }
+      requestAnimationFrame(() => requestAnimationFrame(arrived))
     })
   }, key)
   await cpu.send('Emulation.setCPUThrottlingRate', { rate: 1 })
@@ -120,10 +138,10 @@ for (const width of [390, 1280])
       /** Reaches a button through the ones that lead to it, and times the last click. */
       const attempt = async (path: Kind[]) => {
         await fresh()
-        let time = 0
+        let time = { first: 0, worst: 0 }
         for (const [i, { key }] of path.entries()) {
           await settle(page)
-          if (!(await kinds(page)).some((k) => k.key === key)) return 0
+          if (!(await kinds(page)).some((k) => k.key === key)) return time
           time = await timeOf(page, cpu, key, i === path.length - 1 ? slowdown : 1)
         }
         return time
@@ -131,11 +149,13 @@ for (const width of [390, 1280])
       const check = async (path: Kind[]) => {
         clicks++
         // Something else may have kept the machine busy, so only a button that is slow every time counts.
-        const times: number[] = []
+        const times: { first: number; worst: number }[] = []
+        const late = ({ first, worst }: { first: number; worst: number }) =>
+          first > limit || worst > (stutter * limit) / budget
         do times.push(await attempt(path))
-        while (times.at(-1)! > limit && times.length < 3)
-        const best = Math.round(Math.min(...times))
-        if (best > limit) slow.push(path.map((kind) => kind.name).join(' → ') + ': ' + best + ' ms')
+        while (late(times.at(-1)!) && times.length < 3)
+        if (times.every(late))
+          slow.push(path.map((kind) => kind.name).join(' → ') + ': ' + JSON.stringify(times))
       }
       await fresh()
       await settle(page)
@@ -143,7 +163,8 @@ for (const width of [390, 1280])
         await check([kind])
         await settle(page)
         // Every page has the same header, so its dialog is looked at once.
-        if ((await opened(page)) === 2 || (kind.key.includes('HEADER') && name !== 'compute')) continue
+        if ((await opened(page)) === scopes.length - 1 || (kind.key.includes('HEADER') && name !== 'compute'))
+          continue
         for (const inner of await kinds(page)) await check([kind, inner])
       }
       expect(clicks).toBeGreaterThan(5)

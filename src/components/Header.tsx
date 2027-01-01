@@ -87,7 +87,7 @@ export default function Header({
             </button>
           ))}
         </nav>
-        <div className="header-tools ml-auto flex items-center gap-2">
+        <div className="header-tools ml-auto flex items-center gap-1">
           {/* Keeps its place while there is nothing to clear, so the first card picked moves nothing. */}
           <Button
             variant="ghost"

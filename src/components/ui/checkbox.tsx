@@ -20,4 +20,13 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
   )
 }
 
-export { Checkbox }
+/** The look of a checkbox, where a whole row takes the click. */
+function Tick({ on }: { on: boolean }) {
+  return (
+    <span data-slot="checkbox" data-state={on ? 'checked' : 'unchecked'} aria-hidden="true">
+      {on && <Check />}
+    </span>
+  )
+}
+
+export { Checkbox, Tick }

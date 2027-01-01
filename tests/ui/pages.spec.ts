@@ -13,14 +13,18 @@ async function onCard(page: Page, index: number, action: string) {
   await page.locator('.card-actions').getByRole('button', { name: action }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
 }
-async function choose(page: Page, queries: string[], action: '只看选中' | '隐藏选中') {
+const named = (page: Page, name: string) => page.locator('.ranking-row .name', { hasText: name }).first()
+/** Ticks cards in the list and presses a button of the bar. */
+async function choose(page: Page, names: string[], action: '只看所选' | '隐藏') {
   await page.locator('.tool.choose').click()
-  for (const query of queries) {
-    await page.locator('.share-panel input[type=search]').fill(query)
-    await page.locator('.picker-list .option').first().click()
-  }
-  await page.getByRole('button', { name: action }).click()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
+  for (const name of names) await named(page, name).click()
+  await page.locator('.select-bar').getByRole('button', { name: action }).click()
+  await expect(page.locator('.select-bar')).toBeHidden()
+}
+/** The checklist of the share image. */
+async function openChecklist(page: Page) {
+  await page.locator('.tool.share').click()
+  await page.locator('.pick-gpus').click()
 }
 async function boxOf(target: Locator) {
   const box = await target.boundingBox()
@@ -215,7 +219,7 @@ test('the filters stay short, and say what is picked', async ({ page }) => {
 })
 
 test('a choice of cards lasts until it is cleared', async ({ page }) => {
-  await choose(page, ['H100', '4090'], '只看选中')
+  await choose(page, ['H100', 'B200'], '只看所选')
   await expect(cards(page)).toHaveCount(2)
   await page.locator('.metrics button').last().click()
   await page.reload()
@@ -223,7 +227,7 @@ test('a choice of cards lasts until it is cleared', async ({ page }) => {
   await page.locator('.hidden-restore').click()
   await expect(cards(page).nth(2)).toBeVisible()
   const first = await cards(page).first().innerText()
-  await choose(page, [first], '隐藏选中')
+  await choose(page, [first], '隐藏')
   await expect(cards(page).first()).not.toHaveText(first)
 })
 
@@ -515,7 +519,7 @@ test('a game card without specifications can be hidden and count as 100% too', a
 test('a figure in the checklist stays on one line, and no detail is cut', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await onCard(page, 3, '设为基准')
-  await page.locator('.tool.choose').click()
+  await openChecklist(page)
   const heights = await page
     .locator('.picker-list .option strong')
     .evaluateAll((all) => all.slice(0, 20).map((e) => e.getBoundingClientRect().height))
@@ -531,12 +535,13 @@ test('a figure in the checklist stays on one line, and no detail is cut', async 
 
 test('ticked cards are compared at once, two to four of them', async ({ page }) => {
   await page.locator('.tool.choose').click()
-  const compare = page.getByRole('button', { name: '对比选中' })
+  const compare = page.locator('.select-bar').getByRole('button', { name: '对比' })
+  const names = page.locator('.ranking-row .name')
   for (const [i, ready] of [false, true, true, true, false].entries()) {
-    await page.locator('.picker-list .option').nth(i).click()
+    await names.nth(i).click()
     await expect(compare).toBeEnabled({ enabled: ready })
   }
-  await page.locator('.picker-list .option').nth(4).click()
+  await names.nth(4).click()
   await compare.click()
   await expect(page.locator('.picked-card')).toHaveCount(4)
   await expect(page).toHaveURL(/#compare$/)
@@ -552,8 +557,9 @@ for (const lang of ['zh-CN', 'en'] as const)
       await page.setViewportSize({ width, height: 800 })
       for (const [open, foot] of [
         [cards(page).first(), '.card-actions'],
-        [page.locator('.tool.choose'), '.picker-actions'],
+        [page.locator('.pick-gpus'), '.picker-actions'],
       ] as const) {
+        if (foot === '.picker-actions') await page.locator('.tool.share').click()
         await open.click()
         const bad = await page.locator(foot).evaluate((foot) => {
           const { left, right } = foot.getBoundingClientRect()
@@ -570,8 +576,96 @@ for (const lang of ['zh-CN', 'en'] as const)
         })
         expect(bad, foot + ' at ' + width).toEqual([])
         await page.keyboard.press('Escape')
+        if (foot === '.picker-actions') await page.keyboard.press('Escape')
         await expect(page.getByRole('dialog')).toHaveCount(0)
       }
+    }
+  })
+
+for (const name of ['compute', 'games', 'library'] as const)
+  test(`cards are ticked in the list, and no control moves, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    const rows = page.locator('.ranking-row, tbody tr:not(.rest)')
+    const ticks = page.locator('article [data-state=checked]')
+    const bar = page.locator('.select-bar')
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 })
+      const places = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('header button, .toolbar button, .metrics button, .ranking-row, tr')]
+            .map((e) => e.getBoundingClientRect())
+            // The height of a row further down is a guess until it is drawn.
+            .filter(({ bottom }) => bottom < innerHeight)
+            .map(({ x, y, width, height }) => [x, y + scrollY, width, height].map(Math.round).join()),
+        )
+      const before = await places()
+      await page.locator('.tool.choose').click()
+      expect(await places()).toEqual(before)
+      // Anywhere in a row, and no card opens.
+      await rows.nth(1).locator('.name').click()
+      await rows.nth(2).click({ position: { x: 8, y: 30 } })
+      await expect(ticks).toHaveCount(2)
+      await expect(bar).toContainText('已选 2 款')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await rows.nth(1).locator('.name').click()
+      await expect(ticks).toHaveCount(1)
+      await (width > 760 ? page.keyboard.press('Escape') : page.goBack())
+      await expect(bar).toBeHidden()
+      await expect(ticks).toHaveCount(0)
+      await expect(page.locator('nav .on')).toHaveCount(1)
+    }
+  })
+
+test('ticks outlast a search, and a limited list can be changed', async ({ page }) => {
+  const bar = page.locator('.select-bar')
+  const search = page.locator('aside [data-slot=input]')
+  await page.locator('.tool.choose').click()
+  await named(page, 'GB200').click()
+  await search.fill('4090')
+  await bar.getByRole('button', { name: '全选' }).click()
+  const found = await cards(page).count()
+  await expect(bar).toContainText(`已选 ${found + 1} 款`)
+  await search.fill('')
+  await bar.getByRole('button', { name: '只看所选' }).click()
+  await expect(cards(page)).toHaveCount(found + 1)
+  // The others come back while the choice is changed.
+  await page.locator('.tool.choose').click()
+  await expect(bar).toContainText(`已选 ${found + 1} 款`)
+  await named(page, 'B300').click()
+  await bar.getByRole('button', { name: '只看所选' }).click()
+  await expect(cards(page)).toHaveCount(found + 2)
+  // It ends with the page.
+  await page.locator('.tool.choose').click()
+  await openPage(page, 'library')
+  await expect(bar).toBeHidden()
+  await openPage(page, 'compute')
+  await expect(bar).toBeHidden()
+})
+
+for (const lang of ['zh-CN', 'en'] as const)
+  test('nothing in the bar for ticked cards is cut, ' + lang, async ({ page }) => {
+    if (lang === 'en') await switchLanguage(page, lang)
+    await page.locator('.tool.choose').click()
+    const bar = page.locator('.select-bar')
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      const bad = await bar.evaluate((bar) => {
+        const { left, right } = bar.getBoundingClientRect()
+        const boxes = [...bar.querySelectorAll('button, .select-count')]
+        const tops = [...bar.querySelectorAll('.select-actions button')].map(
+          (e) => e.getBoundingClientRect().top,
+        )
+        return [
+          new Set(tops).size > 1 && 'uneven',
+          ...boxes
+            .filter((e) => {
+              const box = e.getBoundingClientRect()
+              return e.scrollWidth > e.clientWidth || box.left < left || box.right > right
+            })
+            .map((e) => e.textContent),
+        ].filter(Boolean)
+      })
+      expect(bad, String(width)).toEqual([])
     }
   })
 
@@ -1221,7 +1315,18 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
         }),
       )
       expect(new Set(looks).size).toBe(1)
-      // As high as the other buttons of the page.
+      // The words or the icon have as much room around them as in the other buttons of the page.
+      if (width > 760) {
+        const room = await page.evaluate(() =>
+          [...document.querySelectorAll('.header-tools > button')].map((e) => {
+            const content = document.createRange()
+            content.selectNodeContents(e)
+            return (e.getBoundingClientRect().width - content.getBoundingClientRect().width) / 2
+          }),
+        )
+        expect(Math.min(...room)).toBeGreaterThanOrEqual(10)
+      }
+      // As high as they are, too.
       expect(Number.parseFloat(looks[0]!.split(',').at(-1)!)).toBeGreaterThanOrEqual(34)
       const nav = await page.locator('header nav').boundingBox()
       if (width > 760) expect(nav!.x + nav!.width).toBeLessThanOrEqual(boxes[1]!.left + 1)
@@ -1452,7 +1557,7 @@ for (const name of pageNames)
     await expect.poll(async () => (await seen()).join()).toContain('turn')
   })
 
-test('a card opens from its row, wherever the row is clicked', async ({ page }) => {
+test('a dialog opens in the middle, whatever is clicked', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.evaluate(() => {
     const starts: string[] = []
@@ -1465,26 +1570,27 @@ test('a card opens from its row, wherever the row is clicked', async ({ page }) 
       return animate.apply(this, args)
     }
   })
-  const rows = page.locator('.ranking-row')
-  for (const row of [0, 4])
-    for (const part of ['.name', '.chart', '.rank']) {
-      await rows.nth(row).locator(part).click()
-      await page.getByRole('dialog').waitFor()
-      await page.waitForTimeout(500)
-      await page.keyboard.press('Escape')
-      await expect(page.getByRole('dialog')).toHaveCount(0)
-      await page.waitForTimeout(400)
-    }
+  const row = (i: number, part: string) => page.locator('.ranking-row').nth(i).locator(part)
+  for (const target of [row(0, '.name'), row(0, '.chart'), row(4, '.rank'), page.locator('.share')]) {
+    await target.click()
+    await page.getByRole('dialog').waitFor()
+    await page.waitForTimeout(500)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.waitForTimeout(400)
+  }
   const starts = await page.evaluate(() => Reflect.get(globalThis, 'starts') as string[])
-  expect(starts.length).toBeGreaterThanOrEqual(5)
-  // One place for each of the two rows.
-  expect(new Set(starts).size, starts.join()).toBe(2)
+  expect(starts.length).toBeGreaterThanOrEqual(3)
+  for (const start of starts) expect(start).toMatch(/^scale\([\d.]+\)$/)
+  expect(new Set(starts).size).toBe(1)
 })
 
 test('the list of cards grows only once its dialog has arrived', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const seen = await page.evaluate(async () => {
-    document.querySelector<HTMLElement>('.choose')!.click()
+    document.querySelector<HTMLElement>('.share')!.click()
+    while (!document.querySelector('.pick-gpus')) await new Promise(requestAnimationFrame)
+    document.querySelector<HTMLElement>('.pick-gpus')!.click()
     const rows = () => document.querySelectorAll('.picker-list .option').length
     while (!rows()) await new Promise(requestAnimationFrame)
     const first = rows()
@@ -1933,7 +2039,7 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true })
   test('a gaming choice follows the test', async ({ page }) => {
     await openPage(page, 'games')
-    await choose(page, ['4090', '9070 XT'], '只看选中')
+    await choose(page, ['4090', '9070 XT'], '只看所选')
     await expect(cards(page)).toHaveCount(2)
     const chosen = await cards(page).allInnerTexts()
     await page.getByRole('button', { name: 'Time Spy', exact: true }).click()

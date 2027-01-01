@@ -9,6 +9,7 @@ import { choose, everything, hideFrom, keepShown, restoreShown, unchoose, type S
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
 import { load, save } from '../lib/stored'
+import { useSelection } from '../lib/useSelection'
 
 const initialScope = new URLSearchParams(globalThis.location?.search).get('scope') ?? ''
 const libraryScope = initialScope && Object.hasOwn(options.scope, initialScope) ? [initialScope] : []
@@ -187,7 +188,10 @@ export function useCatalog(page: number, key: string, asc: boolean) {
         : [],
     [result, asc, key],
   )
-  const rows = useMemo(() => keepShown(allRows, shown, (g) => g.id), [allRows, shown])
+  const selection = useSelection(page, shown.only ? shown.ids : [])
+  // More cards can be ticked, so the others come back for that time.
+  const limit = selection.ids && shown.only ? everything : shown
+  const rows = useMemo(() => keepShown(allRows, limit, (g) => g.id), [allRows, limit])
   const chosen = useMemo(() => cardsOf(shown.ids), [shown])
   const max = page === 0 ? (rows[asc ? rows.length - 1 : 0]?.values[key] ?? 0) : 0
   return {
@@ -202,6 +206,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     rows,
     allRows,
     shown,
+    selection,
     chosen,
     hide,
     remove: (id: string) => setShown((prev) => unchoose(prev, id)),

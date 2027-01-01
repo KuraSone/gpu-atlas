@@ -1,7 +1,13 @@
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, Maximize2, SlidersHorizontal } from 'lucide-react'
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  ListChecks,
+  Maximize2,
+  SlidersHorizontal,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ShareData } from '../lib/shareImage'
-import { ChooseCards, type Choice } from './CardPicker'
+import type { Selection } from '../lib/useSelection'
 import ShareImage from './ShareImage'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
@@ -14,7 +20,7 @@ export default function Toolbar({
   t,
   asc,
   sort,
-  choice,
+  selection,
   build,
   onFullscreen,
   filter,
@@ -27,7 +33,7 @@ export default function Toolbar({
   t: Translate
   asc?: boolean
   sort?: (asc: boolean) => void
-  choice?: Choice
+  selection?: Selection
   build: () => ShareData
   onFullscreen?: () => void
   /** Opens the filters, on a phone. */
@@ -62,7 +68,18 @@ export default function Toolbar({
             <span>{t(asc ? '从低到高' : '从高到低')}</span>
           </Button>
         )}
-        {choice && <ChooseCards t={t} {...choice} />}
+        {selection && (
+          <Button
+            variant="outline"
+            className="tool choose"
+            title={t('选择要显示、隐藏或对比的显卡')}
+            aria-pressed={!!selection.ids}
+            onClick={selection.ids ? selection.stop : selection.start}
+          >
+            <ListChecks />
+            <span>{t('选卡')}</span>
+          </Button>
+        )}
         <ShareImage t={t} disabled={!count} build={build} />
         {onFullscreen && (
           <Button

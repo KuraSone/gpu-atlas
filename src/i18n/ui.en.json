@@ -249,8 +249,6 @@
   "恢复全部": "Restore all",
   "当前列表中的显卡已全部隐藏": "All matching GPUs are hidden.",
   "选卡": "Select",
-  "只看选中": "Show only",
-  "隐藏选中": "Hide",
   "只看": "Showing only",
   "只看选中的显卡": "Showing only the selected GPUs",
   "显示全部": "Show all",
@@ -367,7 +365,6 @@
   "点开一张卡，可以把它设为 100% 基准": "Open a GPU to set it as 100%",
   "在算力天梯点开一张卡加入对比，或者用“选卡”一次选几张": "Open a GPU in the rankings to add it, or use Select to pick several",
   "选择要显示、隐藏或对比的显卡": "Choose the GPUs to show, hide or compare",
-  "对比选中": "Compare",
   "选 2 到 4 款有规格资料的显卡来对比": "Pick 2 to 4 GPUs with specifications to compare",
   "暂未收录这款显卡的规格": "The specifications of this GPU are not listed yet",
   "这些数字是什么": "What the figures are",
@@ -389,5 +386,9 @@
   "怎么看相对差距": "Seeing relative differences",
   "点开一张卡，选“设为基准”，其他卡就会换算成它的百分比。": "Open a card and choose “Set as 100%”. The others are then shown relative to it.",
   "有些显卡为什么没有分数": "Why a card has no score",
-  "每项测试收录的卡不同，可以换一项看看。多数测试一开始只列桌面显卡，笔记本和核显要在筛选里勾选。": "Each test covers different cards, so try another one. Most tests start with desktop cards only. Tick laptops and integrated graphics in the filters."
+  "每项测试收录的卡不同，可以换一项看看。多数测试一开始只列桌面显卡，笔记本和核显要在筛选里勾选。": "Each test covers different cards, so try another one. Most tests start with desktop cards only. Tick laptops and integrated graphics in the filters.",
+  "已选 <1> 款": "<1> selected",
+  "点选榜单里的显卡": "Tap GPUs in the list",
+  "全不选": "Select none",
+  "只看所选": "Show only"
 }

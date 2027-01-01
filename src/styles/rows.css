@@ -199,7 +199,7 @@ sup {
   .name small {
     margin-top: 1px;
   }
-  .headings button {
+  .headings :is(button, .plain-metric) {
     margin: 0;
     justify-self: end;
     gap: 0.25rem;

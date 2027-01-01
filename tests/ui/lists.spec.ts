@@ -210,10 +210,11 @@ for (const width of [390, 1280])
     expect(box.x + box.width).toBeLessThanOrEqual(width)
     await page.keyboard.press('Escape')
     await expect(tip).toHaveCount(0)
+    // The name of the last one says it all.
     await page.locator('.metrics button').last().click()
-    await explain.click()
-    await expect(tip).toContainText('决定模型放不放得下')
-    await page.keyboard.press('Escape')
+    await expect(page.locator('.headings')).toContainText('显存容量')
+    await expect(explain).toHaveCount(0)
+    await page.locator('.metrics button', { hasText: '带宽' }).click()
     await page.locator('header .info').click()
     // Short enough to read: no section is longer than a few lines.
     const notes = page.locator('.dialog .note p')
@@ -223,7 +224,7 @@ for (const width of [390, 1280])
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await page.locator('.tool.expand').click()
     await page.locator('.fs-head h2 button').click()
-    await expect(tip).toContainText('决定模型放不放得下')
+    await expect(tip).toContainText('大模型逐字生成')
     // On top of the fullscreen ladder, not behind it.
     const covered = await tip.evaluate((e) => {
       const { left, top, width, height } = e.getBoundingClientRect()

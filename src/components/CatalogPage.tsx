@@ -1,6 +1,5 @@
 import { at } from '../lib/at'
 import { useCallback, useMemo } from 'react'
-import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
 import { groups, headings, matchesOption, options } from '../catalog/filters'
@@ -108,11 +107,7 @@ export default function CatalogPage({
         {...fullscreen}
         title={t(at(metrics, metric))}
         unit={baseLabel || unitOf(metric)}
-        explain={
-          <MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')}>
-            <Info />
-          </MetricInfo>
-        }
+        explain={<MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')} />}
         items={ranked.map(({ g, rank }) => ({
           id: g.id,
           rank,
@@ -139,13 +134,7 @@ export default function CatalogPage({
             <TableHead>{t('核心代号')}</TableHead>
             {specs.map((k) => (
               <TableHead key={k}>
-                {k === metric ? (
-                  <MetricInfo {...about}>
-                    {metricTitle(t, k)} <Info />
-                  </MetricInfo>
-                ) : (
-                  metricTitle(t, k)
-                )}
+                {k === metric ? <MetricInfo {...about}>{metricTitle(t, k)}</MetricInfo> : metricTitle(t, k)}
               </TableHead>
             ))}
           </TableRow>
@@ -168,7 +157,7 @@ export default function CatalogPage({
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
         <MetricInfo {...about}>
-          {metricName} ({unitOf(metric)}) <Info />
+          {metricName} ({unitOf(metric)})
         </MetricInfo>
       </div>
       <GradualRows

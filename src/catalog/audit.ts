@@ -4,7 +4,13 @@ import text from '../../data/catalog/audit.json'
 import { chips } from './chipSpecs'
 import { isUnlockedPeak } from './derivedPeaks'
 import type { GPU } from './data'
-import { handheldGap, handheldReference, handheldSource, handheldUnsupported, isHandheld } from './handhelds'
+import {
+  handheldGap,
+  handheldReference,
+  handheldSource,
+  handheldUnsupported,
+  isIntegrated,
+} from './handhelds'
 import { legacyFinding, legacyIrrelevant } from './legacySpecs'
 import { lacksTensor } from './tensorSupport'
 import { officialGap } from './officialGaps'
@@ -32,7 +38,7 @@ function irrelevant(g: GPU, k: string) {
   const vendor = vendorOf(g)
   const owner = fieldOwner(k)
   if (owner && owner !== vendor) return say('audit.vendorOnly', vendorLabels[owner])
-  if (isHandheld(g)) return handheldUnsupported(k) || vendorUnsupported(g, k)
+  if (isIntegrated(g)) return handheldUnsupported(k) || vendorUnsupported(g, k)
   if (vendor !== 'nvidia') {
     if (k === 'system_power') return say('shared.entry-covers-graphics-card-or')
     if (k === 'msrp' && g.form === 'laptop') return say('audit.laptopPrice')
@@ -92,7 +98,7 @@ function dieList(g: GPU, k: string) {
   return rows.length ? say('audit.dieList', rows.join(' / ')) : ''
 }
 function requirement(g: GPU, k: string): string {
-  if (isHandheld(g)) return handheldGap(g, k)
+  if (isIntegrated(g)) return handheldGap(g, k)
   if (!isNvidia(g))
     return g.form === 'console'
       ? k === 'power_w'
@@ -162,7 +168,8 @@ export const isVendorListing = (g: GPU, kind: string) => kind === vendorLabels[v
 // Say which NVIDIA documents were read whenever the value is missing or comes from elsewhere.
 export function inspectField(card: GPU, k: string): ReturnType<typeof classifyField> {
   // The other fields of an unlocked card are those of the original, which the rules name by its id.
-  const g = card.unlocked ? { ...card, id: card.unlocked } : card
+  // Cards with more cores no longer have the limits of the original.
+  const g = card.unlocked && !card.unlockedCores ? { ...card, id: card.unlocked } : card
   const result = classifyField(g, k)
   return unofficial.has(result.kind)
     ? { ...result, reason: result.reason + officialGap(g, k) + measuredGap(g, k) }
@@ -223,7 +230,7 @@ function classifyField(g: GPU, k: string) {
   if (g.modded) return result('改装记录', say('audit.modification'))
   const vendor = vendorOf(g)
   const label = vendorLabels[vendor]
-  if (isHandheld(g)) {
+  if (isIntegrated(g)) {
     const device = handheldSource(g, k)
     if (device) return result(device.kind || label + ' 来源', device.reason)
     if (g.state[k] === 'reference') return result('第三方参考', handheldReference)

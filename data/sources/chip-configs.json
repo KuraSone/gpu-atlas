@@ -4016,7 +4016,9 @@
       "l3"
     ],
     "gaps": {},
-    "disputed": ["bus_bits"],
+    "disputed": [
+      "bus_bits"
+    ],
     "note": "{chips.sources-disagree-bus-width-most}"
   },
   "GF119": {
@@ -4934,7 +4936,9 @@
   },
   "GM206": {
     "basis": "card",
-    "disputed": ["l2"],
+    "disputed": [
+      "l2"
+    ],
     "note": "{chips.sources-disagree-l2-most-cards}",
     "fields": {
       "units": {
@@ -8183,6 +8187,94 @@
       }
     }
   },
+  "Gorgon Halo": {
+    "basis": "card",
+    "fields": {
+      "units": {
+        "value": 40,
+        "status": "published",
+        "sources": [
+          "amd-com-f7e86b0b86"
+        ],
+        "sourceCategory": "official"
+      },
+      "shaders": {
+        "value": 2560,
+        "status": "derived",
+        "sources": [
+          "amd-com-f7e86b0b86"
+        ],
+        "formula": "{shared.compute-units-times-64}",
+        "sourceCategory": "estimated"
+      },
+      "bus_bits": {
+        "value": 256,
+        "status": "published",
+        "sources": [
+          "amd-com-f7e86b0b86"
+        ],
+        "sourceCategory": "official"
+      },
+      "rt": {
+        "value": 40,
+        "status": "derived",
+        "sources": [
+          "amd-com-f7e86b0b86"
+        ],
+        "formula": "{shared.one-ray-accelerator-compute-unit}",
+        "sourceCategory": "estimated"
+      },
+      "tensor": {
+        "value": 80,
+        "status": "derived",
+        "sources": [
+          "amd-com-f7e86b0b86",
+          "amd-com-2491d83b8c"
+        ],
+        "formula": "{shared.two-ai-accelerators-compute-unit}",
+        "sourceCategory": "estimated"
+      },
+      "l2": {
+        "value": 2,
+        "status": "published",
+        "sources": [
+          "rocm-docs-amd-com-7086b3a908"
+        ],
+        "sourceCategory": "official"
+      },
+      "l3": {
+        "value": 32,
+        "status": "published",
+        "sources": [
+          "rocm-docs-amd-com-7086b3a908"
+        ],
+        "sourceCategory": "official"
+      }
+    },
+    "na": [],
+    "gaps": {
+      "transistors": {
+        "kind": "notfound",
+        "reason": "{chips.gorgon-halo-not-listed}"
+      },
+      "rop": {
+        "kind": "notfound",
+        "reason": "{chips.gorgon-halo-not-listed}"
+      },
+      "clusters": {
+        "kind": "notfound",
+        "reason": "{chips.sources-checked-not-list-shader}"
+      },
+      "tmu": {
+        "kind": "notfound",
+        "reason": "{chips.gorgon-halo-not-listed}"
+      },
+      "die": {
+        "kind": "notfound",
+        "reason": "{chips.gorgon-halo-not-listed}"
+      }
+    }
+  },
   "Strix Halo": {
     "basis": "card",
     "note": "{chips.die-size-covers-only-i}",
@@ -8671,7 +8763,9 @@
   },
   "TU117": {
     "basis": "card",
-    "disputed": ["l2"],
+    "disputed": [
+      "l2"
+    ],
     "note": "{chips.sources-disagree-l2-architecture-table}",
     "fields": {
       "clusters": {

@@ -2204,6 +2204,20 @@
     "notes": "{products.single-gpu-excluding-cpu-memory}"
   },
   {
+    "id": "dgx-spark-superchip-128gb-lpddr5x",
+    "name": "DGX Spark",
+    "category": "workstation",
+    "form": "superchip",
+    "notes": "{products.dgx-spark-shared-memory}"
+  },
+  {
+    "id": "dgx-spark-superchip-64gb-lpddr5x",
+    "name": "DGX Spark",
+    "category": "workstation",
+    "form": "superchip",
+    "notes": "{products.dgx-spark-shared-memory-64}"
+  },
+  {
     "id": "nvs-810-x2-multi-4gb-ddr3",
     "name": "NVS 810 ×2",
     "category": "workstation",
@@ -6479,6 +6493,69 @@
     "category": "datacenter",
     "form": "multi",
     "notes": "{products.board-totals-shown-each-gpu}"
+  },
+  {
+    "id": "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x",
+    "name": "Ryzen AI Max+ PRO 495",
+    "category": "workstation",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8065S|192}"
+  },
+  {
+    "id": "ryzen-ai-max-pro-490-apu-192gb-lpddr5x",
+    "name": "Ryzen AI Max PRO 490",
+    "category": "workstation",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8050S|192}"
+  },
+  {
+    "id": "ryzen-ai-max-pro-485-apu-192gb-lpddr5x",
+    "name": "Ryzen AI Max PRO 485",
+    "category": "workstation",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8050S|192}"
+  },
+  {
+    "id": "ryzen-ai-max-plus-395-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max+ 395",
+    "category": "consumer",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8060S|128}"
+  },
+  {
+    "id": "ryzen-ai-max-plus-392-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max+ 392",
+    "category": "consumer",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8060S|128}"
+  },
+  {
+    "id": "ryzen-ai-max-plus-388-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max+ 388",
+    "category": "consumer",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8060S|128}"
+  },
+  {
+    "id": "ryzen-ai-max-390-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max 390",
+    "category": "consumer",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8050S|128}"
+  },
+  {
+    "id": "ryzen-ai-max-385-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max 385",
+    "category": "consumer",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8050S|128}"
+  },
+  {
+    "id": "ryzen-ai-max-pro-380-apu-128gb-lpddr5x",
+    "name": "Ryzen AI Max PRO 380",
+    "category": "workstation",
+    "form": "apu",
+    "notes": "{products.ryzen-ai-max-shared-memory|Radeon 8040S|128}"
   },
   {
     "id": "steam-deck-lcd-handheld-16gb-lpddr5",

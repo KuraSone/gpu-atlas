@@ -4,5 +4,8 @@ export const dSeriesTf32Ids = new Set<string>()
 
 // The unlock doubles the rate of the tensor cores wherever they accumulate in FP32.
 export const unlockedPeaks = { fp16_acc32: 'FP16', bf16_acc32: 'BF16', tf32: 'TF32', fp8_acc32: 'FP8' }
-export const isUnlockedPeak = (g: { unlocked?: string | undefined }, k: string) =>
-  !!g.unlocked && Object.hasOwn(unlockedPeaks, k)
+// More cores raise every peak of the chip.
+export const unlockedCorePeaks = new Set(['fp32', 'fp64', 'fp16_acc32', 'int8', 'int4', 'ai_tops'])
+type Unlocked = { unlocked?: string | undefined; unlockedCores?: boolean | undefined }
+export const isUnlockedPeak = (g: Unlocked, k: string) =>
+  !!g.unlocked && (g.unlockedCores ? unlockedCorePeaks.has(k) : Object.hasOwn(unlockedPeaks, k))

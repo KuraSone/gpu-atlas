@@ -82,6 +82,7 @@ export const options: Record<Group, Record<string, string>> = {
     ...singleForms,
     multi: config.scope.multi,
     superchip: config.scope.superchip,
+    apu: config.scope.apu,
     console: config.scope.console,
     handheld: config.scope.handheld,
   },

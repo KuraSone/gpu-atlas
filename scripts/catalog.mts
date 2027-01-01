@@ -234,6 +234,11 @@ export async function prepareCatalog() {
         assert(!rest.length && after! > before! * 1.3 && after! < before! * 2.1, baseId + ' ' + key)
     }
   }
+  for (const { baseId, source, specs: unlocked, tests } of read('sources/unlocked-cores')) {
+    register('unlocked-cores.' + baseId, [source])
+    assert(unlocked.cuda_cores === unlocked.sm * 64, 'Unlocked units of ' + baseId)
+    for (const [before, after] of Object.values(tests)) assert(after! > before! * 1.3, baseId)
+  }
   const tensorOverrides = read('sources/tensor-overrides')
   for (const row of tensorOverrides.ratings) {
     if (row.source !== 'vendor_tensor') register('tensor-overrides.ratings', [row.source])

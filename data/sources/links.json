@@ -1290,5 +1290,22 @@
   "metax-c550": "https://www.metax-tech.com/prod.html?cid=107&id=35",
   "metax-c500x": "https://www.metax-tech.com/prod.html?cid=107&id=36",
   "metax-c588": "https://www.metax-tech.com/prod.html?cid=107&id=67",
-  "intel-gaudi3-paper": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+  "intel-gaudi3-paper": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf",
+  "ir-amd-com-42f7aba373": "https://ir.amd.com/news-events/press-releases/detail/1232/amd-announces-expanded-consumer-and-commercial-ai-pc-portfolio",
+  "amd-com-1d7678a576": "https://www.amd.com/en/newsroom/press-releases/2026-1-5-amd-expands-ai-leadership-across-client-graphics-.html",
+  "amd-com-0c5ccfacdc": "https://www.amd.com/en/blogs/2026/amd-powers-next-generation-agent-computers-with-new-ryzen-ai-hal.html",
+  "amd-com-fe3f0489f9": "https://www.amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo.html",
+  "amd-com-f7e86b0b86": "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html",
+  "amd-com-163ced0118": "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-pro-490.html",
+  "amd-com-1d34f7106a": "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-pro-485.html",
+  "amd-com-9addf64b1f": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-392.html",
+  "amd-com-b207b11fc6": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-390.html",
+  "amd-com-9ccfb00197": "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-pro-380.html",
+  "docs-nvidia-com-e405029519": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+  "forums-developer-nvidia-com-75efd81d8c": "https://forums.developer.nvidia.com/t/2-23-2026-price-change-announcement/361713",
+  "forums-developer-nvidia-com-b4dddb6884": "https://forums.developer.nvidia.com/t/detailed-compute-performance-metrics-for-dgx-spark/351993",
+  "nvidianews-nvidia-com-6b2f4cd35f": "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers",
+  "back2gaming-com-e82b780ec8": "https://www.back2gaming.com/news/nvidia-dgx-spark-64gb-launches-at-us4999-built-to-be-clustered/",
+  "docs-nvidia-com-4a7b345c32": "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html",
+  "tomshardware-gtx-1650-tu106-unlock": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
 }

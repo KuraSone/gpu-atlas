@@ -4,7 +4,7 @@
     "en": "From the handheld maker's spec page, press release or store."
   },
   "reference": {
-    "zh": "掌机厂商的官方资料没有查到这一项，采用第三方资料记录。",
+    "zh": "厂商的官方资料没有查到这一项，采用第三方资料记录。",
     "en": "Not found in the maker's own material, so a third-party source is used."
   },
   "gaps.msrp": {
@@ -48,8 +48,8 @@
     "en": "The GPU is built into the processor and does not use a PCIe slot."
   },
   "handheld-one-gpu-no-gpu": {
-    "zh": "掌机只有一颗 GPU 核心，没有 GPU 间互联。",
-    "en": "A handheld has one GPU and no GPU-to-GPU link."
+    "zh": "处理器里只有一颗 GPU 核心，没有 GPU 间互联。",
+    "en": "The processor has one GPU and no GPU-to-GPU link."
   },
   "processor-spec-pages-list-only": {
     "zh": "处理器规格页只标 GPU 核心的最高频率，没有单列基础、游戏或典型频率。",
@@ -64,7 +64,7 @@
     "en": "The power row records the processor power limit. Whole-system power is not listed separately."
   },
   "power": {
-    "zh": "掌机按处理器的可设功耗上限记录，包含处理器核心，不是 GPU 核心单独的功耗。",
-    "en": "Handheld power is the configurable limit of the whole processor, including the CPU cores, not of the GPU alone."
+    "zh": "按处理器的可设功耗上限记录，包含处理器核心，不是 GPU 核心单独的功耗。",
+    "en": "Recorded as the configurable limit of the whole processor, including the CPU cores, not of the GPU alone."
   }
 }

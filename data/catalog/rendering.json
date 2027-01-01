@@ -51,7 +51,7 @@
   },
   "patterns": {
     "consumer": "^(RTX |GTX |GT |TITAN |MX\\d|\\d{3}M)",
-    "workstation": "^(Quadro |RTX |T\\d|NVS )"
+    "workstation": "^(Quadro |RTX |T\\d|NVS |DGX Spark)"
   },
   "early": {
     "status": "supported",

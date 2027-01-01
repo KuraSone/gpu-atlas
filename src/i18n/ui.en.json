@@ -246,6 +246,8 @@
   "着色器频率": "Shader clock",
   "Tesla 和 Fermi 架构的着色器频率高于核心频率，单独列为一项，FP32 按着色器频率换算。Tesla 架构沿用 NVIDIA 的标称口径，每个核心每周期计三次浮点运算。Kepler 按加速频率换算，没有列出加速频率的型号按核心频率换算。": "On the Tesla and Fermi architectures the shader clock is higher than the core clock. It has its own field, and FP32 is calculated from it. Tesla follows the NVIDIA rating of three operations per core per clock. Kepler uses the boost clock, or the core clock for models without a listed boost clock.",
   "PC 掌机": "Handheld gaming PC",
+  "CPU 和 GPU 封装在一起的模组，例如 GB200 和 DGX Spark 用的 GB10。": "Modules that package a CPU and GPU together, such as the GB200 and the GB10 in the DGX Spark.",
+  "GPU 核心集成在处理器内，和 CPU 共用大容量内存，例如 Ryzen AI Max。普通核显不收录。": "Processors with a built-in GPU and a large shared memory, such as Ryzen AI Max. Ordinary integrated graphics are not listed.",
   "操作": "Actions",
   "隐藏": "Hide",
   "已隐藏": "Hidden",

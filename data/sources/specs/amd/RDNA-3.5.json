@@ -2217,5 +2217,815 @@
       "l2": "official",
       "release": "estimated"
     }
+  },
+  "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-f7e86b0b86"],
+    "base": {
+      "memory_gb": [192, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-f7e86b0b86"]],
+      "mem_rate": [8.533, "published", ["amd-com-f7e86b0b86"]],
+      "bandwidth_GBps": [273.1, "derived", ["amd-com-f7e86b0b86"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [3000, "published", ["amd-com-f7e86b0b86"]],
+      "compute_units": [40, "published", ["amd-com-f7e86b0b86"]],
+      "stream_processors": [2560, "derived", ["amd-com-f7e86b0b86"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [30.72, "derived", ["amd-com-f7e86b0b86"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        30.72,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        61.44,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-f3bcec0d1c", "amd-com-fe3f0489f9"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        61.44,
+        "derived",
+        ["amd-com-f7e86b0b86", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        61.44,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        122.88,
+        "derived",
+        ["amd-com-f7e86b0b86", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.96,
+        "derived",
+        ["amd-com-f7e86b0b86", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-f7e86b0b86"]],
+      "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-pro-490-apu-192gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-163ced0118"],
+    "base": {
+      "memory_gb": [192, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-163ced0118"]],
+      "mem_rate": [8.533, "published", ["amd-com-163ced0118"]],
+      "bandwidth_GBps": [273.1, "derived", ["amd-com-163ced0118"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2800, "published", ["amd-com-163ced0118"]],
+      "compute_units": [32, "published", ["amd-com-163ced0118"]],
+      "stream_processors": [2048, "derived", ["amd-com-163ced0118"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-163ced0118"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-163ced0118", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.876,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.752,
+        "derived",
+        ["amd-com-163ced0118", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.717,
+        "derived",
+        ["amd-com-163ced0118", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-163ced0118"]],
+      "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-pro-485-apu-192gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-1d34f7106a"],
+    "base": {
+      "memory_gb": [192, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-1d34f7106a"]],
+      "mem_rate": [8.533, "published", ["amd-com-1d34f7106a"]],
+      "bandwidth_GBps": [273.1, "derived", ["amd-com-1d34f7106a"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2800, "published", ["amd-com-1d34f7106a"]],
+      "compute_units": [32, "published", ["amd-com-1d34f7106a"]],
+      "stream_processors": [2048, "derived", ["amd-com-1d34f7106a"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-1d34f7106a"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-1d34f7106a", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.876,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.752,
+        "derived",
+        ["amd-com-1d34f7106a", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.717,
+        "derived",
+        ["amd-com-1d34f7106a", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-1d34f7106a"]],
+      "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-plus-395-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-6d3fa52ed6"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-6d3fa52ed6"]],
+      "mem_rate": [8, "published", ["amd-com-6d3fa52ed6"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-6d3fa52ed6"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2900, "published", ["amd-com-6d3fa52ed6"]],
+      "compute_units": [40, "published", ["amd-com-6d3fa52ed6"]],
+      "stream_processors": [2560, "derived", ["amd-com-6d3fa52ed6"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-6d3fa52ed6"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-f3bcec0d1c", "amd-com-fe3f0489f9"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-6d3fa52ed6", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-6d3fa52ed6", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-6d3fa52ed6"]],
+      "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-plus-392-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-9addf64b1f"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-9addf64b1f"]],
+      "mem_rate": [8, "published", ["amd-com-9addf64b1f"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-9addf64b1f"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2900, "published", ["amd-com-9addf64b1f"]],
+      "compute_units": [40, "published", ["amd-com-9addf64b1f"]],
+      "stream_processors": [2560, "derived", ["amd-com-9addf64b1f"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-9addf64b1f"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-9addf64b1f", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-9addf64b1f", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-9addf64b1f", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-9addf64b1f"]],
+      "release": ["2026-01-05", "published", ["amd-com-1d7678a576"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-plus-388-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-5f7f1d7df4"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-5f7f1d7df4"]],
+      "mem_rate": [8, "published", ["amd-com-5f7f1d7df4"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-5f7f1d7df4"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2900, "published", ["amd-com-5f7f1d7df4"]],
+      "compute_units": [40, "published", ["amd-com-5f7f1d7df4"]],
+      "stream_processors": [2560, "derived", ["amd-com-5f7f1d7df4"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        40,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [29.696, "derived", ["amd-com-5f7f1d7df4"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        29.696,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        80,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        59.392,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        118.784,
+        "derived",
+        ["amd-com-5f7f1d7df4", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.928,
+        "derived",
+        ["amd-com-5f7f1d7df4", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-5f7f1d7df4"]],
+      "release": ["2026-01-05", "published", ["amd-com-1d7678a576"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-390-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-b207b11fc6"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-b207b11fc6"]],
+      "mem_rate": [8, "published", ["amd-com-b207b11fc6"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-b207b11fc6"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2800, "published", ["amd-com-b207b11fc6"]],
+      "compute_units": [32, "published", ["amd-com-b207b11fc6"]],
+      "stream_processors": [2048, "derived", ["amd-com-b207b11fc6"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-b207b11fc6"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-b207b11fc6", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.876,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.752,
+        "derived",
+        ["amd-com-b207b11fc6", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.717,
+        "derived",
+        ["amd-com-b207b11fc6", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-b207b11fc6"]],
+      "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-385-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-aeaee33dee"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-aeaee33dee"]],
+      "mem_rate": [8, "published", ["amd-com-aeaee33dee"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-aeaee33dee"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2800, "published", ["amd-com-aeaee33dee"]],
+      "compute_units": [32, "published", ["amd-com-aeaee33dee"]],
+      "stream_processors": [2048, "derived", ["amd-com-aeaee33dee"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        32,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [22.938, "derived", ["amd-com-aeaee33dee"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        22.938,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        64,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        45.876,
+        "derived",
+        ["amd-com-aeaee33dee", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        45.876,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        91.752,
+        "derived",
+        ["amd-com-aeaee33dee", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.717,
+        "derived",
+        ["amd-com-aeaee33dee", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-aeaee33dee"]],
+      "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
+  },
+  "ryzen-ai-max-pro-380-apu-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["amd-com-9ccfb00197"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["amd-com-9ccfb00197"]],
+      "mem_rate": [8, "published", ["amd-com-9ccfb00197"]],
+      "bandwidth_GBps": [256, "derived", ["amd-com-9ccfb00197"], "{specs.memory-speed-gbps-times-bus}"],
+      "boost_mhz": [2800, "published", ["amd-com-9ccfb00197"]],
+      "compute_units": [16, "published", ["amd-com-9ccfb00197"]],
+      "stream_processors": [1024, "derived", ["amd-com-9ccfb00197"], "{shared.compute-units-times-64}"],
+      "ray_accelerators": [
+        16,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-f3bcec0d1c"],
+        "{shared.one-ray-accelerator-compute-unit}"
+      ],
+      "fp32": [11.469, "derived", ["amd-com-9ccfb00197"], "{specs.stream-processors-times-4-times}"],
+      "fp16_vector": [
+        11.469,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-same-fp16-vector}"
+      ],
+      "ai_accelerators": [
+        32,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-2491d83b8c"],
+        "{shared.two-ai-accelerators-compute-unit}"
+      ],
+      "fp16_acc32": [
+        22.938,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-f3bcec0d1c"],
+        "{specs.amd-lists-fp16-matrix-peaks}"
+      ],
+      "bf16_acc32": [
+        22.938,
+        "derived",
+        ["amd-com-9ccfb00197", "gpuopen-com-1ea81c787d"],
+        "{specs.bf16-matrix-throughput-equals-fp16}"
+      ],
+      "int8": [
+        22.938,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-d489a97f61"],
+        "{specs.int8-matrix-throughput-equals-fp16}"
+      ],
+      "int4": [
+        45.876,
+        "derived",
+        ["amd-com-9ccfb00197", "amd-com-d489a97f61"],
+        "{specs.int4-matrix-throughput-twice-fp16}"
+      ],
+      "fp64": [
+        0.358,
+        "derived",
+        ["amd-com-9ccfb00197", "en-wikipedia-org-974661b3ca"],
+        "{specs.fp32-over-32-double-precision}"
+      ],
+      "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
+      "power_w": [120, "published", ["amd-com-9ccfb00197"]],
+      "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "mem_rate": "official",
+      "bandwidth_GBps": "estimated",
+      "boost_mhz": "official",
+      "compute_units": "official",
+      "stream_processors": "estimated",
+      "ray_accelerators": "estimated",
+      "fp32": "estimated",
+      "fp16_vector": "estimated",
+      "ai_accelerators": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "int8": "estimated",
+      "int4": "estimated",
+      "fp64": "estimated",
+      "infinity_cache": "official",
+      "l2": "official",
+      "power_w": "official",
+      "release": "official"
+    }
   }
 }

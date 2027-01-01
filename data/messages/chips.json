@@ -630,5 +630,9 @@
   "die-shot-dimensions-8-14": {
     "zh": "按裸片照片的尺寸 8.14 × 6.78 mm 换算，只算图形裸片。",
     "en": "From the die-shot dimensions of 8.14 × 6.78 mm. Graphics tile only."
+  },
+  "gorgon-halo-not-listed": {
+    "zh": "AMD 没有公布这一项，也没有查到可靠的第三方数值。",
+    "en": "AMD does not publish this, and no reliable third-party figure was found."
   }
 }

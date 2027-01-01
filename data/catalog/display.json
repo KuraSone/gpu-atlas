@@ -60,6 +60,7 @@
         "CDNA 2",
         "CDNA 1",
         "RDNA 4",
+        "RDNA 3.5",
         "RDNA 3",
         "Xe HPC",
         "Xe2 HPG",
@@ -88,7 +89,7 @@
         "Gaudi 2"
       ],
       "categories": ["consumer", "workstation", "datacenter"],
-      "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "NPU"],
+      "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "apu", "NPU"],
       "excludeChips": ["GM20B", "GP10B", "GV10B", "GA10B", "GA10F"]
     },
     "game": {

@@ -168,6 +168,8 @@
     "rtx-3050-ti-laptop-4gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
     "rtx-3060-laptop-6gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
     "rtx-3080-ti-laptop-16gb-gddr6": "gcp-cdnx-nvidia-com-b851efe27c",
-    "gb300-dgx-station-superchip-252gb-hbm3e": "nvidia-com-75389679fe"
+    "gb300-dgx-station-superchip-252gb-hbm3e": "nvidia-com-75389679fe",
+    "dgx-spark-superchip-128gb-lpddr5x": "nvidia-com-57c5230e40",
+    "dgx-spark-superchip-64gb-lpddr5x": "nvidia-com-57c5230e40"
   }
 }

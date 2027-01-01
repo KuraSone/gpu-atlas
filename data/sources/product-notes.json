@@ -101,6 +101,21 @@
       "productIds": [
         "ayaneo-next-handheld-16gb-lpddr4x"
       ]
+    },
+    {
+      "field": "msrp",
+      "reason": "{products.ryzen-ai-max-not-sold-separately}",
+      "productIds": [
+        "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x",
+        "ryzen-ai-max-pro-490-apu-192gb-lpddr5x",
+        "ryzen-ai-max-pro-485-apu-192gb-lpddr5x",
+        "ryzen-ai-max-plus-395-apu-128gb-lpddr5x",
+        "ryzen-ai-max-plus-392-apu-128gb-lpddr5x",
+        "ryzen-ai-max-plus-388-apu-128gb-lpddr5x",
+        "ryzen-ai-max-390-apu-128gb-lpddr5x",
+        "ryzen-ai-max-385-apu-128gb-lpddr5x",
+        "ryzen-ai-max-pro-380-apu-128gb-lpddr5x"
+      ]
     }
   ],
   "officialDateGaps": [

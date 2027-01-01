@@ -4,8 +4,8 @@ import notes from '../../data/sources/product-notes.json'
 import type { GPU } from './data'
 import { within } from './vendors'
 
-// Handheld gaming PCs mix processor documents with the spec pages of the device maker.
-export const isHandheld = (g: GPU) => g.form === 'handheld'
+// The GPU is part of the processor. Handheld gaming PCs add the spec pages of the device maker.
+export const isIntegrated = (g: GPU) => ['handheld', 'apu'].includes(g.form)
 
 const gaps: Record<string, string> = rules.gaps
 const unsupported = rules.unsupported.map(({ fields, reason }) => ({ pattern: new RegExp(fields), reason }))

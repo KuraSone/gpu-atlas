@@ -31,7 +31,23 @@
     "name": { "$ref": "#/definitions/text" },
     "arch": { "$ref": "#/definitions/text" },
     "category": { "enum": ["consumer", "workstation", "datacenter"] },
-    "form": { "enum": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "NPU", "HGX", "multi", "superchip", "console", "handheld"] },
+    "form": {
+      "enum": [
+        "desktop",
+        "laptop",
+        "PCIe",
+        "MXM",
+        "SXM",
+        "OAM",
+        "NPU",
+        "HGX",
+        "multi",
+        "superchip",
+        "console",
+        "handheld",
+        "apu"
+      ]
+    },
     "mem": { "type": "string" },
     "codenames": { "type": "array", "items": { "$ref": "#/definitions/text" } },
     "detail": { "type": "string" },
@@ -64,6 +80,7 @@
     "evidence": { "type": "object", "additionalProperties": { "$ref": "#/definitions/urls" } },
     "modded": { "type": "boolean" },
     "unlocked": { "$ref": "#/definitions/text" },
+    "unlockedCores": { "type": "boolean" },
     "explicitMemoryType": { "type": "boolean" },
     "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },
     "gameRenderingReason": { "$ref": "#/definitions/text" },

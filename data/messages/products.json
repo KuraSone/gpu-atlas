@@ -674,5 +674,21 @@
   "gaudi3-pcie": {
     "zh": "Intel 只列出 OAM 模组的算力，PCIe 卡的功耗上限较低，没有单列算力。",
     "en": "Intel lists compute figures only for the OAM module. The PCIe card has a lower power limit and no figures of its own."
+  },
+  "ryzen-ai-max-shared-memory": {
+    "zh": "GPU 核心 <1> 集成在处理器内。内存由处理器和 GPU 核心共用，没有独立显存，按处理器支持的最大容量 <2> GB 记录，整机可能装得更少。同规格的 PRO 与非 PRO 型号只列一条。",
+    "en": "<1> graphics are built into the processor. Memory is shared by the CPU and GPU, with no dedicated VRAM. The <2> GB listed is the most the processor supports, and a computer may have less. PRO and non-PRO models with the same specifications share one entry."
+  },
+  "ryzen-ai-max-not-sold-separately": {
+    "zh": "处理器焊在主板上，随整机出售，AMD 没有公布单独售价。",
+    "en": "The processor is soldered to the board and sold inside computers. AMD lists no separate price."
+  },
+  "dgx-spark-shared-memory": {
+    "zh": "GB10 超级芯片，单 GPU。价格为首发价，2026 年 2 月起涨到 4699 美元。内存由 CPU 和 GPU 共用，没有独立显存。功耗是 GB10 整颗芯片的，包含 CPU。",
+    "en": "GB10 superchip with one GPU. The price is from launch. It rose to US$4,699 in February 2026. Memory is shared by the CPU and GPU, with no dedicated VRAM. Power covers the whole GB10 chip, including the CPU."
+  },
+  "dgx-spark-shared-memory-64": {
+    "zh": "GB10 超级芯片，单 GPU。只由合作厂商出售。内存由 CPU 和 GPU 共用，没有独立显存。功耗是 GB10 整颗芯片的，包含 CPU。",
+    "en": "GB10 superchip with one GPU. Sold only by partner brands. Memory is shared by the CPU and GPU, with no dedicated VRAM. Power covers the whole GB10 chip, including the CPU."
   }
 }

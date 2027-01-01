@@ -923,6 +923,61 @@
     "mtt-s4000-pcie-48gb-gddr6": {
       "output": "有",
       "source": "mthreads-s4000"
+    },
+    "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-f7e86b0b86"
+    },
+    "ryzen-ai-max-pro-490-apu-192gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-163ced0118"
+    },
+    "ryzen-ai-max-pro-485-apu-192gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-1d34f7106a"
+    },
+    "ryzen-ai-max-plus-395-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-6d3fa52ed6"
+    },
+    "ryzen-ai-max-plus-392-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-9addf64b1f"
+    },
+    "ryzen-ai-max-plus-388-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-5f7f1d7df4"
+    },
+    "ryzen-ai-max-390-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-b207b11fc6"
+    },
+    "ryzen-ai-max-385-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-aeaee33dee"
+    },
+    "ryzen-ai-max-pro-380-apu-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "amd-com-9ccfb00197"
+    },
+    "dgx-spark-superchip-128gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "nvidia-com-57c5230e40"
+    },
+    "dgx-spark-superchip-64gb-lpddr5x": {
+      "output": "有",
+      "defaultMode": "默认开启",
+      "source": "nvidia-com-57c5230e40"
     }
   }
 }

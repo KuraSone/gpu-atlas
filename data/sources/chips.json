@@ -3650,6 +3650,17 @@
       "sourceCategory": "official"
     }
   },
+  "Gorgon Halo": {
+    "arch": "RDNA 3.5",
+    "process": {
+      "value": "TSMC 4 nm",
+      "status": "published",
+      "sources": [
+        "amd-com-f7e86b0b86"
+      ],
+      "sourceCategory": "official"
+    }
+  },
   "Strix Halo": {
     "arch": "RDNA 3.5",
     "process": {

@@ -77,7 +77,7 @@ test('the newest chart keeps every score', () => {
 })
 
 test('unlocked cards are twice as fast where the tensor cores were limited, and nowhere else', () => {
-  const cards = gpus.filter((g) => g.unlocked)
+  const cards = gpus.filter((g) => g.unlocked && !g.unlockedCores)
   assert(cards.length > 0)
   const doubled = new Set(['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
   for (const g of cards) {
@@ -95,7 +95,7 @@ test('unlocked cards are twice as fast where the tensor cores were limited, and 
         filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'memory_gb', false)
           .rows,
       ),
-      new Set(cards),
+      new Set(gpus.filter((g) => g.unlocked)),
     )
   const standard = filterCatalog(
     { ...emptyFilters, scope: [], vendor: [], version: ['standard'] },
@@ -103,6 +103,33 @@ test('unlocked cards are twice as fast where the tensor cores were limited, and 
     false,
   )
   assert(standard.rows.every((g) => !g.unlocked))
+})
+
+test('a card with unlocked cores has the units of the full chip and the memory of the original', () => {
+  const cards = gpus.filter((g) => g.unlockedCores)
+  assert(cards.length > 0)
+  for (const g of cards) {
+    const base = gpus.find(({ id }) => id === g.unlocked)!
+    for (const key of ['memory_gb', 'bandwidth_GBps', 'power_w', 'boost_mhz'])
+      assert.equal(g.values[key], base.values[key], g.id + ' ' + key)
+    for (const key of ['cuda_cores', 'fp32', 'fp64'])
+      assert(g.values[key]! > base.values[key]!, g.id + ' ' + key)
+    for (const key of ['fp16_acc32', 'int8']) assert(g.values[key]! > 0 && base.values[key] == null, key)
+    assert.equal(g.codenames.length, 1)
+  }
+})
+
+test('processors with large shared memory rank beside graphics cards', () => {
+  for (const [query, form] of [
+    ['AI Max+ 395', 'apu'],
+    ['DGX Spark', 'superchip'],
+  ] as const) {
+    const filters = { ...emptyFilters, scope: [form], vendor: [], version: [], query }
+    for (const key of ['fp32', 'memory_gb']) {
+      const { rows } = filterCatalog(filters, key, true)
+      assert(rows.length > 0 && rows.every((g) => g.form === form), query + ' ' + key)
+    }
+  }
 })
 
 test('modified cards are found by any of their names', () => {

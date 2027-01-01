@@ -1870,5 +1870,191 @@
       "l2": "estimated",
       "lanes": "official"
     }
+  },
+  "dgx-spark-superchip-128gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["nvidia-com-57c5230e40"],
+    "base": {
+      "memory_gb": [128, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["nvidia-com-57c5230e40"]],
+      "bandwidth_GBps": [273, "published", ["nvidia-com-57c5230e40"]],
+      "mem_rate": [8.533, "published", ["docs-nvidia-com-e405029519"]],
+      "cuda_cores": [6144, "published", ["nvidia-com-47fce1617f"]],
+      "boost_mhz": [2400, "published", ["nvidia-com-47fce1617f"]],
+      "sm": [48, "published", ["nvidia-com-47fce1617f"]],
+      "tensor": [48, "published", ["nvidia-com-47fce1617f"]],
+      "rt": [48, "published", ["nvidia-com-47fce1617f"]],
+      "l2": [24, "published", ["nvidia-com-47fce1617f"]],
+      "fp32": [29.491, "derived", ["nvidia-com-47fce1617f"], "{specs.gb10-fp32}"],
+      "fp64": [
+        0.461,
+        "derived",
+        ["nvidia-com-47fce1617f", "docs-nvidia-com-4a7b345c32"],
+        "{specs.gb10-fp64}"
+      ],
+      "fp4_sparse": [1000, "published", ["nvidia-com-57c5230e40"]],
+      "ai_tops": [1000, "published", ["docs-nvidia-com-e405029519"]],
+      "fp4_acc32": [500, "derived", ["nvidia-com-57c5230e40"], "{specs.gb10-half-sparse-fp4}"],
+      "fp8_acc32": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "fp6_acc32": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "int8": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "fp16_acc32": [
+        125,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/4}"
+      ],
+      "bf16_acc32": [
+        125,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/4}"
+      ],
+      "tf32": [
+        62.5,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/8}"
+      ],
+      "power_w": [140, "published", ["nvidia-com-57c5230e40"]],
+      "release": ["2025-10-13", "published", ["nvidianews-nvidia-com-6b2f4cd35f"]],
+      "msrp": [3999, "published", ["forums-developer-nvidia-com-75efd81d8c"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "cuda_cores": "official",
+      "boost_mhz": "official",
+      "sm": "official",
+      "tensor": "official",
+      "rt": "official",
+      "l2": "official",
+      "fp32": "estimated",
+      "fp64": "estimated",
+      "fp4_sparse": "official",
+      "ai_tops": "official",
+      "fp4_acc32": "estimated",
+      "fp8_acc32": "estimated",
+      "fp6_acc32": "estimated",
+      "int8": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "tf32": "estimated",
+      "power_w": "official",
+      "release": "official",
+      "msrp": "official"
+    }
+  },
+  "dgx-spark-superchip-64gb-lpddr5x": {
+    "memoryType": "LPDDR5X",
+    "sources": ["nvidia-com-57c5230e40"],
+    "base": {
+      "memory_gb": [64, "published"]
+    },
+    "overrides": {
+      "bus_bits": [256, "published", ["nvidia-com-57c5230e40"]],
+      "bandwidth_GBps": [273, "published", ["nvidia-com-57c5230e40"]],
+      "mem_rate": [8.533, "published", ["docs-nvidia-com-e405029519"]],
+      "cuda_cores": [6144, "published", ["nvidia-com-47fce1617f"]],
+      "boost_mhz": [2400, "published", ["nvidia-com-47fce1617f"]],
+      "sm": [48, "published", ["nvidia-com-47fce1617f"]],
+      "tensor": [48, "published", ["nvidia-com-47fce1617f"]],
+      "rt": [48, "published", ["nvidia-com-47fce1617f"]],
+      "l2": [24, "published", ["nvidia-com-47fce1617f"]],
+      "fp32": [29.491, "derived", ["nvidia-com-47fce1617f"], "{specs.gb10-fp32}"],
+      "fp64": [
+        0.461,
+        "derived",
+        ["nvidia-com-47fce1617f", "docs-nvidia-com-4a7b345c32"],
+        "{specs.gb10-fp64}"
+      ],
+      "fp4_sparse": [1000, "published", ["nvidia-com-57c5230e40"]],
+      "ai_tops": [1000, "published", ["docs-nvidia-com-e405029519"]],
+      "fp4_acc32": [500, "derived", ["nvidia-com-57c5230e40"], "{specs.gb10-half-sparse-fp4}"],
+      "fp8_acc32": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "fp6_acc32": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "int8": [
+        250,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/2}"
+      ],
+      "fp16_acc32": [
+        125,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/4}"
+      ],
+      "bf16_acc32": [
+        125,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/4}"
+      ],
+      "tf32": [
+        62.5,
+        "derived",
+        ["nvidia-com-57c5230e40", "forums-developer-nvidia-com-b4dddb6884"],
+        "{specs.gb10-from-fp4|1/8}"
+      ],
+      "power_w": [140, "published", ["nvidia-com-57c5230e40"]],
+      "release": ["2026-10-02", "reference", ["back2gaming-com-e82b780ec8"]],
+      "msrp": [4999, "reference", ["back2gaming-com-e82b780ec8"]]
+    },
+    "sourceCategories": {
+      "memory_gb": "official",
+      "bus_bits": "official",
+      "bandwidth_GBps": "official",
+      "mem_rate": "official",
+      "cuda_cores": "official",
+      "boost_mhz": "official",
+      "sm": "official",
+      "tensor": "official",
+      "rt": "official",
+      "l2": "official",
+      "fp32": "estimated",
+      "fp64": "estimated",
+      "fp4_sparse": "official",
+      "ai_tops": "official",
+      "fp4_acc32": "estimated",
+      "fp8_acc32": "estimated",
+      "fp6_acc32": "estimated",
+      "int8": "estimated",
+      "fp16_acc32": "estimated",
+      "bf16_acc32": "estimated",
+      "tf32": "estimated",
+      "power_w": "official",
+      "release": "media",
+      "msrp": "media"
+    }
   }
 }

@@ -18,5 +18,37 @@
   "sparse": {
     "zh": "没有解锁后的稀疏算力资料。",
     "en": "No sparse results after unlocking are available."
+  },
+  "cores": {
+    "zh": "只有用 <1> 核心的 <2> 能这样解锁，由 nv-uefi-unlocker 在开机时打开出厂屏蔽的单元。CUDA 核心从 <3> 个增加到 <4> 个，RT Core 和 Tensor Core 也随之启用。显存、位宽和功耗上限不变。目前只有一张卡解锁到全部核心，另一张只到 1536 个，能开多少看芯片体质。每次冷启动都要重新解锁，长期稳定性没有验证。",
+    "en": "Only a <2> built on the <1> chip can be unlocked this way. nv-uefi-unlocker turns on units disabled at the factory each time the computer starts. CUDA cores go from <3> to <4>, and the RT and Tensor Cores come on with them. Memory, bus width and the power limit do not change. So far one card has reached every core and another stopped at 1,536, so results depend on the chip. The unlock must be repeated after every cold start, and long-term stability is untested."
+  },
+  "coresFp32": {
+    "zh": "<1> 个 CUDA 核心 × 2 × 原卡加速频率 <2> MHz。",
+    "en": "<1> CUDA cores × 2 × the <2> MHz boost clock of the original card."
+  },
+  "coresFp16": {
+    "zh": "FP32 的 8 倍。同一张卡用 FP16 和 FP32 累加的实测速度相近，说明解锁后没有 FP32 累加的半速限制。",
+    "en": "8 × FP32. One card measured nearly the same speed with FP16 and FP32 accumulation, so the half-speed limit on FP32 accumulation does not apply after the unlock."
+  },
+  "coresRatio": {
+    "zh": "按同核心的 <1> 换算，与 FP32 的比例相同。",
+    "en": "Uses the same ratio to FP32 as the <1>, which has the same chip."
+  },
+  "coresUnits": {
+    "zh": "与同核心、同为 <2> 个 SM 的 <1> 相同。",
+    "en": "Same as the <1>, which has the same chip and <2> SMs."
+  },
+  "coresFp64": {
+    "zh": "按 Turing 的比例，FP32 ÷ 32。",
+    "en": "FP32 ÷ 32, the Turing ratio."
+  },
+  "coresTest": {
+    "zh": "同一张卡实测 <1> 峰值：<2> → <3> TFLOPS，受 90 W 功耗上限限制。",
+    "en": "Measured <1> peak on one card: <2> → <3> TFLOPS, held back by its 90 W power limit."
+  },
+  "coresTops": {
+    "zh": "取稠密 INT8 峰值，与其他 Turing 显卡口径相同。",
+    "en": "The dense INT8 peak, as for other Turing cards."
   }
 }

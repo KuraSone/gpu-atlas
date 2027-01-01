@@ -45,7 +45,8 @@
           "multi",
           "superchip",
           "console",
-          "handheld"
+          "handheld",
+          "apu"
         ]
       },
       "notes": {

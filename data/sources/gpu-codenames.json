@@ -11160,5 +11160,115 @@
       "intel-gaudi3-paper"
     ],
     "sourceCategory": "official"
+  },
+  "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x": {
+    "codes": [
+      "Gorgon Halo"
+    ],
+    "sources": [
+      "amd-com-f7e86b0b86"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-pro-490-apu-192gb-lpddr5x": {
+    "codes": [
+      "Gorgon Halo"
+    ],
+    "sources": [
+      "amd-com-163ced0118"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-pro-485-apu-192gb-lpddr5x": {
+    "codes": [
+      "Gorgon Halo"
+    ],
+    "sources": [
+      "amd-com-1d34f7106a"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-plus-395-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-6d3fa52ed6"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-plus-392-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-9addf64b1f"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-plus-388-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-5f7f1d7df4"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-390-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-b207b11fc6"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-385-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-aeaee33dee"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "ryzen-ai-max-pro-380-apu-128gb-lpddr5x": {
+    "codes": [
+      "Strix Halo"
+    ],
+    "sources": [
+      "amd-com-9ccfb00197"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "dgx-spark-superchip-128gb-lpddr5x": {
+    "codes": [
+      "GB10"
+    ],
+    "sources": [
+      "nvidia-com-57c5230e40"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
+  },
+  "dgx-spark-superchip-64gb-lpddr5x": {
+    "codes": [
+      "GB10"
+    ],
+    "sources": [
+      "nvidia-com-57c5230e40"
+    ],
+    "status": "published",
+    "sourceCategory": "official"
   }
 }

@@ -680,6 +680,74 @@
     "playstation-5-pro-console-16gb-gddr6": [
       "PS5 Pro",
       "PS5Pro"
+    ],
+    "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x": [
+      "AI Max+ PRO 495",
+      "Radeon 8065S",
+      "Gorgon Halo",
+      "APU",
+      "Ryzen AI Halo"
+    ],
+    "ryzen-ai-max-pro-490-apu-192gb-lpddr5x": [
+      "AI Max PRO 490",
+      "Radeon 8050S",
+      "Gorgon Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-pro-485-apu-192gb-lpddr5x": [
+      "AI Max PRO 485",
+      "Radeon 8050S",
+      "Gorgon Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-plus-395-apu-128gb-lpddr5x": [
+      "AI Max+ 395",
+      "Radeon 8060S",
+      "Strix Halo",
+      "APU",
+      "Ryzen AI Halo"
+    ],
+    "ryzen-ai-max-plus-392-apu-128gb-lpddr5x": [
+      "AI Max+ 392",
+      "Radeon 8060S",
+      "Strix Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-plus-388-apu-128gb-lpddr5x": [
+      "AI Max+ 388",
+      "Radeon 8060S",
+      "Strix Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-390-apu-128gb-lpddr5x": [
+      "AI Max 390",
+      "Radeon 8050S",
+      "Strix Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-385-apu-128gb-lpddr5x": [
+      "AI Max 385",
+      "Radeon 8050S",
+      "Strix Halo",
+      "APU"
+    ],
+    "ryzen-ai-max-pro-380-apu-128gb-lpddr5x": [
+      "AI Max PRO 380",
+      "Radeon 8040S",
+      "Strix Halo",
+      "APU"
+    ],
+    "dgx-spark-superchip-128gb-lpddr5x": [
+      "GB10",
+      "Project DIGITS",
+      "Grace Blackwell",
+      "NVIDIA DGX Spark"
+    ],
+    "dgx-spark-superchip-64gb-lpddr5x": [
+      "GB10",
+      "Project DIGITS",
+      "Grace Blackwell",
+      "NVIDIA DGX Spark"
     ]
   },
   "vendorAliases": {

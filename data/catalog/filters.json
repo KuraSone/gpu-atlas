@@ -36,6 +36,8 @@
   "formHints": {
     "desktop": "用于桌面电脑和工作站的显卡。",
     "PCIe": "用于计算或服务器的 PCIe 加速卡，部分型号支持视频输出。",
+    "superchip": "CPU 和 GPU 封装在一起的模组，例如 GB200 和 DGX Spark 用的 GB10。",
+    "apu": "GPU 核心集成在处理器内，和 CPU 共用大容量内存，例如 Ryzen AI Max。普通核显不收录。",
     "handheld": "运行 Windows 或 SteamOS 的 x86 掌机，GPU 核心集成在处理器内。"
   },
   "displayModes": {
@@ -58,6 +60,7 @@
     "single": "全部单卡",
     "multi": "多 GPU 显卡",
     "superchip": "超级芯片",
+    "apu": "APU",
     "console": "游戏主机",
     "handheld": "PC 掌机"
   },

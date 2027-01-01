@@ -382,5 +382,21 @@
   "1-024-cuda-cores-over": {
     "zh": "1024 个 CUDA 核心 ÷ Turing 每个 SM 的 64 个核心。",
     "en": "1,024 CUDA cores ÷ 64 cores per Turing SM."
+  },
+  "gb10-half-sparse-fp4": {
+    "zh": "NVIDIA 只公布稀疏 FP4 峰值 1 PFLOPS，稠密值取一半。",
+    "en": "NVIDIA lists only the sparse FP4 peak of 1 PFLOPS. The dense figure is half of it."
+  },
+  "gb10-from-fp4": {
+    "zh": "NVIDIA 只公布稀疏 FP4 峰值 1 PFLOPS，按稠密 FP4 的 <1> 换算。NVIDIA 论坛的同机实测显示，FP32 累加没有半速限制。",
+    "en": "NVIDIA lists only the sparse FP4 peak of 1 PFLOPS. This is <1> of the dense FP4 peak. Measurements on the NVIDIA forum show no half-speed limit with FP32 accumulation."
+  },
+  "gb10-fp32": {
+    "zh": "6144 个 CUDA 核心 × 2 × 2.4 GHz 加速频率。",
+    "en": "6,144 CUDA cores × 2 × the 2.4 GHz boost clock."
+  },
+  "gb10-fp64": {
+    "zh": "按 Blackwell 的比例，FP32 ÷ 64。",
+    "en": "FP32 ÷ 64, the Blackwell ratio."
   }
 }

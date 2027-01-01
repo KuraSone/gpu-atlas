@@ -62,9 +62,11 @@ function hydrate(p: (typeof products)[number]) {
           ? '游戏主机'
           : form === 'handheld'
             ? 'PC 掌机'
-            : category === 'datacenter'
-              ? form
-              : ''
+            : form === 'apu'
+              ? 'APU'
+              : category === 'datacenter'
+                ? form
+                : ''
   const sources: string[] = []
   return {
     name,
@@ -88,6 +90,8 @@ export type GPU = ReturnType<typeof hydrate> & {
   modded?: boolean
   /** The original card, for one whose tensor cores were unlocked by software. */
   unlocked?: string
+  /** The unlock also turned on units that the maker had disabled. */
+  unlockedCores?: boolean
   explicitMemoryType?: boolean
   attrs?: Record<string, string>
   calculations?: Record<string, string>

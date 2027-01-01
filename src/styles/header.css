@@ -21,9 +21,7 @@ nav button {
   justify-content: center;
 }
 header {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  background: color-mix(in srgb, var(--card) 72%, var(--bg));
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;

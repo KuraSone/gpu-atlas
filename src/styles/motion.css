@@ -55,18 +55,9 @@
 .app:not(.fullscreen-mode) {
   touch-action: pan-y pinch-zoom;
 }
-/* What is drawn anew with every frame waits, or gives way to a plain colour that looks the same. */
+/* What is drawn anew with every frame waits. */
 .turning .fan {
   animation-play-state: paused !important;
-}
-.turning > header {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (width >= 47.5625rem) {
-  .turning > header {
-    background: color-mix(in srgb, var(--card) 72%, var(--bg));
-  }
 }
 .last-page {
   position: fixed;

@@ -18,19 +18,17 @@ test('the font comes with the site', async ({ page }) => {
   expect(await hasFont(page)).toBe(false)
 })
 
-test('the wishes set in the system are followed', async ({ page }) => {
-  const header = page.locator('header')
-  const styles = () =>
-    header.evaluate((e) => {
+test('a wish for more contrast is followed', async ({ page }) => {
+  const contrast = () =>
+    page.evaluate(() => {
       const canvas = document.createElement('canvas').getContext('2d')!
-      const rgba = (color: string) => {
-        canvas.clearRect(0, 0, 1, 1)
+      const rgb = (color: string) => {
         canvas.fillStyle = color
         canvas.fillRect(0, 0, 1, 1)
         return [...canvas.getImageData(0, 0, 1, 1).data]
       }
       const light = (color: string) => {
-        const [r, g, b] = rgba(color)
+        const [r, g, b] = rgb(color)
           .slice(0, 3)
           .map((c) => (c / 255 <= 0.04045 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4)) as [
           number,
@@ -41,19 +39,9 @@ test('the wishes set in the system are followed', async ({ page }) => {
       }
       const [text, back] = ['.headings', '.panel'].map((s) => getComputedStyle(document.querySelector(s)!))
       const [a, b] = [light(text!.color), light(back!.backgroundColor)]
-      const { backgroundColor, backdropFilter } = getComputedStyle(e)
-      return {
-        solid: rgba(backgroundColor)[3] === 255,
-        blurred: backdropFilter !== 'none',
-        contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
-      }
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
     })
   const system = await page.context().newCDPSession(page)
-  const wish = (name: string, value: string) =>
-    system.send('Emulation.setEmulatedMedia', { features: [{ name, value }] })
-  expect(await styles()).toMatchObject({ solid: false, blurred: true })
-  await wish('prefers-reduced-transparency', 'reduce')
-  await expect.poll(styles).toMatchObject({ solid: true, blurred: false })
   for (const scheme of ['light', 'dark']) {
     await system.send('Emulation.setEmulatedMedia', {
       features: [
@@ -62,7 +50,7 @@ test('the wishes set in the system are followed', async ({ page }) => {
       ],
     })
     // The level that WCAG calls enhanced.
-    await expect.poll(async () => (await styles()).contrast, scheme).toBeGreaterThan(7)
+    await expect.poll(contrast, scheme).toBeGreaterThan(7)
   }
 })
 

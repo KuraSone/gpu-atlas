@@ -249,3 +249,23 @@ test('the tick sits in the middle of its box', async ({ page }) => {
   expect(Math.abs(tick.x + tick.width / 2 - outer.x - outer.width / 2)).toBeLessThan(0.6)
   expect(Math.abs(tick.y + tick.height / 2 - outer.y - outer.height / 2)).toBeLessThan(0.6)
 })
+
+// An iPhone drew the blur of the page behind in parts only, and names showed through the words on top.
+for (const theme of ['light', 'dark'] as const)
+  test('what floats above the list hides it, ' + theme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openPage(page, 'compute')
+    await page.evaluate(() => scrollTo(0, 2000))
+    await expect(page.locator('.to-top')).toBeVisible()
+    const seeThrough = (selector: string) =>
+      page.locator(selector).evaluate((e) => {
+        const ctx = document.createElement('canvas').getContext('2d')!
+        ctx.fillStyle = getComputedStyle(e).backgroundColor
+        ctx.fillRect(0, 0, 1, 1)
+        return ctx.getImageData(0, 0, 1, 1).data[3]
+      })
+    for (const selector of ['header', '.to-top']) expect(await seeThrough(selector), selector).toBe(255)
+    await page.getByRole('button', { name: '选卡' }).click()
+    expect(await seeThrough('.select-bar')).toBe(255)
+  })

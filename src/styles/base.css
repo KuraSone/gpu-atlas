@@ -60,10 +60,7 @@ html {
   /* Legacy aliases mapped to shadcn tokens */
   --bg: var(--background);
   --card: var(--card-surface);
-  /* What lies above the page lets some of it through. */
-  --glass: color-mix(in srgb, var(--card) 72%, transparent);
   --shade: 28%;
-  --blur: blur(20px) saturate(180%);
   --line: var(--border);
   --ink: var(--foreground);
   --muted: var(--muted-foreground);
@@ -116,9 +113,7 @@ html.dark {
 /* Wishes of the reader, set in their system. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --glass: var(--card);
     --shade: 55%;
-    --blur: none;
   }
 }
 @media (prefers-contrast: more) {
@@ -129,7 +124,6 @@ html.dark {
     --accent-foreground: #005541;
     --border: #7d8996;
     --input: #5f6b78;
-    --glass: var(--card);
   }
   html.dark {
     --foreground: #ffffff;

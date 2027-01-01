@@ -1,4 +1,5 @@
-import { useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useLayoutEffect, useState, type ComponentType } from 'react'
+import { calm } from '../lib/motion'
 import { Button } from './ui/button'
 
 type Translate = (text: string) => string
@@ -22,6 +23,9 @@ export function onDemand<P extends { t: Translate }>({ ready, load }: Source<P>)
       return () => {
         here = false
       }
+    }, [View])
+    useLayoutEffect(() => {
+      if (View) calm()
     }, [View])
     if (View) return <View {...props} />
     const { t } = props

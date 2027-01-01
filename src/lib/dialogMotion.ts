@@ -10,12 +10,14 @@ const sheet = matchMedia('(width <= 47.5rem)')
 const opening = () => (sheet.matches ? spring(0.42) : spring(0.4, 0.8))
 const closing = (velocity = 0) => spring(sheet.matches ? 0.38 : 0.32, 1, velocity)
 
+// A row opens the same card wherever it is clicked, so the card comes from the row and not from a part of it.
 // Safari does not focus a clicked button, so the focus cannot tell what opened a dialog.
 let clicked: Element | undefined
 addEventListener(
   'click',
   ({ target }) => {
-    if (target instanceof Element) clicked = target.closest('.item, tr, li, button, a') ?? undefined
+    if (target instanceof Element)
+      clicked = target.closest('.item, tr, li') ?? target.closest('button, a') ?? undefined
   },
   true,
 )

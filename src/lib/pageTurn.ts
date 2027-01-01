@@ -1,13 +1,12 @@
 // The pages lie side by side like their tabs. A new one pushes the last one out of the window.
 import { Component, type RefObject } from 'react'
 
+import { calm } from './motion'
 import { followFinger } from './pageSwipe'
 import { spring } from './spring'
 
 const shiftOf = (e: Element) => new DOMMatrix(getComputedStyle(e).transform).e
 
-// The browser skips these until they are on the screen, so their entrances only start with the next frame.
-const late = '.chart i, [data-slot=checkbox] svg'
 const row = '.item, tbody tr'
 
 /** A copy of what is on the screen. A long list would take too long, so blank space stands in for its other rows. */
@@ -103,6 +102,7 @@ export class PageTurn extends Component<Props> {
   }
 
   override componentDidMount() {
+    calm()
     this.forget = followFinger(this.main.parentElement!, this)
   }
   override componentWillUnmount() {
@@ -128,7 +128,7 @@ export class PageTurn extends Component<Props> {
   override componentDidUpdate(last: Props, _state: unknown, before: Before | null) {
     if (last.slides && !this.props.slides) this.arrive()
     if (last.tab === this.props.tab) return
-    this.calm()
+    calm()
     if (!before) return
     const { main } = this
     const { shift, velocity, element, scroll } = before
@@ -143,16 +143,6 @@ export class PageTurn extends Component<Props> {
     main.style.visibility = known ? 'hidden' : ''
     this.put(shift + way)
     if (!this.held) this.run(velocity, true)
-  }
-
-  /** Bars that grow, ticks that pop and marks that slide are for changes within a page. */
-  calm() {
-    // A tick joins its box one step later, still before the page is drawn.
-    queueMicrotask(() => {
-      const view = this.main.lastElementChild!
-      for (const mark of view.querySelectorAll<HTMLElement | SVGElement>(late)) mark.style.animation = 'none'
-      for (const animation of view.getAnimations({ subtree: true })) animation.finish()
-    })
   }
 
   /** Every page of the strip, with its distance from the current one. */

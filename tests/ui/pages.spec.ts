@@ -1415,6 +1415,70 @@ for (const width of [390, 1280])
     }
   })
 
+for (const name of pageNames)
+  test('nothing plays its entrance when the page is loaded, ' + name, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    for (const i of [0, 1]) {
+      await page.locator('.ranking-row .name').nth(i).click()
+      await page.locator('.card-actions button').last().click()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+    }
+    await openPage(page, name)
+    await page.addInitScript(() => {
+      const seen = new Set<string>()
+      Object.assign(globalThis, { seen })
+      const look = () => {
+        for (const animation of document.getAnimations()) {
+          const { target } = animation.effect as KeyframeEffect
+          // The fans of a picture may spin.
+          if (!(animation instanceof CSSAnimation) || animation.playState !== 'running') continue
+          if (target!.matches('.fan') || target!.getBoundingClientRect().top > innerHeight) continue
+          seen.add(animation.animationName + ' ' + target!.outerHTML.slice(0, 80))
+        }
+        requestAnimationFrame(look)
+      }
+      look()
+    })
+    await page.reload()
+    await page.locator('.toolbar').waitFor()
+    await page.waitForTimeout(400)
+    const seen = () => page.evaluate(() => [...(Reflect.get(globalThis, 'seen') as Set<string>)])
+    expect(await seen()).toEqual([])
+    if (name === 'compare') return
+    // A click still turns the arrow.
+    await page.locator('.sort').click()
+    await expect.poll(async () => (await seen()).join()).toContain('turn')
+  })
+
+test('a card opens from its row, wherever the row is clicked', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.evaluate(() => {
+    const starts: string[] = []
+    Object.assign(globalThis, { starts })
+    const { animate } = Element.prototype
+    Element.prototype.animate = function (...args) {
+      const start = (args[0] as Keyframe[])[0]!.transform
+      // Another animation only fades it. The first time a notice may come before it.
+      if (start && this.matches('[data-slot=dialog-content]:not(.loading)')) starts.push(String(start))
+      return animate.apply(this, args)
+    }
+  })
+  const rows = page.locator('.ranking-row')
+  for (const row of [0, 4])
+    for (const part of ['.name', '.chart', '.rank']) {
+      await rows.nth(row).locator(part).click()
+      await page.getByRole('dialog').waitFor()
+      await page.waitForTimeout(500)
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await page.waitForTimeout(400)
+    }
+  const starts = await page.evaluate(() => Reflect.get(globalThis, 'starts') as string[])
+  expect(starts.length).toBeGreaterThanOrEqual(5)
+  // One place for each of the two rows.
+  expect(new Set(starts).size, starts.join()).toBe(2)
+})
+
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {
   const tab = page.locator('nav button').nth(pages.dies)
   await tab.dispatchEvent('pointerup', { pointerType: 'touch', bubbles: true })

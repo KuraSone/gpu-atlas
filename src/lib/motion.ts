@@ -30,6 +30,25 @@ export function useSlidingMark(
   }, [row, current, mark, value])
 }
 
+// The browser skips these until they are on the screen, so their entrances only start with the next frame.
+const late = '.chart i, [data-slot=checkbox] svg, .in-comparison'
+
+/**
+ * Shows a page that has just come as it is. Bars that grow, ticks that pop and arrows that turn answer a click within
+ * a page. While a page loads, they would only stutter.
+ */
+export function calm() {
+  // A tick joins its box one step later, still before the page is drawn.
+  queueMicrotask(() => {
+    const view = document.querySelector('main')?.lastElementChild
+    for (const mark of view?.querySelectorAll<HTMLElement | SVGElement>(late) ?? [])
+      mark.style.animation = 'none'
+    for (const part of [view, document.querySelector('header')])
+      for (const animation of part?.getAnimations({ subtree: true }) ?? [])
+        if (part === view || animation instanceof CSSAnimation) animation.finish()
+  })
+}
+
 // The copies that still fade from the last change are not part of the list, nor is the space for the rows to come.
 const listed = ':is(.ranking-row, tbody tr):not(.gone, .rest)'
 

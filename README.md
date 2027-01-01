@@ -8,17 +8,17 @@
 
 - **算力天梯**：按 AI 算力、显存容量或带宽排名
 - **游戏天梯**：按 3DMark 成绩排名，老显卡看 Fire Strike
-- **规格库**：NVIDIA、AMD、Intel、摩尔线程、华为昇腾、寒武纪、昆仑芯、海光、壁仞、沐曦和 PC 掌机
+- **规格库**：NVIDIA、AMD、Intel 和国产显卡，还有 PC 掌机
 - **GPU 核心**：每颗芯片的完整规格，以及哪些显卡用了它
 - **显卡对比**：最多四款并排看
 
 ## 本地运行
 
-需要 Node.js 24。
+需要 Node.js 22.18 或更高版本。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-改数据前看[数据口径](./data/NOTES.md)，其他约定见 [AGENTS.md](./AGENTS.md)。
+参与修改前请看[工作约定](./AGENTS.md)和[数据口径](./data/NOTES.md)。

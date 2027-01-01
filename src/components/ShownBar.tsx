@@ -24,7 +24,7 @@ export function ShownBar({
     <div className="hidden-bar" role="region" aria-label={t(only ? '只看选中的显卡' : '已隐藏')}>
       <span className="hidden-bar-label">
         {only ? <Eye /> : <EyeOff />}
-        {t(only ? '只看' : '已隐藏')} {items.length}
+        {t(only ? '只显示' : '已隐藏')} {items.length}
       </span>
       <div className="hidden-chips">
         {items.map((item) => (

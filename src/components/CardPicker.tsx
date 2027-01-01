@@ -8,7 +8,7 @@ import { compactText } from '../catalog/search'
 import { flip } from '../lib/utils'
 
 type Translate = (text: string) => string
-type Card = { id: string; name: string; detail: string; value?: string }
+type Card = { id: string; name: string; detail: string }
 
 // Memoized, so ticking one card does not draw the whole list again.
 const CardOption = memo(function CardOption({
@@ -27,7 +27,6 @@ const CardOption = memo(function CardOption({
         <b>{row.name}</b>
         <small>{row.detail}</small>
       </span>
-      {row.value && <strong>{row.value}</strong>}
     </label>
   )
 })

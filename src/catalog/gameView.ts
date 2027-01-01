@@ -111,3 +111,11 @@ export function filterScores(view: GameView, t: (text: string) => string) {
     )
   return { pool, found, matches }
 }
+
+/** Equal scores share a rank, and ranks keep their meaning when the order is reversed. */
+export function ranksOf(best: Score[]) {
+  const ranks = new Map<number, string>()
+  for (const [i, { score }] of best.entries())
+    if (!ranks.has(score)) ranks.set(score, String(i + 1).padStart(2, '0'))
+  return ({ score }: Score) => ranks.get(score)!
+}

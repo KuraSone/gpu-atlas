@@ -49,11 +49,6 @@
 .picker-list .option > span {
   white-space: normal;
 }
-.picker-list strong {
-  white-space: nowrap;
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
 .picker-list p {
   text-align: center;
   padding: 1.25rem;

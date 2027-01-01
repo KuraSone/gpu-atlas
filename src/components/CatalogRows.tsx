@@ -11,9 +11,11 @@ import { barStyle, chipName, textsFor, useMeasure } from './gpuDisplay'
 // `show` has to be stable.
 type Picked = { picked: boolean; ticked: boolean | undefined }
 
-// A click anywhere in a row opens the card, unless it ends a selection of text.
+// A click anywhere in a row opens the card, unless it ends a selection of text there.
 export const openRow = (open: () => void) => (e: MouseEvent) => {
-  if (!(e.target as Element).closest('button') && !String(getSelection())) open()
+  const selected = getSelection()
+  if (String(selected) && selected!.containsNode(e.currentTarget as Node, true)) return
+  if (!(e.target as Element).closest('button')) open()
 }
 
 type Common = { g: ListedGPU; english: boolean; show: (g: ListedGPU) => void }

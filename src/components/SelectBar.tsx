@@ -3,7 +3,9 @@ import { Eye, EyeOff, Scale, X } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { maxPicked } from '../catalog/usePicked'
 import { addLayer } from '../lib/navigation'
+import { firstSection, type ShareData } from '../lib/shareImage'
 import type { Selection } from '../lib/useSelection'
+import ShareImage from './ShareImage'
 import { Button } from './ui/button'
 
 /** Says what can be done with the cards ticked in the list. It rises from the bottom edge while cards are ticked. */
@@ -13,6 +15,7 @@ export default function SelectBar({
   apply,
   comparable,
   compare,
+  share,
   t,
 }: {
   selection: Selection
@@ -22,6 +25,7 @@ export default function SelectBar({
   /** Those of the cards that have specifications to compare. */
   comparable: (ids: string[]) => ListedGPU[]
   compare: (cards: ListedGPU[]) => void
+  share: (ids: string[]) => ShareData
   t: (text: string) => string
 }) {
   const on = !!ids
@@ -50,7 +54,8 @@ export default function SelectBar({
     run()
   }
   const actions = [
-    { label: '隐藏', icon: <EyeOff />, run: () => apply(false, chosen) },
+    { label: '只看', icon: <Eye />, run: () => apply(true, chosen) },
+    { label: '不看', icon: <EyeOff />, run: () => apply(false, chosen) },
     {
       label: '对比',
       icon: <Scale />,
@@ -58,7 +63,6 @@ export default function SelectBar({
       disabled: !fits,
       title: '选 2 到 4 款有规格资料的显卡来对比',
     },
-    { label: '只看所选', icon: <Eye />, run: () => apply(true, chosen), primary: true },
   ]
   return (
     <div className={'select-bar' + (on ? ' on' : '')} role="region" aria-label={t('选择显卡')} inert={!on}>
@@ -66,15 +70,20 @@ export default function SelectBar({
       <span className="select-count" aria-live={on ? 'polite' : undefined}>
         {chosen.length ? t('已选 <1> 款').replace('<1>', String(chosen.length)) : t('点选榜单里的显卡')}
       </span>
-      <button className="select-all" onClick={() => set(full ? [] : [...new Set([...chosen, ...listed])])}>
-        {t(full ? '全不选' : '全选')}
-      </button>
+      <div className="select-all">
+        <button disabled={full} onClick={() => set([...new Set([...chosen, ...listed])])}>
+          {t('全选')}
+        </button>
+        <button disabled={!chosen.length} onClick={() => set([])}>
+          {t('清空')}
+        </button>
+      </div>
       <div className="select-actions">
-        {actions.map(({ label, icon, run, primary, disabled, title }) => (
+        {actions.map(({ label, icon, run, disabled, title }) => (
           <Button
             key={label}
-            variant={primary ? 'default' : 'outline'}
-            className={primary ? 'primary' : 'tool'}
+            variant="outline"
+            className="tool"
             disabled={!chosen.length || disabled}
             title={title && t(title)}
             onClick={finish(run)}
@@ -83,6 +92,13 @@ export default function SelectBar({
             {t(label)}
           </Button>
         ))}
+        {/* The ticks stay below the picture, for whatever comes next. */}
+        <ShareImage
+          t={t}
+          ticked
+          disabled={!on || !firstSection(share(chosen)).rows.length}
+          build={() => share(chosen)}
+        />
       </div>
       <Button variant="ghost" size="icon-sm" className="select-close" aria-label={t('取消')} onClick={stop}>
         <X />

@@ -71,7 +71,7 @@ export default function CatalogFilters({
         if (group === 'arch') {
           const totals = new Map(items.map(({ id, count }) => [id, count]))
           return (
-            <Facet key={group} title={t(headings[group])} picked={names} folded>
+            <Facet t={t} key={group} title={t(headings[group])} picked={names} folded>
               <ArchitectureGroups
                 ids={[...totals.keys()]}
                 selected={selected}
@@ -94,6 +94,7 @@ export default function CatalogFilters({
         }
         return (
           <Facet
+            t={t}
             key={group}
             title={t(headings[group])}
             picked={names}

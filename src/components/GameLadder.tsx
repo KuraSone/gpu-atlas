@@ -1,5 +1,4 @@
 import { cn, wrapAfterDots } from '../lib/utils'
-import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
@@ -8,9 +7,16 @@ import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
 import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
 import { conditionsOf } from '../catalog/gameConditions'
-import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
+import {
+  filterScores,
+  firstGameView,
+  openTest,
+  ranksOf,
+  switchTest,
+  type GameView,
+} from '../catalog/gameView'
 import { sections } from '../catalog/sections'
-import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
+import { everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
 import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
 import { baseAction, type CardAction } from '../lib/dialog'
@@ -20,6 +26,7 @@ import { useSelection } from '../lib/useSelection'
 import { openRow, Rank } from './CatalogRows'
 import Choices from './Choices'
 import FilterBar from './FilterBar'
+import { gameImage } from './gameImage'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
@@ -60,19 +67,22 @@ export default function GameLadder({
   useEffect(() => save('tab', 'test', view.test), [view.test])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
   const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
-  const reset = () => setView((prev = firstGameView) => ({ ...openTest(prev.test), base: prev.base }))
   const pickTest = (test: Test) => setView((prev = firstGameView) => switchTest(prev, test))
   const filtered = filterScores(view, t)
   const { pool, found, matches } = filtered
   const allRanked = found.filter((s) => matches(s)).sort((a, b) => b.score - a.score)
   const { shown } = view
-  const selection = useSelection(sections.games, shown.only ? shown.ids : [])
-  const { ids } = selection
-  // More cards can be ticked, so the others come back for that time.
-  const ranked = keepShown(allRanked, ids && shown.only ? everything : shown, (s) => s.card)
-  const listed = new Set(allRanked.map((s) => s.card))
   // A test may lack a chosen card. Its name then comes from another test.
   const cardOf = (id: string) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)
+  const selection = useSelection('gameTicks', sections.games, shown, (id) => !!cardOf(id))
+  const { ids } = selection
+  const reset = () => {
+    setView((prev = firstGameView) => ({ ...openTest(prev.test), base: prev.base }))
+    selection.set([])
+  }
+  // Every card can be ticked, so all of them come back for that time.
+  const ranked = keepShown(allRanked, ids ? everything : shown, (s) => s.card)
+  const listed = new Set(allRanked.map((s) => s.card))
   const base = cardOf(view.base)
   const relative = base?.test === view.test
   const amount = (score: number) => (relative ? (score / base.score) * 100 : score)
@@ -89,11 +99,7 @@ export default function GameLadder({
     b.charts.localeCompare(a.charts),
   )
   const top = ranked[0]?.score ?? 1
-  // Equal scores share a rank, and ranks keep their meaning when the order is reversed.
-  const rankOf = new Map<number, number>()
-  ranked.forEach((s, i) => {
-    if (!rankOf.has(s.score)) rankOf.set(s.score, i + 1)
-  })
+  const rankOf = ranksOf(ranked)
   const rows = view.asc ? ranked.toReversed() : ranked
   const list = useRef<HTMLElement>(null)
   // Memory and architecture. A power limit or the GPU cores are added, because one chip is ranked once for each.
@@ -143,24 +149,13 @@ export default function GameLadder({
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const baseLabel = relative && nameOf(base) + ' = 100%'
-  const shareData = () => ({
-    title: t(at(display.titles, sections.games)),
-    groups: Object.fromEntries(Object.entries(brands).map(([id, label]) => [id, t(label)])),
-    sections: [
-      {
-        labels: [t(display.model), '3DMark ' + tests[view.test] + ' · ' + (baseLabel || measure)],
-        rows: rows.map((s) => ({
-          id: s.id,
-          name: nameOf(s),
-          detail: subtitle(s),
-          rank: String(rankOf.get(s.score)).padStart(2, '0'),
-          cells: [fmt(s)],
-          ratio: s.score / top,
-          color: s.brand,
-        })),
-      },
-    ],
-  })
+  const shareData = (rows: Score[], rankOf: (s: Score) => string, top: number) =>
+    gameImage({ rows, rankOf, top, test: view.test, measure: baseLabel || measure, nameOf, subtitle, fmt, t })
+  // Ticked cards count even when a filter leaves them out now.
+  const shareTicked = (ids: string[]) => {
+    const cards = pool.filter((s) => ids.includes(s.card)).sort((a, b) => b.score - a.score)
+    return shareData(view.asc ? cards.toReversed() : cards, ranksOf(cards), cards[0]?.score ?? 1)
+  }
   const conditions = conditionsOf(view, change, t)
   const listView = JSON.stringify({ ...view, shown: shown.only, base: undefined })
   if (fullscreen)
@@ -172,7 +167,7 @@ export default function GameLadder({
           unit={'3DMark ' + (baseLabel || measure)}
           items={rows.map((s) => ({
             id: s.id,
-            rank: String(rankOf.get(s.score)).padStart(2, '0'),
+            rank: rankOf(s),
             name: nameOf(s),
             detail: subtitle(s),
             value: fmt(s),
@@ -221,7 +216,7 @@ export default function GameLadder({
           asc={view.asc}
           sort={(asc) => change({ asc })}
           selection={selection}
-          build={shareData}
+          build={() => shareData(rows, rankOf, top)}
           onFullscreen={onFullscreen}
         >
           {variants}
@@ -235,7 +230,7 @@ export default function GameLadder({
         <FilterBar t={t} picked={conditions} base={baseChip} />
         <ShownBar
           only={shown.only}
-          items={ids && shown.only ? [] : chosenItems}
+          items={ids ? [] : chosenItems}
           t={t}
           remove={(id) => change({ shown: unchoose(shown, id) })}
           clear={showAll}
@@ -263,7 +258,7 @@ export default function GameLadder({
                     className={cn('row item ranking-row game-row opens', ticked && 'ticked')}
                     onClick={openRow(() => press(s))}
                   >
-                    <Rank rank={String(rankOf.get(s.score)).padStart(2, '0')} ticked={ticked} />
+                    <Rank rank={rankOf(s)} ticked={ticked} />
                     <button
                       className="name"
                       title={title + (s.gpu ? ' · ' + t('查看规格') : '')}
@@ -307,9 +302,10 @@ export default function GameLadder({
       <SelectBar
         selection={selection}
         listed={rows.map((s) => s.card)}
-        apply={(only, ids) => change({ shown: choose(shown, only, ids) })}
+        apply={(only, ids) => change({ shown: { only, ids } })}
         comparable={(ids) => [...new Set(ids.flatMap((id) => cardOf(id)?.gpu ?? []))]}
         compare={compareCards}
+        share={shareTicked}
         t={t}
       />
       {bareCard}

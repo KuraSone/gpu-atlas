@@ -5,7 +5,7 @@ import { modelName, translate } from '../i18n'
 import { groups, options, isSingle, isDisplayMode, emptyFilters, matchesOption, type Group } from './filters'
 import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
-import { choose, everything, hideFrom, keepShown, restoreShown, unchoose, type Shown } from './shown'
+import { everything, hideFrom, keepShown, restoreShown, unchoose, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
 import { load, save } from '../lib/stored'
@@ -148,6 +148,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   const reset = () => {
     resetFilters()
     showAll()
+    selection.set([])
   }
   const filterCount = groups.reduce((n, k) => n + filters[k].length, Number(!!q.trim()))
   function select(group: Group, id: string) {
@@ -177,20 +178,22 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     [filters, key, page],
   )
   const ranked = useMemo(() => (page === 0 ? vendorsRankedBy(key) : undefined), [page, key])
-  const allRows = useMemo(
-    () =>
-      result
-        ? result.rows.toSorted((a, b) => {
-            const x = a.values[key],
-              y = b.values[key]
-            return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
-          })
-        : [],
-    [result, asc, key],
+  /** The ladder leaves out what has no figure. The library puts it last. */
+  const inOrder = useCallback(
+    (cards: ListedGPU[]) =>
+      cards
+        .filter((g) => page !== 0 || g.values[key] != null)
+        .sort((a, b) => {
+          const x = a.values[key],
+            y = b.values[key]
+          return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
+        }),
+    [page, key, asc],
   )
-  const selection = useSelection(page, shown.only ? shown.ids : [])
-  // More cards can be ticked, so the others come back for that time.
-  const limit = selection.ids && shown.only ? everything : shown
+  const allRows = useMemo(() => inOrder(result?.rows ?? []), [result, inOrder])
+  const selection = useSelection('ticks', page, shown, (id) => byId.has(id))
+  // Every card can be ticked, so all of them come back for that time.
+  const limit = selection.ids ? everything : shown
   const rows = useMemo(() => keepShown(allRows, limit, (g) => g.id), [allRows, limit])
   const chosen = useMemo(() => cardsOf(shown.ids), [shown])
   const max = page === 0 ? (rows[asc ? rows.length - 1 : 0]?.values[key] ?? 0) : 0
@@ -205,12 +208,13 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     update,
     rows,
     allRows,
+    inOrder,
     shown,
     selection,
     chosen,
     hide,
     remove: (id: string) => setShown((prev) => unchoose(prev, id)),
-    apply: (only: boolean, ids: string[]) => setShown((prev) => choose(prev, only, ids)),
+    apply: (only: boolean, ids: string[]) => setShown(() => ({ only, ids })),
     showAll,
     max,
     counts: result?.counts,

@@ -159,6 +159,7 @@ export default function ChipAtlas({
           )
           return (
             <Facet
+              t={t}
               key={group}
               title={t(titles[group])}
               picked={selected.map((id) => t(labels[group][id] ?? id))}

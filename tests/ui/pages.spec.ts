@@ -15,7 +15,7 @@ async function onCard(page: Page, index: number, action: string) {
 }
 const named = (page: Page, name: string) => page.locator('.ranking-row .name', { hasText: name }).first()
 /** Ticks cards in the list and presses a button of the bar. */
-async function choose(page: Page, names: string[], action: '只看所选' | '隐藏') {
+async function choose(page: Page, names: string[], action: '只看' | '不看') {
   await page.locator('.tool.choose').click()
   for (const name of names) await named(page, name).click()
   await page.locator('.select-bar').getByRole('button', { name: action }).click()
@@ -23,6 +23,7 @@ async function choose(page: Page, names: string[], action: '只看所选' | '隐
 }
 /** The checklist of the share image. */
 async function openChecklist(page: Page) {
+  await openPage(page, 'dies')
   await page.locator('.tool.share').click()
   await page.locator('.pick-gpus').click()
 }
@@ -218,8 +219,27 @@ test('the filters stay short, and say what is picked', async ({ page }) => {
   await expect(page.locator('aside').getByRole('checkbox', { checked: true })).toHaveCount(0)
 })
 
+for (const name of ['compute', 'games', 'library', 'dies'] as const)
+  test(`a group of filters without a tick says that it takes everything, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    for (const group of await page.locator('aside .facet').all()) {
+      const note = group.locator('summary small')
+      if (!(await group.evaluate((e: HTMLDetailsElement) => e.open))) await group.locator('summary').click()
+      const ticked = group.getByRole('checkbox', { checked: true })
+      for (let left = await ticked.count(); left > 0; left = await ticked.count())
+        await ticked.first().click()
+      await expect(note).toHaveText('全部')
+      await expect(note).toBeVisible()
+      const height = (await boxOf(group)).height
+      await group.getByRole('checkbox').first().click()
+      await expect(group.getByText('全部', { exact: true })).toHaveCount(0)
+      expect((await boxOf(group)).height).toBe(height)
+      await ticked.first().click()
+    }
+  })
+
 test('a choice of cards lasts until it is cleared', async ({ page }) => {
-  await choose(page, ['H100', 'B200'], '只看所选')
+  await choose(page, ['H100', 'B200'], '只看')
   await expect(cards(page)).toHaveCount(2)
   await page.locator('.metrics button').last().click()
   await page.reload()
@@ -227,7 +247,7 @@ test('a choice of cards lasts until it is cleared', async ({ page }) => {
   await page.locator('.hidden-restore').click()
   await expect(cards(page).nth(2)).toBeVisible()
   const first = await cards(page).first().innerText()
-  await choose(page, [first], '隐藏')
+  await choose(page, [first], '不看')
   await expect(cards(page).first()).not.toHaveText(first)
 })
 
@@ -516,14 +536,9 @@ test('a game card without specifications can be hidden and count as 100% too', a
   await expect(page.locator('.hidden-bar')).toContainText(name!)
 })
 
-test('a figure in the checklist stays on one line, and no detail is cut', async ({ page }) => {
+test('no detail in the checklist is cut', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await onCard(page, 3, '设为基准')
   await openChecklist(page)
-  const heights = await page
-    .locator('.picker-list .option strong')
-    .evaluateAll((all) => all.slice(0, 20).map((e) => e.getBoundingClientRect().height))
-  expect(new Set(heights).size).toBe(1)
   const cut = await page.locator('.picker-list .option > span').evaluateAll((all) =>
     all
       .slice(0, 20)
@@ -559,7 +574,10 @@ for (const lang of ['zh-CN', 'en'] as const)
         [cards(page).first(), '.card-actions'],
         [page.locator('.pick-gpus'), '.picker-actions'],
       ] as const) {
-        if (foot === '.picker-actions') await page.locator('.tool.share').click()
+        if (foot === '.picker-actions') {
+          await openPage(page, 'dies')
+          await page.locator('.tool.share').click()
+        } else await openPage(page, 'compute')
         await open.click()
         const bad = await page.locator(foot).evaluate((foot) => {
           const { left, right } = foot.getBoundingClientRect()
@@ -590,6 +608,8 @@ for (const name of ['compute', 'games', 'library'] as const)
     const bar = page.locator('.select-bar')
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 800 })
+      // The rows take their new height once they are drawn.
+      await page.waitForTimeout(300)
       const places = () =>
         page.evaluate(() =>
           [...document.querySelectorAll('header button, .toolbar button, .metrics button, .ranking-row, tr')]
@@ -609,6 +629,8 @@ for (const name of ['compute', 'games', 'library'] as const)
       await expect(page.getByRole('dialog')).toHaveCount(0)
       await rows.nth(1).locator('.name').click()
       await expect(ticks).toHaveCount(1)
+      await bar.getByRole('button', { name: '清空' }).click()
+      await expect(ticks).toHaveCount(0)
       await (width > 760 ? page.keyboard.press('Escape') : page.goBack())
       await expect(bar).toBeHidden()
       await expect(ticks).toHaveCount(0)
@@ -626,13 +648,13 @@ test('ticks outlast a search, and a limited list can be changed', async ({ page 
   const found = await cards(page).count()
   await expect(bar).toContainText(`已选 ${found + 1} 款`)
   await search.fill('')
-  await bar.getByRole('button', { name: '只看所选' }).click()
+  await bar.getByRole('button', { name: '只看' }).click()
   await expect(cards(page)).toHaveCount(found + 1)
   // The others come back while the choice is changed.
   await page.locator('.tool.choose').click()
   await expect(bar).toContainText(`已选 ${found + 1} 款`)
   await named(page, 'B300').click()
-  await bar.getByRole('button', { name: '只看所选' }).click()
+  await bar.getByRole('button', { name: '只看' }).click()
   await expect(cards(page)).toHaveCount(found + 2)
   // It ends with the page.
   await page.locator('.tool.choose').click()
@@ -641,6 +663,81 @@ test('ticks outlast a search, and a limited list can be changed', async ({ page 
   await openPage(page, 'compute')
   await expect(bar).toBeHidden()
 })
+
+for (const name of ['compute', 'games'] as const)
+  test(`ticks stay, so that something else can be done with them, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    const bar = page.locator('.select-bar')
+    const open = async () => {
+      await page.locator('.tool.choose').click()
+      await expect(bar).toContainText('已选 2 款')
+      await expect(page.locator('article [data-state=checked]')).toHaveCount(2)
+    }
+    const act = (action: string) => bar.getByRole('button', { name: action }).click()
+    await page.locator('.tool.choose').click()
+    const names = [1, 3].map((i) => page.locator('.ranking-row .name').nth(i))
+    for (const row of names) await row.click()
+    const ticked = await Promise.all(names.map((row) => row.locator('b').innerText()))
+    await act('取消')
+    await open()
+    await act('不看')
+    const shown = async () => (await cards(page).allInnerTexts()).filter((name) => ticked.includes(name))
+    await expect.poll(shown).toEqual([])
+    await open()
+    await act('只看')
+    await expect(cards(page)).toHaveText(ticked)
+    await page.reload()
+    await open()
+    await act('对比')
+    await expect(page.locator('.picked-card')).toHaveCount(2)
+    await openPage(page, name)
+    await open()
+    // Starting over takes the ticks along.
+    await page.locator('aside .reset').click()
+    await expect(page.locator('article [data-state=checked]')).toHaveCount(0)
+  })
+
+for (const name of ['compute', 'games', 'library'] as const)
+  test(`ticked cards are shared in one picture, ${name}`, async ({ page }) => {
+    // The page draws it, where the test can read along.
+    await page.addInitScript(() => {
+      Reflect.deleteProperty(globalThis, 'Worker')
+      const { fillText } = CanvasRenderingContext2D.prototype
+      const drawn: string[] = []
+      Object.assign(globalThis, { drawn })
+      CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+        drawn.push(text)
+        fillText.call(this, text, x, y)
+      }
+    })
+    await page.reload()
+    await openPage(page, name)
+    const rows = page.locator('.ranking-row .name, tbody .name')
+    const bar = page.locator('.select-bar')
+    await page.locator('.tool.choose').click()
+    for (const i of [1, 3]) await rows.nth(i).click()
+    const ticked = await Promise.all([1, 3].map((i) => rows.nth(i).locator('b').innerText()))
+    const other = await rows.nth(2).locator('b').innerText()
+    // A search for another card leaves them ticked.
+    await page.locator('aside [data-slot=input]').fill(other)
+    await bar.getByRole('button', { name: '分享' }).click()
+    await expect(page.locator('.share-pane img')).toBeVisible()
+    await expect(page.locator('.pick-gpus')).toHaveCount(0)
+    // No larger than the picture needs, and no smaller.
+    const spare = await page.locator('.share-pane').evaluate((pane) => {
+      const image = pane.querySelector('img')!.getBoundingClientRect()
+      return pane.getBoundingClientRect().height - image.height
+    })
+    expect(spare).toBeGreaterThanOrEqual(39)
+    expect(spare).toBeLessThan(75)
+    const drawn = await page.evaluate(() => Reflect.get(globalThis, 'drawn') as string[])
+    expect(drawn).toEqual(expect.arrayContaining(ticked))
+    expect(drawn).not.toContain(other)
+    // The next step starts from the same ticks.
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(bar).toContainText('已选 2 款')
+  })
 
 for (const lang of ['zh-CN', 'en'] as const)
   test('nothing in the bar for ticked cards is cut, ' + lang, async ({ page }) => {
@@ -926,6 +1023,7 @@ test.describe('with a finger', () => {
       await expect(page.locator('.leaving')).toHaveCount(0)
       return motion
     }
+    await openPage(page, 'dies')
     await page.locator('.tool.share').click()
     const usual = await closing()
     await page.locator('.tool.share').click()
@@ -940,6 +1038,7 @@ test.describe('with a finger', () => {
   test('a click right after a throw closes at the usual speed', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const dialog = page.getByRole('dialog')
+    await openPage(page, 'dies')
     await page.locator('.tool.share').click()
     await dialog.locator('.pick-gpus').click()
     await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
@@ -1320,11 +1419,19 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
         const room = await page.evaluate(() =>
           [...document.querySelectorAll('.header-tools > button')].map((e) => {
             const content = document.createRange()
-            content.selectNodeContents(e)
-            return (e.getBoundingClientRect().width - content.getBoundingClientRect().width) / 2
+            content.setStart(e, 0)
+            // The words themselves, without the room their box may keep.
+            const words = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode()
+            if (words) content.setEnd(words, words.textContent!.length)
+            else content.setEnd(e, e.childNodes.length)
+            const [outer, inner] = [e.getBoundingClientRect(), content.getBoundingClientRect()]
+            return [inner.left - outer.left, outer.right - inner.right]
           }),
         )
-        expect(Math.min(...room)).toBeGreaterThanOrEqual(10)
+        for (const [left, right] of room) {
+          expect(left).toBeGreaterThanOrEqual(10)
+          expect(Math.abs(left! - right!)).toBeLessThan(1.5)
+        }
       }
       // As high as they are, too.
       expect(Number.parseFloat(looks[0]!.split(',').at(-1)!)).toBeGreaterThanOrEqual(34)
@@ -1587,6 +1694,7 @@ test('a dialog opens in the middle, whatever is clicked', async ({ page }) => {
 
 test('the list of cards grows only once its dialog has arrived', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await openPage(page, 'dies')
   const seen = await page.evaluate(async () => {
     document.querySelector<HTMLElement>('.share')!.click()
     while (!document.querySelector('.pick-gpus')) await new Promise(requestAnimationFrame)
@@ -1882,8 +1990,8 @@ test('the back button closes what is on top, then returns to the last page', asy
   await page.keyboard.press('Escape')
   await expect(page).not.toHaveURL(card)
   await openPage(page, 'games')
-  await openPage(page, 'library')
-  await expect(page).toHaveURL(/#library$/)
+  await openPage(page, 'dies')
+  await expect(page).toHaveURL(/#dies$/)
   await page.locator('.tool.share').click()
   await page.locator('.pick-gpus').click()
   await expect(page.locator('.picker-list')).toBeVisible()
@@ -2039,7 +2147,7 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true })
   test('a gaming choice follows the test', async ({ page }) => {
     await openPage(page, 'games')
-    await choose(page, ['4090', '9070 XT'], '只看所选')
+    await choose(page, ['4090', '9070 XT'], '只看')
     await expect(cards(page)).toHaveCount(2)
     const chosen = await cards(page).allInnerTexts()
     await page.getByRole('button', { name: 'Time Spy', exact: true }).click()
@@ -2157,6 +2265,9 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
 })
 
 test('the share image says no more than the list, and its bars reach the edge', async ({ page }) => {
+  // Without another thread the page draws it, where the test can watch.
+  await page.addInitScript(() => Reflect.deleteProperty(globalThis, 'Worker'))
+  await page.reload()
   // Everything drawn into the image, with its distance from the right side.
   const drawn: { text: string; end: number }[] = []
   page.on('console', (message) => {
@@ -2219,12 +2330,30 @@ test('leaving fullscreen before the browser is in it leaves nothing behind', asy
   await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true)
 })
 
-test('copying comes first when sharing, and no button appears later', async ({ page }) => {
+test('the page never draws the share image itself, so the first click does not wait for it', async ({
+  page,
+}) => {
   await page.evaluate(() => {
+    const { getContext } = HTMLCanvasElement.prototype
+    HTMLCanvasElement.prototype.getContext = function (...args: [never]) {
+      document.title = 'drawn here'
+      return getContext.apply(this, args) as never
+    }
+  })
+  await page.locator('.tool.share').click()
+  const image = page.locator('.share-pane img')
+  await expect(image).toBeVisible()
+  expect(await image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBe(1200)
+  await expect(page).not.toHaveTitle('drawn here')
+})
+
+test('copying comes first when sharing, and no button appears later', async ({ page }) => {
+  await page.addInitScript(() => {
     navigator.canShare = () => true
     // The image is never finished, so the buttons are those of the first moment.
-    HTMLCanvasElement.prototype.toBlob = () => {}
+    Worker.prototype.postMessage = () => {}
   })
+  await page.reload()
   await page.locator('.tool.share').click()
   const buttons = page.locator('.share-buttons button')
   await expect(buttons).toHaveText(['复制图片', '分享', '保存图片'])

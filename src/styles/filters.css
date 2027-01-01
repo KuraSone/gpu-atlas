@@ -72,7 +72,7 @@ input {
   white-space: nowrap;
   font-weight: 400;
 }
-.facet[open] summary small {
+.facet[open] summary small:not(.all) {
   visibility: hidden;
 }
 .facet summary svg {

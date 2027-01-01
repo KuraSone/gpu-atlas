@@ -7,10 +7,10 @@ import { groups, headings, matchesOption, options } from '../catalog/filters'
 import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
 import { cardsOf, type useCatalog } from '../catalog/useCatalog'
-import type { ShareData } from '../lib/shareImage'
 import { RowSlide } from '../lib/motion'
 import { cn } from '../lib/utils'
 import CatalogFilters from './CatalogFilters'
+import { catalogImage } from './catalogImage'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
 import UnitChoice, { type PickUnit } from './UnitChoice'
@@ -18,7 +18,7 @@ import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
-import { chipName, defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
+import { defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
 import SelectBar from './SelectBar'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
@@ -70,7 +70,8 @@ export default function CatalogPage({
   const ranking = page === sections.compute
   const { rows, allRows, shown, selection, chosen, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
-  const { fmt, metricTitle, unitOf, amount, isRelative, base } = useMeasure()
+  const measure = useMeasure()
+  const { fmt, metricTitle, unitOf, amount, isRelative, base } = measure
   const relative = isRelative(metric)
   const baseLabel = relative && nameOf(base!) + ' = 100%'
   const list = useRef<HTMLElement>(null)
@@ -115,38 +116,13 @@ export default function CatalogPage({
     ticked: ids?.has(g.id),
     picked: picked.includes(g),
   })
-  const shareLadder = (): ShareData => ({
-    title,
-    groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
-    sections: [
-      {
-        labels: [t(display.model), baseLabel ? `${metricName} (${baseLabel})` : metricTitle(t, metric)],
-        rows: ranked.map(({ g, rank }) => ({
-          id: g.id,
-          name: nameOf(g),
-          detail: subtitle(g),
-          cells: [t(fmt(g, metric))],
-          color: g.category,
-          rank,
-          ratio: g.values[metric] != null && max > 0 ? g.values[metric] / max : undefined,
-        })),
-      },
-    ],
-  })
-  const shareLibrary = (): ShareData => ({
-    title,
-    sections: [
-      {
-        labels: [t(display.model), ...specs.map((k) => metricTitle(t, k))],
-        rows: rows.map((g) => ({
-          id: g.id,
-          name: nameOf(g),
-          detail: chipName(g) + ' · ' + subtitle(g),
-          cells: specs.map((k) => t(fmt(g, k))),
-        })),
-      },
-    ],
-  })
+  const share = (rows: ListedGPU[], max: number) =>
+    catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
+  // Ticked cards count even when a filter leaves them out now.
+  const shareTicked = (ids: string[]) => {
+    const cards = catalog.inOrder(cardsOf(ids))
+    return share(cards, Math.max(0, ...cards.map((g) => g.values[metric] ?? 0)))
+  }
   if (fullscreen)
     return (
       <FullscreenLadder
@@ -261,7 +237,7 @@ export default function CatalogPage({
           asc={asc}
           sort={sort}
           selection={selection}
-          build={ranking ? shareLadder : shareLibrary}
+          build={() => share(rows, max)}
           onFullscreen={ranking ? toggleFullscreen : undefined}
         >
           <UnitChoice shown={ranking ? [metric] : specs} t={t} pick={pickUnit} />
@@ -292,7 +268,7 @@ export default function CatalogPage({
         />
         <ShownBar
           only={shown.only}
-          items={ids && shown.only ? [] : chosenItems}
+          items={ids ? [] : chosenItems}
           t={t}
           remove={catalog.remove}
           clear={catalog.showAll}
@@ -312,6 +288,7 @@ export default function CatalogPage({
         apply={catalog.apply}
         comparable={cardsOf}
         compare={compareCards}
+        share={shareTicked}
         t={t}
       />
     </div>

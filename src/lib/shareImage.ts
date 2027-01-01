@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { at } from './at'
 import display from '../../data/catalog/display.json'
 type ImageRow = {
@@ -44,7 +45,12 @@ function layout(count: number, isTable: boolean) {
   return { stacks, compact: true, k, column, rowHeight: Math.floor(height * k) }
 }
 
-async function drawSiteCode(ctx: CanvasRenderingContext2D, site: URL, right: number, top: number) {
+type Context = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
+/** Height by width of a picture with this many cards, for a place that is there before the picture. */
+export const pictureShape = (count: number) =>
+  ({ '--shape': (172 + 44 + count * 80 + 32 + footerHeight) / 1200 }) as CSSProperties
+
+async function drawSiteCode(ctx: Context, site: URL, right: number, top: number) {
   const { default: qrcode } = await import('qrcode-generator')
   const qr = qrcode(0, 'M')
   qr.addData(site.href)
@@ -66,15 +72,10 @@ async function drawSiteCode(ctx: CanvasRenderingContext2D, site: URL, right: num
 }
 
 // Draw at a fixed resolution so the saved layout is independent of viewport size.
-export async function renderImage(
-  data: ShareData,
-  start: number,
-  size: number,
-  dark: boolean,
-): Promise<Blob> {
-  // Keep the deployment directory, excluding filters, query parameters and fragments.
-  const site = new URL('./', window.location.href)
-  const canvas = document.createElement('canvas')
+export type Order = { data: ShareData; start: number; size: number; dark: boolean; site: string }
+export async function paint(ctx: Context, { data, start, size, dark, site: address }: Order) {
+  const site = new URL(address)
+  const { canvas } = ctx
   const paged = data.sections.length === 1
   const sections = data.sections.map((s) => ({
     ...s,
@@ -87,7 +88,6 @@ export async function renderImage(
   const present = new Set(sections.flatMap((s) => s.rows.map((row) => row.color ?? '')))
   const legend = Object.entries(data.groups ?? {}).filter(([id]) => present.has(id))
   const showLegend = legend.length > 1
-  const ctx = canvas.getContext('2d')!
   ctx.font = font(22)
   let [legendX, legendRow] = [pad, 0]
   const legendItems = legend.map(([id, label]) => {
@@ -269,7 +269,4 @@ export async function renderImage(
   text('GPU Atlas', pad + 64, y + 78, 600, 34, ink, true)
   text(site.host + site.pathname.replace(/\/$/, ''), pad, y + 126, 800, 23, muted)
   await drawSiteCode(ctx, site, right, y)
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error('PNG'))), 'image/png'),
-  )
 }

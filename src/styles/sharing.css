@@ -19,6 +19,27 @@
   scrollbar-gutter: stable;
   background: var(--bg);
 }
+/* Few cards in one picture: nothing to set, and no more room than the picture takes. */
+.plain {
+  --across: min(39rem, 94vw);
+}
+@media (width > 47.5rem) {
+  .app .share-preview.plain,
+  .share-preview.plain {
+    width: var(--across);
+  }
+}
+.plain .share-body {
+  grid-template: 'pane' auto 'buttons' auto / minmax(0, 1fr);
+}
+.plain .share-pane {
+  height: min(86dvh - 9rem, (var(--across) - 2.5rem) * var(--shape) + 2.5rem);
+}
+.plain .share-buttons {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: 0;
+}
 .share-pane p {
   display: grid;
   place-items: center;
@@ -153,6 +174,12 @@
     height: min(88vw, 46dvh);
     padding: 0.875rem;
     padding-right: calc(0.875rem - var(--bar));
+  }
+  .plain {
+    --across: 100vw;
+  }
+  .plain .share-pane {
+    height: min(60dvh, (var(--across) - 1.75rem) * var(--shape) + 1.75rem);
   }
   .share-settings {
     grid-template-columns: 1fr 1fr;

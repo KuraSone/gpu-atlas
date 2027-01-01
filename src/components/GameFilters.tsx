@@ -50,7 +50,7 @@ export default function GameFilters({
     dots = false,
     folded = false,
   ) => (
-    <Facet title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
+    <Facet t={t} title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
       {ids.map((id) => (
         <FilterOption
           key={id}
@@ -116,7 +116,7 @@ export default function GameFilters({
         if (!ids.length) return null
         if (k === 'arch')
           return (
-            <Facet key={k} title={t(gameHeadings.arch)} picked={view.arch.map((id) => t(id))} folded>
+            <Facet t={t} key={k} title={t(gameHeadings.arch)} picked={view.arch.map((id) => t(id))} folded>
               <ArchitectureGroups
                 ids={ids}
                 selected={view.arch}

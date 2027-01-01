@@ -1,4 +1,6 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import type { Shown } from '../catalog/shown'
+import { load, save } from './stored'
 import { flip } from './utils'
 
 /** Ticking cards in the list itself. Without `ids` the list is as usual, and a click opens a card. */
@@ -11,18 +13,48 @@ export type Selection = {
   toggle: (id: string) => void
 }
 
-/** Starts with the cards in `first`. It ends when the reader goes to another `place`. */
-export function useSelection(place: number, first: string[]): Selection {
-  const [state, setState] = useState<{ place: number; ids: Set<string> }>()
-  if (state && state.place !== place) setState(undefined)
+type Ticks = Record<number, string[]>
+// A saved choice can name cards the site no longer lists.
+const restore = (key: string, exists: (id: string) => boolean): Ticks =>
+  Object.fromEntries(
+    Object.entries(load('visits', key) ?? {}).map(([place, ids]) => [
+      place,
+      Array.isArray(ids) ? (ids as string[]).filter(exists) : [],
+    ]),
+  )
+
+/**
+ * Ticking ends when the reader acts, closes the bar or goes to another `place`. The ticks last until they are cleared,
+ * also between visits, so that the reader can come back and do something else with them.
+ */
+export function useSelection(
+  key: string,
+  place: number,
+  shown: Shown,
+  exists: (id: string) => boolean,
+): Selection {
+  const [on, setOn] = useState<number>()
+  const [ticks, setTicks] = useState(() => restore(key, exists))
+  useEffect(() => save('visits', key, ticks), [key, ticks])
+  const [seen, setSeen] = useState({ place, shown })
+  if (seen.place !== place || seen.shown !== shown) {
+    setSeen({ place, shown })
+    if (seen.place !== place) setOn(undefined)
+    // Cards hidden or dropped one by one.
+    else if (shown.ids.length) setTicks({ ...ticks, [place]: shown.ids })
+  }
+  const current = ticks[place] ?? shown.ids
   return {
-    ids: state?.ids,
-    start: () => setState({ place, ids: new Set(first) }),
-    stop: useCallback(() => setState(undefined), []),
-    set: (ids) => setState({ place, ids: new Set(ids) }),
+    ids: on === place ? new Set(current) : undefined,
+    start: () => {
+      setTicks({ ...ticks, [place]: current })
+      setOn(place)
+    },
+    stop: useCallback(() => setOn(undefined), []),
+    set: (ids) => setTicks({ ...ticks, [place]: ids }),
     toggle: useCallback(
-      (id) => setState((prev) => prev && { ...prev, ids: new Set(flip([...prev.ids], id)) }),
-      [],
+      (id) => setTicks((prev) => ({ ...prev, [place]: flip(prev[place] ?? [], id) })),
+      [place],
     ),
   }
 }

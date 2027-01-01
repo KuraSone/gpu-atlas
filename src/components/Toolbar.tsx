@@ -80,7 +80,7 @@ export default function Toolbar({
             <span>{t('选卡')}</span>
           </Button>
         )}
-        <ShareImage t={t} disabled={!count} build={build} />
+        <ShareImage t={t} disabled={!count} build={build} choosable={!selection} />
         {onFullscreen && (
           <Button
             variant="outline"

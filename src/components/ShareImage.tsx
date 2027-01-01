@@ -5,7 +5,8 @@ import CardPicker from './CardPicker'
 import Choices from './Choices'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
-import { firstSection, renderImage, type ShareData } from '../lib/shareImage'
+import { firstSection, pictureShape, type ShareData } from '../lib/shareImage'
+import { renderImage } from '../lib/sharePainter'
 
 const { defaultSize, pageSizes } = display.share
 
@@ -13,30 +14,35 @@ const isDark = () => document.documentElement.classList.contains('dark')
 // Asked with an empty image, so the button is there before the real one is drawn.
 const canShareImages = () =>
   !!navigator.canShare?.({ files: [new File([], 'image.png', { type: 'image/png' })] })
-type Prepared = { data: ShareData; image: Promise<Blob> }
-function startImage(data: ShareData): Prepared {
-  // Let the pointer event finish before drawing.
-  const image = new Promise((resolve) => setTimeout(resolve))
-    .then(() => document.fonts.ready)
-    .then(() => renderImage(data, 0, defaultSize, isDark()))
+type Prepared = { data: ShareData; size: number; image: Promise<Blob> }
+function startImage(data: ShareData, size: number): Prepared {
+  const image = renderImage({ data, start: 0, size, dark: isDark() })
   // The dialog reports a failure. Without a dialog nobody needs it.
   image.catch(() => {})
-  return { data, image }
+  return { data, size, image }
 }
 
-type Props = { t: (s: string) => string; disabled: boolean; build: () => ShareData }
+type Props = {
+  t: (s: string) => string
+  disabled: boolean
+  build: () => ShareData
+  /** The cards were ticked before, so all of them go into one picture. */
+  ticked?: boolean
+  /** Offers to pick cards in the dialog, on a page where they cannot be ticked in the list. */
+  choosable?: boolean
+}
 
-export default function ShareImage({ t, disabled, build }: Props) {
+export default function ShareImage({ t, disabled, build, ticked = false, choosable = false }: Props) {
   const [prepared, setPrepared] = useState<Prepared>()
   const early = useRef<Prepared>(undefined)
   // The image starts when the pointer reaches the button, so it is usually ready with the dialog.
-  const prepare = () => (early.current ??= startImage(build()))
+  const prepare = () => (early.current ??= startImage(build(), ticked ? Infinity : defaultSize))
   const forget = () => (early.current = undefined)
   return (
     <>
       <Button
         variant="outline"
-        className="tool share"
+        className={'tool' + (ticked ? '' : ' share')}
         disabled={disabled}
         aria-label={t('分享图片')}
         onPointerEnter={prepare}
@@ -50,7 +56,9 @@ export default function ShareImage({ t, disabled, build }: Props) {
         <Share2 />
         <span>{t('分享')}</span>
       </Button>
-      {prepared && <Preview prepared={prepared} t={t} close={() => setPrepared(undefined)} />}
+      {prepared && (
+        <Preview prepared={prepared} t={t} choosable={choosable} close={() => setPrepared(undefined)} />
+      )}
     </>
   )
 }
@@ -80,9 +88,19 @@ type View = { data: ShareData; start: number; size: number }
 type Shot = { of: View; url: string; file: File }
 type Notice = { of: View; kind: 'copied' } | { of: View; kind: 'error'; text: string }
 
-function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; close: () => void }) {
+function Preview({
+  prepared,
+  t,
+  choosable,
+  close,
+}: {
+  prepared: Prepared
+  t: Props['t']
+  choosable: boolean
+  close: () => void
+}) {
   const source = prepared.data
-  const [view, setView] = useState<View>({ data: source, start: 0, size: defaultSize })
+  const [view, setView] = useState<View>({ data: source, start: 0, size: prepared.size })
   const { data, start, size } = view
   const [choosing, setChoosing] = useState(false)
   const pane = useRef<HTMLDivElement>(null)
@@ -101,13 +119,19 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
     async function generate() {
       const { data, start, size } = view
       const total = firstSection(data).rows.length
-      const first = data === prepared.data && !start && size === defaultSize
-      const blob = await (first ? prepared.image : renderImage(data, start, size, isDark()))
+      const first = data === prepared.data && !start && size === prepared.size
+      const blob = await (first ? prepared.image : renderImage({ data, start, size, dark: isDark() }))
       if (cancelled) return
       const name = 'GPU-Atlas-' + (start + 1) + '-' + Math.min(total, start + size) + '.png'
       const file = new File([blob], name, { type: 'image/png' })
+      const url = URL.createObjectURL(file)
+      // Unpacked beside the page too, and not in the middle of a motion.
+      const image = new Image()
+      image.src = url
+      await image.decode().catch(() => {})
+      if (cancelled) return URL.revokeObjectURL(url)
       pane.current?.scrollTo(0, 0)
-      setShot({ url: URL.createObjectURL(file), file, of: view })
+      setShot({ url, file, of: view })
     }
     generate().catch(() => {
       if (!cancelled) setNotice({ of: view, kind: 'error', text: '图片生成失败' })
@@ -152,7 +176,9 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
     { icon: <Download />, label: '保存图片', run: save },
   ].filter((action) => !!action)
   const sizes = [...pageSizes.filter((n) => n < total), Infinity]
-  const settings = (
+  // A few ticked cards leave nothing to set, so the dialog is no larger than their picture.
+  const plain = paged && !choosable && sizes.length === 1
+  const settings = !plain && (
     <div className="share-settings">
       {paged && sizes.length > 1 && (
         <section>
@@ -190,21 +216,23 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
           </div>
         </section>
       )}
-      <section>
-        <h3>
-          {t('图中显卡')}
-          {data !== source && (
-            <button className="share-all" onClick={() => change({ size: defaultSize, data: source })}>
-              {t('恢复全部')}
-            </button>
-          )}
-        </h3>
-        <Button variant="outline" className="tool pick-gpus" onClick={() => setChoosing(true)}>
-          <ListChecks />
-          {t('选择显卡')}
-          <small>{data === source ? t('全部') : total}</small>
-        </Button>
-      </section>
+      {choosable && (
+        <section>
+          <h3>
+            {t('图中显卡')}
+            {data !== source && (
+              <button className="share-all" onClick={() => change({ size: defaultSize, data: source })}>
+                {t('恢复全部')}
+              </button>
+            )}
+          </h3>
+          <Button variant="outline" className="tool pick-gpus" onClick={() => setChoosing(true)}>
+            <ListChecks />
+            {t('选择显卡')}
+            <small>{data === source ? t('全部') : total}</small>
+          </Button>
+        </section>
+      )}
     </div>
   )
   return (
@@ -218,7 +246,8 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
       }}
     >
       <DialogContent
-        className={'dialog share-panel p-0' + (choosing ? '' : ' share-preview')}
+        className={'dialog share-panel p-0' + (choosing ? '' : ' share-preview') + (plain ? ' plain' : '')}
+        style={plain ? pictureShape(total) : undefined}
         closeLabel={t('关闭')}
       >
         <DialogHeader>
@@ -226,11 +255,10 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
         </DialogHeader>
         {choosing ? (
           <CardPicker
-            rows={firstSection(source).rows.map(({ id, name, detail, cells }) => ({
+            rows={firstSection(source).rows.map(({ id, name, detail }) => ({
               id,
               name,
               detail,
-              value: paged && cells.length === 1 ? cells[0] : undefined,
             }))}
             t={t}
             initial={data === source ? [] : firstSection(data).rows.map((row) => row.id)}

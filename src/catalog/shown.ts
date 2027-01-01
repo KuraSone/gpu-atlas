@@ -16,9 +16,6 @@ export function unchoose({ only, ids }: Shown, id: string): Shown {
   const rest = ids.filter((x) => x !== id)
   return rest.length ? { only, ids: rest } : everything
 }
-// Hiding adds to the cards hidden before. Showing only some cards starts over.
-export const choose = (shown: Shown, only: boolean, ids: string[]): Shown =>
-  only || shown.only ? { only, ids } : { only, ids: [...new Set([...shown.ids, ...ids])] }
 // A saved choice can name cards the site no longer lists.
 export function restoreShown(saved: unknown, exists: (id: string) => boolean): Shown {
   const { only, ids } = (saved ?? {}) as Partial<Shown>

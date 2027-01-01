@@ -1,4 +1,5 @@
 import { loadChinese, loadEnglish } from '../i18n'
+import { warmPainter } from './sharePainter'
 
 // Explanations need their Chinese texts before the page draws.
 const withTexts = <T>(page: Promise<T>) => Promise.all([page, loadChinese()]).then(([module]) => module)
@@ -42,6 +43,7 @@ async function warm() {
   await Promise.allSettled([gameLadder.load(), chipAtlas.load()])
   await Promise.allSettled([gpuDialog.load(), loadEnglish()])
   warming = false
+  warmPainter()
 }
 export function warmPages() {
   // Safari has no requestIdleCallback.

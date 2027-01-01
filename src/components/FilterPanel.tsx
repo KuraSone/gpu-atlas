@@ -118,12 +118,14 @@ export function FilterPanel({
 }
 
 export function Facet({
+  t,
   title,
   picked,
   folded = false,
   className,
   children,
 }: {
+  t: Translate
   title: string
   /** The names of the ticked options. A folded group shows them beside its title. */
   picked: string[]
@@ -139,7 +141,8 @@ export function Facet({
       <summary onClick={() => !details.current?.open && setVisit(visit + 1)}>
         <span>{title}</span>
         {picked.length > 0 && <Badge variant="secondary">{picked.length}</Badge>}
-        <small>{picked.join(' · ')}</small>
+        {/* Without a tick a group leaves nothing out, which the empty boxes alone would not tell. */}
+        <small className={picked.length ? undefined : 'all'}>{picked.join(' · ') || t('全部')}</small>
         <ChevronDown aria-hidden="true" />
       </summary>
       {/* Opened anew, so that what it unfolds follows the other filters then, and never moves under a reader. */}

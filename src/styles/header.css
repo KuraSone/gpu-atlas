@@ -133,13 +133,9 @@ header nav [data-slot='badge'] {
 }
 /* As wide in both languages. */
 .header-tools .language {
-  width: 3.25rem;
+  width: 3rem;
   padding: 0;
   font-weight: 600;
-}
-.info span {
-  min-width: 4.25rem;
-  text-align: left;
 }
 @media (width >= 47.5625rem) {
   header .wrap {
@@ -149,6 +145,12 @@ header nav [data-slot='badge'] {
   }
   .brand {
     justify-self: start;
+  }
+}
+@media (width > 67.5rem) {
+  .header-tools .info {
+    width: 7.25rem;
+    padding: 0;
   }
 }
 @media (width <= 67.5rem) {

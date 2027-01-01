@@ -7,7 +7,7 @@ import { groups, options, emptyFilters, matchesOption } from '../src/catalog/fil
 import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
 import { inComputeLadder, inGameLadder, outsideComputeLadder } from '../src/catalog/ladders'
-import { choose, everything, hideFrom, keepShown, unchoose } from '../src/catalog/shown'
+import { everything, hideFrom, keepShown, unchoose } from '../src/catalog/shown'
 import { filterCatalog } from '../src/catalog/useCatalog'
 import { vendorOf, vendors } from '../src/catalog/vendors'
 import { at } from '../src/lib/at'
@@ -20,11 +20,9 @@ test('hiding and choosing cards combine', () => {
   const kept = (shown: Shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
   assert.equal(kept(everything), 'abc')
   assert.equal(kept(hideFrom(everything, 'a')), 'bc')
-  assert.equal(kept(choose(hideFrom(everything, 'a'), false, ['b'])), 'c')
-  const chosen = choose(hideFrom(everything, 'a'), true, ['a', 'b'])
+  const chosen = { only: true, ids: ['a', 'b'] }
   assert.equal(kept(chosen), 'ab')
   assert.equal(kept(hideFrom(chosen, 'a')), 'b')
-  assert.equal(kept(choose(chosen, false, ['a'])), 'bc')
   assert.equal(kept(unchoose(unchoose(chosen, 'a'), 'b')), 'abc')
 })
 

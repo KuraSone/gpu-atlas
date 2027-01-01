@@ -104,8 +104,9 @@ export default function Header({
             <span>{t('数据说明')}</span>
           </Button>
           <Button
-            variant="outline"
-            className="tool language"
+            variant="ghost"
+            size="icon-sm"
+            className="language"
             lang={english ? 'zh-CN' : 'en'}
             aria-label={english ? '切换到中文' : 'Switch to English'}
             onClick={switchLanguage}

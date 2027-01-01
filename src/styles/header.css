@@ -5,6 +5,7 @@ nav button,
   gap: 0.5rem;
 }
 .info,
+.language,
 .slides,
 .theme {
   color: var(--muted);
@@ -125,8 +126,8 @@ header nav [data-slot='badge'] {
   border-radius: var(--r-control);
 }
 .header-tools .language {
-  width: 3rem;
-  padding: 0;
+  width: 2.25rem;
+  font-weight: 600;
 }
 .info span {
   min-width: 4.25rem;
@@ -202,14 +203,9 @@ header nav [data-slot='badge'] {
     gap: 0;
     margin-right: -0.6875rem;
   }
-  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
+  .header-tools > :is(.clear-picked, .info, .language, .slides, .theme) {
     width: 2.75rem;
     height: 2.75rem;
-  }
-  .app .header-tools .language {
-    height: 2.75rem;
-    border-block: 5px solid transparent;
-    background-clip: padding-box;
   }
   .clear-picked span {
     display: none;
@@ -247,18 +243,15 @@ header nav [data-slot='badge'] {
 }
 /* Five buttons beside the name, in one row. */
 @media (width <= 23.5rem) {
-  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
-    width: 2.25rem;
+  .header-tools > :is(.clear-picked, .info, .language, .slides, .theme) {
+    width: 2.375rem;
   }
   .header-tools.header-tools {
     margin-right: -0.4375rem;
   }
 }
 @media (width <= 21.5rem) {
-  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
-    width: 2rem;
-  }
-  .app .header-tools .language {
-    width: 2.625rem;
+  .header-tools > :is(.clear-picked, .info, .language, .slides, .theme) {
+    width: 2.125rem;
   }
 }

@@ -1200,6 +1200,9 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
     test(`the header keeps its rows and its buttons apart, ${lang}, at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 })
       if (lang === 'en') await page.locator('.language').click()
+      // A button below the mouse looks different.
+      await page.mouse.move(0, 400)
+      await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()))
       const boxes = await page.evaluate(() =>
         [...document.querySelectorAll('.brand strong, .header-tools > button')]
           .map((e) => e.getBoundingClientRect())
@@ -1210,6 +1213,14 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
         expect(box.right).toBeLessThanOrEqual(width)
         if (i) expect(box.left).toBeGreaterThanOrEqual(boxes[i - 1]!.right - 1)
       }
+      // None of them stands out from the others.
+      const looks = await page.evaluate(() =>
+        [...document.querySelectorAll('.header-tools > button')].map((e) => {
+          const { backgroundColor, color, height } = getComputedStyle(e)
+          return [backgroundColor, color, height].join()
+        }),
+      )
+      expect(new Set(looks).size).toBe(1)
       const nav = await page.locator('header nav').boundingBox()
       if (width > 760) expect(nav!.x + nav!.width).toBeLessThanOrEqual(boxes[1]!.left + 1)
     })

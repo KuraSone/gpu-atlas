@@ -4,7 +4,7 @@ import { load, save } from '../lib/stored'
 import Choices from './Choices'
 import { Button } from './ui/button'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent } from './gpuDisplay'
 
 type Item = {
   id: string
@@ -94,6 +94,7 @@ export default function FullscreenLadder({
   unit,
   items,
   top,
+  percent,
   view,
   groups,
   t,
@@ -105,7 +106,9 @@ export default function FullscreenLadder({
   title: string
   unit: string
   items: Item[]
+  /** The figure of the longest bar, as it is shown. */
   top: number
+  percent: boolean
   view: string
   groups: Record<string, string>
   t: (text: string) => string
@@ -182,7 +185,7 @@ export default function FullscreenLadder({
           <div className="fs-grid" aria-hidden="true">
             {ticksUpTo(top).map((n) => (
               <span key={n} style={barStyle(n / top)}>
-                {formatCount(n)}
+                {percent ? formatPercent(n) : formatCount(n)}
               </span>
             ))}
           </div>

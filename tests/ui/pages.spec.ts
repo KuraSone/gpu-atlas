@@ -312,6 +312,135 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.units')).toHaveCount(0)
 })
 
+for (const width of [800, 1000, 1280])
+  test('the filters line up with the search field, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+      await openPage(page, name)
+      const off = await page.evaluate(() => {
+        const aside = document.querySelector('aside')!
+        const field = aside.querySelector('.search-field input')!.getBoundingClientRect()
+        // The edges of the text itself, without the room around it.
+        const edges = (e: Element) => {
+          const range = document.createRange()
+          range.selectNodeContents(e)
+          return e.getAttribute('role') ? e.getBoundingClientRect() : range.getBoundingClientRect()
+        }
+        const seen = (selector: string) =>
+          [...aside.querySelectorAll(selector)].filter((e) => e.checkVisibility())
+        const wrong = (elements: Element[], side: 'left' | 'right') =>
+          elements
+            .filter((e) => Math.abs(edges(e)[side] - field[side]) > 1)
+            .map((e) => `${side} ${e.textContent} ${edges(e)[side] - field[side]}`)
+        return [
+          ...wrong(seen('summary > span:first-child'), 'left'),
+          ...wrong(
+            seen('.facet > div > .option:not(.single-form) [role=checkbox], .arch-head [role=checkbox]'),
+            'left',
+          ),
+          ...wrong(seen('.facet > div > .option small, .reset span'), 'right'),
+        ]
+      })
+      expect(off, name).toEqual([])
+    }
+  })
+
+async function setBase(page: Page, query: string) {
+  await page.locator('.base-open').click()
+  const list = page.getByRole('dialog')
+  await list.locator('input[type=search]').fill(query)
+  const first = list.locator('.option').first()
+  const name = (await first.locator('b').textContent())!
+  await first.click()
+  await expect(list).toHaveCount(0)
+  return name
+}
+const figure = (text: string) => Number(text.replace(/[,%]/g, ''))
+
+for (const width of [320, 390, 1280])
+  test('any card can count as 100%, and nothing moves, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    const values = page.locator('.ranking-row .chart strong')
+    for (const name of ['compute', 'games'] as const) {
+      await openPage(page, name)
+      const places = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.toolbar button, .base-open, .ranking-row')]
+            .slice(0, 12)
+            .map((e) => {
+              const { x, y, width } = e.getBoundingClientRect()
+              return [x, y, width].map(Math.round)
+            }),
+        )
+      const before = [
+        await places(),
+        await values.first().innerText(),
+        await values.nth(4).innerText(),
+      ] as const
+      const ratio = figure(before[1]) / figure(before[2])
+      const fifth = await cards(page).nth(4).innerText()
+      const named = await setBase(page, fifth)
+      const chip = page.locator('.base-chip')
+      await expect(chip).toHaveText(named + ' = 100%')
+      const [top, row] = [figure(await values.first().innerText()), figure(await values.nth(4).innerText())]
+      expect(Math.abs(top / row / ratio - 1)).toBeLessThan(0.01)
+      await expect(page.locator('.ranking-row .chart strong', { hasText: /^100%$/ }).first()).toBeVisible()
+      expect(await places()).toEqual(before[0])
+      // No name of a base is cut.
+      expect(await chip.locator('span').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0)
+      await page.reload()
+      await expect(chip).toHaveText(named + ' = 100%')
+      await chip.click()
+      await expect(values.first()).toHaveText(before[1])
+      expect(await places()).toEqual(before[0])
+    }
+  })
+
+test('a base without a figure for the metric leaves the figures as they are', async ({ page }) => {
+  const values = page.locator('.ranking-row .chart strong')
+  const before = await values.first().innerText()
+  await page.locator('.metrics button', { hasText: 'FP32' }).click()
+  // Turing has no TF32.
+  expect(await setBase(page, 'RTX 2080 Ti')).toMatch(/^RTX 2080 Ti/)
+  await expect(values.first()).toHaveText(/%$/)
+  await expect(page.locator('.units [aria-pressed=true]')).toHaveCount(0)
+  await page.locator('.metrics button', { hasText: 'TF32' }).click()
+  await expect(values.first()).toHaveText(before)
+  await expect(page.locator('.base-chip')).toContainText('无此项数据')
+  await expect(page.locator('.units [aria-pressed=true]')).toHaveText('TFLOPS')
+  // A unit brings the figures back.
+  await page.locator('.metrics button', { hasText: 'FP32' }).click()
+  await page.locator('.units button', { hasText: 'TFLOPS' }).click()
+  await expect(page.locator('.base-chip')).toHaveCount(0)
+  await expect(values.first()).not.toHaveText(/%/)
+})
+
+test('the base counts in the comparison and in fullscreen, but not in the library', async ({ page }) => {
+  for (const i of [0, 3]) await page.locator('.ranking-row .add:not(.hide-btn)').nth(i).click()
+  const name = await cards(page).nth(3).innerText()
+  // Another name contains this one, and the card itself still comes first.
+  expect(await setBase(page, name)).toBe(name)
+  await page.locator('.tool.expand').click()
+  await expect(page.locator('.fs-head h2')).toContainText('= 100%')
+  await expect(page.locator('.fs-bar strong').first()).toHaveText(/%$/)
+  await page.locator('.fs-exit').click()
+  await openPage(page, 'compare')
+  await expect(page.locator('.ladder').first().locator('.chart strong').last()).toHaveText('100%')
+  await openPage(page, 'library')
+  await expect(page.locator('.base-open')).toHaveCount(0)
+  await expect(page.locator('.specs tbody')).not.toContainText('%')
+})
+
+test('the scale of the fullscreen columns follows the unit', async ({ page }) => {
+  await page.locator('.units').getByRole('button', { name: 'GFLOPS' }).click()
+  const value = await page.locator('.ranking-row .chart strong').first().innerText()
+  await page.locator('.tool.expand').click()
+  await page.getByRole('button', { name: '横向展示' }).click()
+  const last = figure(await page.locator('.fs-grid span').last().innerText())
+  expect(last).toBeGreaterThan(figure(value) / 2)
+  expect(last).toBeLessThanOrEqual(figure(value))
+})
+
 test('hovering a metric tells what it counts', async ({ page }) => {
   const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
   await expect(metric('TF32')).toHaveAttribute('title', '稠密 TF32 · FP32 累加')

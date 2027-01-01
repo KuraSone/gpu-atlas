@@ -14,7 +14,7 @@ export default function UnitChoice({
   t: (text: string) => string
   pick: PickUnit
 }) {
-  const { units } = useMeasure()
+  const { units, isRelative } = useMeasure()
   const present = new Set(shown.map(quantityOf))
   return (
     <div className="unit-choices">
@@ -26,7 +26,10 @@ export default function UnitChoice({
             className="variants units"
             label={t(labels[quantity])}
             options={unitsOf(quantity).map((id) => ({ id, label: id }))}
-            value={units[quantity]}
+            // Percentages have no unit. Picking one goes back to the figures themselves.
+            value={
+              shown.every((k) => quantityOf(k) !== quantity || isRelative(k)) ? undefined : units[quantity]
+            }
             pick={(id) => pick(quantity, id)}
           />
         ))}

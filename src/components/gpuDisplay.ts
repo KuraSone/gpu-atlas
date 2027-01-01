@@ -33,26 +33,42 @@ export function quantityOf(k: string): Quantity | undefined {
   if (!Object.hasOwn(catalogMetrics, k)) return undefined
   return k === 'bandwidth_GBps' ? 'bandwidth' : unit(k) === 'TFLOPS' ? 'flops' : undefined
 }
-/** Formats values and names units in the chosen units. */
-export function measureIn(units: Units) {
+const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
+const twoDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 })
+export const formatPercent = (n: number) => (n < 1 ? twoDigits : tenths).format(n) + '%'
+
+/** Formats values and names units in the chosen units, or as a share of the base card where it has a figure. */
+export function measureIn(units: Units, base?: ListedGPU) {
+  const isRelative = (k: string) => !!base?.values[k]
   const formats = Object.fromEntries(
     quantities.map((quantity) => {
-      const { factor, digits } = at<{ factor: number; digits: number }>(scales[quantity], units[quantity])
+      const { digits } = at<{ digits: number }>(scales[quantity], units[quantity])
       const scaled = new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
-      return [quantity, (value: number) => scaled.format(value * factor)]
+      return [quantity, (value: number) => scaled.format(value)]
     }),
   )
+  /** A figure of the catalog as the number that is shown. */
+  const amount = (k: string, value: number) => {
+    if (isRelative(k)) return (value / base!.values[k]!) * 100
+    const quantity = quantityOf(k)
+    return quantity ? value * at<{ factor: number }>(scales[quantity], units[quantity]).factor : value
+  }
   const unitOf = (k: string) => {
+    if (isRelative(k)) return '%'
     const quantity = quantityOf(k)
     return quantity ? units[quantity] : unit(k)
   }
   return {
     units,
+    base,
+    isRelative,
+    amount,
     unitOf,
     fmt(g: ListedGPU, k: string) {
       const value = g.values[k]
       if (value == null) return g.missing?.[k] ?? ''
-      return (formats[quantityOf(k) ?? ''] ?? formatCount)(value)
+      if (isRelative(k)) return formatPercent(amount(k, value))
+      return (formats[quantityOf(k) ?? ''] ?? formatCount)(amount(k, value))
     },
     metricTitle: (t: Translate, k: string) => t(at(metrics, k)) + ' (' + unitOf(k) + ')',
   }

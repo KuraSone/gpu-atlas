@@ -4,6 +4,7 @@ import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
 import { groups, headings, matchesOption, options } from '../catalog/filters'
+import { inComputeLadder } from '../catalog/ladders'
 import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
 import type { useCatalog } from '../catalog/useCatalog'
@@ -44,6 +45,7 @@ export default function CatalogPage({
   fullscreen,
   toggleFullscreen,
   pickUnit,
+  setBase,
 }: {
   page: number
   catalog: ReturnType<typeof useCatalog>
@@ -63,11 +65,14 @@ export default function CatalogPage({
   fullscreen?: Stage
   toggleFullscreen: () => void
   pickUnit: PickUnit
+  setBase: (g?: ListedGPU) => void
 }) {
   const ranking = page === sections.compute
   const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
-  const { fmt, metricTitle, unitOf } = useMeasure()
+  const { fmt, metricTitle, unitOf, amount, isRelative, base } = useMeasure()
+  const relative = isRelative(metric)
+  const baseLabel = relative && nameOf(base!) + ' = 100%'
   const list = useRef<HTMLElement>(null)
   const { vendor } = catalog.filters
   const counted = useMemo(() => {
@@ -107,6 +112,16 @@ export default function CatalogPage({
         value: t(fmt(g, metric)),
       })),
   }
+  const baseChoice = {
+    current: base && { id: base.id, name: nameOf(base), detail: subtitle(base), missing: !relative },
+    cards: () =>
+      gpus
+        .filter((g) => inComputeLadder(g) && g.values[metric])
+        .sort((a, b) => b.values[metric]! - a.values[metric]!)
+        .map((g) => ({ id: g.id, name: nameOf(g), detail: subtitle(g), value: t(fmt(g, metric)) })),
+    pick: (id: string) => setBase(gpus.find((g) => g.id === id)),
+    clear: () => setBase(),
+  }
   const rowProps = (g: ListedGPU, index: number) => ({
     g,
     english: englishRow(index),
@@ -121,7 +136,7 @@ export default function CatalogPage({
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
     sections: [
       {
-        labels: [t(display.model), metricTitle(t, metric)],
+        labels: [t(display.model), baseLabel ? `${metricName} (${baseLabel})` : metricTitle(t, metric)],
         rows: ranked.map(({ g, rank }) => ({
           id: g.id,
           name: nameOf(g),
@@ -153,7 +168,7 @@ export default function CatalogPage({
       <FullscreenLadder
         {...fullscreen}
         title={t(at(metrics, metric))}
-        unit={unitOf(metric)}
+        unit={baseLabel || unitOf(metric)}
         explain={
           <MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')}>
             <Info />
@@ -169,7 +184,8 @@ export default function CatalogPage({
           group: g.category,
           onClick: () => show(g),
         }))}
-        top={max}
+        top={amount(metric, max)}
+        percent={relative}
         view={view}
         groups={categories}
         t={t}
@@ -268,6 +284,7 @@ export default function CatalogPage({
         />
         <FilterBar
           t={t}
+          {...(ranking && { base: baseChoice })}
           picked={[
             ...groups.map((group) => ({
               group,

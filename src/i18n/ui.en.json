@@ -362,5 +362,11 @@
   "曦云": "Xiyun",
   "深算三号": "Shensuan 3",
   "深算（代次未公布）": "Shensuan (gen. unknown)",
-  "深算一号": "Shensuan 1"
+  "深算一号": "Shensuan 1",
+  "设基准": "Baseline",
+  "取消基准": "Clear baseline",
+  "未设基准": "No baseline",
+  "无此项数据": "no data",
+  "选一张显卡作为 100%": "Pick the GPU that counts as 100%",
+  "选一张显卡作为 100%，其他显卡按它换算": "Pick a GPU as 100% and show the others relative to it"
 }

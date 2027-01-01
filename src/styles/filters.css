@@ -265,6 +265,30 @@ input {
   .open .options {
     display: none;
   }
+  /* Boxes and figures line up with the search field. Only the shade under the pointer reaches past it. */
+  aside .options {
+    margin-inline: -0.5625rem;
+  }
+  aside .options .version-switch {
+    margin-inline: 0.5625rem;
+  }
+  aside .facet summary {
+    padding-inline: 0.5625rem;
+  }
+  /* An arrow fills only the middle of its icon. */
+  aside .facet summary svg {
+    margin-right: -0.25rem;
+  }
+  aside .arch-head > button {
+    justify-items: end;
+    padding-right: 0.3125rem;
+  }
+  aside .reset {
+    margin-right: -0.5rem;
+  }
+  aside .reset span {
+    text-align: right;
+  }
   .filter .mob {
     transform: rotate(180deg);
   }

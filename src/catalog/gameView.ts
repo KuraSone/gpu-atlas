@@ -25,6 +25,8 @@ export type GameView = {
   asc: boolean
   linked: boolean
   shown: Shown
+  /** The card that counts as 100%, or nothing. */
+  base: string
 } & Record<ExtraGroup, string[]>
 
 /** A test with its default filters. */
@@ -36,6 +38,7 @@ export const openTest = (test: Test): GameView => ({
   asc: false,
   linked: false,
   shown: everything,
+  base: '',
   arch: [],
   series: [],
   memory: [],
@@ -52,7 +55,8 @@ function restoreView(): GameView {
   const devices = view.devices.length
     ? [...new Set([...view.devices, ...chosen.map((s) => s.device)])]
     : view.devices
-  return { ...view, shown, devices }
+  const base = load('visits', 'gameBase')
+  return { ...view, shown, devices, base: scores.find((s) => s.card === base)?.card ?? '' }
 }
 export const firstGameView = restoreView()
 
@@ -65,6 +69,7 @@ export function switchTest(view: GameView, test: Test): GameView {
   return {
     ...openTest(test),
     shown: view.shown,
+    base: view.base,
     query: view.query,
     asc: view.asc,
     devices: untouched || !kept.length ? defaultDevices(test) : kept,

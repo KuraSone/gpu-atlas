@@ -21,7 +21,7 @@ import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent } from './gpuDisplay'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -47,10 +47,11 @@ export default function GameLadder({
 }) {
   const [open, expand] = useFilters(compact)
   useEffect(() => save('visits', 'games', view.shown), [view.shown])
+  useEffect(() => save('visits', 'gameBase', view.base), [view.base])
   useEffect(() => save('tab', 'test', view.test), [view.test])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
   const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
-  const reset = () => setView((prev = firstGameView) => openTest(prev.test))
+  const reset = () => setView((prev = firstGameView) => ({ ...openTest(prev.test), base: prev.base }))
   const pickTest = (test: Test) => setView((prev = firstGameView) => switchTest(prev, test))
   const filtered = filterScores(view, t)
   const { pool, found, matches } = filtered
@@ -59,7 +60,12 @@ export default function GameLadder({
   const ranked = keepShown(allRanked, shown, (s) => s.card)
   const listed = new Set(allRanked.map((s) => s.card))
   // A test may lack a chosen card. Its name then comes from another test.
-  const chosen = shown.ids.map((id) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)!)
+  const cardOf = (id: string) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)
+  const base = cardOf(view.base)
+  const relative = base?.test === view.test
+  const amount = (score: number) => (relative ? (score / base.score) * 100 : score)
+  const fmt = (s: Score) => (relative ? formatPercent : formatCount)(amount(s.score))
+  const chosen = shown.ids.map((id) => cardOf(id)!)
   const detailOf = (s: Score) => (s.cores ? t('<1> 核 GPU').replace('<1>', s.cores) : s.detail)
   const chosenItems = chosen.map((s) => ({
     id: s.card,
@@ -99,12 +105,21 @@ export default function GameLadder({
         id: s.card,
         name: nameOf(s),
         detail: subtitle(s),
-        value: formatCount(s.score),
+        value: fmt(s),
       })),
       ...chosen
         .filter((s) => shown.only && !listed.has(s.card))
         .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s) })),
     ],
+  }
+  const baseChoice = {
+    current: base && { id: base.card, name: nameOf(base), detail: summary(base), missing: !relative },
+    cards: () =>
+      pool
+        .toSorted((a, b) => b.score - a.score)
+        .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s), value: fmt(s) })),
+    pick: (id: string) => change({ base: id }),
+    clear: () => change({ base: '' }),
   }
   const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
   const variants = openFamily.variants.length > 1 && (
@@ -116,18 +131,19 @@ export default function GameLadder({
     />
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
+  const baseLabel = relative && nameOf(base) + ' = 100%'
   const shareData = () => ({
     title: t(at(display.titles, sections.games)),
     groups: Object.fromEntries(Object.entries(brands).map(([id, label]) => [id, t(label)])),
     sections: [
       {
-        labels: [t(display.model), '3DMark ' + tests[view.test] + ' · ' + measure],
+        labels: [t(display.model), '3DMark ' + tests[view.test] + ' · ' + (baseLabel || measure)],
         rows: rows.map((s) => ({
           id: s.id,
           name: nameOf(s),
           detail: subtitle(s),
           rank: String(rankOf.get(s.score)).padStart(2, '0'),
-          cells: [formatCount(s.score)],
+          cells: [fmt(s)],
           ratio: s.score / top,
           color: s.brand,
         })),
@@ -135,24 +151,25 @@ export default function GameLadder({
     ],
   })
   const conditions = conditionsOf(view, change, t)
-  const listView = JSON.stringify({ ...view, shown: shown.only })
+  const listView = JSON.stringify({ ...view, shown: shown.only, base: undefined })
   if (fullscreen)
     return (
       <FullscreenLadder
         {...fullscreen}
         title={tests[view.test]}
-        unit={'3DMark ' + measure}
+        unit={'3DMark ' + (baseLabel || measure)}
         items={rows.map((s) => ({
           id: s.id,
           rank: String(rankOf.get(s.score)).padStart(2, '0'),
           name: nameOf(s),
           detail: subtitle(s),
-          value: formatCount(s.score),
+          value: fmt(s),
           ratio: s.score / top,
           group: s.brand,
           onClick: s.gpu ? () => show(s.gpu!) : undefined,
         }))}
-        top={top}
+        top={amount(top)}
+        percent={relative}
         view={listView}
         groups={brands}
         t={t}
@@ -197,7 +214,7 @@ export default function GameLadder({
           value={openFamily.name}
           pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
         />
-        <FilterBar t={t} picked={conditions} />
+        <FilterBar t={t} picked={conditions} base={baseChoice} />
         <ShownBar
           only={shown.only}
           items={chosenItems}
@@ -247,7 +264,7 @@ export default function GameLadder({
                     )}
                     <div className="chart">
                       <i className={s.brand} style={barStyle(s.score / top)} />
-                      <strong>{formatCount(s.score)}</strong>
+                      <strong>{fmt(s)}</strong>
                     </div>
                     <Button
                       variant="outline"

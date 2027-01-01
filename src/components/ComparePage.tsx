@@ -3,6 +3,7 @@ import { categories, type ListedGPU } from '../catalog/data'
 import type { ShareData } from '../lib/shareImage'
 import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
+import FilterBar from './FilterBar'
 import UnitChoice, { type PickUnit } from './UnitChoice'
 import { chipName, metrics, textsFor, useMeasure, visibleKeys } from './gpuDisplay'
 import Toolbar from './Toolbar'
@@ -22,6 +23,7 @@ export default function ComparePage({
   toggle,
   browse,
   pickUnit,
+  setBase,
 }: {
   picked: ListedGPU[]
   title: string
@@ -30,9 +32,12 @@ export default function ComparePage({
   toggle: (g: ListedGPU) => void
   browse: () => void
   pickUnit: PickUnit
+  setBase: (g?: ListedGPU) => void
 }) {
   const { t, nameOf, subtitle } = textsFor(english)
-  const { fmt, metricTitle, unitOf } = useMeasure()
+  const { fmt, metricTitle, unitOf, isRelative, base } = useMeasure()
+  const titleOf = (k: string) =>
+    isRelative(k) ? `${t(at(metrics, k))} (${nameOf(base!)} = 100%)` : metricTitle(t, k)
   const shareData = (): ShareData => ({
     title,
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
@@ -40,7 +45,7 @@ export default function ComparePage({
       const list = byMetric(picked, k)
       const top = list[0]?.values[k] ?? 0
       return {
-        labels: [t('显卡型号'), metricTitle(t, k)],
+        labels: [t('显卡型号'), titleOf(k)],
         rows: list.map((g) => ({
           id: g.id,
           name: nameOf(g),
@@ -61,6 +66,22 @@ export default function ComparePage({
         </Toolbar>
         {picked.length ? (
           <>
+            <FilterBar
+              t={t}
+              picked={[]}
+              empty="未设基准"
+              base={{
+                current: base && {
+                  id: base.id,
+                  name: nameOf(base),
+                  detail: subtitle(base),
+                  missing: !visibleKeys.some(isRelative),
+                },
+                cards: () => picked.map((g) => ({ id: g.id, name: nameOf(g), detail: subtitle(g) })),
+                pick: (id) => setBase(picked.find((g) => g.id === id)),
+                clear: () => setBase(),
+              }}
+            />
             <div className="picked">
               {picked.map((g) => (
                 <div className="picked-card" key={g.id}>

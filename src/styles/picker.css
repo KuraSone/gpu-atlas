@@ -30,6 +30,13 @@
   border-block: 1px solid var(--line);
 }
 /* Long lists skip layout for options off screen. */
+.base-list .option {
+  text-align: left;
+}
+.base-list .option.active {
+  background: var(--pale);
+  color: var(--green);
+}
 .picker-list .option {
   display: flex;
   width: 100%;

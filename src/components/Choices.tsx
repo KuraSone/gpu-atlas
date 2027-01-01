@@ -15,11 +15,12 @@ export default function Choices<Id extends string>({
   // Names the group for screen readers.
   label?: string
   options: { id: Id; label: string; title?: string; icon?: ReactNode }[]
-  value: Id
+  /** Nothing is pressed without a value. */
+  value: Id | undefined
   pick: (id: Id) => void
 }) {
   const bar = useRef<HTMLDivElement>(null)
-  useSlidingMark(bar, current, '::before', value)
+  useSlidingMark(bar, current, '::before', value ?? '')
   return (
     <div className={'choices ' + className} ref={bar} role={label && 'group'} aria-label={label}>
       {options.map(({ id, label, title, icon }) => (

@@ -58,10 +58,16 @@ export default function App({ language }: { language: Language }) {
   const [page, setPage] = useState<number>(initialPage)
   const [metric, setMetric] = useState(savedMetric)
   const [units, setUnits] = useState(savedUnits)
+  const [base, setBase] = useState(() => gpus.find((g) => g.id === load('visits', 'base')))
+  useEffect(() => save('visits', 'base', base?.id), [base])
   const measure = useMemo(() => measureIn(units), [units])
+  // The library and the details keep the figures themselves.
+  const ranks = page === sections.compute || page === sections.compare
+  const ranked = useMemo(() => measureIn(units, ranks ? base : undefined), [units, ranks, base])
   const pickUnit = (quantity: Quantity, unit: string) => {
     setUnits((prev) => ({ ...prev, [quantity]: unit }))
     save('visits', quantity, unit)
+    if (ranks) setBase(undefined)
   }
   const [asc, sort] = useState(false)
   const [gameView, setGameView] = useState<GameView>()
@@ -131,56 +137,60 @@ export default function App({ language }: { language: Language }) {
             switchLanguage={switchLanguage}
           />
         )}
-        <main ref={main} className={fullscreen ? undefined : 'wrap'}>
-          {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
-          {page === sections.games ? (
-            <GameLadder
-              {...shared}
-              view={gameView}
-              setView={setGameView}
-              t={t}
-              onFullscreen={toggleFullscreen}
-            />
-          ) : page === sections.dies ? (
-            <ChipAtlas
-              view={chipView}
-              setView={setChipView}
-              compact={compact}
-              t={t}
-              nameOf={nameOf}
-              subtitle={subtitle}
-              show={show}
-            />
-          ) : page === sections.compare ? (
-            <ComparePage
-              picked={picked}
-              title={title}
-              english={english}
-              show={show}
-              toggle={toggle}
-              browse={() => go(sections.compute)}
-              pickUnit={pickUnit}
-            />
-          ) : (
-            <CatalogPage
-              {...shared}
-              page={page}
-              catalog={catalog}
-              title={title}
-              metric={metric}
-              setMetric={setMetric}
-              asc={asc}
-              sort={sort}
-              englishRow={englishRow}
-              picked={picked}
-              toggle={toggle}
-              filtersOpen={filtersOpen}
-              expandFilters={expandFilters}
-              toggleFullscreen={toggleFullscreen}
-              pickUnit={pickUnit}
-            />
-          )}
-        </main>
+        <Measure value={ranked}>
+          <main ref={main} className={fullscreen ? undefined : 'wrap'}>
+            {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
+            {page === sections.games ? (
+              <GameLadder
+                {...shared}
+                view={gameView}
+                setView={setGameView}
+                t={t}
+                onFullscreen={toggleFullscreen}
+              />
+            ) : page === sections.dies ? (
+              <ChipAtlas
+                view={chipView}
+                setView={setChipView}
+                compact={compact}
+                t={t}
+                nameOf={nameOf}
+                subtitle={subtitle}
+                show={show}
+              />
+            ) : page === sections.compare ? (
+              <ComparePage
+                picked={picked}
+                title={title}
+                english={english}
+                show={show}
+                toggle={toggle}
+                browse={() => go(sections.compute)}
+                pickUnit={pickUnit}
+                setBase={setBase}
+              />
+            ) : (
+              <CatalogPage
+                {...shared}
+                page={page}
+                catalog={catalog}
+                title={title}
+                metric={metric}
+                setMetric={setMetric}
+                asc={asc}
+                sort={sort}
+                englishRow={englishRow}
+                picked={picked}
+                toggle={toggle}
+                filtersOpen={filtersOpen}
+                expandFilters={expandFilters}
+                toggleFullscreen={toggleFullscreen}
+                pickUnit={pickUnit}
+                setBase={setBase}
+              />
+            )}
+          </main>
+        </Measure>
         {!fullscreen && <BackToTop t={t} />}
         <Dialogs t={t} nameOf={nameOf} subtitle={subtitle} />
       </div>

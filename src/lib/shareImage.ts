@@ -32,7 +32,7 @@ const font = (size: number, bold = false) =>
 // Phones refuse to draw more than 16,384 pixels in height or 16.7 million in all.
 const fit = (width: number, height: number) =>
   Math.min(1, 16_000 / height, Math.sqrt(16e6 / (width * height)))
-const fullRow = 74
+const fullRow = 82
 const fullHeight = (count: number) => 172 + 44 + count * fullRow + 32 + footerHeight
 
 /**

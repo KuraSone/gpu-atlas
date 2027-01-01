@@ -333,7 +333,11 @@ for (const width of [390, 1280])
         expect(Math.abs(detail.y + detail.height / 2 - title.y - title.height / 2)).toBeLessThan(4)
         expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
         expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
-        expect((await row.boundingBox())!.height).toBeLessThanOrEqual(51)
+        // Close to its own bar, clearly apart from the next card.
+      const next = (await page.locator('.ranking-row .name b').nth(1).boundingBox())!
+      const within = bar.y - title.y - title.height
+      expect(next.y - bar.y - bar.height).toBeGreaterThan(2 * within)
+      expect((await row.boundingBox())!.height).toBeLessThan(60)
       }
     },
   )

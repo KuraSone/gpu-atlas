@@ -67,8 +67,8 @@
 }
 .item {
   align-content: center;
-  min-height: 3.125rem;
-  padding-block: 0.25rem;
+  min-height: 3.5rem;
+  padding-block: 0.4375rem;
 }
 /* The name and its details on one line, the bar below. */
 .item .rank {
@@ -165,7 +165,7 @@ sup {
 /* Rows off screen skip layout and paint. Find-in-page still reaches them. */
 .ranking-row {
   content-visibility: auto;
-  contain-intrinsic-height: auto 3.125rem;
+  contain-intrinsic-height: auto 3.5rem;
 }
 @media (width <= 47.5rem) {
   .row {

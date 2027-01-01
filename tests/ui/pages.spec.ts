@@ -1596,6 +1596,12 @@ test('the share image says no more than the list, and its bars reach the edge', 
     expect(Math.abs(drawn.find(({ text }) => text === value)!.end - 56), unit).toBeLessThan(4)
     await page.keyboard.press('Escape')
   }
+  await openPage(page, 'games')
+  drawn.length = 0
+  await page.locator('.tool.share').click()
+  await page.locator('.share-sizes button', { hasText: '50' }).click()
+  await expect.poll(() => drawn.filter(({ text }) => text === 'GPU Atlas').length).toBe(2)
+  expect(drawn.filter(({ text }) => text.endsWith('…'))).toEqual([])
 })
 
 // Steps that end late, after the reader has moved on.

@@ -238,11 +238,19 @@ export async function renderImage(
       ctx.font = font(27, true)
       const longest = rows.filter(({ ratio }) => (ratio ?? 0) > 0.8)
       const behind = 16 + Math.max(0, ...longest.map(({ cells }) => ctx.measureText(at(cells, 0)).width))
+      // The bars start behind the longest name or detail. A little smaller, see text, will do for those.
+      const wide = (v: string, size: number, bold = false) => {
+        ctx.font = font(size * 0.86, bold)
+        return ctx.measureText(v).width
+      }
+      const label = Math.max(
+        ...rows.map(({ name, detail }) => Math.max(wide(name, 28, true), wide(detail, 20))),
+      )
+      const barLeft = Math.max(480, pad + 62 + Math.ceil(label) + 25)
       for (const row of rows) {
         const middle = y + rowHeight / 2
         const left = row.rank ? pad + 62 : pad
         if (row.rank) text(row.rank, pad, middle, 54, 25, Number(row.rank) <= 3 ? accent : muted, true)
-        const barLeft = 510
         const room = (isTable ? right - columns * colWidth : barLeft) - left - 24
         text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
         if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)

@@ -116,12 +116,11 @@ export default function CatalogPage({
     ticked: ids?.has(g.id),
     picked: picked.includes(g),
   })
-  const share = (rows: ListedGPU[], max: number) =>
-    catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
-    const cards = catalog.inOrder(cardsOf(ids))
-    return share(cards, Math.max(0, ...cards.map((g) => g.values[metric] ?? 0)))
+    const rows = catalog.inOrder(cardsOf(ids))
+    const max = Math.max(0, ...rows.map((g) => g.values[metric] ?? 0))
+    return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   }
   if (fullscreen)
     return (
@@ -237,7 +236,6 @@ export default function CatalogPage({
           asc={asc}
           sort={sort}
           selection={selection}
-          build={() => share(rows, max)}
           onFullscreen={ranking ? toggleFullscreen : undefined}
         >
           <UnitChoice shown={ranking ? [metric] : specs} t={t} pick={pickUnit} />

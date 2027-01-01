@@ -21,10 +21,20 @@ async function choose(page: Page, names: string[], action: '只看' | '不看') 
   await page.locator('.select-bar').getByRole('button', { name: action }).click()
   await expect(page.locator('.select-bar')).toBeHidden()
 }
+/** Opens the picture of the whole list. Where cards can be ticked, all of them are. */
+async function share(page: Page) {
+  const bar = page.locator('.select-bar')
+  if (await page.locator('.tool.choose').count()) {
+    if (!(await bar.isVisible())) await page.locator('.tool.choose').click()
+    const all = bar.getByRole('button', { name: /^(全选|Select all)$/ })
+    if (await all.isEnabled()) await all.click()
+  }
+  await page.locator('.tool.share').click()
+}
 /** The checklist of the share image. */
 async function openChecklist(page: Page) {
   await openPage(page, 'dies')
-  await page.locator('.tool.share').click()
+  await share(page)
   await page.locator('.pick-gpus').click()
 }
 async function boxOf(target: Locator) {
@@ -576,7 +586,7 @@ for (const lang of ['zh-CN', 'en'] as const)
       ] as const) {
         if (foot === '.picker-actions') {
           await openPage(page, 'dies')
-          await page.locator('.tool.share').click()
+          await share(page)
         } else await openPage(page, 'compute')
         await open.click()
         const bad = await page.locator(foot).evaluate((foot) => {
@@ -714,11 +724,10 @@ for (const name of ['compute', 'games', 'library'] as const)
     await openPage(page, name)
     const rows = page.locator('.ranking-row .name, tbody .name')
     const bar = page.locator('.select-bar')
-    const whole = page.locator('.tool.share')
-    await expect(whole).toBeEnabled()
+    // One way to share on every page.
+    await expect(page.locator('.tool.share')).toHaveCount(1)
+    await expect(page.locator('.toolbar .share')).toHaveCount(0)
     await page.locator('.tool.choose').click()
-    // One way to share at a time: the list as it is, or the ticked cards.
-    await expect(whole).toBeDisabled()
     for (const i of [1, 3]) await rows.nth(i).click()
     const ticked = await Promise.all([1, 3].map((i) => rows.nth(i).locator('b').innerText()))
     const other = await rows.nth(2).locator('b').innerText()
@@ -1028,9 +1037,9 @@ test.describe('with a finger', () => {
       return motion
     }
     await openPage(page, 'dies')
-    await page.locator('.tool.share').click()
+    await share(page)
     const usual = await closing()
-    await page.locator('.tool.share').click()
+    await share(page)
     await dialog.locator('.pick-gpus').click()
     await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
     // Leads back from the choice of cards to the picture.
@@ -1043,7 +1052,7 @@ test.describe('with a finger', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const dialog = page.getByRole('dialog')
     await openPage(page, 'dies')
-    await page.locator('.tool.share').click()
+    await share(page)
     await dialog.locator('.pick-gpus').click()
     await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
     // Two closings in one step: the throw leads back to the picture, and the click closes that.
@@ -1061,7 +1070,7 @@ test.describe('with a finger', () => {
     await pull(page, 400)
     const quick = await closings
     await expect(page.locator('.leaving')).toHaveCount(0)
-    await page.locator('.tool.share').click()
+    await share(page)
     await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
     const usual = await page.evaluate(async () => {
       document.querySelector<HTMLElement>('[data-slot="dialog-close"]')!.click()
@@ -1682,7 +1691,7 @@ test('a dialog opens in the middle, whatever is clicked', async ({ page }) => {
     }
   })
   const row = (i: number, part: string) => page.locator('.ranking-row').nth(i).locator(part)
-  for (const target of [row(0, '.name'), row(0, '.chart'), row(4, '.rank'), page.locator('.share')]) {
+  for (const target of [row(0, '.name'), row(0, '.chart'), row(4, '.rank'), page.locator('header .info')]) {
     await target.click()
     await page.getByRole('dialog').waitFor()
     await page.waitForTimeout(500)
@@ -1727,7 +1736,7 @@ test('the bars of a dialog are slim, and leave as much room on both sides', asyn
   const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
   const page = await browser.newPage({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })
   await page.goto(baseURL!)
-  await page.locator('.toolbar button', { hasText: '分享' }).click()
+  await share(page)
   await page.locator('.share-pane img').waitFor()
   const seen = await page.evaluate(() => {
     const pane = document.querySelector<HTMLElement>('.share-pane')!
@@ -1996,7 +2005,7 @@ test('the back button closes what is on top, then returns to the last page', asy
   await openPage(page, 'games')
   await openPage(page, 'dies')
   await expect(page).toHaveURL(/#dies$/)
-  await page.locator('.tool.share').click()
+  await share(page)
   await page.locator('.pick-gpus').click()
   await expect(page.locator('.picker-list')).toBeVisible()
   await page.goBack()
@@ -2012,7 +2021,7 @@ test('the back button closes what is on top, then returns to the last page', asy
   await page.goBack()
   await expect(page.locator('.fs')).toHaveCount(0)
   // A reload under the filters or another cover returns to the page below.
-  await page.locator('.tool.share').click()
+  await share(page)
   await expect(dialog).toBeVisible()
   await page.reload()
   await expect(page.locator('.metrics.tests')).toBeVisible()
@@ -2226,12 +2235,12 @@ for (const lang of ['zh-CN', 'en'] as const)
 test('the share image can be cut, paged and saved', async ({ page }) => {
   for (const name of ['compute', 'games', 'library', 'dies'] as const) {
     await openPage(page, name)
-    await page.locator('.tool.share').click()
+    await share(page)
     await expect(page.locator('.share-panel img')).toBeVisible()
     await page.keyboard.press('Escape')
   }
   await openPage(page, 'compute')
-  await page.locator('.tool.share').click()
+  await share(page)
   const pane = page.locator('.share-pane')
   await page.locator('.share-sizes button', { hasText: '20' }).click()
   await page.getByRole('button', { name: '下一页' }).click()
@@ -2252,7 +2261,7 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
     await page.keyboard.press('Escape')
     await openPage(page, name)
     const count = await page.locator('.toolbar h2 > :last-child').innerText()
-    await page.locator('.tool.share').click()
+    await share(page)
     await page.locator('.share-sizes button').last().click()
     await expect(page.locator('.share-pages')).toHaveCount(0)
     await expect(pane).toHaveAttribute('aria-busy', 'false', { timeout: 20_000 })
@@ -2290,7 +2299,7 @@ test('the share image says no more than the list, and its bars reach the edge', 
     await page.locator('.units button', { hasText: unit }).click()
     const value = await page.locator('.ranking-row .chart strong').first().innerText()
     drawn.length = 0
-    await page.locator('.tool.share').click()
+    await share(page)
     await expect(page.locator('.share-panel img')).toBeVisible()
     await expect.poll(() => drawn.some(({ text }) => text === 'GPU Atlas')).toBe(true)
     // Which part of the ranking it is can be read from the ranks.
@@ -2302,7 +2311,7 @@ test('the share image says no more than the list, and its bars reach the edge', 
   }
   await openPage(page, 'games')
   drawn.length = 0
-  await page.locator('.tool.share').click()
+  await share(page)
   await page.locator('.share-sizes button', { hasText: '50' }).click()
   await expect.poll(() => drawn.filter(({ text }) => text === 'GPU Atlas').length).toBe(2)
   expect(drawn.filter(({ text }) => text.endsWith('…'))).toEqual([])
@@ -2344,7 +2353,7 @@ test('the page never draws the share image itself, so the first click does not w
       return getContext.apply(this, args) as never
     }
   })
-  await page.locator('.tool.share').click()
+  await share(page)
   const image = page.locator('.share-pane img')
   await expect(image).toBeVisible()
   expect(await image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBe(1200)
@@ -2358,7 +2367,7 @@ test('copying comes first when sharing, and no button appears later', async ({ p
     Worker.prototype.postMessage = () => {}
   })
   await page.reload()
-  await page.locator('.tool.share').click()
+  await share(page)
   const buttons = page.locator('.share-buttons button')
   await expect(buttons).toHaveText(['复制图片', '分享', '保存图片'])
   await expect(buttons.first()).toHaveClass(/primary/)
@@ -2374,7 +2383,7 @@ test('a copied image does not mark the next one as copied', async ({ page }) => 
         }, 400),
       )
   })
-  await page.locator('.tool.share').click()
+  await share(page)
   const copy = page.locator('.share-buttons button', { hasText: /复制/ })
   await expect(copy).toBeEnabled()
   await copy.click()

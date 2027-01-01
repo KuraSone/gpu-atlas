@@ -364,7 +364,6 @@
   "把这张卡当作 100%，其他显卡按它换算": "Show the other GPUs relative to this one",
   "点开一张卡，可以把它设为 100% 基准": "Open a GPU to set it as 100%",
   "在算力天梯点开一张卡加入对比，或者用“选卡”一次选几张": "Open a GPU in the rankings to add it, or use Select to pick several",
-  "选择要显示、隐藏或对比的显卡": "Choose the GPUs to show, hide or compare",
   "选 2 到 4 款有规格资料的显卡来对比": "Pick 2 to 4 GPUs with specifications to compare",
   "暂未收录这款显卡的规格": "The specifications of this GPU are not listed yet",
   "这些数字是什么": "What the figures are",
@@ -391,5 +390,6 @@
   "点选榜单里的显卡": "Tap to select",
   "清空": "Clear",
   "只显示": "Showing only",
-  "不看": "Hide"
+  "不看": "Hide",
+  "勾选显卡，再只看、不看、对比或分享它们": "Tick GPUs, then show, hide, compare or share them"
 }

@@ -26,23 +26,23 @@ type Props = {
   t: (s: string) => string
   disabled: boolean
   build: () => ShareData
-  /** The cards were ticked before, so all of them go into one picture. */
-  ticked?: boolean
+  /** Starts with every card in one picture, instead of the first ones of a long list. */
+  whole?: boolean
   /** Offers to pick cards in the dialog, on a page where they cannot be ticked in the list. */
   choosable?: boolean
 }
 
-export default function ShareImage({ t, disabled, build, ticked = false, choosable = false }: Props) {
+export default function ShareImage({ t, disabled, build, whole = false, choosable = false }: Props) {
   const [prepared, setPrepared] = useState<Prepared>()
   const early = useRef<Prepared>(undefined)
   // The image starts when the pointer reaches the button, so it is usually ready with the dialog.
-  const prepare = () => (early.current ??= startImage(build(), ticked ? Infinity : defaultSize))
+  const prepare = () => (early.current ??= startImage(build(), whole ? Infinity : defaultSize))
   const forget = () => (early.current = undefined)
   return (
     <>
       <Button
         variant="outline"
-        className={'tool' + (ticked ? '' : ' share')}
+        className="tool share"
         disabled={disabled}
         aria-label={t('分享图片')}
         onPointerEnter={prepare}

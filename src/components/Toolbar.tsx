@@ -34,7 +34,8 @@ export default function Toolbar({
   asc?: boolean
   sort?: (asc: boolean) => void
   selection?: Selection
-  build: () => ShareData
+  /** Shares the list, on a page without cards to tick. Elsewhere the ticked ones are shared. */
+  build?: () => ShareData
   onFullscreen?: () => void
   /** Opens the filters, on a phone. */
   filter?: { count: number; open: () => void } | false
@@ -72,7 +73,7 @@ export default function Toolbar({
           <Button
             variant="outline"
             className="tool choose"
-            title={t('选择要显示、隐藏或对比的显卡')}
+            title={t('勾选显卡，再只看、不看、对比或分享它们')}
             aria-pressed={!!selection.ids}
             onClick={selection.ids ? selection.stop : selection.start}
           >
@@ -80,8 +81,7 @@ export default function Toolbar({
             <span>{t('选卡')}</span>
           </Button>
         )}
-        {/* It shares the list as it is. While cards are ticked, the bar shares those instead. */}
-        <ShareImage t={t} disabled={!count || !!selection?.ids} build={build} choosable={!selection} />
+        {build && <ShareImage t={t} disabled={!count} build={build} choosable />}
         {onFullscreen && (
           <Button
             variant="outline"

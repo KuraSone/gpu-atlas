@@ -149,12 +149,20 @@ export default function GameLadder({
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
   const baseLabel = relative && nameOf(base) + ' = 100%'
-  const shareData = (rows: Score[], rankOf: (s: Score) => string, top: number) =>
-    gameImage({ rows, rankOf, top, test: view.test, measure: baseLabel || measure, nameOf, subtitle, fmt, t })
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
     const cards = pool.filter((s) => ids.includes(s.card)).sort((a, b) => b.score - a.score)
-    return shareData(view.asc ? cards.toReversed() : cards, ranksOf(cards), cards[0]?.score ?? 1)
+    return gameImage({
+      rows: view.asc ? cards.toReversed() : cards,
+      rankOf: ranksOf(cards),
+      top: cards[0]?.score ?? 1,
+      test: view.test,
+      measure: baseLabel || measure,
+      nameOf,
+      subtitle,
+      fmt,
+      t,
+    })
   }
   const conditions = conditionsOf(view, change, t)
   const listView = JSON.stringify({ ...view, shown: shown.only, base: undefined })
@@ -216,7 +224,6 @@ export default function GameLadder({
           asc={view.asc}
           sort={(asc) => change({ asc })}
           selection={selection}
-          build={() => shareData(rows, rankOf, top)}
           onFullscreen={onFullscreen}
         >
           {variants}

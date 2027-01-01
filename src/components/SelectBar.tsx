@@ -95,7 +95,8 @@ export default function SelectBar({
         {/* The ticks stay below the picture, for whatever comes next. */}
         <ShareImage
           t={t}
-          ticked
+          // All of a long list would be one endless picture, so that starts with the first ones.
+          whole={!full}
           disabled={!on || !firstSection(share(chosen)).rows.length}
           build={() => share(chosen)}
         />

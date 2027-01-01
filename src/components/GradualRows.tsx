@@ -3,7 +3,7 @@ import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode, typ
 
 const step = 40
 // No row is lower than this, so they fill the screen. More would only delay the answer to a click.
-const lowest = 60
+const lowest = 48
 const screenful = () => Math.min(step, Math.ceil(innerHeight / lowest))
 
 type Render<T> = (row: T, index: number) => ReactNode

@@ -1,3 +1,4 @@
+import { scopeOf } from './cardDetail'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import display from '../../data/catalog/display.json'
 import { gpus, type ListedGPU } from './data'
@@ -28,15 +29,16 @@ function searchText(g: ListedGPU) {
       ? modifiedSearch.adapter
       : modifiedSearch.memory
   const vendor = vendorOf(g)
+  const facts = [g.arch, g.detail, scopeOf(g)]
   return compactText(
     [
       g.name,
       ...[g.name, modelName(g.name)].flatMap((name) => brandedNames(vendor, vendorLabels[vendor], name)),
       ...(searchAliases[g.id] ?? []),
-      g.detail,
+      ...facts,
       ...g.codenames,
       modelName(g.name),
-      translate(g.detail),
+      ...facts.map(translate),
       g.modded
         ? g.name.replace(options.version.mod ?? '', modifiedSearch.legacy) +
           ' ' +

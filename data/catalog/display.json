@@ -76,8 +76,8 @@
     "fp16_acc32": "同样看计算密集型任务，适合 SDXL 等用 FP16 跑的模型，以及不支持 BF16 的老显卡。PyTorch 在显卡上开混合精度，不指定类型时用的就是它，范围和 BF16 一样。"
   },
   "defaultMetric": "tf32",
-  "visibleKeys": ["tf32", "bf16_acc32", "bandwidth_GBps", "fp32", "fp16_acc32", "memory_gb"],
-  "cardKeys": ["tf32", "bf16_acc32", "bandwidth_GBps", "fp32", "fp16_acc32", "fp8_acc32", "fp4_acc32", "memory_gb"],
+  "visibleKeys": ["tf32", "bf16_acc32", "fp16_acc32", "fp32", "bandwidth_GBps", "memory_gb"],
+  "cardKeys": ["tf32", "bf16_acc32", "fp16_acc32", "fp32", "fp8_acc32", "fp4_acc32", "bandwidth_GBps", "memory_gb"],
   "names": ["算力天梯", "规格库", "显卡对比", "游戏天梯", "GPU 核心"],
   "titles": ["显卡算力天梯", "显卡规格库", "显卡对比", "游戏显卡天梯", "GPU 核心规格"],
   "tabs": [0, 3, 1, 4, 2],

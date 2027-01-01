@@ -48,7 +48,6 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     state,
     sourceCategories,
     evidence,
-    detail: base.arch + ' · ' + mem,
     sources: [],
   }
   for (const k in metrics) {

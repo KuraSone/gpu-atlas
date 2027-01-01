@@ -91,9 +91,9 @@ export default function GameLadder({
   const top = ranked[0]?.score ?? 1
   const rankOf = ranksOf(ranked)
   const rows = view.asc ? ranked.toReversed() : ranked
-  // Memory and architecture. A power limit or the GPU cores are added, because one chip is ranked once for each.
+  // The memory, or the architecture of a chip without its own. A power limit or the GPU cores are added, because one chip is ranked once for each.
   const summary = (s: Score) =>
-    [t(gameValues.memory(s)), t(gameValues.arch(s)), detailOf(s)].filter(Boolean).join(' · ')
+    [t(gameValues.memory(s) || gameValues.arch(s)), detailOf(s)].filter(Boolean).join(' · ')
   const rowKey = (s: Score) => s.name + ' ' + summary(s)
   const seen = new Map<string, number>()
   for (const s of rows) seen.set(rowKey(s), (seen.get(rowKey(s)) ?? 0) + 1)

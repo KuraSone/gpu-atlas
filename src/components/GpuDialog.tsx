@@ -18,6 +18,7 @@ import {
   type GPU,
   type ListedGPU,
 } from '../catalog/data'
+import { scopeOf } from '../catalog/cardDetail'
 import { headings, isDisplayMode, options } from '../catalog/filters'
 import { inspectField } from '../catalog/audit'
 import { sourceCategoryLabels } from '../catalog/sourceCategories'
@@ -204,7 +205,11 @@ export default function GpuDialog({
       <DialogContent className="dialog p-0" route={modal.id} closeLabel={t('关闭')}>
         <DialogHeader>
           <DialogTitle>{nameOf(modal)}</DialogTitle>
-          <DialogDescription>{subtitle(modal)}</DialogDescription>
+          <DialogDescription>
+            {[...new Set([t(modal.arch), ...subtitle(modal).split(' · '), t(scopeOf(modal))])]
+              .filter(Boolean)
+              .join(' · ')}
+          </DialogDescription>
         </DialogHeader>
         <div className="dialog-body">
           {details(modal)}

@@ -32,7 +32,7 @@ const font = (size: number, bold = false) =>
 // Phones refuse to draw more than 16,384 pixels in height or 16.7 million in all.
 const fit = (width: number, height: number) =>
   Math.min(1, 16_000 / height, Math.sqrt(16e6 / (width * height)))
-const fullRow = 80
+const fullRow = 74
 const fullHeight = (count: number) => 172 + 44 + count * fullRow + 32 + footerHeight
 
 /**
@@ -250,27 +250,21 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
       ctx.font = font(27, true)
       const longest = rows.filter(({ ratio }) => (ratio ?? 0) > 0.8)
       const behind = 16 + Math.max(0, ...longest.map(({ cells }) => ctx.measureText(at(cells, 0)).width))
-      // The bars start behind the longest name or detail. A little smaller, see text, will do for those.
-      const wide = (v: string, size: number, bold = false) => {
-        ctx.font = font(size * 0.86, bold)
-        return ctx.measureText(v).width
-      }
-      const label = Math.max(
-        ...rows.map(({ name, detail }) => Math.max(wide(name, 28, true), wide(detail, 20))),
-      )
-      const barLeft = Math.max(480, pad + 62 + Math.ceil(label) + 25)
       for (const row of rows) {
         const middle = y + rowHeight / 2
         const left = row.rank ? pad + 62 : pad
         if (row.rank) text(row.rank, pad, middle, 54, 25, Number(row.rank) <= 3 ? accent : muted, true)
-        const room = (isTable ? right - columns * colWidth : barLeft) - left - 24
-        text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
-        if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
-        if (isTable) row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
-        else {
-          const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - behind) * row.ratio)
-          if (length) bar(barLeft, middle, length, colors[row.color ?? ''] ?? '#12b28b')
-          text(at(row.cells, 0), barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
+        const room = (isTable ? right - columns * colWidth - 24 : right) - left
+        if (isTable) {
+          text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
+          if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
+          row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
+        } else {
+          const used = text(row.name, left, middle - 16, room, 28, ink, true) + 16
+          text(row.detail, left + used, middle - 15, room - used, 20, muted)
+          const length = row.ratio == null ? 0 : Math.max(5, (right - left - behind) * row.ratio)
+          if (length) bar(left, middle + 17, length, colors[row.color ?? ''] ?? '#12b28b')
+          text(at(row.cells, 0), left + (length ? length + 16 : 0), middle + 17, 300, 27, ink, true)
         }
         y += rowHeight
       }

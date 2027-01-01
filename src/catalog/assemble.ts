@@ -5,6 +5,7 @@ import { amdSpecs } from './amdSpecs'
 import { architecture } from './architectures'
 import { inspectField } from './audit'
 import { memoryTypes, originals, standard, type GPU } from './baseCards'
+import { describeCards } from './cardDetail'
 import { applyChipSpecs } from './chipSpecs'
 import { completeSpecs } from './completeSpecs'
 import { dSeriesTf32Ids, sharedFp32Ids } from './derivedPeaks'
@@ -68,10 +69,7 @@ function enrich(g: GPU) {
       'override',
     )
   }
-  if (!type && attrs.memory_type) {
-    g.detail = g.detail.replace(g.mem, g.mem + ' ' + attrs.memory_type)
-    g.mem += ' ' + attrs.memory_type
-  }
+  if (!type && attrs.memory_type) g.mem += ' ' + attrs.memory_type
   if (entries.memory_type) g.explicitMemoryType = true
   applyChipSpecs(g)
   preferOfficial(g)
@@ -198,3 +196,4 @@ for (const step of [addOutputs, addLimitedTf32, matchSameClock, shareOfficialCat
   gpus.forEach(step)
 gpus.push(...unlockedCards(gpus))
 for (const step of [collectSources, labelBlanks]) gpus.forEach(step)
+describeCards(gpus)

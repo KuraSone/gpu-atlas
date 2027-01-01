@@ -1,6 +1,5 @@
 import type { Status } from './status'
 import supplements from '../../data/sources/compute-peaks.json'
-import { scopeInDetail } from '../../data/catalog/filters.json'
 import products from '../../data/sources/products.json'
 import { at } from '../lib/at'
 import { chips } from './chipSpecs'
@@ -24,7 +23,6 @@ export type Supplement = {
 const consumerNames = new RegExp(nvidiaRules.consumer)
 
 export const memoryTypes = new Map<string, string>()
-const scopes: Record<string, string> = scopeInDetail
 function hydrate(p: (typeof products)[number]) {
   const { id, name, category, form } = p
   const values: Record<string, number | null> = {}
@@ -51,7 +49,6 @@ function hydrate(p: (typeof products)[number]) {
     }
   }
   const mem = values.memory_gb ? [values.memory_gb + ' GB', spec.memoryType].filter(Boolean).join(' ') : ''
-  const scope = scopes[form] ?? (category === 'datacenter' ? form : '')
   const sources: string[] = []
   return {
     name,
@@ -65,7 +62,8 @@ function hydrate(p: (typeof products)[number]) {
     mem,
     id,
     evidence,
-    detail: [arch, mem, scope].filter(Boolean).join(' · '),
+    // Set by describeCards, once every card is known.
+    detail: '',
     notes: p.notes,
     sources,
   }

@@ -304,8 +304,7 @@ for (const width of [320, 390, 780, 1000, 1280])
           [...document.querySelectorAll<HTMLElement>('.ranking-row .name')]
             .filter(
               (e) =>
-                e.getBoundingClientRect().top <
-                  e.closest('.row')!.getBoundingClientRect().top + (innerWidth < 760 ? 5 : 1) ||
+                e.getBoundingClientRect().top < e.closest('.row')!.getBoundingClientRect().top + 1 ||
                 [...e.querySelectorAll('b, small')].some(
                   (text) =>
                     text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 2,
@@ -319,6 +318,25 @@ for (const width of [320, 390, 780, 1000, 1280])
       }
     }
   })
+
+for (const width of [390, 1280])
+  test(
+    'a row holds the name with its details, and the bar below from the same edge, at ' + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const name of ['compute', 'games'] as const) {
+        await openPage(page, name)
+        const row = page.locator('.ranking-row').first()
+        const box = async (part: string) => (await row.locator(part).boundingBox())!
+        const [title, detail, bar] = [await box('.name b'), await box('.name small'), await box('.chart i')]
+        expect(detail.x).toBeGreaterThan(title.x + title.width)
+        expect(Math.abs(detail.y + detail.height / 2 - title.y - title.height / 2)).toBeLessThan(4)
+        expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
+        expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
+        expect((await row.boundingBox())!.height).toBeLessThanOrEqual(51)
+      }
+    },
+  )
 
 test('a long list draws only the rows near the screen, and the others in time', async ({ page }) => {
   await openPage(page, 'library')

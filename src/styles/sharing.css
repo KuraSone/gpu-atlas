@@ -13,7 +13,10 @@
   grid-area: pane;
   height: min(38.75rem, 86dvh - 3.75rem);
   padding: 1.25rem;
+  /* The bar lies within the space beside the image, which is as wide on both sides. */
+  padding-right: calc(1.25rem - var(--bar));
   overflow: auto;
+  scrollbar-gutter: stable;
   background: var(--bg);
 }
 .share-pane p {
@@ -149,6 +152,7 @@
   .share-pane {
     height: min(88vw, 46dvh);
     padding: 0.875rem;
+    padding-right: calc(0.875rem - var(--bar));
   }
   .share-settings {
     grid-template-columns: 1fr 1fr;

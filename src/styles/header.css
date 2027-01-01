@@ -125,8 +125,15 @@ header nav [data-slot='badge'] {
   line-height: 1;
   border-radius: var(--r-control);
 }
+.header-tools > button {
+  height: 2.125rem;
+  border-radius: var(--r-control);
+}
+.header-tools > :is(.slides, .theme) {
+  width: 2.125rem;
+}
 .header-tools .language {
-  width: 2.25rem;
+  width: 2.5rem;
   font-weight: 600;
 }
 .info span {

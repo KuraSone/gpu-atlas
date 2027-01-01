@@ -2,6 +2,7 @@
 // A phone slides them up from the bottom edge, where they can be pulled down again. dialogs.css draws both shapes.
 import { addLayer } from './navigation'
 import { spring } from './spring'
+import { startMoving, stopMoving } from './stillness'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const sheet = matchMedia('(width <= 47.5rem)')
@@ -138,12 +139,18 @@ export function dialogMotion(dialog: HTMLElement | null) {
     // The details are usually there within a frame. Only a slow download shows that it is loading.
     const delay = dialog.classList.contains('loading') ? 150 : 0
     const start = sheet.matches ? below : placeOver(origin, dialog)
-    dialog.animate([{ transform: start }, { transform: resting }], { ...opening(), delay, fill: 'backwards' })
+    startMoving(dialog)
+    dialog.animate([{ transform: start }, { transform: resting }], {
+      ...opening(),
+      delay,
+      fill: 'backwards',
+    }).onfinish = () => stopMoving(dialog)
     if (!sheet.matches) dialog.animate([{ opacity: 0 }, {}], { duration: 140, delay, fill: 'backwards' })
   }
   return () => {
     listeners.abort()
     removeLayer()
+    stopMoving(dialog)
     replaced = true
     queueMicrotask(() => (replaced = false))
     if (!reduced.matches && !dialog.classList.contains('loading')) leave(dialog, overlay, origin)

@@ -4,6 +4,7 @@ import { Component, type RefObject } from 'react'
 import { calm } from './motion'
 import { followFinger } from './pageSwipe'
 import { spring } from './spring'
+import { startMoving, stopMoving } from './stillness'
 
 const shiftOf = (e: Element) => new DOMMatrix(getComputedStyle(e).transform).e
 
@@ -39,22 +40,6 @@ function copyInView(node: Element): Element {
   return copy
 }
 
-let turning = false
-const waiting = new Set<() => void>()
-
-/** Runs work that would make a moving page stutter: at once, or when the page has arrived. */
-export function afterTurn(work: () => void) {
-  if (!turning) work()
-  else waiting.add(work)
-  return () => void waiting.delete(work)
-}
-function arrived() {
-  turning = false
-  const works = [...waiting]
-  waiting.clear()
-  for (const work of works) work()
-}
-
 type Props = {
   main: RefObject<HTMLElement | null>
   tab: number
@@ -70,13 +55,14 @@ type Props = {
 type Sheet = { element: HTMLElement; tab: number; scroll: number; at: number }
 type Before = { element: HTMLElement; scroll: number; shift: number; velocity: number }
 
+const strip = {}
 // Where the page just opened was scrolled to, if it was still on the screen.
 let place: { scroll: number; covered: boolean } = { scroll: 0, covered: false }
 /** To be called once a new page is there. Back on a page that never left, a reader finds their place again. */
 export function scrollToPlace() {
   window.scrollTo(0, place.scroll)
   // A copy lies over the page until it arrives, so its rows may come already.
-  if (place.covered) arrived()
+  if (place.covered) stopMoving(strip)
 }
 
 /**
@@ -159,7 +145,7 @@ export class PageTurn extends Component<Props> {
 
   put(x: number) {
     this.stop()
-    turning = true
+    startMoving(strip)
     this.main.parentElement!.classList.add('turning')
     for (const { element, at } of this.parts()) element.style.transform = `translateX(${x + at}px)`
   }
@@ -198,7 +184,7 @@ export class PageTurn extends Component<Props> {
     this.sheets = []
     this.stop()
     this.main.parentElement!.classList.remove('turning')
-    arrived()
+    stopMoving(strip)
   }
 
   get moving() {

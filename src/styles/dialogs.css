@@ -110,8 +110,6 @@ body[data-scroll-locked] {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 1rem var(--pad) 1.375rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
   scroll-padding-block: 0.875rem;
 }
 .dialog table {

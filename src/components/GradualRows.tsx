@@ -1,4 +1,4 @@
-import { afterTurn } from '../lib/pageTurn'
+import { whenStill } from '../lib/stillness'
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 const step = 40
@@ -68,7 +68,7 @@ export default function GradualRows<T>({
     const more = () => setShown(shown + step)
     if (!rest.current) {
       let timer: ReturnType<typeof setTimeout> | undefined
-      const forget = afterTurn(() => (timer = setTimeout(more, 16)))
+      const forget = whenStill(() => (timer = setTimeout(more, 16)))
       return () => {
         forget()
         clearTimeout(timer)
@@ -76,7 +76,7 @@ export default function GradualRows<T>({
     }
     const target = rest.current
     let near: IntersectionObserver | undefined
-    const forget = afterTurn(() => {
+    const forget = whenStill(() => {
       // A list in a dialog scrolls by itself.
       const parent = target.parentElement!
       const root = getComputedStyle(parent).overflowY === 'auto' ? parent : null

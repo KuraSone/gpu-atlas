@@ -16,6 +16,9 @@ window.addEventListener('vite:preloadError', () => {
 
 showHints()
 
+// The page always keeps the room for its bar. There is none where bars float. See base.css.
+document.documentElement.classList.toggle('solid-bars', innerWidth > document.body.clientWidth)
+
 // Wait for the dictionary instead of showing Chinese first. If it fails, start in Chinese.
 const language = initialLanguage()
 const ready =

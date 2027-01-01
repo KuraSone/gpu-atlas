@@ -1221,6 +1221,8 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
         }),
       )
       expect(new Set(looks).size).toBe(1)
+      // As high as the other buttons of the page.
+      expect(Number.parseFloat(looks[0]!.split(',').at(-1)!)).toBeGreaterThanOrEqual(34)
       const nav = await page.locator('header nav').boundingBox()
       if (width > 760) expect(nav!.x + nav!.width).toBeLessThanOrEqual(boxes[1]!.left + 1)
     })
@@ -1477,6 +1479,48 @@ test('a card opens from its row, wherever the row is clicked', async ({ page }) 
   expect(starts.length).toBeGreaterThanOrEqual(5)
   // One place for each of the two rows.
   expect(new Set(starts).size, starts.join()).toBe(2)
+})
+
+test('the list of cards grows only once its dialog has arrived', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const seen = await page.evaluate(async () => {
+    document.querySelector<HTMLElement>('.choose')!.click()
+    const rows = () => document.querySelectorAll('.picker-list .option').length
+    while (!rows()) await new Promise(requestAnimationFrame)
+    const first = rows()
+    let most = first
+    const moves = () => document.querySelector('[data-slot=dialog-content]')!.getAnimations().length
+    do {
+      most = Math.max(most, rows())
+      await new Promise(requestAnimationFrame)
+    } while (moves())
+    return { first, most }
+  })
+  expect(seen.first).toBeGreaterThan(8)
+  expect(seen.most).toBe(seen.first)
+  await expect.poll(() => page.locator('.picker-list .option').count()).toBeGreaterThan(seen.first)
+})
+
+test('the bars of a dialog are slim, and leave as much room on both sides', async ({
+  playwright,
+  baseURL,
+}) => {
+  // The browser of the tests hides them otherwise.
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
+  const page = await browser.newPage({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })
+  await page.goto(baseURL!)
+  await page.locator('.toolbar button', { hasText: '分享' }).click()
+  await page.locator('.share-pane img').waitFor()
+  const seen = await page.evaluate(() => {
+    const pane = document.querySelector<HTMLElement>('.share-pane')!
+    const [outer, inner] = [pane, pane.querySelector('img')!].map((e) => e.getBoundingClientRect())
+    return {
+      bar: pane.offsetWidth - pane.clientWidth,
+      uneven: inner!.left - outer!.left - (outer!.right - inner!.right),
+    }
+  })
+  expect(seen).toEqual({ bar: 10, uneven: 0 })
+  await browser.close()
 })
 
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {

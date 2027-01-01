@@ -1,4 +1,4 @@
-/* Every animation of the page, apart from the ones in src/lib/motion.ts, pageTurn.ts and dialogMotion.ts. Readers who ask for less motion get none. */
+/* Every animation of the page, apart from the ones in src/lib/motion.ts and dialogMotion.ts. Readers who ask for less motion get none. */
 @keyframes grow-right {
   from {
     transform: scaleX(0);
@@ -45,32 +45,6 @@
   syntax: '<number>';
   inherits: true;
   initial-value: 0;
-}
-/* While one page pushes the other out. See src/lib/pageTurn.ts. */
-.turning {
-  overflow: clip;
-}
-/* What is drawn anew with every frame waits, or gives way to a plain colour that looks the same. */
-.turning .fan {
-  animation-play-state: paused !important;
-}
-.turning > header {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (width >= 47.5625rem) {
-  .turning > header {
-    background: color-mix(in srgb, var(--card) 72%, var(--bg));
-  }
-}
-.last-page {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-}
-.last-page * {
-  animation: none !important;
-  transition: none !important;
 }
 /* The copy of a row that a filter took away, below the rows that take its place. See RowSlide. */
 .gone {

@@ -9,14 +9,6 @@ export async function openPage(page: Page, name: PageName) {
   await tab.click()
   // The previous page has a toolbar too, so wait until it is gone.
   await expect(tab).toHaveAttribute('aria-current', 'page')
-  // The previous page is still on its way out. Waiting for it would take long.
-  await page.evaluate(() =>
-    document
-      .querySelector('main')!
-      .getAnimations()
-      .forEach((a) => a.finish()),
-  )
-  await expect(page.locator('.last-page')).toHaveCount(0)
   await page.locator('.toolbar').waitFor()
 }
 

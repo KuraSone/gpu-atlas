@@ -1,9 +1,10 @@
+import { EyeOff, Minus, Plus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import display from '../data/catalog/display.json'
-import { gpus } from './catalog/data'
+import { gpus, type ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
-import { usePicked } from './catalog/usePicked'
+import { maxPicked, usePicked } from './catalog/usePicked'
 import BackToTop from './components/BackToTop'
 import CatalogPage from './components/CatalogPage'
 import type { ChipView } from './components/ChipAtlas'
@@ -27,7 +28,7 @@ import { onDemand } from './components/onDemand'
 import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
-import { show } from './lib/dialog'
+import { baseAction, show, type CardAction } from './lib/dialog'
 import { useStillPage } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
 import { chipAtlasPage, gameLadderPage, warmPages } from './lib/pages'
@@ -100,7 +101,7 @@ export default function App({ language }: { language: Language }) {
     document.title = 'GPU Atlas · ' + title
   }, [title])
 
-  const { picked, toggle, clear } = usePicked()
+  const { picked, toggle, clear, compare } = usePicked()
   const catalog = useCatalog(page, metric, asc)
   const [fullscreenOn, toggleFullscreen] = useFullscreen(compact)
   const fullscreen =
@@ -119,6 +120,27 @@ export default function App({ language }: { language: Language }) {
     setMetric(defaultMetric)
     sort(false)
     catalog.resetHome()
+  }
+  const compareCards = (cards: ListedGPU[]) => {
+    compare(cards)
+    go(sections.compare)
+  }
+  const actionsOf = (g: ListedGPU): CardAction[] => {
+    const inComparison = picked.includes(g)
+    const full = !inComparison && picked.length >= maxPicked
+    return [
+      ...((page === sections.compute || page === sections.library) && catalog.rows.includes(g)
+        ? [{ label: '隐藏', icon: EyeOff, run: () => catalog.hide(g.id) }]
+        : []),
+      ...(ranks ? [baseAction(g === base, () => setBase(g === base ? undefined : g))] : []),
+      {
+        label: inComparison ? '取消对比' : full ? '对比已满' : '加入对比',
+        ...(full && { title: '最多对比 4 款显卡' }),
+        icon: inComparison ? Minus : Plus,
+        disabled: full,
+        run: () => toggle(g),
+      },
+    ]
   }
   const shared = { english, show, compact, fullscreen }
   return (
@@ -146,6 +168,8 @@ export default function App({ language }: { language: Language }) {
                 view={gameView}
                 setView={setGameView}
                 t={t}
+                compareCards={compareCards}
+                picked={picked}
                 onFullscreen={toggleFullscreen}
               />
             ) : page === sections.dies ? (
@@ -181,7 +205,7 @@ export default function App({ language }: { language: Language }) {
                 sort={sort}
                 englishRow={englishRow}
                 picked={picked}
-                toggle={toggle}
+                compareCards={compareCards}
                 filtersOpen={filtersOpen}
                 expandFilters={expandFilters}
                 toggleFullscreen={toggleFullscreen}
@@ -192,7 +216,7 @@ export default function App({ language }: { language: Language }) {
           </main>
         </Measure>
         {!fullscreen && <BackToTop t={t} />}
-        <Dialogs t={t} nameOf={nameOf} subtitle={subtitle} />
+        <Dialogs actionsOf={actionsOf} t={t} nameOf={nameOf} subtitle={subtitle} />
       </div>
     </Measure>
   )

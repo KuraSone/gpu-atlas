@@ -3,6 +3,8 @@ import display from '../../data/catalog/display.json'
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
+import CardActions from './CardActions'
+import type { CardAction } from '../lib/dialog'
 import { Badge } from './ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { graphicsApiGuide } from '../catalog/rendering'
@@ -65,12 +67,14 @@ function Section({ title, children }: { title: string; children: () => ReactNode
 
 export default function GpuDialog({
   modal: selected,
+  actions,
   t,
   nameOf,
   subtitle,
   close,
 }: {
   modal: ListedGPU
+  actions: CardAction[]
   t: (text: string) => string
   nameOf: (g: ListedGPU) => string
   subtitle: (g: ListedGPU) => string
@@ -288,6 +292,7 @@ export default function GpuDialog({
             })}
           </div>
         </div>
+        <CardActions actions={actions} t={t} close={close} />
       </DialogContent>
     </Dialog>
   )

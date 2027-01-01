@@ -1,13 +1,23 @@
 import { useSyncExternalStore } from 'react'
+import { Percent, type LucideIcon } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 
 // Which dialog is open. It lives outside the pages, because opening one must not draw the page behind it again.
-type Shown = ListedGPU | 'info' | null
+/** What can be done with a card, besides reading about it. */
+export type CardAction = {
+  label: string
+  title?: string
+  icon: LucideIcon
+  disabled?: boolean
+  run: () => void
+}
+// `actions` come from the page that opened the card, when only that page knows them.
+type Shown = { target: ListedGPU | 'info'; actions: CardAction[] } | null
 let shown: Shown = null
 const listeners = new Set<() => void>()
 
-export function show(next: Shown) {
-  shown = next
+export function show(target: ListedGPU | 'info' | null, actions: CardAction[] = []) {
+  shown = target && { target, actions }
   for (const listener of listeners) listener()
 }
 const current = () => shown
@@ -17,3 +27,10 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener)
 }
 export const useShown = () => useSyncExternalStore(subscribe, current)
+
+export const baseAction = (isBase: boolean, run: () => void): CardAction => ({
+  label: isBase ? '取消基准' : '设为基准',
+  title: isBase ? '恢复原来的数值' : '把这张卡当作 100%，其他显卡按它换算',
+  icon: Percent,
+  run,
+})

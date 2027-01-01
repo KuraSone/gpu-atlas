@@ -1,10 +1,17 @@
 import type { Locator, Page } from '@playwright/test'
 import { expect, openPage, pageNames, pages, test } from './site'
 
+const cardNames = (page: Page) => page.locator('article :is(.ranking-row, tbody tr) .name b')
 const cards = (page: Page) => page.locator('.ranking-row .name b')
 async function switchLanguage(page: Page, lang: 'zh-CN' | 'en') {
   await page.locator('.language').click()
   await expect(page.locator('html')).toHaveAttribute('lang', lang)
+}
+/** Opens a row of the list and presses a button of its dialog. */
+async function onCard(page: Page, index: number, action: string) {
+  await page.locator('.item .name, tbody .name').nth(index).click()
+  await page.locator('.card-actions').getByRole('button', { name: action }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 }
 async function choose(page: Page, queries: string[], action: '只看选中' | '隐藏选中') {
   await page.locator('.tool.choose').click()
@@ -113,13 +120,7 @@ test.describe('nothing moves', () => {
       for (const name of ['compute', 'games', 'library'] as const) {
         await openPage(page, name)
         if (name === 'games') await page.locator('.metrics button', { hasText: 'Steel Nomad' }).click()
-        for (const selector of [
-          '.sort',
-          '.toolbar .choices button',
-          '.version-switch button',
-          '.theme',
-          '.add:not(.hide-btn)',
-        ])
+        for (const selector of ['.sort', '.toolbar .choices button', '.version-switch button', '.theme'])
           for (const button of (await page.locator(selector).all()).slice(0, 6))
             if ((await button.isVisible()) && (await button.isEnabled()))
               await stays(page, controls + ', .toolbar .choices button', name + ' ' + selector, () =>
@@ -255,7 +256,7 @@ for (const lang of ['zh-CN', 'en'] as const)
   })
 
 test('the units fit beside every title', async ({ page }) => {
-  await page.locator('.ranking-row .add').first().click()
+  await onCard(page, 0, '加入对比')
   for (const lang of ['zh-CN', 'en'] as const) {
     if (lang === 'en') await switchLanguage(page, lang)
     for (const name of ['compute', 'library', 'compare'] as const) {
@@ -295,7 +296,7 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.dialog .comparison')).toContainText('PFLOPS')
   await expect(page.locator('.dialog .comparison')).not.toContainText('TFLOPS')
   await page.keyboard.press('Escape')
-  await page.locator('.ranking-row .add').first().click()
+  await onCard(page, 0, '加入对比')
   await openPage(page, 'library')
   await expect(page.locator('.specs thead')).toContainText('PFLOPS')
   await openPage(page, 'compare')
@@ -345,16 +346,6 @@ for (const width of [800, 1000, 1280])
     }
   })
 
-async function setBase(page: Page, query: string) {
-  await page.locator('.base-open').click()
-  const list = page.getByRole('dialog')
-  await list.locator('input[type=search]').fill(query)
-  const first = list.locator('.option').first()
-  const name = (await first.locator('b').textContent())!
-  await first.click()
-  await expect(list).toHaveCount(0)
-  return name
-}
 const figure = (text: string) => Number(text.replace(/[,%]/g, ''))
 
 for (const width of [320, 390, 1280])
@@ -365,12 +356,10 @@ for (const width of [320, 390, 1280])
       await openPage(page, name)
       const places = () =>
         page.evaluate(() =>
-          [...document.querySelectorAll('.toolbar button, .base-open, .ranking-row')]
-            .slice(0, 12)
-            .map((e) => {
-              const { x, y, width } = e.getBoundingClientRect()
-              return [x, y, width].map(Math.round)
-            }),
+          [...document.querySelectorAll('.toolbar button, .ranking-row')].slice(0, 12).map((e) => {
+            const { x, y, width } = e.getBoundingClientRect()
+            return [x, y + scrollY, width].map(Math.round)
+          }),
         )
       const before = [
         await places(),
@@ -379,9 +368,9 @@ for (const width of [320, 390, 1280])
       ] as const
       const ratio = figure(before[1]) / figure(before[2])
       const fifth = await cards(page).nth(4).innerText()
-      const named = await setBase(page, fifth)
+      await onCard(page, 4, '设为基准')
       const chip = page.locator('.base-chip')
-      await expect(chip).toHaveText(named + ' = 100%')
+      await expect(chip).toHaveText(fifth + ' = 100%')
       const [top, row] = [figure(await values.first().innerText()), figure(await values.nth(4).innerText())]
       expect(Math.abs(top / row / ratio - 1)).toBeLessThan(0.01)
       await expect(page.locator('.ranking-row .chart strong', { hasText: /^100%$/ }).first()).toBeVisible()
@@ -389,7 +378,7 @@ for (const width of [320, 390, 1280])
       // No name of a base is cut.
       expect(await chip.locator('span').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0)
       await page.reload()
-      await expect(chip).toHaveText(named + ' = 100%')
+      await expect(chip).toHaveText(fifth + ' = 100%')
       await chip.click()
       await expect(values.first()).toHaveText(before[1])
       expect(await places()).toEqual(before[0])
@@ -401,7 +390,10 @@ test('a base without a figure for the metric leaves the figures as they are', as
   const before = await values.first().innerText()
   await page.locator('.metrics button', { hasText: 'FP32' }).click()
   // Turing has no TF32.
-  expect(await setBase(page, 'RTX 2080 Ti')).toMatch(/^RTX 2080 Ti/)
+  const search = page.locator('.search-field input')
+  await search.fill('RTX 2080 Ti')
+  await onCard(page, 0, '设为基准')
+  await search.fill('')
   await expect(values.first()).toHaveText(/%$/)
   await expect(page.locator('.units [aria-pressed=true]')).toHaveCount(0)
   await page.locator('.metrics button', { hasText: 'TF32' }).click()
@@ -416,10 +408,8 @@ test('a base without a figure for the metric leaves the figures as they are', as
 })
 
 test('the base counts in the comparison and in fullscreen, but not in the library', async ({ page }) => {
-  for (const i of [0, 3]) await page.locator('.ranking-row .add:not(.hide-btn)').nth(i).click()
-  const name = await cards(page).nth(3).innerText()
-  // Another name contains this one, and the card itself still comes first.
-  expect(await setBase(page, name)).toBe(name)
+  for (const i of [0, 3]) await onCard(page, i, '加入对比')
+  await onCard(page, 3, '设为基准')
   await page.locator('.tool.expand').click()
   await expect(page.locator('.fs-head h2')).toContainText('= 100%')
   await expect(page.locator('.fs-bar strong').first()).toHaveText(/%$/)
@@ -427,9 +417,121 @@ test('the base counts in the comparison and in fullscreen, but not in the librar
   await openPage(page, 'compare')
   await expect(page.locator('.ladder').first().locator('.chart strong').last()).toHaveText('100%')
   await openPage(page, 'library')
-  await expect(page.locator('.base-open')).toHaveCount(0)
   await expect(page.locator('.specs tbody')).not.toContainText('%')
 })
+
+for (const width of [390, 1280])
+  test(
+    'a row has no buttons of its own, and its dialog hides, compares and sets the base, at ' + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 })
+      const actions = page.locator('.card-actions button')
+      for (const name of ['compute', 'games', 'library'] as const) {
+        await openPage(page, name)
+        const row = page.locator(':is(.ranking-row, tbody tr)').first()
+        await expect(row.locator('button:not(.name, .chart)')).toHaveCount(0)
+        // Anywhere in the row will do, and it opens once.
+        const box = await boxOf(row)
+        await page.mouse.click(box.x + box.width - 4, box.y + box.height / 2)
+        await expect(page.getByRole('dialog')).toHaveCount(1)
+        const labels = (await actions.allInnerTexts()).join()
+        expect(labels).toContain('隐藏')
+        expect(labels.includes('设为基准')).toBe(name !== 'library')
+        await page.keyboard.press('Escape')
+        const first = await cardNames(page).first().innerText()
+        await onCard(page, 0, '隐藏')
+        await expect(cardNames(page).first()).not.toHaveText(first)
+        await page.locator('.hidden-chip', { hasText: first }).last().click()
+        await expect(cardNames(page).first()).toHaveText(first)
+      }
+      await openPage(page, 'compute')
+      for (const i of [0, 1, 2, 3]) await onCard(page, i, '加入对比')
+      await expect(page.locator('.in-comparison')).toHaveCount(4)
+      await cards(page).nth(4).click()
+      await expect(actions.last()).toBeDisabled()
+      await page.keyboard.press('Escape')
+      await onCard(page, 0, '取消对比')
+      await expect(page.locator('.in-comparison')).toHaveCount(3)
+    },
+  )
+
+test('a game card without specifications can be hidden and count as 100% too', async ({ page }) => {
+  await openPage(page, 'games')
+  await page.locator('.metrics button', { hasText: 'Wild Life' }).click()
+  const names = await page
+    .locator('.ranking-row .name')
+    .evaluateAll((all) => all.map((e) => (e as HTMLElement).title.includes('查看规格')))
+  const index = names.indexOf(false)
+  expect(index).toBeGreaterThanOrEqual(0)
+  const name = await cards(page).nth(index).textContent()
+  await onCard(page, index, '设为基准')
+  await expect(page.locator('.base-chip')).toHaveText(name + ' = 100%')
+  await onCard(page, index, '隐藏')
+  await expect(page.locator('.hidden-bar')).toContainText(name!)
+})
+
+test('a figure in the checklist stays on one line, and no detail is cut', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await onCard(page, 3, '设为基准')
+  await page.locator('.tool.choose').click()
+  const heights = await page
+    .locator('.picker-list .option strong')
+    .evaluateAll((all) => all.slice(0, 20).map((e) => e.getBoundingClientRect().height))
+  expect(new Set(heights).size).toBe(1)
+  const cut = await page.locator('.picker-list .option > span').evaluateAll((all) =>
+    all
+      .slice(0, 20)
+      .filter((e) => [e, ...e.children].some((x) => x.scrollWidth > x.clientWidth && x.clientWidth))
+      .map((e) => e.textContent),
+  )
+  expect(cut).toEqual([])
+})
+
+test('ticked cards are compared at once, two to four of them', async ({ page }) => {
+  await page.locator('.tool.choose').click()
+  const compare = page.getByRole('button', { name: '对比选中' })
+  for (const [i, ready] of [false, true, true, true, false].entries()) {
+    await page.locator('.picker-list .option').nth(i).click()
+    await expect(compare).toBeEnabled({ enabled: ready })
+  }
+  await page.locator('.picker-list .option').nth(4).click()
+  await compare.click()
+  await expect(page.locator('.picked-card')).toHaveCount(4)
+  await expect(page).toHaveURL(/#compare$/)
+  await page.goBack()
+  await expect(cards(page).first()).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+for (const lang of ['zh-CN', 'en'] as const)
+  test('the buttons below a card and a checklist are never cut, ' + lang, async ({ page }) => {
+    if (lang === 'en') await switchLanguage(page, lang)
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      for (const [open, foot] of [
+        [cards(page).first(), '.card-actions'],
+        [page.locator('.tool.choose'), '.picker-actions'],
+      ] as const) {
+        await open.click()
+        const bad = await page.locator(foot).evaluate((foot) => {
+          const { left, right } = foot.getBoundingClientRect()
+          const buttons = [...foot.children].map((e) => [e, e.getBoundingClientRect()] as const)
+          return buttons
+            .filter(
+              ([e, box]) =>
+                e.scrollWidth > e.clientWidth ||
+                box.left < left ||
+                box.right > right ||
+                box.top !== buttons[0]![1].top,
+            )
+            .map(([e]) => e.textContent)
+        })
+        expect(bad, foot + ' at ' + width).toEqual([])
+        await page.keyboard.press('Escape')
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+      }
+    }
+  })
 
 test('the scale of the fullscreen columns follows the unit', async ({ page }) => {
   await page.locator('.units').getByRole('button', { name: 'GFLOPS' }).click()

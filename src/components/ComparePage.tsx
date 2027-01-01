@@ -32,7 +32,7 @@ export default function ComparePage({
   toggle: (g: ListedGPU) => void
   browse: () => void
   pickUnit: PickUnit
-  setBase: (g?: ListedGPU) => void
+  setBase: (g: undefined) => void
 }) {
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf, isRelative, base } = useMeasure()
@@ -69,18 +69,15 @@ export default function ComparePage({
             <FilterBar
               t={t}
               picked={[]}
-              empty="未设基准"
-              base={{
-                current: base && {
-                  id: base.id,
+              empty="点开一张卡，可以把它设为 100% 基准"
+              base={
+                base && {
                   name: nameOf(base),
                   detail: subtitle(base),
                   missing: !visibleKeys.some(isRelative),
-                },
-                cards: () => picked.map((g) => ({ id: g.id, name: nameOf(g), detail: subtitle(g) })),
-                pick: (id) => setBase(picked.find((g) => g.id === id)),
-                clear: () => setBase(),
-              }}
+                  clear: () => setBase(undefined),
+                }
+              }
             />
             <div className="picked">
               {picked.map((g) => (
@@ -128,7 +125,7 @@ export default function ComparePage({
         ) : (
           <div className="empty">
             {t('还没有选择显卡')}
-            <p>{t('点击算力天梯右侧的 ＋ 加入对比')}</p>
+            <p>{t('在算力天梯点开一张卡加入对比，或者用“选卡”一次选几张')}</p>
             <Button className="primary" onClick={browse}>
               {t('浏览算力天梯')}
             </Button>

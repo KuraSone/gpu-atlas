@@ -6,12 +6,21 @@ import { Checkbox } from './ui/checkbox'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import { Input } from './ui/input'
 import { compactText } from '../catalog/search'
+import type { ListedGPU } from '../catalog/data'
+import { maxPicked } from '../catalog/usePicked'
 import type { Shown } from '../catalog/shown'
 import { flip } from '../lib/utils'
 
 type Translate = (text: string) => string
 export type Card = { id: string; name: string; detail: string; value?: string }
-type Action = { label: string; primary?: boolean; run: (ids: string[]) => void }
+type Action = {
+  label: string
+  primary?: boolean
+  /** Whether it can take these cards, and what it says when it cannot. */
+  fits?: (ids: string[]) => boolean
+  limit?: string
+  run: (ids: string[]) => void
+}
 
 // Memoized, so ticking one card does not draw the whole list again.
 const CardOption = memo(function CardOption({
@@ -47,7 +56,7 @@ export default function CardPicker({
   initial: string[]
   t: Translate
   actions: Action[]
-  cancel: () => void
+  cancel?: () => void
 }) {
   const [ids, setIds] = useState(() => new Set(initial))
   const toggle = useCallback((id: string) => setIds((ids) => new Set(flip([...ids], id))), [])
@@ -72,7 +81,7 @@ export default function CardPicker({
       <div className="picker-tools">
         <label>
           <Checkbox checked={only} onCheckedChange={() => setOnly(!only)} />
-          {t('仅看已选')}
+          {t('仅看已选')} <span aria-live="polite">{ids.size}</span>
         </label>
         <button
           disabled={!rows.length || only}
@@ -101,17 +110,17 @@ export default function CardPicker({
         {!rows.length && <p>{t(only ? '还没有选择显卡' : '没有匹配的显卡')}</p>}
       </div>
       <div className="picker-actions">
-        <span aria-live="polite">
-          {t('已选')} {ids.size}
-        </span>
-        <Button variant="outline" className="tool" onClick={cancel}>
-          {t('取消')}
-        </Button>
-        {actions.map(({ label, primary, run }) => (
+        {cancel && (
+          <Button variant="outline" className="tool" onClick={cancel}>
+            {t('取消')}
+          </Button>
+        )}
+        {actions.map(({ label, primary, fits, limit, run }) => (
           <Button
             key={label}
             variant={primary ? 'default' : 'outline'}
-            disabled={!ids.size}
+            disabled={!ids.size || fits?.([...ids]) === false}
+            title={limit && t(limit)}
             className={primary ? 'primary' : 'tool'}
             onClick={() => run([...ids])}
           >
@@ -128,9 +137,12 @@ export type Choice = {
   cards: () => Card[]
   shown: Shown
   apply: (only: boolean, ids: string[]) => void
+  /** Those of the cards that have specifications to compare. */
+  comparable: (ids: string[]) => ListedGPU[]
+  compare: (cards: ListedGPU[]) => void
 }
 
-export function ChooseCards({ t, cards, shown, apply }: Choice & { t: Translate }) {
+export function ChooseCards({ t, cards, shown, apply, comparable, compare }: Choice & { t: Translate }) {
   const [rows, setRows] = useState<Card[]>()
   const close = () => setRows(undefined)
   const run = (only: boolean) => (ids: string[]) => {
@@ -142,7 +154,7 @@ export function ChooseCards({ t, cards, shown, apply }: Choice & { t: Translate 
       <Button
         variant="outline"
         className="tool choose"
-        title={t('选择要显示或隐藏的显卡')}
+        title={t('选择要显示、隐藏或对比的显卡')}
         aria-pressed={shown.only}
         onClick={() => setRows(cards())}
       >
@@ -159,9 +171,20 @@ export function ChooseCards({ t, cards, shown, apply }: Choice & { t: Translate 
               rows={rows}
               initial={shown.only ? shown.ids : []}
               t={t}
-              cancel={close}
               actions={[
                 { label: '隐藏选中', run: run(false) },
+                {
+                  label: '对比选中',
+                  fits: (ids) => {
+                    const { length } = comparable(ids)
+                    return length === ids.length && length > 1 && length <= maxPicked
+                  },
+                  limit: '选 2 到 4 款有规格资料的显卡来对比',
+                  run: (ids) => {
+                    close()
+                    compare(comparable(ids))
+                  },
+                },
                 { label: '只看选中', primary: true, run: run(true) },
               ]}
             />

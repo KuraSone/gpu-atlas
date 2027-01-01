@@ -122,20 +122,24 @@
   border-color: transparent;
   color: white;
 }
-.picker-actions {
+.picker-actions,
+.card-actions {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.625rem;
   padding: 0.875rem var(--pad);
 }
-.picker-actions span {
-  margin-right: auto;
-  color: var(--muted);
-  font-size: var(--t-text);
-  font-variant-numeric: tabular-nums;
-}
-.picker-actions button {
+.picker-actions button,
+.dialog .card-actions button {
   padding: 0 1.125rem;
+}
+.card-actions {
+  border-top: 1px solid var(--line);
+}
+.dialog .card-actions button {
+  height: 2.75rem;
+  font-size: var(--t-text);
 }
 @media (width <= 47.5rem) {
   .share-body {
@@ -176,5 +180,17 @@
   .share-panel .share-buttons button {
     padding: 0 0.25rem;
     font-size: var(--t-text);
+  }
+  .card-actions,
+  .share-panel .picker-actions {
+    gap: 0.5rem;
+  }
+  .dialog .card-actions button,
+  .share-panel .picker-actions button {
+    /* Even, as long as every name fits. */
+    flex: 1 1 0;
+    min-width: max-content;
+    gap: 0.25rem;
+    padding: 0 0.25rem;
   }
 }

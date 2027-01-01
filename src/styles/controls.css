@@ -70,23 +70,10 @@
 
 /* A finger needs 44px. The icons keep their size, only the area around them reacts. */
 @media (pointer: coarse) {
-  .app .add {
-    position: relative;
-    width: 2rem;
-    height: 2rem;
-  }
-  .add::after,
   [data-slot='dialog-close']::after {
     content: '';
     position: absolute;
-    /* 6px and the border. */
-    inset: -0.4375rem;
-  }
-  [data-slot='dialog-close']::after {
     inset: -0.5625rem;
-  }
-  .app .row-actions {
-    gap: 0.75rem;
   }
   .choices button::after,
   .toolbar .tool::after,
@@ -129,9 +116,6 @@
   }
   :is(.app, .dialog) .tool {
     border-color: var(--line);
-  }
-  .app .hide-btn {
-    opacity: 1;
   }
 }
 

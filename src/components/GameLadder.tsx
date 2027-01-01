@@ -2,8 +2,8 @@ import { wrapAfterDots } from '../lib/utils'
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react'
-import { ExternalLink, EyeOff } from 'lucide-react'
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { Check, EyeOff } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
 import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
@@ -11,17 +11,20 @@ import { conditionsOf } from '../catalog/gameConditions'
 import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
 import { choose, everything, hideFrom, keepShown, unchoose } from '../catalog/shown'
-import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
+import { baseAction, type CardAction } from '../lib/dialog'
 import { save } from '../lib/stored'
 import { useFilters } from '../lib/useFilters'
+import { openRow } from './CatalogRows'
 import Choices from './Choices'
 import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
 import { barStyle, formatCount, formatPercent } from './gpuDisplay'
+import ScoreSources from './ScoreSources'
+import ScoreDialog from './ScoreDialog'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -34,6 +37,8 @@ export default function GameLadder({
   t,
   show,
   fullscreen,
+  compareCards,
+  picked,
   onFullscreen,
 }: {
   view?: GameView
@@ -41,7 +46,9 @@ export default function GameLadder({
   compact: boolean
   english: boolean
   t: (s: string) => string
-  show: (g: ListedGPU) => void
+  show: (g: ListedGPU, actions: CardAction[]) => void
+  compareCards: (cards: ListedGPU[]) => void
+  picked: ListedGPU[]
   fullscreen?: Stage
   onFullscreen: () => void
 }) {
@@ -100,6 +107,8 @@ export default function GameLadder({
   const choice = {
     shown,
     apply: (only: boolean, ids: string[]) => change({ shown: choose(shown, only, ids) }),
+    comparable: (ids: string[]) => [...new Set(ids.flatMap((id) => cardOf(id)?.gpu ?? []))],
+    compare: compareCards,
     cards: () => [
       ...allRanked.map((s) => ({
         id: s.card,
@@ -112,15 +121,28 @@ export default function GameLadder({
         .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s) })),
     ],
   }
-  const baseChoice = {
-    current: base && { id: base.card, name: nameOf(base), detail: summary(base), missing: !relative },
-    cards: () =>
-      pool
-        .toSorted((a, b) => b.score - a.score)
-        .map((s) => ({ id: s.card, name: nameOf(s), detail: summary(s), value: fmt(s) })),
-    pick: (id: string) => change({ base: id }),
+  const baseChip = base && {
+    name: nameOf(base),
+    detail: summary(base),
+    missing: !relative,
     clear: () => change({ base: '' }),
   }
+  const [bare, setBare] = useState<Score>()
+  const actionsOf = (s: Score): CardAction[] => [
+    { label: '隐藏', icon: EyeOff, run: () => change({ shown: hideFrom(shown, s.card) }) },
+    baseAction(s.card === view.base, () => change({ base: s.card === view.base ? '' : s.card })),
+  ]
+  const openCard = (s: Score) => (s.gpu ? show(s.gpu, actionsOf(s)) : setBare(s))
+  const bareCard = bare && (
+    <ScoreDialog
+      name={nameOf(bare)}
+      detail={subtitle(bare)}
+      score={'3DMark ' + tests[bare.test] + ' · ' + formatCount(bare.score)}
+      actions={actionsOf(bare)}
+      t={t}
+      close={() => setBare(undefined)}
+    />
+  )
   const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
   const variants = openFamily.variants.length > 1 && (
     <Choices
@@ -154,26 +176,29 @@ export default function GameLadder({
   const listView = JSON.stringify({ ...view, shown: shown.only, base: undefined })
   if (fullscreen)
     return (
-      <FullscreenLadder
-        {...fullscreen}
-        title={tests[view.test]}
-        unit={'3DMark ' + (baseLabel || measure)}
-        items={rows.map((s) => ({
-          id: s.id,
-          rank: String(rankOf.get(s.score)).padStart(2, '0'),
-          name: nameOf(s),
-          detail: subtitle(s),
-          value: fmt(s),
-          ratio: s.score / top,
-          group: s.brand,
-          onClick: s.gpu ? () => show(s.gpu!) : undefined,
-        }))}
-        top={amount(top)}
-        percent={relative}
-        view={listView}
-        groups={brands}
-        t={t}
-      />
+      <>
+        <FullscreenLadder
+          {...fullscreen}
+          title={tests[view.test]}
+          unit={'3DMark ' + (baseLabel || measure)}
+          items={rows.map((s) => ({
+            id: s.id,
+            rank: String(rankOf.get(s.score)).padStart(2, '0'),
+            name: nameOf(s),
+            detail: subtitle(s),
+            value: fmt(s),
+            ratio: s.score / top,
+            group: s.brand,
+            onClick: () => openCard(s),
+          }))}
+          top={amount(top)}
+          percent={relative}
+          view={listView}
+          groups={brands}
+          t={t}
+        />
+        {bareCard}
+      </>
     )
   return (
     <div className="layout">
@@ -214,7 +239,7 @@ export default function GameLadder({
           value={openFamily.name}
           pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
         />
-        <FilterBar t={t} picked={conditions} base={baseChoice} />
+        <FilterBar t={t} picked={conditions} base={baseChip} />
         <ShownBar
           only={shown.only}
           items={chosenItems}
@@ -230,7 +255,6 @@ export default function GameLadder({
               <span>
                 {tests[view.test]} · {measure}
               </span>
-              <span>{t('隐藏')}</span>
             </div>
             <GradualRows
               rest="div"
@@ -240,67 +264,31 @@ export default function GameLadder({
               render={(s) => {
                 const detail = subtitle(s)
                 const title = tooltip(s)
-                const label = (
-                  <>
-                    <b>{nameOf(s)}</b>
-                    {detail && <small>{wrapAfterDots(detail)}</small>}
-                  </>
-                )
                 return (
-                  <div className="row item ranking-row game-row">
+                  <div className="row item ranking-row game-row opens" onClick={openRow(() => openCard(s))}>
                     <div className="rank">{String(rankOf.get(s.score)).padStart(2, '0')}</div>
-                    {s.gpu ? (
-                      <button
-                        className="name"
-                        title={title + ' · ' + t('查看规格')}
-                        onClick={() => show(s.gpu!)}
-                      >
-                        {label}
-                      </button>
-                    ) : (
-                      <div className="name" title={title}>
-                        {label}
-                      </div>
-                    )}
+                    <button
+                      className="name"
+                      title={title + (s.gpu ? ' · ' + t('查看规格') : '')}
+                      onClick={() => openCard(s)}
+                    >
+                      <b>
+                        {nameOf(s)}
+                        {s.gpu && picked.includes(s.gpu) && (
+                          <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />
+                        )}
+                      </b>
+                      {detail && <small>{wrapAfterDots(detail)}</small>}
+                    </button>
                     <div className="chart">
                       <i className={s.brand} style={barStyle(s.score / top)} />
                       <strong>{fmt(s)}</strong>
                     </div>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      title={t('隐藏')}
-                      aria-label={t('隐藏') + ' ' + nameOf(s)}
-                      className="add hide-btn"
-                      onClick={() => change({ shown: hideFrom(shown, s.card) })}
-                    >
-                      <EyeOff />
-                    </Button>
                   </div>
                 )
               }}
             />
-            <p className="score-source">
-              <span>{t('成绩来源：')}</span>
-              {sources.map((source) => {
-                const category = source.sourceCategory ?? classifyUrl(source.url)
-                return (
-                  <a
-                    key={source.url}
-                    href={source.url}
-                    title={source.title + ' · ' + t(sourceCategoryLabels[category])}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>
-                      <span className="score-author">{source.author} · </span>
-                      {source.charts.slice(0, 7)}
-                    </span>
-                    <ExternalLink />
-                  </a>
-                )
-              })}
-            </p>{' '}
+            <ScoreSources sources={sources} t={t} />
           </>
         ) : (
           <div className="empty">
@@ -318,6 +306,7 @@ export default function GameLadder({
           </div>
         )}
       </article>
+      {bareCard}
     </div>
   )
 }

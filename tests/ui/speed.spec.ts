@@ -114,7 +114,10 @@ for (const width of [390, 1280])
         await page.goto('/')
         await page.locator('.toolbar').waitFor()
         if (name === 'compare')
-          for (const i of [0, 1]) await page.locator('.ranking-row .add:not(.hide-btn)').nth(i).click()
+          for (const i of [0, 1]) {
+            await page.locator('.ranking-row .name').nth(i).click()
+            await page.locator('.card-actions button').last().click()
+          }
         await openPage(page, name)
       }
       const slow: string[] = []

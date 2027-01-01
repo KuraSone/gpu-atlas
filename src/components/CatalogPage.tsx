@@ -4,11 +4,9 @@ import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
 import { groups, headings, matchesOption, options } from '../catalog/filters'
-import { inComputeLadder } from '../catalog/ladders'
 import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
-import type { useCatalog } from '../catalog/useCatalog'
-import { maxPicked } from '../catalog/usePicked'
+import { cardsOf, type useCatalog } from '../catalog/useCatalog'
 import type { ShareData } from '../lib/shareImage'
 import { RowSlide } from '../lib/motion'
 import CatalogFilters from './CatalogFilters'
@@ -38,7 +36,7 @@ export default function CatalogPage({
   englishRow,
   show,
   picked,
-  toggle,
+  compareCards,
   compact,
   filtersOpen,
   expandFilters,
@@ -58,7 +56,7 @@ export default function CatalogPage({
   englishRow: (index: number) => boolean
   show: (target: ListedGPU) => void
   picked: ListedGPU[]
-  toggle: (g: ListedGPU) => void
+  compareCards: (cards: ListedGPU[]) => void
   compact: boolean
   filtersOpen: boolean
   expandFilters: (open: boolean) => void
@@ -68,7 +66,7 @@ export default function CatalogPage({
   setBase: (g?: ListedGPU) => void
 }) {
   const ranking = page === sections.compute
-  const { rows, allRows, shown, chosen, hide, max, hasMatches, reset } = catalog
+  const { rows, allRows, shown, chosen, max, hasMatches, reset } = catalog
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf, amount, isRelative, base } = useMeasure()
   const relative = isRelative(metric)
@@ -104,6 +102,8 @@ export default function CatalogPage({
   const choice = {
     shown,
     apply: catalog.apply,
+    comparable: cardsOf,
+    compare: compareCards,
     cards: () =>
       [...allRows, ...chosen.filter((g) => shown.only && !listed.has(g))].map((g) => ({
         id: g.id,
@@ -112,24 +112,17 @@ export default function CatalogPage({
         value: t(fmt(g, metric)),
       })),
   }
-  const baseChoice = {
-    current: base && { id: base.id, name: nameOf(base), detail: subtitle(base), missing: !relative },
-    cards: () =>
-      gpus
-        .filter((g) => inComputeLadder(g) && g.values[metric])
-        .sort((a, b) => b.values[metric]! - a.values[metric]!)
-        .map((g) => ({ id: g.id, name: nameOf(g), detail: subtitle(g), value: t(fmt(g, metric)) })),
-    pick: (id: string) => setBase(gpus.find((g) => g.id === id)),
+  const baseChip = base && {
+    name: nameOf(base),
+    detail: subtitle(base),
+    missing: !relative,
     clear: () => setBase(),
   }
   const rowProps = (g: ListedGPU, index: number) => ({
     g,
     english: englishRow(index),
     show,
-    toggle,
-    hide,
     picked: picked.includes(g),
-    full: picked.length >= maxPicked,
   })
   const shareLadder = (): ShareData => ({
     title,
@@ -221,7 +214,6 @@ export default function CatalogPage({
             {specs.map((k) => (
               <TableHead key={k}>{metricTitle(t, k)}</TableHead>
             ))}
-            <TableHead>{t('操作')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -244,7 +236,6 @@ export default function CatalogPage({
         <MetricInfo {...about} title={about.hint}>
           {metricName} ({unitOf(metric)}) <Info />
         </MetricInfo>
-        <span>{t('操作')}</span>
       </div>
       <GradualRows
         rest="div"
@@ -284,7 +275,7 @@ export default function CatalogPage({
         />
         <FilterBar
           t={t}
-          {...(ranking && { base: baseChoice })}
+          base={ranking ? baseChip : undefined}
           picked={[
             ...groups.map((group) => ({
               group,

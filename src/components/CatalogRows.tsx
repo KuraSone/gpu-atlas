@@ -1,64 +1,29 @@
 import { wrapAfterDots } from '../lib/utils'
-import { memo } from 'react'
-import { Check, EyeOff, Plus } from 'lucide-react'
-import { Button } from './ui/button'
+import { memo, type MouseEvent } from 'react'
+import { Check } from 'lucide-react'
 import { TableCell, TableRow } from './ui/table'
 import { openGpuDialog } from '../lib/pages'
 import type { ListedGPU } from '../catalog/data'
 import { barStyle, chipName, textsFor, useMeasure } from './gpuDisplay'
 
 // Rows are memoized, so a dialog, the theme or one picked card does not redraw a long list.
-// Every callback passed here has to be stable.
-type RowActions = {
-  picked: boolean
-  // Four cards are picked, so no other card can join.
-  full: boolean
-  toggle: (g: ListedGPU) => void
-  hide: (id: string) => void
-}
-function Actions({
-  g,
-  english,
-  picked,
-  full,
-  toggle,
-  hide,
-}: { g: ListedGPU; english: boolean } & RowActions) {
-  const { t, nameOf } = textsFor(english)
-  return (
-    <div className="row-actions">
-      <Button
-        variant="outline"
-        size="icon"
-        disabled={full && !picked}
-        title={t(picked ? '移出对比' : full ? '最多对比 4 款显卡' : '加入对比')}
-        aria-label={nameOf(g) + ' ' + t('对比')}
-        aria-pressed={picked}
-        className={'add ' + (picked ? 'active' : '')}
-        onClick={() => toggle(g)}
-      >
-        {picked ? <Check /> : <Plus />}
-      </Button>
-      <Button
-        variant="outline"
-        size="icon"
-        title={t('隐藏')}
-        aria-label={t('隐藏') + ' ' + nameOf(g)}
-        className="add hide-btn"
-        onClick={() => hide(g.id)}
-      >
-        <EyeOff />
-      </Button>
-    </div>
-  )
+// `show` has to be stable.
+type Picked = { picked: boolean }
+
+// A click anywhere in a row opens the card, unless it ends a selection of text.
+export const openRow = (open: () => void) => (e: MouseEvent) => {
+  if (!(e.target as Element).closest('button') && !String(getSelection())) open()
 }
 
 type Common = { g: ListedGPU; english: boolean; show: (g: ListedGPU) => void }
-function Name({ g, english, show }: Common) {
-  const { nameOf, subtitle } = textsFor(english)
+function Name({ g, english, show, picked }: Common & Picked) {
+  const { t, nameOf, subtitle } = textsFor(english)
   return (
     <button className="name" title={nameOf(g) + ' · ' + subtitle(g)} onClick={() => show(g)}>
-      <b>{nameOf(g)}</b>
+      <b>
+        {nameOf(g)}
+        {picked && <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />}
+      </b>
       <small>{wrapAfterDots(subtitle(g))}</small>
     </button>
   )
@@ -101,37 +66,25 @@ export const RankingRow = memo(function RankingRow({
   rank,
   metric,
   top,
-  picked,
-  full,
-  toggle,
-  hide,
   ...common
-}: Common & RowActions & { rank: string; metric: string; top: number }) {
-  const { g, english } = common
+}: Common & Picked & { rank: string; metric: string; top: number }) {
+  const { g, show } = common
   return (
-    <div className="row item ranking-row">
+    <div className="row item ranking-row opens" onClick={openRow(() => show(g))}>
       <div className="rank">{rank}</div>
       <Name {...common} />
       <MetricBar {...common} metric={metric} top={top} />
-      <Actions {...{ g, english, picked, full, toggle, hide }} />
     </div>
   )
 })
 
 // `specs` is a comma-separated list, because a new array would defeat the memo.
-export const SpecRow = memo(function SpecRow({
-  specs,
-  picked,
-  full,
-  toggle,
-  hide,
-  ...common
-}: Common & RowActions & { specs: string }) {
-  const { g, english } = common
+export const SpecRow = memo(function SpecRow({ specs, ...common }: Common & Picked & { specs: string }) {
+  const { g, english, show } = common
   const { t } = textsFor(english)
   const { metricTitle } = useMeasure()
   return (
-    <TableRow>
+    <TableRow className="opens" onClick={openRow(() => show(g))}>
       <TableCell>
         <Name {...common} />
       </TableCell>
@@ -141,9 +94,6 @@ export const SpecRow = memo(function SpecRow({
           <Value g={g} metric={k} t={t} />
         </TableCell>
       ))}
-      <TableCell>
-        <Actions {...{ g, english, picked, full, toggle, hide }} />
-      </TableCell>
     </TableRow>
   )
 })

@@ -91,7 +91,7 @@ tr.gone {
     animation-fill-mode: backwards;
   }
   header nav [data-slot='badge'],
-  .add.active svg,
+  .in-comparison,
   [data-slot='checkbox'] svg {
     animation: pop 0.28s ease-out;
   }
@@ -117,7 +117,6 @@ tr.gone {
     animation: turn 0.25s ease-out;
   }
   .tool,
-  .add:not(.hide-btn),
   .primary {
     transition:
       color 0.15s,
@@ -126,7 +125,6 @@ tr.gone {
       scale 0.15s;
   }
   .tool:active,
-  .add:active,
   .primary:active {
     scale: 0.94;
   }

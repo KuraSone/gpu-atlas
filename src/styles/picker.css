@@ -30,13 +30,6 @@
   border-block: 1px solid var(--line);
 }
 /* Long lists skip layout for options off screen. */
-.base-list .option {
-  text-align: left;
-}
-.base-list .option.active {
-  background: var(--pale);
-  color: var(--green);
-}
 .picker-list .option {
   display: flex;
   width: 100%;
@@ -52,7 +45,12 @@
   display: block;
   margin-top: 0.1875rem;
 }
+/* Nothing is cut here. A long name takes a second line on a phone. */
+.picker-list .option > span {
+  white-space: normal;
+}
 .picker-list strong {
+  white-space: nowrap;
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }

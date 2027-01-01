@@ -147,7 +147,7 @@
     "pageSizes": [10, 20, 50],
     "defaultSize": 20,
     "dense": {
-      "above": 50,
+      "belowScale": 0.6,
       "maxHeight": 15600,
       "maxPixels": 13000000,
       "minScale": 0.58,

@@ -29,12 +29,19 @@ const dense = display.share.dense
 const font = (size: number, bold = false) =>
   (bold ? '600 ' : '') + size + 'px "Inter Variable", Arial, "Microsoft YaHei", sans-serif'
 
+// Phones refuse to draw more than 16,384 pixels in height or 16.7 million in all.
+const fit = (width: number, height: number) =>
+  Math.min(1, 16_000 / height, Math.sqrt(16e6 / (width * height)))
+const fullRow = 80
+const fullHeight = (count: number) => 172 + 44 + count * fullRow + 32 + footerHeight
+
 /**
- * One column from top to bottom. A long list gets compact rows, then smaller ones, as phones refuse to draw
- * more than 16,384 pixels in height or 16.7 million in all. Another column is only for text too small to read.
+ * One column from top to bottom. A long list looks like a short one, only smaller. Compact rows are for a list
+ * that would become too small to read, and another column for one that is too long even then.
  */
 function layout(count: number, isTable: boolean) {
-  if (count <= dense.above) return { stacks: 1, compact: false, k: 1, column: 1200 - 2 * pad, rowHeight: 80 }
+  if (fit(1200, fullHeight(count)) >= dense.belowScale)
+    return { stacks: 1, compact: false, k: 1, column: 1200 - 2 * pad, rowHeight: fullRow }
   const { width, height } = isTable ? dense.table : dense.ranking
   const smallest = Math.min(1, Math.sqrt(dense.maxPixels / (count * width * height)))
   const scale = (stacks: number) =>
@@ -47,20 +54,21 @@ function layout(count: number, isTable: boolean) {
 
 type Context = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
 /** Height by width of a picture with this many cards, for a place that is there before the picture. */
-export const pictureShape = (count: number) =>
-  ({ '--shape': (172 + 44 + count * 80 + 32 + footerHeight) / 1200 }) as CSSProperties
+export const pictureShape = (count: number) => ({ '--shape': fullHeight(count) / 1200 }) as CSSProperties
 
-async function drawSiteCode(ctx: Context, site: URL, right: number, top: number) {
+async function drawSiteCode(ctx: Context, site: URL, right: number, top: number, zoom: number) {
   const { default: qrcode } = await import('qrcode-generator')
   const qr = qrcode(0, 'M')
   qr.addData(site.href)
   qr.make()
-  // Keep a white four-module margin and draw whole pixels in both themes.
+  // Keep a white four-module margin and draw whole pixels in both themes, also in a smaller picture.
   const count = qr.getModuleCount()
-  const cell = Math.floor((footerHeight - 28) / (count + 8))
+  const cell = Math.floor(((footerHeight - 28) * zoom) / (count + 8))
   const side = (count + 8) * cell
-  const x = right - side
-  const y = top + Math.floor((footerHeight - side) / 2)
+  const x = Math.round(right * zoom) - side
+  const y = Math.round(top * zoom + (footerHeight * zoom - side) / 2)
+  ctx.save()
+  ctx.resetTransform()
   ctx.fillStyle = '#fff'
   ctx.beginPath()
   ctx.roundRect(x, y, side, side, 10)
@@ -69,6 +77,7 @@ async function drawSiteCode(ctx: Context, site: URL, right: number, top: number)
   for (let row = 0; row < count; row++)
     for (let col = 0; col < count; col++)
       if (qr.isDark(row, col)) ctx.fillRect(x + (col + 4) * cell, y + (row + 4) * cell, cell, cell)
+  ctx.restore()
 }
 
 // Draw at a fixed resolution so the saved layout is independent of viewport size.
@@ -100,13 +109,16 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
   // A single ranking names its metric under the title. Several rankings each get a heading.
   const headerHeight = (paged && !isTable ? 172 : 124) + (showLegend ? 44 + legendRow * 34 : 0)
   const headingHeight = paged && !isTable ? 0 : 58
-  canvas.width = width
-  canvas.height =
+  const height =
     headerHeight +
     sections.reduce((h, s) => h + headingHeight + Math.ceil(s.rows.length / stacks) * rowHeight, 0) +
     (sections.length - 1) * 22 +
     32 +
     footerHeight
+  const zoom = compact || !paged ? 1 : fit(width, height)
+  canvas.width = Math.round(width * zoom)
+  canvas.height = Math.round(height * zoom)
+  ctx.scale(zoom, zoom)
   const ink = dark ? '#ebf3f8' : '#192432'
   const muted = dark ? '#a2b3bf' : '#6a7789'
   const accent = dark ? '#5ce4ba' : '#007e62'
@@ -163,7 +175,7 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
     rect(x, y - 10, w, 20, fill, [4, 10, 10, 4])
   }
 
-  rect(0, 0, width, canvas.height, page)
+  rect(0, 0, width, height, page)
   text(data.title, pad, 74, Math.min(760, right - pad), 46, ink, true)
   if (paged && !isTable)
     text(at(firstSection(data).labels, 1), pad, 126, Math.min(900, right - pad), 26, muted)
@@ -268,5 +280,5 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
   logo(pad, y + 56, 1.05)
   text('GPU Atlas', pad + 64, y + 78, 600, 34, ink, true)
   text(site.host + site.pathname.replace(/\/$/, ''), pad, y + 126, 800, 23, muted)
-  await drawSiteCode(ctx, site, right, y)
+  await drawSiteCode(ctx, site, right, y, zoom)
 }

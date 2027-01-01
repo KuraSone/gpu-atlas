@@ -124,6 +124,8 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
     const [width, height] = await pane
       .locator('img')
       .evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight] as const)
+    // The ladder looks the same as in a shorter picture. Only a far longer list gets compact rows.
+    if (name === 'compute') expect(width).toBe(1200)
     expect(width * height).toBeLessThan(2 ** 24)
     expect(height).toBeLessThan(2 ** 14)
     expect(height, 'a list reads from top to bottom').toBeGreaterThan(width * 4)

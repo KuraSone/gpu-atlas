@@ -216,7 +216,7 @@ export default function App({ language }: { language: Language }) {
           </main>
         </Measure>
         {!fullscreen && <BackToTop t={t} />}
-        <Dialogs actionsOf={actionsOf} t={t} nameOf={nameOf} subtitle={subtitle} />
+        <Dialogs page={page} actionsOf={actionsOf} t={t} nameOf={nameOf} subtitle={subtitle} />
       </div>
     </Measure>
   )

@@ -44,7 +44,7 @@ test('labels have English texts', () => {
     ...Object.values(benchmarks.headings),
     ...display.names,
     ...display.titles,
-    ...display.notes.flat(),
+    ...display.notes.flatMap(({ title, text }) => [title, text]),
     display.model,
     display.legend,
     ...Object.values(options.video),

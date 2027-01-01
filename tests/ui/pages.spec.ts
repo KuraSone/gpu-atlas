@@ -1168,6 +1168,160 @@ test('nothing is added or drawn anew while a page slides, and the rest follows',
   }
 })
 
+test.describe('a finger', () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    contextOptions: { reducedMotion: 'no-preference' },
+  })
+  /** Moves a finger through these points, one every 16 ms, and lifts it unless told to stay. */
+  async function finger(page: Page, points: [number, number][], stays = false) {
+    const touch = await page.context().newCDPSession(page)
+    // A busy machine sends them later, but they tell the time of a real finger.
+    let timestamp = Date.now() / 1000
+    const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: [number, number]) =>
+      touch.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: at ? [{ x: at[0], y: at[1] }] : [],
+        timestamp: (timestamp += 0.016),
+      })
+    await send('touchStart', points[0])
+    for (const point of points.slice(1)) {
+      await send('touchMove', point)
+      await page.waitForTimeout(16)
+    }
+    if (!stays) await send('touchEnd')
+    return () => send('touchEnd')
+  }
+  const line = (from: number, to: number, steps = 8): [number, number][] =>
+    Array.from({ length: steps + 1 }, (_, i) => [from + ((to - from) * i) / steps, 500])
+  const isOn = (page: Page, name: PageName) =>
+    expect(page.locator('nav button').nth(pages[name])).toHaveAttribute('aria-current', 'page')
+  const atRest = (page: Page) => expect(page.locator('.turning, .last-page')).toHaveCount(0)
+  const placeOf = (page: Page) =>
+    page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('main')!).transform).e)
+
+  test('turns to the next page and back, and no card opens below it', async ({ page }) => {
+    await finger(page, line(320, 120))
+    await isOn(page, 'games')
+    await atRest(page)
+    expect(new URL(page.url()).hash).toBe('#games')
+    await finger(page, line(80, 280))
+    await isOn(page, 'compute')
+    await atRest(page)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  })
+
+  test('that turns back leaves the reader where they were', async ({ page }) => {
+    await openPage(page, 'library')
+    await page.evaluate(() => scrollTo(0, 3000))
+    await page.waitForTimeout(300)
+    const before = await page.evaluate(() => [scrollY, history.length])
+    const lift = await finger(page, [...line(320, 200), ...line(200, 290)], true)
+    expect(await placeOf(page)).toBeGreaterThan(300)
+    await lift()
+    await isOn(page, 'library')
+    await atRest(page)
+    expect(await page.evaluate(() => [scrollY, history.length])).toEqual(before)
+    // And their rows are there.
+    await expect(page.locator('main tbody tr:not(.rest)').filter({ visible: true }).first()).toBeAttached()
+    const covered = await page.evaluate(() =>
+      document.elementFromPoint(195, 500)!.closest('tbody tr:not(.rest)'),
+    )
+    expect(covered).not.toBeNull()
+  })
+
+  test('finds nothing beyond the first and the last page', async ({ page }) => {
+    for (const [name, points] of [
+      ['compute', line(80, 320)],
+      ['compare', line(320, 80)],
+    ] as const) {
+      await openPage(page, name)
+      const lift = await finger(page, [...points], true)
+      // The page follows a little, to show that the finger was felt.
+      expect(Math.abs(await placeOf(page))).toBeGreaterThan(30)
+      expect(Math.abs(await placeOf(page))).toBeLessThan(100)
+      await lift()
+      await atRest(page)
+      await isOn(page, name)
+    }
+  })
+
+  test('that scrolls, or comes in from the side, turns no page', async ({ page }) => {
+    await finger(page, [
+      [200, 700],
+      [194, 640],
+      [180, 560],
+      [150, 460],
+      [90, 380],
+    ])
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100)
+    await openPage(page, 'games')
+    await finger(page, line(8, 300))
+    await isOn(page, 'games')
+    await atRest(page)
+  })
+
+  test('catches a page on its way, and can send it back', async ({ page }) => {
+    for (const name of pageNames) await openPage(page, name)
+    await page.evaluate(async (i) => {
+      document.querySelectorAll<HTMLElement>('nav button')[i]!.click()
+      while (document.querySelector('main')!.getBoundingClientRect().left < -200)
+        await new Promise(requestAnimationFrame)
+    }, pages.dies)
+    const lift = await finger(page, [[195, 500]], true)
+    const caught = await placeOf(page)
+    await page.waitForTimeout(120)
+    // It stays below the finger.
+    expect(await placeOf(page)).toBe(caught)
+    await lift()
+    await atRest(page)
+    await isOn(page, 'dies')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  })
+
+  test('throws a page at its own speed', async ({ page }) => {
+    await finger(page, line(300, 220, 4))
+    // A short way, but fast enough.
+    await isOn(page, 'games')
+    await atRest(page)
+  })
+})
+
+test('a page that is sent elsewhere on its way keeps its speed', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1280, height: 844 })
+  for (const name of pageNames) await openPage(page, name)
+  await openPage(page, 'compute')
+  const speeds = await page.evaluate(async () => {
+    const main = document.querySelector('main')!
+    const press = (i: number) => document.querySelectorAll<HTMLElement>('nav button')[i]!.click()
+    const shift = () => new DOMMatrix(getComputedStyle(main).transform).e
+    const speedAt = (time: number) => {
+      const [move] = main.getAnimations()
+      move!.pause()
+      move!.currentTime = time + 4
+      const after = shift()
+      move!.currentTime = time
+      return (after - shift()) / 4
+    }
+    const speeds: number[] = []
+    press(1)
+    speeds.push(speedAt(120))
+    // On to a third page, then back against the motion.
+    press(2)
+    speeds.push(speedAt(0), speedAt(60))
+    press(1)
+    speeds.push(speedAt(0))
+    return speeds
+  })
+  expect(speeds[0]).toBeLessThan(-1)
+  expect(speeds[1]! / speeds[0]!).toBeCloseTo(1, 0)
+  // It slows down before it turns.
+  expect(speeds[3]! / speeds[2]!).toBeGreaterThan(0)
+})
+
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {
   const tab = page.locator('nav button').nth(pages.dies)
   await tab.dispatchEvent('pointerup', { pointerType: 'touch', bubbles: true })

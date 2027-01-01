@@ -50,6 +50,11 @@
 .turning {
   overflow: clip;
 }
+/* Sideways belongs to src/lib/pageSwipe.ts. */
+
+.app:not(.fullscreen-mode) {
+  touch-action: pan-y pinch-zoom;
+}
 /* What is drawn anew with every frame waits, or gives way to a plain colour that looks the same. */
 .turning .fan {
   animation-play-state: paused !important;

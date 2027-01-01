@@ -131,10 +131,12 @@ header nav [data-slot='badge'] {
   padding: 0 0.6875rem;
   border-radius: var(--r-control);
 }
-/* As wide in both languages. */
-.header-tools .language {
+/* One size, in both languages too. */
+.header-tools > :is(.language, .slides, .theme) {
   width: 3rem;
   padding: 0;
+}
+.language {
   font-weight: 600;
 }
 @media (width >= 47.5625rem) {

@@ -641,6 +641,7 @@ for (const name of ['compute', 'games', 'library'] as const)
       await expect(ticks).toHaveCount(1)
       await bar.getByRole('button', { name: '清空' }).click()
       await expect(ticks).toHaveCount(0)
+      expect(await page.evaluate(() => String(getSelection()))).toBe('')
       await (width > 760 ? page.keyboard.press('Escape') : page.goBack())
       await expect(bar).toBeHidden()
       await expect(ticks).toHaveCount(0)
@@ -1441,6 +1442,10 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
             return [inner.left - outer.left, outer.right - inner.right]
           }),
         )
+        const sizes = await page.evaluate(() =>
+          ['.language', '.slides', '.theme'].map((s) => document.querySelector(s)!.clientWidth),
+        )
+        expect(new Set(sizes).size).toBe(1)
         for (const [left, right] of room) {
           expect(left).toBeGreaterThanOrEqual(10)
           expect(Math.abs(left! - right!)).toBeLessThan(1.5)

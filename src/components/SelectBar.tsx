@@ -70,7 +70,7 @@ export default function SelectBar({
       <span className="select-count" aria-live={on ? 'polite' : undefined}>
         {chosen.length ? t('已选 <1> 款').replace('<1>', String(chosen.length)) : t('点选榜单里的显卡')}
       </span>
-      <div className="select-all">
+      <div className="tick-all">
         <button disabled={full} onClick={() => set([...new Set([...chosen, ...listed])])}>
           {t('全选')}
         </button>

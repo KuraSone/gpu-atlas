@@ -83,7 +83,7 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
   await save('details')
   await page.locator('.card-actions button').last().click()
   await page.locator('.tool.choose').click()
-  await page.locator('.select-all button').first().click()
+  await page.locator('.tick-all button').first().click()
   await page.locator('.tool.share').click()
   await page.locator('.share-panel img').waitFor()
   await save('share')

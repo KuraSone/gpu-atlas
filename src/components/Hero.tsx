@@ -1,6 +1,6 @@
 import { gpus } from '../catalog/data'
 import { sections } from '../catalog/sections'
-import Card from './Card'
+import HeroArt from './HeroArt'
 
 export default function Hero({
   t,
@@ -15,8 +15,7 @@ export default function Hero({
 }) {
   return (
     <section className="hero">
-      {/* A new page spins the fans again. */}
-      <Card key={page} />
+      <HeroArt key={page} page={page} />
       <h1>{title}</h1>
       <p>
         {page === sections.compare ? (

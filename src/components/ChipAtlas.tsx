@@ -4,7 +4,7 @@ import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import OptionGroups from './OptionGroups'
-import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
 import FilterBar from './FilterBar'
 import Toolbar from './Toolbar'
 import Choices from './Choices'
@@ -175,7 +175,17 @@ export default function ChipAtlas({
                   render={option}
                 />
               ) : (
-                ids.map(option)
+                <>
+                  {group === 'vendor' && (
+                    <SelectAll
+                      t={t}
+                      ids={ids}
+                      selected={selected}
+                      change={(all) => change({ vendor: all ? ids : [] })}
+                    />
+                  )}
+                  {ids.map(option)}
+                </>
               )}
             </Facet>
           )

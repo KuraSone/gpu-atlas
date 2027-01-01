@@ -121,7 +121,8 @@ test('on a phone the filters are even chips, two in a row', async ({ page }) => 
   ]
   expect(reset.x + reset.width).toBeLessThanOrEqual(close.x + 1)
   expect(Math.abs(reset.y + reset.height / 2 - close.y - close.height / 2)).toBeLessThan(3)
-  const [first, second] = [sheet.locator('.facet .option').first(), sheet.locator('.facet .option').nth(1)]
+  const chips = sheet.locator('.facet .option:not(.every-option)')
+  const [first, second] = [chips.first(), chips.nth(1)]
   const [left, right] = [await boxOf(first), await boxOf(second)]
   expect(left.y).toBe(right.y)
   expect(Math.abs(left.width - right.width)).toBeLessThan(1)
@@ -198,4 +199,29 @@ test.describe('on a phone', () => {
     await page.locator('.tool.expand').click()
     await expect(page.locator('.fs-entry')).toHaveCount(2)
   })
+})
+
+test('one box ticks every vendor, also for the next metric, and clears them again', async ({ page }) => {
+  for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+    await openPage(page, name)
+    const facet = page.locator('aside .facet').filter({ has: page.locator('.every-option') })
+    const all = facet.getByRole('checkbox', { name: '全选' })
+    const ticked = () =>
+      facet
+        .locator('.option:not(.every-option) [role=checkbox]')
+        .evaluateAll((boxes) => [...new Set(boxes.map((e) => e.getAttribute('aria-checked')))])
+    if (name === 'compute') await expect(all).toHaveAttribute('aria-checked', 'mixed')
+    // Its whole row takes the click, like the others.
+    await facet.locator('.every-option').click()
+    expect(await ticked(), name).toEqual(['true'])
+    if (name === 'compute')
+      for (const metric of await page.locator('.metrics button').all()) {
+        await metric.click()
+        await expect(all).toBeChecked()
+        expect(await ticked()).toEqual(['true'])
+      }
+    await all.click()
+    await expect(all).not.toBeChecked()
+    expect(await ticked(), name).toEqual(['false'])
+  }
 })

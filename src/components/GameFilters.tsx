@@ -7,7 +7,7 @@ import type { Filtered, GameView } from '../catalog/gameView'
 import { flip } from '../lib/utils'
 import { ArchitectureOption } from './ArchitectureFilter'
 import OptionGroups from './OptionGroups'
-import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
 
 export default function GameFilters({
   view,
@@ -50,8 +50,10 @@ export default function GameFilters({
     total: (id: T) => number,
     dots = false,
     folded = false,
+    pickAll?: (ids: T[]) => void,
   ) => (
     <Facet t={t} title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
+      {pickAll && <SelectAll t={t} ids={ids} selected={selected} change={(all) => pickAll(all ? ids : [])} />}
       {ids.map((id) => (
         <FilterOption
           key={id}
@@ -102,6 +104,8 @@ export default function GameFilters({
         (id) => change({ brands: flip(view.brands, id) }),
         (id) => found.filter((s) => s.brand === id && matches(s, 'brands')).length,
         true,
+        false,
+        (brands) => change({ brands }),
       )}
       {extraGroups.map((k) => {
         if (k === 'series' && mergeSeries) return null

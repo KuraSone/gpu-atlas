@@ -7,7 +7,7 @@ import { vendorOf } from '../catalog/vendors'
 import { ArchitectureOption } from './ArchitectureFilter'
 import OptionGroups from './OptionGroups'
 import Choices from './Choices'
-import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
 import { outsideComputeLadder } from '../catalog/ladders'
 
 // The groups most readers need. The others start folded.
@@ -77,7 +77,7 @@ export default function CatalogFilters({
                 ids={[...byId.keys()]}
                 selected={selected}
                 unfolded={Object.keys(categories)}
-                change={catalog.pickKinds}
+                change={(ids) => catalog.pick('scope', ids)}
                 count={(id) => byId.get(id)!.count}
                 labels={segments}
                 groupOf={(id) => at(kinds, id).category}
@@ -133,6 +133,14 @@ export default function CatalogFilters({
             folded={!shownFirst.includes(group)}
             className={group === 'memory' ? 'capacity-list' : group === 'video' ? 'scope-list' : undefined}
           >
+            {group === 'vendor' && (
+              <SelectAll
+                t={t}
+                ids={items.map(({ id }) => id)}
+                selected={selected}
+                change={(all) => catalog.pick(group, all ? items.map(({ id }) => id) : [])}
+              />
+            )}
             {items.map(({ id, title, count }) => (
               <FilterOption
                 key={id}

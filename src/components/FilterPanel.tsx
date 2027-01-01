@@ -189,3 +189,27 @@ export function FilterOption({
     </label>
   )
 }
+
+/** Leads a list of options, and ticks or clears all of them. */
+export function SelectAll({
+  t,
+  ids,
+  selected,
+  change,
+}: {
+  t: Translate
+  ids: string[]
+  selected: string[]
+  change: (all: boolean) => void
+}) {
+  const picked = ids.filter((id) => selected.includes(id)).length
+  const all = picked === ids.length
+  return (
+    <FilterOption
+      className="every-option"
+      label={t('全选')}
+      checked={all || (picked > 0 && 'indeterminate')}
+      pick={() => change(!all)}
+    />
+  )
+}

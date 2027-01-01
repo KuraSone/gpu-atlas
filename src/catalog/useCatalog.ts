@@ -156,6 +156,7 @@ export function useCatalog(page: number, compact: boolean) {
     [shared, own],
   )
   const q = filters.query
+  const ranked = useMemo(() => (ranking ? vendorsRankedBy(key) : undefined), [ranking, key])
   const search = (query: string) => update((prev) => ({ ...prev, query }))
   const choice = useChoice('ticks', page, shown, setShown, (id) => byId.has(id))
   const resetFilters = () => {
@@ -166,6 +167,12 @@ export function useCatalog(page: number, compact: boolean) {
     resetFilters()
     choice.showAll()
     choice.selection.set([])
+  }
+  /** With every vendor ticked, the next metric starts with every vendor it ranks. */
+  const pickMetric = (next: string) => {
+    setMetric(next)
+    if (ranked && [...ranked].every((id) => own.vendor.includes(id)))
+      setLadder((prev) => ({ ...prev, vendor: [...vendorsRankedBy(next)] }))
   }
   const resetRanking = () => {
     setMetric(defaultMetric)
@@ -197,7 +204,6 @@ export function useCatalog(page: number, compact: boolean) {
     () => (catalogPages.includes(page) ? filterCatalog(filters, key, ranking) : null),
     [filters, key, page, ranking],
   )
-  const ranked = useMemo(() => (ranking ? vendorsRankedBy(key) : undefined), [ranking, key])
   /** The ladder leaves out what has no figure. The library puts it last. */
   const inOrder = useCallback(
     (cards: ListedGPU[]) =>
@@ -216,7 +222,7 @@ export function useCatalog(page: number, compact: boolean) {
   const max = ranking ? (rows[asc ? rows.length - 1 : 0]?.values[key] ?? 0) : 0
   return {
     metric: key,
-    setMetric,
+    setMetric: pickMetric,
     asc,
     sort,
     resetRanking,
@@ -230,7 +236,7 @@ export function useCatalog(page: number, compact: boolean) {
     clear,
     version,
     update,
-    pickKinds: (scope: string[]) => setOwn((prev) => ({ ...prev, scope })),
+    pick: (group: 'scope' | 'vendor', ids: string[]) => setOwn((prev) => ({ ...prev, [group]: ids })),
     rows,
     allRows,
     inOrder,

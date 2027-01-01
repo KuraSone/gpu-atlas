@@ -75,7 +75,8 @@
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-/* All single cards, and any video output, lead a row of their own above their kinds. */
+/* Select all, and any video output, lead a row of their own. */
+.filter-sheet .facet > div > .every-option,
 .filter-sheet .scope-list .option:has(+ .single-form):not(.single-form) {
   flex-basis: 100%;
 }

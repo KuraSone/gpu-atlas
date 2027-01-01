@@ -709,6 +709,36 @@ for (const name of ['compute', 'games'] as const)
     await expect(page.locator('article [data-state=checked]')).toHaveCount(0)
   })
 
+for (const name of ['compute', 'games'] as const)
+  test(`ticks end with the visit, and a limited list does not, ${name}`, async ({ page, context }) => {
+    await openPage(page, name)
+    const count = async (page: Page) => {
+      await page.locator('.tool.choose').click()
+      const ticked = await page.locator('article [data-state=checked]').count()
+      await page.locator('.select-close').click()
+      return ticked
+    }
+    const visit = async () => {
+      const next = await context.newPage()
+      await next.goto('/')
+      await next.locator('.toolbar').waitFor()
+      await openPage(next, name)
+      return next
+    }
+    await page.locator('.tool.choose').click()
+    for (const i of [0, 1]) await page.locator('.ranking-row .name').nth(i).click()
+    await page.locator('.select-close').click()
+    await page.reload()
+    expect(await count(page)).toBe(2)
+    expect(await count(await visit())).toBe(0)
+    await page.locator('.tool.choose').click()
+    await page.locator('.select-bar').getByRole('button', { name: '只看' }).click()
+    await expect(cards(page)).toHaveCount(2)
+    const next = await visit()
+    await expect(cards(next)).toHaveCount(2)
+    expect(await count(next)).toBe(2)
+  })
+
 for (const name of ['compute', 'games', 'library'] as const)
   test(`with some cards left out, the rest is shared, ${name}`, async ({ page }) => {
     await openPage(page, name)

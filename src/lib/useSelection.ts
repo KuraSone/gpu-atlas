@@ -17,15 +17,15 @@ type Ticks = Record<number, string[]>
 // A saved choice can name cards the site no longer lists.
 const restore = (key: string, exists: (id: string) => boolean): Ticks =>
   Object.fromEntries(
-    Object.entries(load('visits', key) ?? {}).map(([place, ids]) => [
+    Object.entries(load('tab', key) ?? {}).map(([place, ids]) => [
       place,
       Array.isArray(ids) ? (ids as string[]).filter(exists) : [],
     ]),
   )
 
 /**
- * Ticking ends when the reader acts, closes the bar or goes to another `place`. The ticks last until they are cleared,
- * also between visits, so that the reader can come back and do something else with them.
+ * Ticking ends when the reader acts, closes the bar or goes to another `place`. The ticks last as long as the
+ * visit, so that the reader can do something else with them. Later they would look like a choice of the site.
  */
 export function useSelection(
   key: string,
@@ -35,7 +35,7 @@ export function useSelection(
 ): Selection {
   const [on, setOn] = useState<number>()
   const [ticks, setTicks] = useState(() => restore(key, exists))
-  useEffect(() => save('visits', key, ticks), [key, ticks])
+  useEffect(() => save('tab', key, ticks), [key, ticks])
   const [seen, setSeen] = useState({ place, shown })
   if (seen.place !== place || seen.shown !== shown) {
     setSeen({ place, shown })

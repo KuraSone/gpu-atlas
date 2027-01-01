@@ -1,4 +1,5 @@
 import { Component, useLayoutEffect, useRef, type RefObject } from 'react'
+import { spring } from './spring'
 
 const easing = 'cubic-bezier(0.3, 0.8, 0.3, 1)'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -30,15 +31,35 @@ export function useSlidingMark(
   }, [row, current, mark, value])
 }
 
-/** Shows a new page at once. Bars that grow and icons that pop are for changes within a page. */
-export function useStillPage(parent: RefObject<HTMLElement | null>, page: number) {
-  const last = useRef(page)
+// The cards and the controls of two pages lie in the same places, so they stay there.
+const contents = '.hero > :is(h1, p), article.panel > :not(.toolbar, .choices, .filter-bar)'
+
+// The browser skips these until they are on the screen, so their entrances only start with the next frame.
+const late = '.chart i, [data-slot=checkbox] svg'
+
+/**
+ * Brings in the title and the list of a new page from the side its tab is on, as the mark below the tabs moves. Bars
+ * that grow and icons that pop are for changes within a page.
+ */
+export function usePageSlide(parent: RefObject<HTMLElement | null>, tab: number) {
+  const last = useRef(tab)
   useLayoutEffect(() => {
-    if (last.current === page) return
-    last.current = page
-    for (const animation of parent.current?.lastElementChild?.getAnimations({ subtree: true }) ?? [])
-      animation.finish()
-  }, [parent, page])
+    const way = Math.sign(tab - last.current)
+    last.current = tab
+    const view = parent.current?.lastElementChild
+    if (!way || !view) return
+    // A tick joins its box one step later, still before the page is drawn.
+    queueMicrotask(() => {
+      for (const mark of view.querySelectorAll<HTMLElement | SVGElement>(late)) mark.style.animation = 'none'
+      for (const animation of view.getAnimations({ subtree: true })) animation.finish()
+      const x = way * Math.min(48, innerWidth * 0.08)
+      for (const part of view.parentElement?.querySelectorAll(contents) ?? []) {
+        if (part.getBoundingClientRect().top > innerHeight) break
+        // Never quite gone, because an empty card would flash.
+        play(part, [{ transform: `translateX(${x}px)`, opacity: 0.3 }, {}], spring(0.42))
+      }
+    })
+  }, [parent, tab])
 }
 
 // The copies that still fade from the last change are not part of the list, nor is the space for the rows to come.

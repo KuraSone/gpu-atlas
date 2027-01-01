@@ -740,9 +740,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const)
             return {
               all: moves.length,
               rows: effects.filter((e) => e.target?.matches('.ranking-row')).length,
-              // A new page is there at once, below its spinning fans.
-              content: effects.filter((e) => e.target?.matches('main > :last-child, main > :last-child *'))
-                .length,
+              pageParts: effects.filter((e) => e.target?.matches('.hero h1, article.panel > *')).length,
               highlights: effects.filter((e) => e.target?.matches('.choices *') && e.pseudoElement).length,
             }
           },
@@ -758,9 +756,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const)
         dialog: (await moving('.info')).all,
       }
       await page.keyboard.press('Escape')
-      for (const name of ['games', 'compute', 'library'] as const)
-        expect((await moving('nav button', pages[name])).content, name).toBe(0)
-      for (const [what, count] of Object.entries(seen))
+      const switched = { page: (await moving('nav button', pages.games)).pageParts }
+      for (const [what, count] of Object.entries({ ...seen, ...switched }))
         if (reducedMotion === 'reduce') expect(count, what).toBe(0)
         else expect(count, what).toBeGreaterThan(0)
       // Nothing keeps running.
@@ -1064,6 +1061,61 @@ test('hover styles are for a mouse, because an iPhone may take a tap for a hover
   })
   expect(forFingers).toEqual([])
 })
+
+for (const width of [390, 1280])
+  test(
+    'a new page slides in from the side of its tab, and its controls stay, at ' + width,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.setViewportSize({ width, height: 844 })
+      // Every page is loaded before it counts.
+      for (const name of pageNames) await openPage(page, name)
+      const order = [
+        'compute',
+        'games',
+        'library',
+        'dies',
+        'compare',
+        'dies',
+        'games',
+        'library',
+        'compute',
+      ] as const
+      for (const [i, name] of order.entries()) {
+        const seen = await page.evaluate(async (index) => {
+          for (const animation of document.getAnimations()) animation.finish()
+          document.querySelectorAll<HTMLElement>('nav button')[index]!.click()
+          // The browser skips what is not on the screen yet, so entrances may start some frames later.
+          for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
+          const moves = document
+            .getAnimations()
+            .filter((a) => !(a instanceof CSSTransition))
+            .map((a) => a.effect as KeyframeEffect)
+            // The mark below the tabs and the fans move as well.
+            .filter((e) => e.target?.closest('main') && !e.target.closest('.gpu'))
+          const slides = moves.filter((e) => String(e.getKeyframes()[0]!.transform).startsWith('translateX'))
+          return {
+            sides: slides.map((e) =>
+              Math.sign(parseFloat(String(e.getKeyframes()[0]!.transform).slice('translateX('.length))),
+            ),
+            // Bars that grow again, or a card or control that moves.
+            others: moves
+              .filter(
+                (e) =>
+                  !slides.includes(e) || e.target!.matches('aside, .panel, .toolbar, .choices, .filter-bar'),
+              )
+              .map((e) => e.target!.outerHTML.slice(0, 80)),
+            title: slides.some((e) => e.target!.matches('h1')),
+            list: slides.some((e) => e.target!.matches('article.panel > *')),
+            wide: document.documentElement.scrollWidth > innerWidth,
+          }
+        }, pages[name])
+        const from = pages[i ? order[i - 1]! : 'compare']
+        expect(new Set(seen.sides), name).toEqual(new Set([Math.sign(pages[name] - from)]))
+        expect(seen, name).toMatchObject({ others: [], title: true, list: true, wide: false })
+      }
+    },
+  )
 
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {
   const tab = page.locator('nav button').nth(pages.dies)

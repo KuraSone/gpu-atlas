@@ -29,7 +29,7 @@ import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
 import { baseAction, show, type CardAction } from './lib/dialog'
-import { useStillPage } from './lib/motion'
+import { usePageSlide } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
 import { chipAtlasPage, gameLadderPage, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
@@ -89,7 +89,7 @@ export default function App({ language }: { language: Language }) {
   )
 
   const main = useRef<HTMLElement>(null)
-  useStillPage(main, page)
+  usePageSlide(main, display.tabs.indexOf(page))
 
   const compact = useCompact()
   const [filtersOpen, expandFilters] = useFilters(compact)

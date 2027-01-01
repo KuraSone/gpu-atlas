@@ -293,7 +293,7 @@ function useMessage(id: string, count: number, where: string) {
   used.add(id)
 }
 for (const [file, text] of textFiles('data', /\.json$/)) {
-  if (/^data\/(messages|archive|schemas)\//.test(file)) continue
+  if (/^data\/(messages|schemas)\//.test(file)) continue
   assert.doesNotMatch(text, /"sourceCategor/, file + ' stores a category that follows from the address')
   // Inner references first, so that they count as one argument.
   let rest = text

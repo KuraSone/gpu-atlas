@@ -13,16 +13,6 @@
     "overrides": {
       "pcie": ["5.0", "reference", ["haink-hygon-dcu"]],
       "lanes": ["16", "reference", ["haink-hygon-dcu"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bandwidth_GBps": "media",
-      "power_w": "media",
-      "fp16_acc32": "media",
-      "fp32": "media",
-      "fp64": "media",
-      "pcie": "community",
-      "lanes": "community"
     }
   }
 }

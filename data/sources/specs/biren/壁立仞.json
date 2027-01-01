@@ -9,14 +9,6 @@
       "power_w": [550, "reference"],
       "bf16_acc32": [1024, "reference"],
       "int8": [2048, "reference"]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bandwidth_GBps": "media",
-      "bus_bits": "media",
-      "power_w": "media",
-      "bf16_acc32": "media",
-      "int8": "media"
     }
   },
   "biren-br104-pcie-32gb-hbm2e": {
@@ -29,14 +21,6 @@
       "power_w": [300, "reference"],
       "bf16_acc32": [512, "reference"],
       "int8": [1024, "reference"]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bandwidth_GBps": "media",
-      "bus_bits": "media",
-      "power_w": "media",
-      "bf16_acc32": "media",
-      "int8": "media"
     }
   }
 }

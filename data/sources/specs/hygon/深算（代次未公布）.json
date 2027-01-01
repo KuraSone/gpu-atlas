@@ -12,15 +12,6 @@
     "overrides": {
       "pcie": ["4.0", "reference", ["arxiv-hygon-k100"]],
       "lanes": ["16", "reference", ["arxiv-hygon-k100"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bandwidth_GBps": "media",
-      "power_w": "media",
-      "fp32": "media",
-      "fp64": "media",
-      "pcie": "media",
-      "lanes": "media"
     }
   },
   "hygon-dcu-k100-ai-pcie-64gb": {
@@ -34,14 +25,6 @@
     "overrides": {
       "fp32": [49, "reference", ["wogaosuni-hygon-k100-ai"]],
       "int8": [392, "reference", ["wogaosuni-hygon-k100-ai"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bandwidth_GBps": "media",
-      "fp16_acc32": "media",
-      "bf16_acc32": "media",
-      "fp32": "community",
-      "int8": "community"
     }
   }
 }

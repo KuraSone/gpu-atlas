@@ -12,15 +12,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["sse-hygon-prospectus-2021"]],
       "lanes": ["16", "published", ["sse-hygon-prospectus-2021"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "media",
-      "bus_bits": "media",
-      "mem_rate": "media",
-      "power_w": "media",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

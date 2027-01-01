@@ -15,18 +15,6 @@
       "pcie": ["5.0", "published", ["mthreads-s80"]],
       "lanes": ["16", "published", ["mthreads-s80"]],
       "release": ["2022-11", "reference", ["mthreads-wiki"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "musa_cores": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "community"
     }
   },
   "mtt-s70-desktop-7gb-gddr6": {
@@ -42,15 +30,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["mthreads-s70"]],
       "lanes": ["16", "published", ["mthreads-s70"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "mtt-x300-desktop-16gb-gddr6": {
@@ -67,16 +46,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["mthreads-x300"]],
       "lanes": ["16", "published", ["mthreads-x300"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "musa_cores": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "mtt-s3000-pcie-32gb-gddr6": {
@@ -93,16 +62,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["mthreads-s3000"]],
       "lanes": ["16", "published", ["mthreads-s3000"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "musa_cores": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

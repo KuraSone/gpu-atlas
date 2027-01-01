@@ -19,22 +19,6 @@
       "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Fiji|2}"],
       "pcie": ["3.0", "reference", ["technical-city-e6b9184de4"]],
       "lanes": ["16", "reference", ["technical-city-e6b9184de4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "bus_bits": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "radeon-r9-fury-desktop-4gb-hbm": {
@@ -57,22 +41,6 @@
       "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Fiji|2}"],
       "pcie": ["3.0", "reference", ["technical-city-256e2bf065"]],
       "lanes": ["16", "reference", ["technical-city-256e2bf065"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "radeon-r9-nano-desktop-4gb-hbm": {
@@ -95,22 +63,6 @@
       "l2": [2, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Fiji|2}"],
       "pcie": ["3.0", "reference", ["technical-city-cd7167635c"]],
       "lanes": ["16", "reference", ["technical-city-cd7167635c"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "radeon-r9-380x-desktop-4gb-gddr5": {
@@ -134,23 +86,6 @@
       "l2": [0.5, "reference", ["technical-city-16c962fd38"]],
       "pcie": ["3.0", "reference", ["technical-city-16c962fd38"]],
       "lanes": ["16", "reference", ["technical-city-16c962fd38"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "power_w": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "radeon-r9-380-desktop-4gb-gddr5": {
@@ -174,23 +109,6 @@
       "l2": [0.5, "reference", ["technical-city-ee2391a37a"]],
       "pcie": ["3.0", "reference", ["technical-city-ee2391a37a"]],
       "lanes": ["16", "reference", ["technical-city-ee2391a37a"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "power_w": "estimated",
-      "mem_rate": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "radeon-pro-duo-fiji-multi-8gb-hbm": {
@@ -219,23 +137,6 @@
         ["en-wikipedia-org-93be2a4b4c"],
         "{specs.stream-processors-over-64-count}"
       ]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "bandwidth_GBps": "estimated",
-      "power_w": "estimated",
-      "msrp": "estimated",
-      "release": "estimated",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "stream_processors": "estimated",
-      "compute_units": "estimated"
     }
   },
   "firepro-w7100-desktop-8gb-gddr5": {
@@ -261,21 +162,6 @@
       ],
       "l2": [0.5, "reference", ["technical-city-8f07c4204c"]],
       "compute_units": [28, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "official",
-      "l2": "estimated",
-      "compute_units": "estimated"
     }
   },
   "firepro-w7170m-laptop-4gb-gddr5": {
@@ -301,21 +187,6 @@
       ],
       "l2": [0.5, "derived", ["technical-city-ee2391a37a"], "{specs.recorded-mb-l2-which-same|R9 380|0.5}"],
       "compute_units": [32, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "estimated",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "media",
-      "l2": "estimated",
-      "compute_units": "estimated"
     }
   },
   "firepro-s9300-x2-multi-8gb-hbm": {
@@ -339,23 +210,6 @@
       "bus_bits": [4096, "reference", ["en-wikipedia-org-39521861de"]],
       "mem_rate": [1, "reference", ["en-wikipedia-org-39521861de"]],
       "compute_units": [128, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "fp32": "official",
-      "fp16_vector": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "official",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "compute_units": "estimated"
     }
   },
   "firepro-s7150-x2-multi-16gb-gddr5": {
@@ -378,22 +232,6 @@
       "mem_rate": [5, "reference", ["techpowerup-com-bc8553a4bf"]],
       "compute_units": [56, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"],
       "msrp": [3999, "reference", ["techpowerup-com-bc8553a4bf"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "media",
-      "bus_bits": "media",
-      "mem_rate": "media",
-      "compute_units": "estimated",
-      "msrp": "media"
     }
   },
   "firepro-s7150-pcie-8gb-gddr5": {
@@ -415,21 +253,6 @@
       "l2": [0.5, "derived", ["technical-city-ee2391a37a"], "{specs.recorded-mb-l2-which-same|R9 380|0.5}"],
       "compute_units": [28, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"],
       "msrp": [2399, "reference", ["techpowerup-com-129e35e336"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "bus_bits": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "compute_units": "estimated",
-      "msrp": "media"
     }
   },
   "firepro-s7100x-mxm-8gb-gddr5": {
@@ -450,20 +273,6 @@
       "lanes": ["16", "published", ["amd-com-d489a97f61"]],
       "l2": [0.5, "derived", ["technical-city-ee2391a37a"], "{specs.recorded-mb-l2-which-same|R9 380|0.5}"],
       "compute_units": [28, "derived", ["amd-com-d489a97f61"], "{specs.stream-processors-over-64-count}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "bus_bits": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "compute_units": "estimated"
     }
   },
   "instinct-mi8-pcie-4gb-hbm": {
@@ -487,23 +296,6 @@
       "pcie": ["3.0", "published", ["amd-com-b5bec04bed"]],
       "lanes": ["16", "published", ["amd-com-b5bec04bed"]],
       "release": ["2017-06", "published", ["amd-com-b5bec04bed"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "compute_units": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "boost_mhz": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   }
 }

@@ -26,29 +26,6 @@
       "mem_rate": [2.4, "derived", ["amd-com-74fcdaf7ee"], "{specs.effective-rate-pin-ghz-memory|1.2}"],
       "release": ["2020-11-16", "published", ["amd-com-74fcdaf7ee"]],
       "base_mhz": [1000, "reference", ["en-wikipedia-org-e04faf9e15", "technical-city-e82bcd45cc"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "fp32": "official",
-      "fp32_matrix": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "int8": "official",
-      "int4": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "infinity_fabric": "estimated",
-      "mem_rate": "estimated",
-      "release": "official",
-      "base_mhz": "estimated"
     }
   }
 }

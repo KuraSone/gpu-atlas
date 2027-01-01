@@ -4,12 +4,7 @@ import { Badge } from './ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { configKeys, enabledShaders, fieldLabel, type Chip } from '../catalog/chipCatalog'
-import {
-  classifySource,
-  classifyUrl,
-  sourceCategoryLabels,
-  type SourceCategory,
-} from '../catalog/sourceCategories'
+import { classifySource, classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { vendorLabels } from '../catalog/vendors'
 import { attributes, type ListedGPU } from '../catalog/data'
 import { ChipValue, chipFieldTitle } from './chipDisplay'
@@ -46,12 +41,9 @@ export default function ChipDialog({
         [{sources.indexOf(url) + 1}]
       </a>
     ))
-  const text = (
-    label: string,
-    field?: { value: string; status: string; sourceCategory?: SourceCategory; sources: string[] },
-  ) => {
+  const text = (label: string, field?: { value: string; status: string; sources: string[] }) => {
     if (!field) return null
-    const category = field.sourceCategory ?? classifySource(field)
+    const category = classifySource(field)
     return (
       <TableRow>
         <TableCell>{t(label)}</TableCell>

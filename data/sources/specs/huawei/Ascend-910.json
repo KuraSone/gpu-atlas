@@ -12,15 +12,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["huawei-300t-guide"]],
       "lanes": ["16", "published", ["huawei-300t-guide"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "fp16_acc32": "official",
-      "power_w": "official",
-      "ai_cores": "official",
-      "bandwidth_GBps": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "atlas-300t-pro-pcie-32gb-hbm": {
@@ -36,15 +27,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["huawei-300tpro-guide"]],
       "lanes": ["16", "published", ["huawei-300tpro-guide"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "fp16_acc32": "official",
-      "power_w": "official",
-      "ai_cores": "official",
-      "bandwidth_GBps": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

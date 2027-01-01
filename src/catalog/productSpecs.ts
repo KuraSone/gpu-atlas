@@ -1,6 +1,5 @@
 import packages from '../../data/sources/chip-packages.json'
 import chipConfigs from '../../data/sources/chip-configs.json'
-import type { SourceCategory } from './sourceCategories'
 
 type Reading<T> = [value: T, status: string, sourceIds: string[], formula?: string]
 type Base = [value: number | null, status: string, sourceIds?: string[]]
@@ -9,7 +8,6 @@ export type Specs = {
   sources?: string[]
   base?: Record<string, Base>
   overrides?: Record<string, Reading<string | number>>
-  sourceCategories?: Record<string, SourceCategory>
 }
 const files = import.meta.glob<Record<string, Specs>>('../../data/sources/specs/*/*.json', {
   eager: true,
@@ -44,15 +42,10 @@ export function productSpecs(id: string) {
     values,
     sources: spec.sources,
     memoryType: spec.memoryType,
-    sourceCategories: spec.sourceCategories,
   }
 }
 
 // Board corrections run after base calculations. Modified boards can have their own overrides.
 export function boardOverrides(id: string) {
   return { ...specs[id]?.overrides }
-}
-
-export function boardSourceCategories(id: string) {
-  return { ...specs[id]?.sourceCategories }
 }

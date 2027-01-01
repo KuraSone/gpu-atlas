@@ -20,23 +20,6 @@
       "pcie": ["5.0", "published", ["hiascend-atlas350"]],
       "lanes": ["16", "published", ["hiascend-atlas350"]],
       "release": ["2026-03-20", "published", ["hiascend-atlas350-launch"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "npu_link": "official",
-      "ai_cores": "official",
-      "fp4_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "atlas-150-pcie-84gb-hbm": {
@@ -59,22 +42,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-atlas150"]],
       "lanes": ["16", "published", ["hiascend-atlas150"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "npu_link": "official",
-      "ai_cores": "official",
-      "fp4_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "ascend-950pr-npu-128gb-hbm": {
@@ -97,22 +64,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-950pr"]],
       "lanes": ["16", "published", ["hiascend-950pr"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "npu_link": "official",
-      "ai_cores": "official",
-      "fp4_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "ascend-950dt-npu-144gb-hbm": {
@@ -135,22 +86,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-950dt"]],
       "lanes": ["16", "published", ["hiascend-950dt"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "npu_link": "official",
-      "ai_cores": "official",
-      "fp4_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "ascend-950dt-npu-96gb-hbm": {
@@ -173,22 +108,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-950dt"]],
       "lanes": ["16", "published", ["hiascend-950dt"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "npu_link": "official",
-      "ai_cores": "official",
-      "fp4_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

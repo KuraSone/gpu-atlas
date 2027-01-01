@@ -15,18 +15,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["intel-gaudi3-paper"]],
       "lanes": ["16", "published", ["intel-gaudi3-paper"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "fp8_acc32": "official",
-      "bf16_acc32": "official",
-      "fp16_acc32": "official",
-      "tf32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "gaudi-3-pcie-128gb-hbm2e": {
@@ -39,12 +27,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["intel-gaudi3-paper"]],
       "lanes": ["16", "published", ["intel-gaudi3-paper"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

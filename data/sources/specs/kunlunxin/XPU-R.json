@@ -13,16 +13,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["kunlunxin-r200"]],
       "lanes": ["16", "published", ["kunlunxin-r200"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "kunlunxin-r200-8f-pcie-32gb-gddr6": {
@@ -39,16 +29,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["kunlunxin-r200"]],
       "lanes": ["16", "published", ["kunlunxin-r200"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "kunlunxin-rg800-pcie-32gb-gddr6": {
@@ -65,16 +45,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["kunlunxin-rg800"]],
       "lanes": ["16", "published", ["kunlunxin-rg800"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

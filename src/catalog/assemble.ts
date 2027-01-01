@@ -17,7 +17,7 @@ import { measuredSpecs } from './measuredSpecs'
 import { moddedCards, originalByMod } from './moddedCards'
 import { inGroup, modelPatterns } from './modelPatterns'
 import { preferOfficial } from './officialSpecs'
-import { boardOverrides, boardSourceCategories } from './productSpecs'
+import { boardOverrides } from './productSpecs'
 import { renderingEvidence } from './rendering'
 import { writeSpec } from './specWriter'
 import { tensorSpecs } from './tensorSpecs'
@@ -34,7 +34,6 @@ function enrich(g: GPU) {
   const attrs: Record<string, string> = {}
   const type = memoryTypes.get(g.id)
   const entries = boardOverrides(g.id)
-  const overrideCategories = boardSourceCategories(g.id)
   // Preserve the export order when the source table supplies calculations.
   if (Object.values(entries).some((row) => row[3])) g.calculations ??= {}
   g.attrs = attrs
@@ -42,7 +41,6 @@ function enrich(g: GPU) {
     writeSpec(g, 'memory_type', {
       value: type,
       status: at(g.state, 'memory_gb'),
-      sourceCategory: g.sourceCategories.memory_gb,
       sources: g.evidence.memory_gb ?? [],
     })
   for (const [k, [v, status, sourceIds, formula]] of Object.entries(entries)) {
@@ -63,7 +61,6 @@ function enrich(g: GPU) {
       {
         value,
         status: String(status),
-        sourceCategory: overrideCategories[k],
         sources: resolveSources(sourceIds),
         formula: formula ? String(formula) : undefined,
       },
@@ -131,7 +128,6 @@ function matchSameClock(g: GPU) {
       {
         value: g.values.fp32,
         status: 'same_clock',
-        sourceCategory: category,
         sources: [...at(g.evidence, 'fp32'), rates.paper],
       },
       'replaceEstimate',
@@ -141,17 +137,18 @@ function matchSameClock(g: GPU) {
       g.sourceCategories.fp32 = category
     }
   } else if (g.values.tf32 != null) {
-    writeSpec(
+    const category = g.sourceCategories.tf32
+    const written = writeSpec(
       g,
       'fp32',
       {
         value: g.values.tf32,
         status: 'same_clock',
-        sourceCategory: g.sourceCategories.tf32,
         sources: [...at(g.evidence, 'tf32'), rates.paper],
       },
       'replaceEstimate',
     )
+    if (written && category) g.sourceCategories.fp32 = category
   }
 }
 // Equal BF16 and FP16 peaks share the official category of either one.

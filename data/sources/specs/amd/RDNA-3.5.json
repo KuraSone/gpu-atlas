@@ -70,28 +70,6 @@
       "power_w": [35, "published", ["amd-com-3d52cb07a8"]],
       "release": ["2025-10-16", "reference", ["en-wikipedia-org-ef11ef1c4e"]],
       "msrp": [999.99, "reference", ["en-wikipedia-org-ef11ef1c4e"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "official",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "rog-xbox-ally-x20-handheld-24gb-lpddr5x": {
@@ -165,28 +143,6 @@
       "power_w": [35, "published", ["amd-com-3d52cb07a8"]],
       "release": ["2026-10-15", "reference", ["notebookcheck-net-4d9fcc57ad"]],
       "msrp": [1299.99, "published", ["rog-asus-com-810a6c1a8e"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "official",
-      "release": "media",
-      "msrp": "official"
     }
   },
   "legion-go-2-z2-extreme-handheld-32gb-lpddr5x": {
@@ -260,28 +216,6 @@
       "power_w": [35, "published", ["amd-com-8aba52dd10"]],
       "release": ["2025-10", "reference", ["en-wikipedia-org-a9f2c4ae1c"]],
       "msrp": [1349.99, "reference", ["notebookcheck-net-55a965dadf"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "official",
-      "release": "estimated",
-      "msrp": "media"
     }
   },
   "msi-claw-a8-handheld-24gb-lpddr5x": {
@@ -354,27 +288,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [35, "published", ["amd-com-8aba52dd10"]],
       "release": ["2025-07", "reference", ["notebookcheck-net-bf273b9e16"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "official",
-      "release": "media"
     }
   },
   "gpd-win-4-2025-handheld-32gb-lpddr5x": {
@@ -446,26 +359,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [35, "reference", ["liliputing-com-fed6c99f98"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "media"
     }
   },
   "gpd-win-max-2-2025-handheld-64gb-lpddr5x": {
@@ -537,26 +430,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [35, "reference", ["liliputing-com-8c81307a32"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "media"
     }
   },
   "gpd-win-mini-2025-hx-370-handheld-32gb-lpddr5x": {
@@ -629,27 +502,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [35, "reference", ["liliputing-com-21e61a029d"]],
       "msrp": [1358, "reference", ["liliputing-com-21e61a029d"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "gpd-win-5-max-385-handheld-32gb-lpddr5x": {
@@ -723,28 +575,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [75, "reference", ["liliputing-com-ae94cfe3ea"]],
       "msrp": [1599, "reference", ["liliputing-com-ae94cfe3ea"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "gpd-win-5-max-plus-395-handheld-32gb-lpddr5x": {
@@ -818,28 +648,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [75, "reference", ["liliputing-com-ae94cfe3ea"]],
       "msrp": [1850, "reference", ["liliputing-com-ae94cfe3ea"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "ayaneo-3-hx-370-handheld-32gb-lpddr5x": {
@@ -913,28 +721,6 @@
       "power_w": [35, "published", ["ayaneo-com-8f3c6f0a50"]],
       "release": ["2025-04", "reference", ["en-wikipedia-org-b7c408a18b"]],
       "msrp": [1499, "reference", ["liliputing-com-5e9b64b830"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "official",
-      "release": "estimated",
-      "msrp": "media"
     }
   },
   "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x": {
@@ -1005,25 +791,6 @@
         "{specs.fp32-over-32-double-precision}"
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official"
     }
   },
   "ayaneo-flip-1s-ds-handheld-32gb-lpddr5x": {
@@ -1094,25 +861,6 @@
         "{specs.fp32-over-32-double-precision}"
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official"
     }
   },
   "konkr-fit-hx-370-handheld-16gb-lpddr5x": {
@@ -1184,26 +932,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "msrp": [999, "reference", ["liliputing-com-bfecbb70f3"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "msrp": "media"
     }
   },
   "konkr-fit-hx-470-handheld-32gb-lpddr5x": {
@@ -1275,26 +1003,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "msrp": [1299, "reference", ["liliputing-com-bfecbb70f3"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "msrp": "media"
     }
   },
   "ayaneo-next-2-max-385-handheld-32gb-lpddr5x": {
@@ -1368,28 +1076,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [85, "reference", ["liliputing-com-efde768be5"]],
       "msrp": [1999, "reference", ["liliputing-com-efde768be5"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "ayaneo-next-2-max-plus-395-handheld-64gb-lpddr5x": {
@@ -1463,28 +1149,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [85, "reference", ["liliputing-com-efde768be5"]],
       "msrp": [2699, "reference", ["liliputing-com-efde768be5"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "onexfly-f1-pro-handheld-32gb-lpddr5x": {
@@ -1558,28 +1222,6 @@
       "power_w": [54, "reference", ["liliputing-com-8e3ef7735b"]],
       "release": ["2024-11", "reference", ["liliputing-com-8e3ef7735b"]],
       "msrp": [1499, "reference", ["liliputing-com-8e3ef7735b"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "media",
-      "release": "media",
-      "msrp": "media"
     }
   },
   "onexfly-apex-max-385-handheld-32gb-lpddr5x": {
@@ -1652,27 +1294,6 @@
       "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [80, "reference", ["liliputing-com-5d5f3010e4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media"
     }
   },
   "onexfly-apex-max-plus-395-handheld-48gb-lpddr5x": {
@@ -1745,27 +1366,6 @@
       "infinity_cache": [32, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [80, "reference", ["liliputing-com-5d5f3010e4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media"
     }
   },
   "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x": {
@@ -1837,26 +1437,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "release": ["2025-06", "reference", ["liliputing-com-4851d5cc1f"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "release": "media"
     }
   },
   "onexplayer-x1-pro-handheld-32gb-lpddr5x": {
@@ -1921,24 +1501,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "msrp": [1359, "reference", ["liliputing-com-cd598d66d2"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "msrp": "media"
     }
   },
   "onexplayer-g1-hx-370-handheld-32gb-lpddr5x": {
@@ -2010,26 +1572,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [54, "reference", ["liliputing-com-fadd437bb7"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "power_w": "media"
     }
   },
   "onexplayer-x2-mini-pro-handheld-64gb-lpddr5x": {
@@ -2103,28 +1645,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [80, "reference", ["liliputing-com-249809d135"]],
       "release": ["2026-07", "reference", ["techcenturion-com-4df2cde746"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "official",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "media",
-      "release": "estimated"
     }
   },
   "aokzoe-a1x-handheld-32gb-lpddr5x": {
@@ -2196,26 +1716,6 @@
       ],
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "release": ["2025-06", "reference", ["techcenturion-com-4df2cde746"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "l2": "official",
-      "release": "estimated"
     }
   },
   "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x": {
@@ -2284,28 +1784,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-f7e86b0b86"]],
       "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-pro-490-apu-192gb-lpddr5x": {
@@ -2374,28 +1852,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-163ced0118"]],
       "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-pro-485-apu-192gb-lpddr5x": {
@@ -2464,28 +1920,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-1d34f7106a"]],
       "release": ["2026-05-20", "published", ["amd-com-0c5ccfacdc"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-plus-395-apu-128gb-lpddr5x": {
@@ -2554,28 +1988,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-6d3fa52ed6"]],
       "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-plus-392-apu-128gb-lpddr5x": {
@@ -2644,28 +2056,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-9addf64b1f"]],
       "release": ["2026-01-05", "published", ["amd-com-1d7678a576"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-plus-388-apu-128gb-lpddr5x": {
@@ -2734,28 +2124,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-5f7f1d7df4"]],
       "release": ["2026-01-05", "published", ["amd-com-1d7678a576"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-390-apu-128gb-lpddr5x": {
@@ -2824,28 +2192,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-b207b11fc6"]],
       "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-385-apu-128gb-lpddr5x": {
@@ -2914,28 +2260,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-aeaee33dee"]],
       "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   },
   "ryzen-ai-max-pro-380-apu-128gb-lpddr5x": {
@@ -3004,28 +2328,6 @@
       "l2": [2, "published", ["rocm-docs-amd-com-7086b3a908"]],
       "power_w": [120, "published", ["amd-com-9ccfb00197"]],
       "release": ["2025-01-06", "published", ["ir-amd-com-42f7aba373"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "ray_accelerators": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "ai_accelerators": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "int4": "estimated",
-      "fp64": "estimated",
-      "infinity_cache": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "official"
     }
   }
 }

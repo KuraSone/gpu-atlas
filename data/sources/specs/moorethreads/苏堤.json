@@ -11,14 +11,6 @@
     },
     "overrides": {
       "int8": [20.8, "published", ["mthreads-s50-doc"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "musa_cores": "official",
-      "int8": "official"
     }
   },
   "mtt-s30-desktop-4gb-lpddr4x": {
@@ -35,16 +27,6 @@
     },
     "overrides": {
       "bandwidth_GBps": [68.256, "derived", ["mthreads-s30"], "128 bit × 4.266 Gbps ÷ 8"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "musa_cores": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated"
     }
   },
   "mtt-s30-desktop-2gb-lpddr4x": {
@@ -61,16 +43,6 @@
     },
     "overrides": {
       "bandwidth_GBps": [34.128, "derived", ["mthreads-s30"], "64 bit × 4.266 Gbps ÷ 8"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "musa_cores": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated"
     }
   },
   "mtt-s10-desktop-4gb-lpddr4x": {
@@ -87,16 +59,6 @@
     },
     "overrides": {
       "bandwidth_GBps": [68.256, "derived", ["mthreads-s30"], "128 bit × 4.266 Gbps ÷ 8"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "boost_mhz": "official",
-      "musa_cores": "official",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated"
     }
   },
   "mtt-s2000-pcie-32gb-gddr6": {
@@ -111,14 +73,6 @@
     },
     "overrides": {
       "pcie": ["3.0", "published", ["mthreads-s2000"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "musa_cores": "official",
-      "pcie": "official"
     }
   }
 }

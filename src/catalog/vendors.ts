@@ -1,5 +1,6 @@
 import { architecture } from './architectures'
 import config from '../../data/catalog/vendors.json'
+import { resolveSources } from './links'
 
 export type Vendor = keyof typeof config
 type Profile = {
@@ -8,6 +9,8 @@ type Profile = {
   hosts: string[]
   userHosts: string[]
   userPaths?: string[]
+  // Announcements of the vendor in those areas, as source ids.
+  staffPosts?: string[]
   // Metrics that only exist on this vendor's hardware.
   fields: string[]
   // Extra rows of the detail table, shown when the card has a value.
@@ -37,8 +40,10 @@ export function publishes(vendor: Vendor, url: string) {
   const { hostname } = new URL(url)
   return vendors[vendor].hosts.some((domain) => within(hostname, domain))
 }
+const staffPosts = new Set(entries.flatMap(([, v]) => resolveSources(v.staffPosts ?? [])))
 // Forum posts live on vendor domains but are written by users.
 export function isOfficial(url: string) {
+  if (staffPosts.has(url)) return true
   return entries.some(([id, { userHosts, userPaths = [] }]) => {
     if (!publishes(id, url)) return false
     const { hostname, pathname } = new URL(url)

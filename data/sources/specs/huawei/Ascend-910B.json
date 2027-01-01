@@ -9,14 +9,6 @@
       "fp32": [75, "reference", ["laitimes-300ta2"]],
       "ai_cores": [20, "reference", ["cset-ascend"]],
       "power_w": [300, "published", ["huawei-300ta2-power"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "bandwidth_GBps": "estimated",
-      "fp16_acc32": "estimated",
-      "fp32": "estimated",
-      "ai_cores": "estimated",
-      "power_w": "official"
     }
   },
   "atlas-300i-a2-pcie-32gb-hbm2e": {
@@ -33,16 +25,6 @@
     },
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-300ia2"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "ai_cores": "official",
-      "pcie": "official"
     }
   },
   "atlas-300i-a2-pcie-64gb-hbm2e": {
@@ -59,16 +41,6 @@
     },
     "overrides": {
       "pcie": ["5.0", "published", ["hiascend-300ia2"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "ai_cores": "official",
-      "pcie": "official"
     }
   },
   "ascend-910b2-npu-64gb-hbm2e": {
@@ -82,15 +54,6 @@
       "fp32": [99, "published"],
       "npu_link": [392, "published"],
       "ai_cores": [24, "reference", ["cset-ascend"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "npu_link": "official",
-      "ai_cores": "estimated"
     }
   },
   "ascend-910b3-npu-64gb-hbm2e": {
@@ -104,15 +67,6 @@
       "fp32": [82, "published"],
       "npu_link": [392, "published"],
       "ai_cores": [20, "reference", ["cset-ascend"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "npu_link": "official",
-      "ai_cores": "estimated"
     }
   },
   "ascend-910c-npu-128gb-hbm": {
@@ -126,13 +80,6 @@
     "overrides": {
       "fp16_acc32": [800, "derived", ["hiascend-900a3"], "{specs.307-2-pflops-system-over}"],
       "release": ["2025-03", "published", ["huawei-connect-2025"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "npu_link": "official",
-      "fp16_acc32": "estimated",
-      "release": "official"
     }
   }
 }

@@ -21,24 +21,6 @@
       "xe_link": [848, "derived", ["intel-com-c363dddcb7"], "{specs.16-xe-link-ports-times}"],
       "lanes": ["16", "published", ["intel-com-5b7965d282"]],
       "bus_bits": [8192, "derived", ["intel-com-5b7965d282"], "{specs.8-hbm2e-controllers-times-1024}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "xe_cores": "official",
-      "power_w": "official",
-      "l2": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "xe_link": "estimated",
-      "lanes": "official",
-      "bus_bits": "estimated"
     }
   },
   "intel-data-center-gpu-max-1450-oam-128gb-hbm2e": {
@@ -55,16 +37,6 @@
       "xe_link": [424, "derived", ["intel-com-c363dddcb7"], "{specs.16-xe-link-ports-times-26}"],
       "xmx": [1024, "derived", ["intel-com-c363dddcb7"], "{specs.8-xmx-engines-xe-hpc}"],
       "xve": [1024, "derived", ["intel-com-c363dddcb7"], "{specs.8-vector-engines-xe-hpc}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "xe_cores": "official",
-      "power_w": "official",
-      "l2": "official",
-      "pcie": "official",
-      "xe_link": "estimated",
-      "xmx": "estimated",
-      "xve": "estimated"
     }
   },
   "intel-data-center-gpu-max-1100-pcie-48gb-hbm2e": {
@@ -89,24 +61,6 @@
       "xe_link": [318, "derived", ["intel-com-c363dddcb7"], "{specs.6-xe-link-ports-times}"],
       "lanes": ["16", "published", ["intel-com-86923acec2"]],
       "bus_bits": [3072, "derived", ["intel-com-86923acec2"], "{specs.3-enabled-hbm2e-stacks-times}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "xe_cores": "official",
-      "power_w": "official",
-      "l2": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "xe_link": "estimated",
-      "lanes": "official",
-      "bus_bits": "estimated"
     }
   }
 }

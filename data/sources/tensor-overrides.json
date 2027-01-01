@@ -6,8 +6,7 @@
       ],
       "field": "nvlink",
       "value": 160,
-      "source": "nvidia-com-7fca3c46ac",
-      "sourceCategory": "official"
+      "source": "nvidia-com-7fca3c46ac"
     },
     {
       "productIds": [
@@ -19,8 +18,7 @@
       "reason": "{formula.estimated-combined-bidirectional-limit-four}",
       "refs": [
         "gcp-cdnx-nvidia-com-b851efe27c"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -28,8 +26,7 @@
       ],
       "field": "nvlink",
       "value": 900,
-      "source": "developer-nvidia-com-03a406b847",
-      "sourceCategory": "official"
+      "source": "developer-nvidia-com-03a406b847"
     },
     {
       "productIds": [
@@ -38,8 +35,7 @@
       "field": "nvlink",
       "value": 3600,
       "source": "developer-nvidia-com-a4e08f0f8d",
-      "reason": "{formula.two-gpus-1-8-tb}",
-      "sourceCategory": "official"
+      "reason": "{formula.two-gpus-1-8-tb}"
     },
     {
       "productIds": [
@@ -47,8 +43,7 @@
       ],
       "field": "ai_tops",
       "value": 307,
-      "source": "nvidia-com-dce7001f00",
-      "sourceCategory": "official"
+      "source": "nvidia-com-dce7001f00"
     },
     {
       "productIds": [
@@ -60,8 +55,7 @@
       "reason": "{formula.estimated-gpu-hopper-nvlink-limit}",
       "refs": [
         "developer-nvidia-com-e2374c03a8"
-      ],
-      "sourceCategory": "official"
+      ]
     }
   ],
   "headlines": [
@@ -72,8 +66,7 @@
       "value": "320 TFLOPS",
       "sources": [
         "nvidia-com-3558667836"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -82,8 +75,7 @@
       "value": "101 TFLOPS",
       "sources": [
         "nvidianews-nvidia-com-18947317e1"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -92,8 +84,7 @@
       "value": "FP16 (FP16 accumulate, 2:4) 238 TFLOPS",
       "sources": [
         "nvidia-com-35fa3699d0"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -102,8 +93,7 @@
       "value": "113.8 TFLOPS",
       "sources": [
         "nvidia-com-5001941ecf"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -112,8 +102,7 @@
       "value": "57 TFLOPS",
       "sources": [
         "nvidia-com-7581b4e054"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -122,8 +111,7 @@
       "value": "110 TFLOPS",
       "sources": [
         "nvidianews-nvidia-com-d963c8714b"
-      ],
-      "sourceCategory": "official"
+      ]
     },
     {
       "productIds": [
@@ -132,8 +120,7 @@
       "value": "FP4 30000 / FP4 (2:4) 40000 TFLOPS",
       "sources": [
         "developer-nvidia-com-a4e08f0f8d"
-      ],
-      "sourceCategory": "official"
+      ]
     }
   ],
   "noBridge": {

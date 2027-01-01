@@ -15,18 +15,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["hiascend-300ipro"]],
       "lanes": ["16", "published", ["hiascend-300ipro"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "ai_cores": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "atlas-300v-pcie-24gb-lpddr4x": {
@@ -42,15 +30,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["huawei-300v"]],
       "lanes": ["16", "published", ["huawei-300v"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "power_w": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "atlas-300v-pro-pcie-48gb-lpddr4x": {
@@ -69,18 +48,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["hiascend-300vpro"]],
       "lanes": ["16", "published", ["hiascend-300vpro"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "ai_cores": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "atlas-300i-duo-x2-multi-48gb-lpddr4x": {
@@ -97,16 +64,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["hiascend-300iduo"]],
       "lanes": ["16", "published", ["hiascend-300iduo"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "ai_cores": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "atlas-300i-duo-x2-multi-96gb-lpddr4x": {
@@ -123,16 +80,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["hiascend-300iduo"]],
       "lanes": ["16", "published", ["hiascend-300iduo"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "ai_cores": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

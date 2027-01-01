@@ -13,16 +13,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["kunlunxin-k100"]],
       "lanes": ["8", "published", ["kunlunxin-k100"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "kunlunxin-k200-pcie-16gb-hbm": {
@@ -39,16 +29,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["kunlunxin-k200"]],
       "lanes": ["8", "published", ["kunlunxin-k200"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "int8": "official",
-      "fp16_acc32": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

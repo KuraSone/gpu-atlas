@@ -47,6 +47,7 @@ for (const [name, profile] of Object.entries(architectures)) {
   for (const links of [profile.ratioSource, profile.modifiedSource])
     Object.values(links ?? {}).forEach((id) => linkId(id!))
 }
+for (const { staffPosts = [] } of Object.values(vendors)) staffPosts.forEach(linkId)
 // Rows that are read from the top, see src/catalog/cardRules.ts.
 const { capabilities, unsupported, references } = read('catalog/audit')
 const { checked, findings } = read('catalog/officialGaps')
@@ -255,6 +256,7 @@ function useMessage(id: string, count: number, where: string) {
 }
 for (const [file, text] of textFiles('data', /\.json$/)) {
   if (/^data\/(messages|archive|schemas)\//.test(file)) continue
+  assert.doesNotMatch(text, /"sourceCategor/, file + ' stores a category that follows from the address')
   // Inner references first, so that they count as one argument.
   let rest = text
   while (/\{[a-z]+\.[^{}"\s]/.test(rest))

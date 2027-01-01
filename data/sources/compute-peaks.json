@@ -3,64 +3,55 @@
     "source": "nvidia-professional-graphics-line-card-p2",
     "fields": {
       "fp16_acc32": 118.5
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-4000-desktop-8gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
     "fields": {
       "fp16_acc32": 57
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-5000-desktop-16gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
     "fields": {
       "fp16_acc32": 89.2
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-6000-desktop-24gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
     "fields": {
       "fp16_acc32": 130.5
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-8000-desktop-48gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
     "fields": {
       "fp16_acc32": 130.5
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-3000-laptop-6gb-gddr6": {
     "source": "nvidia-com-46cf0881c3",
     "fields": {
       "fp16_acc32": 42.9
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-4000-laptop-8gb-gddr6": {
     "source": "nvidia-com-46cf0881c3",
     "fields": {
       "fp16_acc32": 63.9
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-5000-laptop-16gb-gddr6": {
     "source": "nvidia-com-46cf0881c3",
     "fields": {
       "fp16_acc32": 75.2
-    },
-    "sourceCategory": "official"
+    }
   },
   "quadro-rtx-6000-laptop-24gb-gddr6": {
     "source": "nvidia-com-46cf0881c3",
     "fields": {
       "fp16_acc32": 119.4
-    },
-    "sourceCategory": "official"
+    }
   },
   "rtx-a5000-desktop-24gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
@@ -73,8 +64,7 @@
     "derived": true,
     "inputs": [
       "nvidia-ampere-ga102-p15"
-    ],
-    "sourceCategory": "estimated"
+    ]
   },
   "rtx-a4000-desktop-16gb-gddr6": {
     "source": "nvidia-professional-graphics-line-card-p2",
@@ -87,29 +77,25 @@
     "derived": true,
     "inputs": [
       "nvidia-ampere-ga102-p15"
-    ],
-    "sourceCategory": "estimated"
+    ]
   },
   "a2-pcie-16gb-gddr6": {
     "source": "nvidia-com-cb0ff95bf1",
     "fields": {
       "fp16_acc32": 18
-    },
-    "sourceCategory": "official"
+    }
   },
   "a10-pcie-24gb-gddr6": {
     "source": "nvidia-a10-gpu",
     "fields": {
       "fp16_acc32": 125
-    },
-    "sourceCategory": "official"
+    }
   },
   "a30-pcie-24gb-hbm2": {
     "source": "nvidia-a30-gpu",
     "fields": {
       "fp16_acc32": 165
-    },
-    "sourceCategory": "official"
+    }
   },
   "l4-pcie-24gb-gddr6": {
     "source": "images-nvidia-com-358166a069",
@@ -120,24 +106,21 @@
       "fp8_acc32": 242,
       "int8": 242,
       "int4": 484
-    },
-    "sourceCategory": "official"
+    }
   },
   "l40-pcie-48gb-gddr6": {
     "source": "images-nvidia-com-f7399cc083",
     "fields": {
       "fp16_acc32": 181,
       "fp8_acc32": 362
-    },
-    "sourceCategory": "official"
+    }
   },
   "l40s-pcie-48gb-gddr6": {
     "source": "nvidia-l40s",
     "fields": {
       "fp16_acc32": 362.05,
       "fp8_acc32": 733
-    },
-    "sourceCategory": "official"
+    }
   },
   "h200-sxm-141gb-hbm3e": {
     "source": "nvidia-h200",
@@ -145,8 +128,7 @@
       "fp16_acc32": 989.5,
       "fp8_acc32": 1979
     },
-    "derived": true,
-    "sourceCategory": "estimated"
+    "derived": true
   },
   "h200-nvl-pcie-141gb-hbm3e": {
     "source": "nvidia-h200",
@@ -154,8 +136,7 @@
       "fp16_acc32": 835.5,
       "fp8_acc32": 1670.5
     },
-    "derived": true,
-    "sourceCategory": "estimated"
+    "derived": true
   },
   "h100-nvl-pcie-94gb-hbm3": {
     "source": "nvidia-h100",
@@ -163,8 +144,7 @@
       "fp16_acc32": 835.5,
       "fp8_acc32": 1670.5
     },
-    "derived": true,
-    "sourceCategory": "estimated"
+    "derived": true
   },
   "b200-hgx-180gb-hbm3e": {
     "source": "nvidia-hgx",
@@ -176,8 +156,7 @@
       "int8": 4500,
       "fp4_acc32": 9000
     },
-    "derived": true,
-    "sourceCategory": "estimated"
+    "derived": true
   },
   "b300-hgx-288gb-hbm3e": {
     "source": "nvidia-hgx",
@@ -189,7 +168,6 @@
       "int8": 187.5,
       "fp4_acc32": 13500
     },
-    "derived": true,
-    "sourceCategory": "estimated"
+    "derived": true
   }
 }

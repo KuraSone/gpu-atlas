@@ -13,6 +13,9 @@
     "userPaths": [
       "/en-us/geforce/forums"
     ],
+    "staffPosts": [
+      "forums-developer-nvidia-com-75efd81d8c"
+    ],
     "fields": [
       "cuda_cores",
       "sm",

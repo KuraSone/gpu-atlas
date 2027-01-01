@@ -25,11 +25,11 @@ export function classifyUrl(url: string): SourceCategory {
 
 export function classifySource({
   status,
-  urls,
+  sources = [],
   value,
 }: {
   status?: string
-  urls?: string[]
+  sources?: string[]
   value: unknown
 }): SourceCategory | undefined {
   if (
@@ -42,15 +42,14 @@ export function classifySource({
     return undefined
   if (status === 'derived') return 'estimated'
   if (status === 'measured') return 'community'
-  const list = urls ?? []
   if (status === 'published') {
-    if (list.some(isOfficialOrPartnerUrl)) return 'official'
-    if (list.some(isMediaUrl)) return 'media'
-    if (list.some(isCommunityUrl)) return 'community'
+    if (sources.some(isOfficialOrPartnerUrl)) return 'official'
+    if (sources.some(isMediaUrl)) return 'media'
+    if (sources.some(isCommunityUrl)) return 'community'
     return 'official'
   }
-  if (list.some(isMediaUrl)) return 'media'
-  if (list.some(isCommunityUrl)) return 'community'
-  if (list.some(isOfficialOrPartnerUrl)) return 'official'
+  if (sources.some(isMediaUrl)) return 'media'
+  if (sources.some(isCommunityUrl)) return 'community'
+  if (sources.some(isOfficialOrPartnerUrl)) return 'official'
   return 'estimated'
 }

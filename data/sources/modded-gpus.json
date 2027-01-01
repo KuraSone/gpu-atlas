@@ -5,24 +5,21 @@
     "type": "GDDR6",
     "source": "videocardz-com-4273284a20",
     "note": "{modded.unofficial-11-gb-22-gb}",
-    "bandwidth": 616,
-    "sourceCategory": "media"
+    "bandwidth": 616
   },
   {
     "baseId": "geforce-rtx-3080-desktop-10gb-gddr6x",
     "to": 20,
     "type": "GDDR6X",
     "source": "videocardz-com-96193edc4a",
-    "note": "{modded.unofficial-10-gb-20-gb}",
-    "sourceCategory": "media"
+    "note": "{modded.unofficial-10-gb-20-gb}"
   },
   {
     "baseId": "geforce-rtx-4080-super-desktop-16gb-gddr6x",
     "to": 32,
     "type": "GDDR6X",
     "source": "tweaktown-com-db26256d35",
-    "note": "{modded.unofficial-16-gb-32-gb}",
-    "sourceCategory": "media"
+    "note": "{modded.unofficial-16-gb-32-gb}"
   },
   {
     "baseId": "rtx-4090-d-desktop-24gb-gddr6x",
@@ -36,16 +33,14 @@
       "boost_mhz": 2520,
       "bus_bits": 384,
       "cuda_cores": 14592
-    },
-    "sourceCategory": "media"
+    }
   },
   {
     "baseId": "geforce-rtx-4090-desktop-24gb-gddr6x",
     "to": 48,
     "type": "GDDR6X",
     "source": "tweaktown-com-0714473167",
-    "note": "{modded.unofficial-24-gb-48-gb-upgrade}",
-    "sourceCategory": "media"
+    "note": "{modded.unofficial-24-gb-48-gb-upgrade}"
   },
   {
     "baseId": "geforce-rtx-4080-desktop-16gb-gddr6x",
@@ -60,8 +55,7 @@
       "bus_bits": 256,
       "mem_rate": 22.4,
       "cuda_cores": 9728
-    },
-    "sourceCategory": "media"
+    }
   },
   {
     "baseId": "rtx-a2000-laptop-8gb-gddr6",
@@ -75,8 +69,7 @@
     },
     "note": "{modded.single-slot-low-profile-laptop}",
     "referenceFP32": 8.25,
-    "referenceSource": "advdownload-advantech-com-012f2f029e",
-    "sourceCategory": "community"
+    "referenceSource": "advdownload-advantech-com-012f2f029e"
   },
   {
     "baseId": "rtx-3060-laptop-6gb-gddr6",
@@ -94,8 +87,7 @@
     "specSource": "pcgamer-com-b294e383b9",
     "specs": {
       "bandwidth_GBps": 336
-    },
-    "sourceCategory": "media"
+    }
   },
   {
     "baseId": "rtx-3070-laptop-8gb-gddr6",
@@ -111,8 +103,7 @@
     "specSource": "modbios-io-9b52c90271",
     "specs": {
       "power_w": 115
-    },
-    "sourceCategory": "media"
+    }
   },
   {
     "baseId": "geforce-rtx-4080-laptop-gpu-laptop-12gb-gddr6",
@@ -124,8 +115,7 @@
       "cuda_cores": 7424
     },
     "note": "{modded.laptop-conversion-different-specs-desktop}",
-    "clockSource": "nvidia-com-38d402b9c7",
-    "sourceCategory": "media"
+    "clockSource": "nvidia-com-38d402b9c7"
   },
   {
     "baseId": "geforce-rtx-4090-laptop-gpu-laptop-16gb-gddr6",
@@ -144,8 +134,7 @@
       "power_w": 150,
       "bandwidth_GBps": 576,
       "boost_mhz": 2040
-    },
-    "sourceCategory": "community"
+    }
   },
   {
     "baseId": "tesla-p100-sxm-16gb-hbm2",
@@ -154,8 +143,7 @@
     "type": "",
     "source": "ebay-com-7a3537158f",
     "fields": {},
-    "note": "{modded.triple-fan-sxm2-pcie-conversion}",
-    "sourceCategory": "community"
+    "note": "{modded.triple-fan-sxm2-pcie-conversion}"
   },
   {
     "baseId": "tesla-v100-sxm-16gb-hbm2",
@@ -164,8 +152,7 @@
     "type": "HBM2",
     "source": "finance-sina-cn-6c93ea82a8",
     "fields": {},
-    "note": "{modded.16-gb-sxm2-pcie-conversion}",
-    "sourceCategory": "media"
+    "note": "{modded.16-gb-sxm2-pcie-conversion}"
   },
   {
     "baseId": "tesla-v100-sxm-32gb-hbm2",
@@ -174,7 +161,6 @@
     "type": "",
     "source": "ebay-co-uk-a1241f2443",
     "fields": {},
-    "note": "{modded.blower-style-sxm2-pcie-conversion}",
-    "sourceCategory": "community"
+    "note": "{modded.blower-style-sxm2-pcie-conversion}"
   }
 ]

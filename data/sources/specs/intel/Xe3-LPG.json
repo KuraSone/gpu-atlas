@@ -29,22 +29,6 @@
       "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
       "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
       "release": ["2026-06-23", "reference", ["hothardware-com-029b45d150"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "estimated",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "official",
-      "xmx": "official",
-      "int8": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "media"
     }
   },
   "acer-predator-atlas-8-handheld-24gb-lpddr5x": {
@@ -78,23 +62,6 @@
       "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
       "release": ["2026-11-01", "reference", ["hothardware-com-58256aab6f"]],
       "msrp": [1299.99, "reference", ["hothardware-com-58256aab6f"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "estimated",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "official",
-      "xmx": "official",
-      "int8": "official",
-      "l2": "official",
-      "power_w": "official",
-      "release": "media",
-      "msrp": "media"
     }
   },
   "onexplayer-x2-handheld-48gb-lpddr5x": {
@@ -120,20 +87,6 @@
       "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
       "power_w": [35, "reference", ["liliputing-com-f16d53e023"]],
       "msrp": [2099, "reference", ["liliputing-com-f16d53e023"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "boost_mhz": "official",
-      "xve": "estimated",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "official",
-      "xmx": "official",
-      "int8": "official",
-      "l2": "official",
-      "power_w": "media",
-      "msrp": "media"
     }
   },
   "onexplayer-x2-mini-handheld-32gb-lpddr5x": {
@@ -159,20 +112,6 @@
       "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
       "power_w": [35, "published", ["download-intel-com-fa8f0a90ef"]],
       "msrp": [2199, "reference", ["guru3d-com-8c6840b231"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "boost_mhz": "official",
-      "xve": "estimated",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "official",
-      "xmx": "official",
-      "int8": "official",
-      "l2": "official",
-      "power_w": "official",
-      "msrp": "media"
     }
   },
   "onexplayer-3-handheld-24gb-lpddr5x": {
@@ -197,19 +136,6 @@
       "int8": [113, "published", ["intel-com-14f1ff95be"]],
       "l2": [16, "published", ["download-intel-com-fa8f0a90ef"]],
       "power_w": [35, "reference", ["wccftech-com-f06335e710"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "boost_mhz": "official",
-      "xve": "estimated",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "official",
-      "xmx": "official",
-      "int8": "official",
-      "l2": "official",
-      "power_w": "media"
     }
   }
 }

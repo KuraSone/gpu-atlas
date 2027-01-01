@@ -18,17 +18,13 @@
     "status": {
       "enum": ["published", "derived", "reference"]
     },
-    "sourceCategory": {
-      "enum": ["official", "media", "community", "estimated"]
-    },
     "stringField": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "status", "sourceCategory", "sources"],
+      "required": ["value", "status", "sources"],
       "properties": {
         "value": { "type": "string", "minLength": 1 },
         "status": { "$ref": "#/definitions/status" },
-        "sourceCategory": { "$ref": "#/definitions/sourceCategory" },
         "sources": { "$ref": "#/definitions/sources" },
         "formula": { "type": "string", "minLength": 1 }
       }
@@ -36,11 +32,10 @@
     "numberField": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "status", "sourceCategory", "sources"],
+      "required": ["value", "status", "sources"],
       "properties": {
         "value": { "type": "number", "exclusiveMinimum": 0 },
         "status": { "$ref": "#/definitions/status" },
-        "sourceCategory": { "$ref": "#/definitions/sourceCategory" },
         "sources": { "$ref": "#/definitions/sources" },
         "formula": { "type": "string", "minLength": 1 }
       }

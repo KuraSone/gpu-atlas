@@ -46,7 +46,12 @@ type Files = {
     limited: Table<{ baseId: string }>
     modded: Table<object>
   }
-  'catalog/vendors': Table<{ fields: string[]; detailKeys: string[]; aiKeys: string[] }>
+  'catalog/vendors': Table<{
+    fields: string[]
+    detailKeys: string[]
+    aiKeys: string[]
+    staffPosts?: string[]
+  }>
   'gaming/benchmarks': typeof import('../data/gaming/benchmarks.json')
   'gaming/memory': Table<Capacities>
   'sources/board-specs': Table<Table<BoardSpec[]>>

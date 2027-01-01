@@ -33,25 +33,6 @@
       "memory_gb": [2, "published", ["nvidia-com-df93de43b2"]],
       "power_w": [90, "published", ["nvidia-com-df93de43b2"]],
       "bandwidth_GBps": [105.6, "published", ["nvidia-com-df93de43b2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "estimated",
-      "bus_bits": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "official",
-      "pcie": "official",
-      "lanes": "estimated",
-      "sm": "estimated"
     }
   },
   "gtx-960-2gb-desktop-gddr5": {
@@ -87,24 +68,6 @@
       "memory_gb": [2, "published", ["nvidia-com-df93de43b2"]],
       "power_w": [120, "published", ["nvidia-com-df93de43b2"]],
       "bandwidth_GBps": [112, "published", ["nvidia-com-df93de43b2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "estimated",
-      "bus_bits": "official",
-      "mem_rate": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "msrp": "estimated",
-      "l2": "official",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "sm": "official"
     }
   },
   "gtx-960-4gb-desktop-gddr5": {
@@ -136,24 +99,6 @@
       "pcie": [3, "reference", ["wikipedia-geforce-900-series"]],
       "lanes": [16, "reference", ["wikipedia-geforce-900-series"]],
       "sm": [8, "reference", ["wikipedia-geforce-900-series"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "fp32": "estimated",
-      "power_w": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "memory_type": "estimated",
-      "release": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "msrp": "estimated",
-      "l2": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "sm": "estimated"
     }
   },
   "gtx-970-desktop-4gb-gddr5": {
@@ -189,25 +134,6 @@
       "cuda_cores": [1664, "published", ["nvidia-com-df93de43b2"]],
       "memory_gb": [4, "published", ["nvidia-com-df93de43b2"]],
       "power_w": [145, "published", ["nvidia-com-df93de43b2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "fp32": "estimated",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "official",
-      "bus_bits": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "official",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "sm": "estimated"
     }
   },
   "gtx-980-desktop-4gb-gddr5": {
@@ -245,25 +171,6 @@
       "power_w": [165, "published", ["nvidia-com-8d287bd65d"]],
       "memory_gb": [4, "published", ["developer-nvidia-com-50e8706599"]],
       "fp32": [4.981, "published", ["international-download-nvidia-com-5ea2c08fb1"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "fp32": "official",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "official",
-      "bus_bits": "official",
-      "l2": "official",
-      "fp64": "estimated",
-      "msrp": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "sm": "official"
     }
   },
   "gtx-980-ti-desktop-6gb-gddr5": {
@@ -299,25 +206,6 @@
       "cuda_cores": [2816, "published", ["nvidia-com-df93de43b2"]],
       "memory_gb": [6, "published", ["nvidia-com-df93de43b2"]],
       "power_w": [250, "published", ["nvidia-com-df93de43b2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "fp32": "estimated",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "estimated",
-      "bus_bits": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "sm": "estimated"
     }
   },
   "gtx-titan-x-maxwell-desktop-12gb-gddr5": {
@@ -353,24 +241,6 @@
       "memory_gb": [12, "published", ["nvidia-com-07914744cb"]],
       "bandwidth_GBps": [336.5, "published", ["nvidia-com-07914744cb"]],
       "power_w": [250, "published", ["nvidia-com-07914744cb"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "fp32": "estimated",
-      "power_w": "official",
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "release": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "msrp": "official",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "sm": "estimated"
     }
   },
   "gtx-745-oem-desktop-4gb-ddr3": {
@@ -405,22 +275,6 @@
       "mem_rate": [1.8, "published", ["nvidia-com-73e08b2e05"]],
       "bandwidth_GBps": [28.8, "published", ["nvidia-com-73e08b2e05"]],
       "power_w": [55, "published", ["nvidia-com-73e08b2e05"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "estimated",
-      "memory_type": "official",
-      "mem_rate": "official"
     }
   },
   "gtx-750-desktop-1gb-gddr5": {
@@ -456,23 +310,6 @@
       "bandwidth_GBps": [80, "published", ["nvidia-com-c3f63a45a3"]],
       "power_w": [55, "published", ["nvidia-com-c3f63a45a3"]],
       "memory_type": ["GDDR5", "published", ["nvidia-com-c3f63a45a3"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "msrp": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "official",
-      "memory_type": "official"
     }
   },
   "gtx-750-desktop-2gb-gddr5": {
@@ -502,21 +339,6 @@
       "msrp": [149, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1087, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1239, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "gtx-750-ti-desktop-2gb-gddr5": {
@@ -554,25 +376,6 @@
       "memory_gb": [2, "published", ["nvidia-com-13c4810b6a"]],
       "memory_type": ["GDDR5", "published", ["nvidia-com-13c4810b6a"]],
       "sm": [5, "published", ["international-download-nvidia-com-25ecda47b2"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "msrp": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "l2": "official",
-      "mem_rate": "official",
-      "memory_type": "official",
-      "sm": "official"
     }
   },
   "gtx-950-low-power-desktop-2gb-gddr5": {
@@ -603,22 +406,6 @@
       "boost_mhz": [1190, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "pcie": [3, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm206-die}"],
       "lanes": [16, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm206-die}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "bus_bits": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "gtx-950-oem-desktop-2gb-gddr5": {
@@ -646,19 +433,6 @@
       "boost_mhz": [1203, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "pcie": [3, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm206-die}"],
       "lanes": [16, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm206-die}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "gtx-960-oem-desktop-4gb-gddr5": {
@@ -685,18 +459,6 @@
       "fp64": [0.07686, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1176, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1201, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "bus_bits": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "gtx-960-oem-desktop-3gb-gddr5": {
@@ -725,20 +487,6 @@
       "boost_mhz": [1038, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "pcie": [3, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm204-die}"],
       "lanes": [16, "derived", ["wikipedia-geforce-900-series"], "{specs.retail-cards-same-gm204-die}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "bus_bits": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "830m-laptop-2gb-ddr3": {
@@ -766,19 +514,6 @@
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1029, "reference", ["notebookcheck-net-f343b88f05"]],
       "boost_mhz": [1150, "reference", ["notebookcheck-net-f343b88f05"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "media",
-      "boost_mhz": "media"
     }
   },
   "840m-laptop-2gb-ddr3": {
@@ -804,17 +539,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "840m-laptop-4gb-ddr3": {
@@ -840,17 +564,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "845m-laptop-2gb-gddr5": {
@@ -879,20 +592,6 @@
       "base_mhz": [1071, "reference", ["technical-city-7b5e6f9a13"]],
       "boost_mhz": [1176, "reference", ["technical-city-7b5e6f9a13"]],
       "l2": [1, "reference", ["technical-city-7b5e6f9a13"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "l2": "estimated"
     }
   },
   "845m-laptop-2gb-ddr3": {
@@ -918,17 +617,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-850m-laptop-2gb-gddr5": {
@@ -954,17 +642,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-850m-laptop-4gb-gddr5": {
@@ -990,17 +667,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-850m-laptop-2gb-ddr3": {
@@ -1026,17 +692,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-850m-laptop-4gb-ddr3": {
@@ -1062,17 +717,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-860m-laptop-2gb-gddr5": {
@@ -1098,17 +742,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "930m-laptop-2gb-ddr3": {
@@ -1134,17 +767,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "940m-laptop-2gb-ddr3": {
@@ -1170,17 +792,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "940mx-laptop-2gb-ddr3": {
@@ -1207,18 +818,6 @@
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1122, "reference", ["notebookcheck-net-b4acca4854"]],
       "release": ["2016-03", "reference", ["notebookcheck-net-b4acca4854"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "media",
-      "release": "media"
     }
   },
   "940mx-laptop-2gb-gddr5": {
@@ -1245,18 +844,6 @@
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [795, "reference", ["technical-city-38f4706b79"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated"
     }
   },
   "gtx-950m-laptop-2gb-gddr5": {
@@ -1282,17 +869,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "power_w": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-950m-laptop-4gb-gddr5": {
@@ -1318,17 +894,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "power_w": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-950m-laptop-2gb-ddr3": {
@@ -1356,18 +921,6 @@
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [993, "reference", ["notebookcheck-net-424b4cf203"]],
       "fp32": [1.27104, "derived", ["notebookcheck-net-424b4cf203"], "{specs.993-mhz-base-clock-ddr3}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-950m-laptop-4gb-ddr3": {
@@ -1395,18 +948,6 @@
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [993, "reference", ["notebookcheck-net-424b4cf203"]],
       "fp32": [1.27104, "derived", ["notebookcheck-net-424b4cf203"], "{specs.993-mhz-base-clock-ddr3}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-960m-laptop-2gb-gddr5": {
@@ -1432,17 +973,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-960m-laptop-4gb-gddr5": {
@@ -1468,17 +998,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-965m-laptop-2gb-gddr5": {
@@ -1505,18 +1024,6 @@
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [950, "reference", ["notebookcheck-net-3ee88333e6"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "boost_mhz": "media"
     }
   },
   "gtx-965m-laptop-4gb-gddr5": {
@@ -1543,18 +1050,6 @@
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [950, "reference", ["notebookcheck-net-3ee88333e6"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "boost_mhz": "media"
     }
   },
   "gtx-970m-laptop-3gb-gddr5": {
@@ -1580,17 +1075,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [192, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-970m-laptop-6gb-gddr5": {
@@ -1616,17 +1100,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [192, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-980m-laptop-4gb-gddr5": {
@@ -1652,17 +1125,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [256, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-980m-laptop-8gb-gddr5": {
@@ -1688,17 +1150,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [256, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "gtx-980-laptop-8gb-gddr5": {
@@ -1724,17 +1175,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": [16, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "bus_bits": [256, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated"
     }
   },
   "mx110-laptop-2gb-ddr3": {
@@ -1763,20 +1203,6 @@
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [965, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [993, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "mx110-laptop-2gb-gddr5": {
@@ -1805,20 +1231,6 @@
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [965, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [993, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "mx130-laptop-2gb-ddr3": {
@@ -1849,22 +1261,6 @@
       "sm": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1122, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1242, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "sm": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "mx130-laptop-2gb-gddr5": {
@@ -1895,22 +1291,6 @@
       "sm": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1122, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1242, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "sm": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-k620-desktop-2gb-ddr3": {
@@ -1945,21 +1325,6 @@
       "cuda_cores": [384, "published", ["images-nvidia-com-45adfa97ad"]],
       "power_w": [45, "published", ["images-nvidia-com-45adfa97ad"]],
       "fp32": [0.77, "published", ["images-nvidia-com-9c7353f67f"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-k1200-desktop-4gb-gddr5": {
@@ -1995,22 +1360,6 @@
       "power_w": [45, "published", ["nvidia-com-5aa06c1e51"]],
       "fp32": [1, "published", ["images-nvidia-com-5d864faa23"]],
       "boost_mhz": [1033, "reference", ["technical-city-50a5d2de8a"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "memory_type": "official",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-k2200-desktop-4gb-gddr5": {
@@ -2045,21 +1394,6 @@
       "cuda_cores": [640, "published", ["nvidia-com-0e9c307b02"]],
       "power_w": [68, "published", ["nvidia-com-0e9c307b02"]],
       "fp32": [1.4, "published", ["images-nvidia-com-5d864faa23"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-k2200m-laptop-2gb-gddr5": {
@@ -2086,14 +1420,6 @@
       "bandwidth_GBps": [80, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [1.4, "published", ["images-nvidia-com-a2b7095a35"]],
       "pcie": [3, "reference", ["technical-city-ee05a85234"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "pcie": "estimated"
     }
   },
   "quadro-m2000-desktop-4gb-gddr5": {
@@ -2130,23 +1456,6 @@
       "cuda_cores": [768, "published", ["nvidia-com-5aa06c1e51"]],
       "power_w": [75, "published", ["nvidia-com-5aa06c1e51"]],
       "fp32": [1.8, "published", ["images-nvidia-com-5d864faa23"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "sm": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-m4000-desktop-8gb-gddr5": {
@@ -2183,23 +1492,6 @@
       "cuda_cores": [1664, "published", ["nvidia-com-5aa06c1e51"]],
       "power_w": [120, "published", ["nvidia-com-5aa06c1e51"]],
       "fp32": [2.5, "published", ["images-nvidia-com-5d864faa23"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "sm": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-m5000-desktop-8gb-gddr5": {
@@ -2237,24 +1529,6 @@
       "power_w": [150, "published", ["nvidia-com-5aa06c1e51"]],
       "fp32": [4.2, "published", ["images-nvidia-com-5d864faa23"]],
       "boost_mhz": [1038, "reference", ["technical-city-be980c04ee"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "sm": "estimated",
-      "memory_type": "official",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m6000-desktop-12gb-gddr5": {
@@ -2285,17 +1559,6 @@
       "pcie": [3, "published", ["nvidia-com-7de9d2182b"]],
       "lanes": [16, "published", ["nvidia-com-7de9d2182b"]],
       "fp32": [7, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "quadro-m6000-desktop-24gb-gddr5": {
@@ -2324,15 +1587,6 @@
       "cuda_cores": [3072, "published", ["nvidia-com-5aa06c1e51"]],
       "power_w": [250, "published", ["nvidia-com-5aa06c1e51"]],
       "fp32": [7, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "bus_bits": "official"
     }
   },
   "quadro-m500m-laptop-2gb-ddr3": {
@@ -2366,21 +1620,6 @@
       "bandwidth_GBps": [14.4, "published", ["images-nvidia-com-9c7353f67f"]],
       "fp32": [0.75, "published", ["images-nvidia-com-9c7353f67f"]],
       "memory_type": ["DDR3", "published", ["images-nvidia-com-9c7353f67f"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-m600m-laptop-2gb-gddr5": {
@@ -2413,20 +1652,6 @@
       "memory_gb": [2, "published", ["images-nvidia-com-a2b7095a35"]],
       "bandwidth_GBps": [80, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [0.7, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m1000m-laptop-2gb-gddr5": {
@@ -2458,19 +1683,6 @@
       "memory_gb": [2, "published", ["images-nvidia-com-a2b7095a35"]],
       "bandwidth_GBps": [80, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [1.1, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated"
     }
   },
   "quadro-m2000m-laptop-4gb-gddr5": {
@@ -2503,20 +1715,6 @@
       "memory_gb": [4, "published", ["images-nvidia-com-a2b7095a35"]],
       "bandwidth_GBps": [80, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [1.5, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m3000m-laptop-4gb-gddr5": {
@@ -2548,19 +1746,6 @@
       "memory_gb": [4, "published", ["images-nvidia-com-a2b7095a35"]],
       "bandwidth_GBps": [160, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [1.9, "published", ["images-nvidia-com-a2b7095a35"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated"
     }
   },
   "quadro-m4000m-laptop-4gb-gddr5": {
@@ -2593,20 +1778,6 @@
       "bandwidth_GBps": [160, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [2.6, "published", ["images-nvidia-com-a2b7095a35"]],
       "boost_mhz": [1013, "reference", ["notebookcheck-net-3a0da92cb3"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "media"
     }
   },
   "quadro-m5000m-laptop-8gb-gddr5": {
@@ -2639,20 +1810,6 @@
       "bandwidth_GBps": [160, "published", ["images-nvidia-com-a2b7095a35"]],
       "fp32": [3.2, "published", ["images-nvidia-com-a2b7095a35"]],
       "boost_mhz": [1051, "reference", ["notebookcheck-net-3a0da92cb3"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "media"
     }
   },
   "quadro-m520-laptop-1gb-gddr5": {
@@ -2681,20 +1838,6 @@
       "bus_bits": [64, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [965, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1176, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m620-laptop-2gb-gddr5": {
@@ -2723,20 +1866,6 @@
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [756, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1018, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m1200-laptop-4gb-gddr5": {
@@ -2765,20 +1894,6 @@
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [991, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1148, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m2200-laptop-4gb-gddr5": {
@@ -2807,20 +1922,6 @@
       "bus_bits": [128, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [695, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [1037, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-m5500-laptop-8gb-gddr5": {
@@ -2854,21 +1955,6 @@
       "bandwidth_GBps": [211, "published", ["images-nvidia-com-9c7353f67f"]],
       "fp32": [4.7, "published", ["images-nvidia-com-9c7353f67f"]],
       "memory_type": ["GDDR5", "published", ["images-nvidia-com-9c7353f67f"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "memory_type": "official"
     }
   },
   "tesla-m4-pcie-4gb-gddr5": {
@@ -2903,21 +1989,6 @@
       "bandwidth_GBps": [88, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "l2": [2, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "power_w": [75, "published", ["developer-nvidia-com-6aa4cfb5f5"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "sm": "official",
-      "fp64": "official",
-      "memory_type": "official",
-      "l2": "official"
     }
   },
   "tesla-m6-mxm-8gb-gddr5": {
@@ -2951,21 +2022,6 @@
       "lanes": [16, "published", ["images-nvidia-com-bf179abac8"]],
       "cuda_cores": [1536, "published", ["images-nvidia-com-bf179abac8"]],
       "bandwidth_GBps": [147.2, "published", ["images-nvidia-com-bf179abac8"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "sm": "estimated",
-      "memory_type": "official",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "tesla-m10-x4-multi-32gb-gddr5": {
@@ -3005,22 +2061,6 @@
         ["images-nvidia-com-7c094754c7"],
         "{specs.nvidia-product-brief-lists-gb|83|4}"
       ]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "memory_type": "official",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "release": "estimated",
-      "bus_bits": "official"
     }
   },
   "tesla-m40-pcie-12gb-gddr5": {
@@ -3055,21 +2095,6 @@
       "bandwidth_GBps": [288, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "l2": [3, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "power_w": [250, "published", ["developer-nvidia-com-6aa4cfb5f5"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "sm": "official",
-      "fp64": "official",
-      "memory_type": "official",
-      "l2": "official"
     }
   },
   "tesla-m40-pcie-24gb-gddr5": {
@@ -3104,21 +2129,6 @@
       "bandwidth_GBps": [288, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "l2": [3, "published", ["developer-nvidia-com-6aa4cfb5f5"]],
       "power_w": [250, "published", ["developer-nvidia-com-6aa4cfb5f5"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "sm": "official",
-      "fp64": "official",
-      "memory_type": "official",
-      "l2": "official"
     }
   },
   "tesla-m60-x2-multi-16gb-gddr5": {
@@ -3157,21 +2167,6 @@
         ["images-nvidia-com-9c9b853f0a"],
         "{specs.nvidia-product-brief-lists-gb|160|2}"
       ]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "memory_type": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "mem_rate": "estimated",
-      "release": "estimated",
-      "bus_bits": "official"
     }
   },
   "920mx-laptop-2gb-ddr3": {
@@ -3196,16 +2191,6 @@
       "release": ["2016-03-25", "reference", ["technical-city-6be79189be"]],
       "pcie": [3, "reference", ["technical-city-6be79189be"]],
       "mem_rate": [1.8, "reference", ["notebookcheck-com-933b546e6b"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "media",
-      "power_w": "media",
-      "cuda_cores": "media",
-      "release": "estimated",
-      "pcie": "estimated",
-      "mem_rate": "media"
     }
   },
   "930mx-laptop-2gb-ddr3": {
@@ -3229,15 +2214,6 @@
     "overrides": {
       "release": ["2016-03", "reference", ["notebookcheck-net-b4acca4854"]],
       "mem_rate": [2, "reference", ["notebookcheck-net-b4acca4854"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "media",
-      "power_w": "media",
-      "cuda_cores": "media",
-      "release": "media",
-      "mem_rate": "media"
     }
   },
   "quadro-k620m-laptop-2gb-ddr3": {
@@ -3266,16 +2242,6 @@
       "bandwidth_GBps": [14.4, "published", ["images-nvidia-com-9c7353f67f"]],
       "fp32": [0.75, "published", ["images-nvidia-com-9c7353f67f"]],
       "memory_type": ["DDR3", "published", ["images-nvidia-com-9c7353f67f"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "pcie": "estimated",
-      "release": "estimated",
-      "memory_type": "official"
     }
   },
   "nvs-810-x2-multi-4gb-ddr3": {
@@ -3305,21 +2271,6 @@
       "bus_bits": [64, "reference", ["technical-city-a978294acd"]],
       "mem_rate": [1.8, "reference", ["technical-city-a978294acd"]],
       "release": ["2015-11-04", "reference", ["technical-city-a978294acd"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "fp32": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "release": "estimated"
     }
   },
   "nintendo-switch-console-4gb-lpddr4": {
@@ -3339,19 +2290,6 @@
       "release": ["2017-03-03", "reference", ["en-wikipedia-org-26f460ed40"]],
       "l2": [0.25, "reference", ["chipsandcheese-com-1666b41f7f"]],
       "mem_rate": [3.2, "derived", ["chipsandcheese-com-1666b41f7f"], "{specs.25-6-gb-s-bandwidth}"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "estimated",
-      "bandwidth_GBps": "estimated",
-      "bus_bits": "estimated",
-      "cuda_cores": "estimated",
-      "sm": "estimated",
-      "boost_mhz": "estimated",
-      "msrp": "estimated",
-      "release": "estimated",
-      "l2": "media",
-      "mem_rate": "estimated"
     }
   }
 }

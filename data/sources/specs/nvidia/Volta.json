@@ -24,23 +24,6 @@
       "power_w": [250, "published", ["nvidia-com-c70e391b69"]],
       "memory_gb": [12, "published", ["nvidianews-nvidia-com-d963c8714b"]],
       "memory_type": ["HBM2", "published", ["nvidianews-nvidia-com-d963c8714b"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "official",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "official",
-      "fp64": "estimated",
-      "msrp": "official",
-      "tensor": "official",
-      "sm": "official",
-      "mem_rate": "official",
-      "memory_type": "official"
     }
   },
   "titan-v-ceo-edition-desktop-32gb-hbm2": {
@@ -63,22 +46,6 @@
       "msrp": [5999, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [1200, "reference", ["technical-city-a0a42382eb"]],
       "boost_mhz": [1455, "reference", ["technical-city-a0a42382eb"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "release": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated"
     }
   },
   "quadro-gv100-desktop-32gb-hbm2": {
@@ -110,26 +77,6 @@
       "nvlink": [200, "published", ["nvidia-com-f8f1839e2b"]],
       "fp32": [14.8, "published", ["nvidia-com-f8f1839e2b"]],
       "msrp": [8999, "reference", ["techgage-com-e9c75a5c01"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "bus_bits": "official",
-      "fp64": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "official",
-      "memory_type": "official",
-      "nvlink": "official",
-      "msrp": "media"
     }
   },
   "tesla-v100-pcie-16gb-hbm2": {
@@ -153,22 +100,6 @@
       "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
       "pcie": [3, "published", ["images-nvidia-com-fad9d1a89e"]],
       "base_mhz": [1245, "published", ["images-nvidia-com-27d6e7f0e6"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "fp16_acc32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "boost_mhz": "official",
-      "fp64": "official",
-      "sm": "official",
-      "tensor": "official",
-      "pcie": "official",
-      "base_mhz": "official"
     }
   },
   "tesla-v100-sxm-16gb-hbm2": {
@@ -193,23 +124,6 @@
       "l2": [6, "published", ["images-nvidia-com-3e9627c3e5"]],
       "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
       "pcie": [3, "reference", ["technical-city-67a786fc8d"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "fp16_acc32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "boost_mhz": "official",
-      "fp64": "official",
-      "sm": "official",
-      "tensor": "official",
-      "nvlink": "official",
-      "l2": "official",
-      "pcie": "estimated"
     }
   },
   "tesla-v100-pcie-32gb-hbm2": {
@@ -233,22 +147,6 @@
       "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
       "pcie": [3, "published", ["images-nvidia-com-fad9d1a89e"]],
       "base_mhz": [1230, "published", ["images-nvidia-com-27d6e7f0e6"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "fp16_acc32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "boost_mhz": "official",
-      "fp64": "official",
-      "sm": "official",
-      "tensor": "official",
-      "pcie": "official",
-      "base_mhz": "official"
     }
   },
   "tesla-v100-sxm-32gb-hbm2": {
@@ -273,23 +171,6 @@
       "l2": [6, "published", ["images-nvidia-com-3e9627c3e5"]],
       "cuda_cores": [5120, "published", ["images-nvidia-com-fad9d1a89e"]],
       "pcie": [3, "reference", ["technical-city-67a786fc8d"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "fp16_acc32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "boost_mhz": "official",
-      "fp64": "official",
-      "sm": "official",
-      "tensor": "official",
-      "nvlink": "official",
-      "l2": "official",
-      "pcie": "estimated"
     }
   },
   "tesla-v100s-pcie-32gb-hbm2": {
@@ -306,16 +187,6 @@
     "overrides": {
       "fp64": [8.2, "published", ["images-nvidia-com-aea48c1a49"]],
       "tensor": [640, "published", ["images-nvidia-com-aea48c1a49"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "fp16_acc32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "estimated",
-      "fp64": "official",
-      "tensor": "official"
     }
   },
   "tesla-v100-fhhl-pcie-16gb-hbm2": {
@@ -327,13 +198,6 @@
       "memory_gb": [16, "reference"],
       "power_w": [250, "reference"],
       "cuda_cores": [5120, "reference"]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated"
     }
   }
 }

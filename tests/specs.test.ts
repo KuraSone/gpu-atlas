@@ -179,22 +179,37 @@ test('sources fall into their categories', () => {
   assert.equal(classifyUrl('https://www.notebookcheck.net/example'), 'media')
   assert.equal(classifyUrl('https://www.bilibili.com/opus/1133185494242295830'), 'community')
   assert.equal(classifyUrl('https://en.wikipedia.org/wiki/GeForce_40_series'), 'estimated')
-  assert.equal(classifySource({ status: 'published', urls: [official], value: 14 }), 'official')
-  assert.equal(
-    classifySource({ status: 'reference', urls: ['https://www.tomshardware.com/reviews/test'], value: 14 }),
-    'media',
-  )
-  assert.equal(classifySource({ status: 'measured', urls: [forum], value: 13 }), 'community')
-  assert.equal(classifySource({ status: 'derived', urls: [official], value: 12 }), 'estimated')
+  assert.equal(classifySource({ status: 'published', sources: [official], value: 14 }), 'official')
   assert.equal(
     classifySource({
       status: 'reference',
-      urls: ['https://en.wikipedia.org/wiki/GeForce_40_series'],
+      sources: ['https://www.tomshardware.com/reviews/test'],
+      value: 14,
+    }),
+    'media',
+  )
+  assert.equal(classifySource({ status: 'measured', sources: [forum], value: 13 }), 'community')
+  assert.equal(classifySource({ status: 'derived', sources: [official], value: 12 }), 'estimated')
+  assert.equal(
+    classifySource({
+      status: 'reference',
+      sources: ['https://en.wikipedia.org/wiki/GeForce_40_series'],
       value: 12,
     }),
     'estimated',
   )
-  assert.equal(classifySource({ status: 'not_applicable', urls: [official], value: null }), undefined)
+  assert.equal(classifySource({ status: 'not_applicable', sources: [official], value: null }), undefined)
+})
+
+test('a value found only in an encyclopedia is never official', () => {
+  for (const gpu of gpus)
+    for (const [key, urls] of Object.entries(gpu.evidence))
+      if (urls.length && urls.every((url) => url.startsWith('https://en.wikipedia.org/')))
+        assert.notEqual(gpu.sourceCategories[key], 'official', gpu.id + ' ' + key)
+})
+
+test('announcements of the vendor in its own forum are official', () => {
+  assert.equal(card('dgx-spark-superchip-128gb-lpddr5x').sourceCategories.msrp, 'official')
 })
 
 test('peaks at the same clock agree', () => {

@@ -39,40 +39,6 @@
       "fp8_sparse": [838, "published", ["images-nvidia-cn-ff49fcd4af"]],
       "int8_sparse": [1676, "published", ["images-nvidia-cn-ff49fcd4af"]],
       "fp4_sparse": [3352, "published", ["images-nvidia-cn-ff49fcd4af"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "fp32": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp6_acc32": "estimated",
-      "fp4_acc32": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "mem_rate": "official",
-      "l2": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "tf32_sparse": "official",
-      "fp16_sparse": "official",
-      "bf16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5080-desktop-16gb-gddr7": {
@@ -113,39 +79,6 @@
       "fp8_sparse": [450.2, "published", ["images-nvidia-cn-4ed05a8a96"]],
       "int8_sparse": [900.4, "published", ["images-nvidia-cn-4ed05a8a96"]],
       "fp4_sparse": [1801, "published", ["images-nvidia-cn-4ed05a8a96"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp4_acc32": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "mem_rate": "official",
-      "l2": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "tf32_sparse": "official",
-      "fp16_sparse": "official",
-      "bf16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5070-ti-desktop-16gb-gddr7": {
@@ -186,39 +119,6 @@
       "fp8_sparse": [351.5, "published", ["images-nvidia-cn-7d026149a5"]],
       "int8_sparse": [703, "published", ["images-nvidia-cn-7d026149a5"]],
       "fp4_sparse": [1406, "published", ["images-nvidia-cn-7d026149a5"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp4_acc32": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "mem_rate": "official",
-      "l2": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "tf32_sparse": "official",
-      "fp16_sparse": "official",
-      "bf16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5070-desktop-12gb-gddr7": {
@@ -259,39 +159,6 @@
       "fp8_sparse": [246.9, "published", ["images-nvidia-cn-5c59946f10"]],
       "int8_sparse": [493.9, "published", ["images-nvidia-cn-5c59946f10"]],
       "fp4_sparse": [987.8, "published", ["images-nvidia-cn-5c59946f10"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp4_acc32": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "mem_rate": "official",
-      "l2": "official",
-      "release": "estimated",
-      "lanes": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "tf32_sparse": "official",
-      "fp16_sparse": "official",
-      "bf16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5060-ti-desktop-16gb-gddr7": {
@@ -321,28 +188,6 @@
       "rt": [36, "reference", ["wikipedia-geforce-50-series"]],
       "mem_rate": [28, "reference", ["wikipedia-geforce-50-series"]],
       "fp4_sparse": [759, "published", ["nvidia-com-a3098b5214"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5060-ti-desktop-8gb-gddr7": {
@@ -372,28 +217,6 @@
       "rt": [36, "reference", ["wikipedia-geforce-50-series"]],
       "mem_rate": [28, "reference", ["wikipedia-geforce-50-series"]],
       "fp4_sparse": [759, "published", ["nvidia-com-a3098b5214"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5060-desktop-8gb-gddr7": {
@@ -423,28 +246,6 @@
       "rt": [30, "reference", ["wikipedia-geforce-50-series"]],
       "mem_rate": [28, "reference", ["wikipedia-geforce-50-series"]],
       "fp4_sparse": [614, "published", ["nvidia-com-a3098b5214"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5050-desktop-8gb-gddr6": {
@@ -474,28 +275,6 @@
       "rt": [20, "reference", ["wikipedia-geforce-50-series"]],
       "mem_rate": [20, "reference", ["wikipedia-geforce-50-series"]],
       "fp4_sparse": [421, "published", ["nvidia-com-a3098b5214"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "release": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5090-laptop-gpu-laptop-24gb-gddr7": {
@@ -523,25 +302,6 @@
       "mem_rate": [28, "reference", ["wikipedia-geforce-50-series"]],
       "bandwidth_GBps": [896, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [1824, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "official",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5080-laptop-gpu-laptop-16gb-gddr7": {
@@ -570,25 +330,6 @@
       "bandwidth_GBps": [896, "published", ["nvidia-com-e44e423c04"]],
       "fp32": [35.13, "reference", ["wikipedia-geforce-50-series"]],
       "fp4_sparse": [1334, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "official",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5070-ti-laptop-gpu-laptop-12gb-gddr7": {
@@ -616,25 +357,6 @@
       "mem_rate": [28, "reference", ["wikipedia-geforce-50-series"]],
       "bandwidth_GBps": [672, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [992, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "official",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5070-laptop-gpu-laptop-12gb-gddr7": {
@@ -662,25 +384,6 @@
       "mem_rate": [24, "reference", ["wikipedia-geforce-50-series"]],
       "bandwidth_GBps": [384, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [798, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5070-laptop-gpu-laptop-8gb-gddr7": {
@@ -708,25 +411,6 @@
       "mem_rate": [24, "reference", ["wikipedia-geforce-50-series"]],
       "bandwidth_GBps": [384, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [798, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "official",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5060-laptop-gpu-laptop-8gb-gddr7": {
@@ -754,25 +438,6 @@
       "mem_rate": [24, "reference", ["wikipedia-geforce-50-series"]],
       "bandwidth_GBps": [384, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [572, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "l2": "estimated",
-      "mem_rate": "estimated",
-      "fp4_sparse": "official"
     }
   },
   "geforce-rtx-5050-laptop-gpu-laptop-8gb-gddr7": {
@@ -800,25 +465,6 @@
       "mem_rate": [24, "published", ["nvidia-com-416e867c15"]],
       "bandwidth_GBps": [384, "published", ["nvidia-com-e44e423c04"]],
       "fp4_sparse": [440, "published", ["nvidia-com-e44e423c04"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "ai_tops": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "release": "official",
-      "l2": "estimated",
-      "mem_rate": "official",
-      "fp4_sparse": "official"
     }
   },
   "rtx-pro-6000-blackwell-workstation-edition-desktop-96gb-gddr7": {
@@ -855,36 +501,6 @@
       "fp16_sparse": [1007.6, "published", ["nvidia-com-9843a906d6"]],
       "fp8_sparse": [2015.2, "published", ["nvidia-com-9843a906d6"]],
       "int8_sparse": [2015.2, "published", ["nvidia-com-9843a906d6"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "sm": "media",
-      "tensor": "media",
-      "rt": "media",
-      "mem_rate": "media",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "release": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp4_acc32": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official"
     }
   },
   "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": {
@@ -924,39 +540,6 @@
       "fp8_sparse": [1755.7, "published", ["nvidia-com-9843a906d6"]],
       "int8_sparse": [1755.7, "published", ["nvidia-com-9843a906d6"]],
       "mem_rate": [28, "published", ["nvidia-com-9843a906d6"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "official",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "fp4_acc32": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "mem_rate": "official"
     }
   },
   "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7": {
@@ -979,22 +562,6 @@
       "l2": [96, "reference", ["tomshardware-com-d7385705b3"]],
       "pcie": [5, "published", ["nvidia-rtx-pro-5500"]],
       "lanes": [16, "published", ["nvidia-rtx-pro-5500"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "sm": "media",
-      "tensor": "media",
-      "mem_rate": "media",
-      "l2": "media",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "rtx-pro-5000-blackwell-desktop-48gb-gddr7": {
@@ -1022,27 +589,6 @@
       "tensor": [440, "reference", ["tomshardware-com-d7385705b3"]],
       "rt": [110, "reference", ["tomshardware-com-d7385705b3"]],
       "mem_rate": [28, "reference", ["tomshardware-com-d7385705b3"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "media",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "media",
-      "tensor": "media",
-      "rt": "media",
-      "mem_rate": "media"
     }
   },
   "rtx-pro-5000-blackwell-desktop-72gb-gddr7": {
@@ -1069,26 +615,6 @@
       "rt": [110, "reference", ["tomshardware-com-d7385705b3"]],
       "mem_rate": [28, "reference", ["tomshardware-com-d7385705b3"]],
       "release": ["2025-12-18", "published", ["blogs-nvidia-com-a7b2bbe6cd"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "media",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "media",
-      "tensor": "media",
-      "rt": "media",
-      "mem_rate": "media",
-      "release": "official"
     }
   },
   "rtx-pro-4500-blackwell-workstation-edition-desktop-32gb-gddr7": {
@@ -1115,26 +641,6 @@
       "sm": [82, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [328, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [82, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-4000-blackwell-desktop-24gb-gddr7": {
@@ -1161,26 +667,6 @@
       "sm": [70, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [280, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [70, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7": {
@@ -1206,25 +692,6 @@
       "tensor": [280, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [70, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [790, "reference", ["gpus-axiomgaming-net-c2766cadb0"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "base_mhz": "estimated"
     }
   },
   "rtx-pro-2000-blackwell-desktop-16gb-gddr7": {
@@ -1252,27 +719,6 @@
       "sm": [34, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [136, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [34, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "fp4_sparse": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "b200-hgx-180gb-hbm3e": {
@@ -1301,26 +747,6 @@
       "bf16_sparse": [4500, "derived", ["nvidia-hgx"], "{specs.official-sparse-peak-nvidia-hgx|B200}"],
       "release": ["2024-11-01", "reference", ["technical-city-1bd5b41b68"]],
       "fp64": [37, "reference", ["lenovopress-lenovo-com-97422229f4"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp32": "estimated",
-      "tf32": "estimated",
-      "cuda_cores": "estimated",
-      "power_w": "official",
-      "nvlink": "official",
-      "fp4_sparse": "estimated",
-      "fp8_sparse": "estimated",
-      "int8_sparse": "estimated",
-      "fp16_sparse": "estimated",
-      "pcie": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "bus_bits": "estimated",
-      "bf16_sparse": "estimated",
-      "release": "estimated",
-      "fp64": "official"
     }
   },
   "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": {
@@ -1373,28 +799,6 @@
       "tf32_sparse": [468, "derived", ["nvidia-com-d1d15a66f6"], "{specs.nvidia-server-page-lists-fp4}"],
       "tf32": [234, "derived", ["nvidia-com-d1d15a66f6"], "{specs.compared-workstation-version-fp4-fp8}"],
       "l2": [128, "derived", ["nvidia-com-9843a906d6"], "{specs.same-gb202-die-24-064}"]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "rt": "official",
-      "vendor_tensor": "official",
-      "fp4_sparse": "estimated",
-      "fp4_acc32": "estimated",
-      "fp8_sparse": "estimated",
-      "fp8_acc32": "estimated",
-      "fp16_sparse": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_sparse": "estimated",
-      "bf16_acc32": "estimated",
-      "int8_sparse": "estimated",
-      "int8": "estimated",
-      "tf32_sparse": "estimated",
-      "tf32": "estimated",
-      "l2": "estimated"
     }
   },
   "rtx-5090-d-desktop-32gb-gddr7": {
@@ -1421,26 +825,6 @@
       "base_mhz": [2017, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "boost_mhz": [2407, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "mem_rate": [28, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "ai_tops": "official",
-      "release": "official",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "mem_rate": "estimated"
     }
   },
   "rtx-5090-d-v2-desktop-24gb-gddr7": {
@@ -1472,27 +856,6 @@
       "memory_type": ["GDDR7", "published", ["nvidia-cn-0ac2014f5f"]],
       "bandwidth_GBps": [1344, "published", ["nvidia-cn-0ac2014f5f"]],
       "power_w": [575, "published", ["nvidia-cn-0ac2014f5f"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated",
-      "mem_rate": "estimated",
-      "memory_type": "official"
     }
   },
   "rtx-pro-500-laptop-6gb-gddr7": {
@@ -1518,25 +881,6 @@
       "sm": [14, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [56, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [14, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-1000-laptop-8gb-gddr7": {
@@ -1562,25 +906,6 @@
       "sm": [20, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [80, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [20, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "fp64": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-2000-laptop-8gb-gddr7": {
@@ -1605,24 +930,6 @@
       "sm": [26, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [104, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [26, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-3000-laptop-12gb-gddr7": {
@@ -1647,24 +954,6 @@
       "sm": [46, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [184, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [46, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-4000-laptop-16gb-gddr7": {
@@ -1689,24 +978,6 @@
       "sm": [60, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [240, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [60, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "rtx-pro-5000-laptop-24gb-gddr7": {
@@ -1731,24 +1002,6 @@
       "sm": [82, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "tensor": [328, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "rt": [82, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "ai_tops": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp4_sparse": "official",
-      "lanes": "estimated",
-      "l2": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "rt": "estimated"
     }
   },
   "gb200-superchip-372gb-hbm3e": {
@@ -1784,30 +1037,6 @@
       "mem_rate": [7.8125, "derived", ["developer-nvidia-com-a4e08f0f8d"], "{specs.8000-gb-s-gpu-times}"],
       "pcie": [6, "published", ["developer-nvidia-com-a4e08f0f8d"]],
       "lanes": [16, "published", ["developer-nvidia-com-a4e08f0f8d"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "tf32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp4_acc32": "official",
-      "fp4_sparse": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp16_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "fp6_acc32": "estimated",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "nvlink": "official",
-      "fp64": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "rtx-pro-4500-server-pcie-32gb-gddr7": {
@@ -1846,29 +1075,6 @@
         "{specs.same-gb203-die-10-496}"
       ],
       "lanes": ["16", "published", ["nvidia-com-a79ab51f49"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "rt": "official",
-      "vendor_tensor": "official",
-      "fp4_sparse": "estimated",
-      "fp4_acc32": "estimated",
-      "fp8_sparse": "estimated",
-      "fp8_acc32": "estimated",
-      "fp16_sparse": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_sparse": "estimated",
-      "bf16_acc32": "estimated",
-      "int8_sparse": "estimated",
-      "int8": "estimated",
-      "tf32_sparse": "estimated",
-      "tf32": "estimated",
-      "l2": "estimated",
-      "lanes": "official"
     }
   },
   "dgx-spark-superchip-128gb-lpddr5x": {
@@ -1936,32 +1142,6 @@
       "power_w": [140, "published", ["nvidia-com-57c5230e40"]],
       "release": ["2025-10-13", "published", ["nvidianews-nvidia-com-6b2f4cd35f"]],
       "msrp": [3999, "published", ["forums-developer-nvidia-com-75efd81d8c"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "l2": "official",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "fp4_sparse": "official",
-      "ai_tops": "official",
-      "fp4_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "fp6_acc32": "estimated",
-      "int8": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "tf32": "estimated",
-      "power_w": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "dgx-spark-superchip-64gb-lpddr5x": {
@@ -2029,32 +1209,6 @@
       "power_w": [140, "published", ["nvidia-com-57c5230e40"]],
       "release": ["2026-10-02", "reference", ["back2gaming-com-e82b780ec8"]],
       "msrp": [4999, "reference", ["back2gaming-com-e82b780ec8"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "cuda_cores": "official",
-      "boost_mhz": "official",
-      "sm": "official",
-      "tensor": "official",
-      "rt": "official",
-      "l2": "official",
-      "fp32": "estimated",
-      "fp64": "estimated",
-      "fp4_sparse": "official",
-      "ai_tops": "official",
-      "fp4_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "fp6_acc32": "estimated",
-      "int8": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "tf32": "estimated",
-      "power_w": "official",
-      "release": "media",
-      "msrp": "media"
     }
   }
 }

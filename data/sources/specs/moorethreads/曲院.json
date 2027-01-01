@@ -16,19 +16,6 @@
     "overrides": {
       "pcie": ["5.0", "published", ["mthreads-s4000"]],
       "lanes": ["16", "published", ["mthreads-s4000"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "power_w": "official",
-      "mtlink": "official",
-      "fp32": "media",
-      "tf32": "media",
-      "fp16_acc32": "media",
-      "bf16_acc32": "media",
-      "int8": "media",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

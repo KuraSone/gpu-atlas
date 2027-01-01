@@ -8,12 +8,6 @@
     "overrides": {
       "fp16_acc32": [80, "reference", ["toms-metax-n100"]],
       "int8": [160, "reference", ["toms-metax-n100"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp16_acc32": "media",
-      "int8": "media"
     }
   },
   "metax-n260-pcie-64gb": {
@@ -21,10 +15,6 @@
     "base": {
       "memory_gb": [64, "published"],
       "power_w": [225, "published"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official"
     }
   },
   "metax-c500-pcie-64gb": {
@@ -38,14 +28,6 @@
       "bf16_acc32": [240, "reference", ["arxiv-metax-c500"]],
       "tf32": [120, "reference", ["hynx-metax-c500"]],
       "int8": [480, "reference", ["hynx-metax-c500"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official",
-      "fp16_acc32": "media",
-      "bf16_acc32": "media",
-      "tf32": "community",
-      "int8": "community"
     }
   },
   "metax-c500x-pcie-64gb": {
@@ -53,10 +35,6 @@
     "base": {
       "memory_gb": [64, "published"],
       "power_w": [350, "published"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official"
     }
   },
   "metax-c550-oam-64gb": {
@@ -64,10 +42,6 @@
     "base": {
       "memory_gb": [64, "published"],
       "power_w": [450, "published"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official"
     }
   },
   "metax-c588-oam-128gb": {
@@ -75,10 +49,6 @@
     "base": {
       "memory_gb": [128, "published"],
       "power_w": [850, "published"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official"
     }
   }
 }

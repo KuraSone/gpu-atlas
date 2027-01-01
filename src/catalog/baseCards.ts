@@ -15,7 +15,6 @@ import { writeSpec } from './specWriter'
 
 export type Supplement = {
   source: string
-  sourceCategory?: SourceCategory
   fields: Record<string, number>
   derived?: boolean
   inputs?: string[]
@@ -36,18 +35,15 @@ function hydrate(p: (typeof products)[number]) {
   const evidence: Record<string, string[]> = codenames.length ? { codename: [...chip.sources] } : {}
   const sourceCategories: Record<string, SourceCategory> = {}
   if (chip.status && codenames.length) state.codename = chip.status
-  const codenameCat =
-    chip.sourceCategory ??
-    classifySource({ status: chip.status ?? 'published', urls: chip.sources, value: codenames[0] })
-  if (codenameCat && codenames.length) sourceCategories.codename = codenameCat
+  const codenameCat = classifySource({ ...chip, value: codenames[0] })
+  if (codenameCat) sourceCategories.codename = codenameCat
   for (const k in metrics) {
     const row = spec.values[k]
     values[k] = row?.[0] ?? null
     if (row && row[0] != null) {
       state[k] = row[1]
-      const urls = resolveSources(row[2] ?? spec.sources)
-      evidence[k] = urls
-      const cat = spec.sourceCategories?.[k] ?? classifySource({ status: row[1], urls, value: row[0] })
+      evidence[k] = resolveSources(row[2] ?? spec.sources)
+      const cat = classifySource({ status: row[1], sources: evidence[k], value: row[0] })
       if (cat) sourceCategories[k] = cat
     }
   }
@@ -105,18 +101,12 @@ export type GPU = ReturnType<typeof hydrate> & {
 }
 function supplement(g: GPU) {
   const { name, values, evidence, arch } = g
-  function add(
-    source: string,
-    fields: Record<string, number>,
-    derived = false,
-    inputs: string[] = [],
-    sourceCategory?: SourceCategory,
-  ) {
+  function add(source: string, fields: Record<string, number>, derived = false, inputs: string[] = []) {
     for (const [k, v] of Object.entries(fields)) {
       writeSpec(
         g,
         k,
-        { value: v, status: derived ? 'derived' : 'published', sourceCategory, sources: [source, ...inputs] },
+        { value: v, status: derived ? 'derived' : 'published', sources: [source, ...inputs] },
         'replaceEstimate',
       )
     }
@@ -128,7 +118,6 @@ function supplement(g: GPU) {
       entry.fields,
       entry.derived,
       entry.inputs ? resolveSources(entry.inputs) : [],
-      entry.sourceCategory,
     )
   // Use the GeForce throughput ratios only for unrestricted consumer SKUs.
   if (

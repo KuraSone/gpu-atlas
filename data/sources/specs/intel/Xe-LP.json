@@ -17,20 +17,6 @@
       "pcie": ["4.0", "published", ["intel-com-876f5933ca"]],
       "lanes": ["4", "published", ["intel-com-876f5933ca"]],
       "release": ["2020-10-31", "published", ["intel-com-afd3fb5add"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xve": "official",
-      "boost_mhz": "official",
-      "power_w": "estimated",
-      "l2": "official",
-      "memory_type": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-iris-xe-dedicated-desktop-4gb-lpddr4x": {
@@ -50,19 +36,6 @@
       "pcie": ["4.0", "published", ["intel-com-d26ac19e4e"]],
       "lanes": ["4", "published", ["intel-com-d26ac19e4e"]],
       "release": ["2021-01-26", "published", ["intel-com-a7dfd54096"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xve": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "memory_type": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-server-gpu-xg310-x4-multi-32gb-lpddr4x": {
@@ -84,21 +57,6 @@
       "lanes": ["16", "published", ["intel-co-uk-3f8fee95ed"]],
       "xve": [384, "derived", ["intel-com-c48e61a10b"], "{specs.intel-lists-96-execution-units}"],
       "l2": [64, "derived", ["intel-com-c48e61a10b"], "{specs.intel-lists-16-mb-last}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "power_w": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "memory_type": "media",
-      "release": "media",
-      "bandwidth_GBps": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "xve": "estimated",
-      "l2": "estimated"
     }
   },
   "gpd-win-max-2-1260p-handheld-16gb-lpddr5": {
@@ -124,15 +82,6 @@
       "boost_mhz": [1400, "published", ["intel-com-7af34fcbb9"]],
       "xve": [96, "published", ["intel-com-7af34fcbb9"]],
       "power_w": [28, "reference", ["liliputing-com-a9c39a06b2"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "official",
-      "power_w": "media"
     }
   },
   "onexplayer-mini-1260p-handheld-16gb-lpddr5": {
@@ -158,15 +107,6 @@
       "boost_mhz": [1400, "published", ["intel-com-7af34fcbb9"]],
       "xve": [96, "published", ["intel-com-7af34fcbb9"]],
       "power_w": [28, "reference", ["liliputing-com-1b26e9a744"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "official",
-      "power_w": "media"
     }
   }
 }

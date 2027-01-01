@@ -1,5 +1,5 @@
 import type { GPU } from './data'
-import { classifySource, type SourceCategory } from './sourceCategories'
+import { classifySource } from './sourceCategories'
 import { isOfficial } from './vendors'
 
 function currentValue(g: GPU, k: string) {
@@ -21,13 +21,12 @@ type Entry = {
   value: number | string | null
   status: string
   sources: string[]
-  sourceCategory?: SourceCategory
   formula?: string
 }
 
 // The caller selects the priority of its source, independently of the value's publication status.
 export function writeSpec(g: GPU, key: string, entry: Entry, policy: Policy = 'fill') {
-  const { value, status, sources, sourceCategory, formula } = entry
+  const { value, status, sources, formula } = entry
   const current = currentValue(g, key)
   const previous = g.state[key]
   switch (policy) {
@@ -65,12 +64,9 @@ export function writeSpec(g: GPU, key: string, entry: Entry, policy: Policy = 'f
   if (policy === 'recompute') delete g.state[key]
   g.state[key] = status
   g.evidence[key] = [...new Set(sources)]
-  const category =
-    value === null ? undefined : (sourceCategory ?? classifySource({ status, urls: g.evidence[key], value }))
-  if (g.sourceCategories) {
-    if (category) g.sourceCategories[key] = category
-    else delete g.sourceCategories[key]
-  }
+  const category = classifySource({ status, sources, value })
+  if (category) g.sourceCategories[key] = category
+  else delete g.sourceCategories[key]
   if (formula) (g.calculations ??= {})[key] = formula
   else if (g.calculations) delete g.calculations[key]
   return true

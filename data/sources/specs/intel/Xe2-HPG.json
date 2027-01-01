@@ -23,26 +23,6 @@
       "pcie": ["4.0", "published", ["intel-com-46e6cb701d"]],
       "lanes": ["8", "published", ["intel-com-46e6cb701d"]],
       "release": ["2024-12-13", "published", ["download-intel-com-0122aabeea"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "media",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-b570-desktop-10gb-gddr6": {
@@ -69,26 +49,6 @@
       "pcie": ["4.0", "published", ["intel-com-5d99f8ad9c"]],
       "lanes": ["8", "published", ["intel-com-5d99f8ad9c"]],
       "release": ["2025-01-16", "published", ["download-intel-com-0122aabeea"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "media",
-      "l2": "media",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-pro-b70-desktop-32gb-gddr6": {
@@ -115,26 +75,6 @@
       "pcie": ["5.0", "published", ["intel-com-26ac19d5c7"]],
       "lanes": ["16", "published", ["intel-com-26ac19d5c7"]],
       "release": ["2026-03-25", "published", ["download-intel-com-5b5550e640"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "l2": "media",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-pro-b65-super-desktop-32gb-gddr6": {
@@ -156,21 +96,6 @@
       "pcie": ["5.0", "derived", ["intel-com-e43d77d9ed"], "{specs.not-listed-press-release-taken}"],
       "lanes": ["16", "derived", ["intel-com-e43d77d9ed"], "{specs.not-listed-press-release-taken}"],
       "release": ["2026-12-03", "published", ["intel-com-384366a27c"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "power_w": "official",
-      "boost_mhz": "official",
-      "bus_bits": "estimated",
-      "render_slices": "estimated",
-      "rt_units": "estimated",
-      "xmx": "estimated",
-      "xve": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "official"
     }
   },
   "intel-arc-pro-b65-desktop-32gb-gddr6": {
@@ -195,24 +120,6 @@
       "pcie": ["5.0", "published", ["intel-com-e43d77d9ed"]],
       "lanes": ["16", "published", ["intel-com-e43d77d9ed"]],
       "boost_mhz": [2400, "derived", ["intel-com-e43d77d9ed"], "{specs.intels-fp32-peak-uses-maximum}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "release": "media",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "estimated"
     }
   },
   "intel-arc-pro-b60-desktop-24gb-gddr6": {
@@ -240,27 +147,6 @@
       "l2": [18, "derived", ["intel-com-8edc0e8d8b"], "{specs.same-bmg-g21-chip-20}"],
       "boost_mhz": [2400, "derived", ["intel-com-dc49b20195"], "{specs.intels-fp32-peak-uses-maximum}"],
       "release": ["2025-09", "reference", ["wccftech-com-d27af580c2"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "estimated",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "boost_mhz": "estimated",
-      "release": "media"
     }
   },
   "intel-arc-pro-b50-desktop-16gb-gddr6": {
@@ -287,26 +173,6 @@
       "release": ["2025-09-03", "reference", ["en-wikipedia-org-cb8d12e4d5"]],
       "pcie": ["5.0", "published", ["intel-com-1044a66402"]],
       "lanes": ["8", "published", ["intel-com-1044a66402"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "estimated",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

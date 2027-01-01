@@ -28,21 +28,6 @@
       "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]],
       "release": ["2024-03-15", "reference", ["en-wikipedia-org-908b315924"]],
       "msrp": [699.99, "reference", ["en-wikipedia-org-908b315924"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "estimated",
-      "int8_dp4a": "official",
-      "l2": "media",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "msi-claw-a1m-ultra-7-handheld-16gb-lpddr5": {
@@ -74,21 +59,6 @@
       "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]],
       "release": ["2024-03-08", "reference", ["en-wikipedia-org-908b315924"]],
       "msrp": [749.99, "reference", ["en-wikipedia-org-908b315924"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "estimated",
-      "int8_dp4a": "official",
-      "l2": "media",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "onexplayer-x1-handheld-16gb-lpddr5x": {
@@ -118,19 +88,6 @@
       ],
       "int8_dp4a": [18, "published", ["intel-com-b409fbfcdc"]],
       "l2": [4, "reference", ["chipsandcheese-com-5334f5d805"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "estimated",
-      "int8_dp4a": "official",
-      "l2": "media"
     }
   }
 }

@@ -23,24 +23,6 @@
       "bus_bits": [8192, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp64": [1.2, "reference", ["glennklockwood-com-54cd5c5356"]],
       "lanes": [16, "published", ["developer-nvidia-com-a4e08f0f8d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp32": "official",
-      "tf32": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "nvlink": "official",
-      "fp4_sparse": "official",
-      "fp8_sparse": "official",
-      "fp16_sparse": "official",
-      "pcie": "official",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "bus_bits": "estimated",
-      "fp64": "community",
-      "lanes": "official"
     }
   },
   "gb300-superchip-558gb-hbm3e": {
@@ -64,23 +46,6 @@
       "pcie": [6, "published", ["developer-nvidia-com-a4e08f0f8d"]],
       "lanes": [16, "published", ["developer-nvidia-com-a4e08f0f8d"]],
       "bus_bits": [8192, "published", ["developer-nvidia-com-a4e08f0f8d"]]
-    },
-    "sourceCategories": {
-      "fp32": "estimated",
-      "tf32": "estimated",
-      "bf16_acc32": "estimated",
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "fp4_acc32": "estimated",
-      "fp16_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "fp6_acc32": "estimated",
-      "int8": "estimated",
-      "mem_rate": "estimated",
-      "fp64": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "bus_bits": "official"
     }
   },
   "gb300-dgx-station-superchip-252gb-hbm3e": {
@@ -106,25 +71,6 @@
       "system_power": ["1600 W（整机）", "published", ["microway-com-966c86462f"]],
       "release": ["2026-03-17", "reference", ["tomshardware-com-23aafa9024"]],
       "fp64": [1.3, "published", ["nvidia-com-75389679fe"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp32": "official",
-      "fp4_acc32": "official",
-      "fp4_sparse": "official",
-      "fp8_sparse": "official",
-      "fp16_sparse": "official",
-      "int8_sparse": "official",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "tf32": "estimated",
-      "fp6_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "int8": "estimated",
-      "system_power": "official",
-      "release": "media",
-      "fp64": "official"
     }
   }
 }

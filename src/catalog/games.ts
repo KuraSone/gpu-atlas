@@ -12,7 +12,6 @@ type ChartSource = {
   charts: string
   edited: string
   url: string
-  sourceCategory?: SourceCategory
 }
 export type Chart = { source: ChartSource; scores: Record<string, Record<string, Result[]>> }
 export const charts = Object.values(
@@ -126,7 +125,7 @@ function entry(
           : ''
   return {
     source: chart,
-    sourceCategory: chart.sourceCategory ?? classifyUrl(chart.url),
+    sourceCategory: classifyUrl(chart.url),
     id: [test, device, label, ...(repeated ? [score] : [])].join(' '),
     card: [device, key, ...(repeated ? [score] : [])].join(':'),
     test,

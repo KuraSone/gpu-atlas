@@ -24,27 +24,6 @@
       "pcie": ["4.0", "published", ["intel-com-890dd7ab30"]],
       "lanes": ["16", "published", ["intel-com-890dd7ab30"]],
       "release": ["2022-10-12", "published", ["game-intel-com-c3ae184708"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "media",
-      "fp32": "official",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-a770-desktop-8gb-gddr6": {
@@ -72,27 +51,6 @@
       "lanes": ["16", "published", ["intel-com-e1fc7520ea"]],
       "release": ["2022-10", "published", ["game-intel-com-c3ae184708"]],
       "l2": [16, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "estimated",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official",
-      "l2": "estimated"
     }
   },
   "intel-arc-a750-desktop-8gb-gddr6": {
@@ -119,26 +77,6 @@
       "pcie": ["4.0", "published", ["intel-com-c5df3a5942"]],
       "lanes": ["16", "published", ["intel-com-c5df3a5942"]],
       "release": ["2022-10-12", "published", ["game-intel-com-c3ae184708"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "media",
-      "l2": "media",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-a580-desktop-8gb-gddr6": {
@@ -165,26 +103,6 @@
       "pcie": ["4.0", "published", ["intel-com-328340df6c"]],
       "lanes": ["16", "published", ["intel-com-328340df6c"]],
       "release": ["2023-10-10", "published", ["intel-com-14dda5065d"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "official",
-      "boost_mhz": "media",
-      "l2": "media",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-a380-desktop-6gb-gddr6": {
@@ -210,25 +128,6 @@
       "lanes": ["8", "published", ["intel-com-edcf4ae67b"]],
       "release": ["2022-06-14", "published", ["download-intel-com-e1c35c0db0"]],
       "l2": [4, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm-g11}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official",
-      "l2": "estimated"
     }
   },
   "intel-arc-a310-desktop-4gb-gddr6": {
@@ -254,25 +153,6 @@
       "release": ["2022-09-28", "reference", ["en-wikipedia-org-cb8d12e4d5"]],
       "pcie": ["4.0", "published", ["intel-com-e97baa2900"]],
       "lanes": ["8", "published", ["intel-com-e97baa2900"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "msrp": "estimated",
-      "l2": "estimated",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "intel-arc-a770m-laptop-16gb-gddr6": {
@@ -297,24 +177,6 @@
       "pcie": ["4.0", "published", ["intel-com-49a8f63cad"]],
       "lanes": ["16", "published", ["intel-com-49a8f63cad"]],
       "l2": [16, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "boost_mhz": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated"
     }
   },
   "intel-arc-a730m-laptop-12gb-gddr6": {
@@ -340,25 +202,6 @@
       "pcie": ["4.0", "published", ["intel-com-4f007cdf61"]],
       "lanes": ["16", "published", ["intel-com-4f007cdf61"]],
       "release": ["2022-06", "reference", ["wccftech-com-2bd90c4f02"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "media"
     }
   },
   "intel-arc-a570m-laptop-8gb-gddr6": {
@@ -382,23 +225,6 @@
       "pcie": ["4.0", "published", ["intel-com-99a680043d"]],
       "lanes": ["16", "published", ["intel-com-99a680043d"]],
       "release": ["2023-07-31", "reference", ["tomshardware-com-2f11933919"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "media"
     }
   },
   "intel-arc-a550m-laptop-8gb-gddr6": {
@@ -423,24 +249,6 @@
     "overrides": {
       "pcie": ["4.0", "published", ["intel-com-285afce0c3"]],
       "lanes": ["16", "published", ["intel-com-285afce0c3"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "intel-arc-a530m-laptop-8gb-gddr6": {
@@ -464,23 +272,6 @@
       "pcie": ["4.0", "published", ["intel-com-7dfbe3ec6e"]],
       "lanes": ["16", "published", ["intel-com-7dfbe3ec6e"]],
       "release": ["2023-07-31", "reference", ["tomshardware-com-2f11933919"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "media"
     }
   },
   "intel-arc-a370m-laptop-4gb-gddr6": {
@@ -506,25 +297,6 @@
       "release": ["2022-03-30", "reference", ["en-wikipedia-org-cb8d12e4d5"]],
       "pcie": ["4.0", "published", ["intel-com-7b7734f70b"]],
       "lanes": ["8", "published", ["intel-com-7b7734f70b"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "intel-arc-a350m-laptop-4gb-gddr6": {
@@ -550,25 +322,6 @@
       "release": ["2022-03-30", "reference", ["en-wikipedia-org-cb8d12e4d5"]],
       "pcie": ["4.0", "published", ["intel-com-eb4d46b5b0"]],
       "lanes": ["8", "published", ["intel-com-eb4d46b5b0"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "intel-arc-pro-a60-desktop-12gb-gddr6": {
@@ -595,26 +348,6 @@
       "lanes": ["16", "published", ["intel-com-c41a60beca"]],
       "release": ["2023-06-06", "published", ["intel-com-8d00fb401a"]],
       "boost_mhz": [2450, "derived", ["colfax-intl-com-a8bc35fcbd"], "{specs.intels-data-sheet-gives-10}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "l2": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official",
-      "boost_mhz": "estimated"
     }
   },
   "intel-arc-pro-a50-desktop-6gb-gddr6": {
@@ -641,26 +374,6 @@
       "l2": [4, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm-g11}"],
       "boost_mhz": [2450, "derived", ["colfax-intl-com-54baff63ae"], "{specs.intels-data-sheet-gives-5}"],
       "release": ["2022-08-08", "reference", ["phoronix-com-b7488c9527"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "boost_mhz": "estimated",
-      "release": "media"
     }
   },
   "intel-arc-pro-a40-desktop-6gb-gddr6": {
@@ -687,26 +400,6 @@
       "l2": [4, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm-g11}"],
       "boost_mhz": [2450, "derived", ["colfax-intl-com-68dc11d7a7"], "{specs.intels-data-sheet-gives-5}"],
       "release": ["2022-08-08", "reference", ["phoronix-com-b7488c9527"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "l2": "estimated",
-      "boost_mhz": "estimated",
-      "release": "media"
     }
   },
   "intel-arc-pro-a60m-laptop-8gb-gddr6": {
@@ -731,24 +424,6 @@
       "pcie": ["4.0", "published", ["intel-com-3a50fa9726"]],
       "lanes": ["16", "published", ["intel-com-3a50fa9726"]],
       "release": ["2023-06-06", "published", ["intel-com-8d00fb401a"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "l2": "community",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "intel-arc-pro-a30m-laptop-4gb-gddr6": {
@@ -773,24 +448,6 @@
       "release": ["2022-08-08", "reference", ["en-wikipedia-org-cb8d12e4d5"]],
       "pcie": ["4.0", "published", ["intel-com-bfa9ee8340"]],
       "lanes": ["8", "published", ["intel-com-bfa9ee8340"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "mem_rate": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "graphics_mhz": "official",
-      "int8": "official",
-      "power_w": "official",
-      "l2": "estimated",
-      "release": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "intel-data-center-gpu-flex-170-pcie-16gb-gddr6": {
@@ -815,24 +472,6 @@
       "lanes": ["16", "published", ["intel-com-a0d186fb6c"]],
       "release": ["2022-08-24", "published", ["download-intel-com-167881eacf"]],
       "l2": [16, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm-g10}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "int8": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official",
-      "l2": "estimated"
     }
   },
   "intel-data-center-gpu-flex-140-x2-multi-12gb-gddr6": {
@@ -857,24 +496,6 @@
       "lanes": ["8", "published", ["intel-com-4a7ce7e81e"]],
       "release": ["2022-08-24", "published", ["download-intel-com-167881eacf"]],
       "l2": [8, "derived", ["intel-com-84d7f22f4c"], "{specs.two-gpus-times-4-mb}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "fp32": "official",
-      "int8": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official",
-      "l2": "estimated"
     }
   },
   "intel-data-center-gpu-flex-170v-pcie-16gb-gddr6": {
@@ -900,25 +521,6 @@
       "bf16_acc32": [98.304, "derived", ["intel-com-13806848a5"], "{specs.512-xmx-engines-times-128}"],
       "int4": [393.216, "derived", ["intel-com-13806848a5"], "{specs.512-xmx-engines-times-512}"],
       "l2": [16, "derived", ["intel-com-84d7f22f4c"], "{specs.l2-intel-lists-full-acm-g10}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "xe_cores": "official",
-      "render_slices": "official",
-      "rt_units": "official",
-      "xmx": "official",
-      "xve": "official",
-      "boost_mhz": "official",
-      "power_w": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "int8": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int4": "estimated",
-      "l2": "estimated"
     }
   }
 }

@@ -23,18 +23,6 @@
       "pcie": [2, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05-29", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-630-oem-desktop-1gb-ddr3": {
@@ -61,18 +49,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-04-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-630-oem-desktop-2gb-ddr3": {
@@ -99,18 +75,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-04-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-635-oem-desktop-1gb-ddr3": {
@@ -137,18 +101,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-10-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640-desktop-2gb-ddr3": {
@@ -176,19 +128,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-05", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [99, "reference", ["engadget-com-9612a4a87c"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "media"
     }
   },
   "gt-640-desktop-1gb-gddr5": {
@@ -215,18 +154,6 @@
       "pcie": [2, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05-29", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640-oem-desktop-2gb-ddr3": {
@@ -253,18 +180,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-04-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640-oem-desktop-4gb-ddr3": {
@@ -291,18 +206,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-04-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640-oem-desktop-1gb-gddr5": {
@@ -329,18 +232,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-04-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-645-oem-desktop-1gb-gddr5": {
@@ -368,19 +259,6 @@
       "mem_rate": [4, "published", ["nvidia-com-ebe1a5461d"]],
       "base_mhz": [823, "published", ["nvidia-com-ebe1a5461d"]],
       "pcie": [3, "published", ["nvidia-com-ebe1a5461d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-650-desktop-1gb-gddr5": {
@@ -409,20 +287,6 @@
       "pcie": [3, "published", ["nvidia-com-837c844ad0"]],
       "release": ["2012-09-13", "published", ["nvidianews-nvidia-com-a96881bfc2"]],
       "msrp": [109, "published", ["nvidianews-nvidia-com-a96881bfc2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-650-desktop-2gb-gddr5": {
@@ -449,18 +313,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-09-06", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-650-desktop-1gb-gddr5-v2": {
@@ -488,19 +340,6 @@
       "mem_rate": [5, "published", ["nvidia-com-837c844ad0"]],
       "base_mhz": [1058, "published", ["nvidia-com-837c844ad0"]],
       "pcie": [3, "published", ["nvidia-com-837c844ad0"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-650-ti-desktop-1gb-gddr5": {
@@ -529,20 +368,6 @@
       "base_mhz": [928, "published", ["nvidia-com-78d64ccded"]],
       "pcie": [3, "published", ["nvidia-com-78d64ccded"]],
       "msrp": [149, "published", ["nvidianews-nvidia-com-b86c0f110b"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "msrp": "official"
     }
   },
   "gtx-650-ti-desktop-2gb-gddr5": {
@@ -569,18 +394,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10-09", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-650-ti-boost-desktop-2gb-gddr5": {
@@ -610,21 +423,6 @@
       "pcie": [3, "published", ["nvidia-com-6d0c10c0b4"]],
       "release": ["2013-03-26", "published", ["nvidianews-nvidia-com-bb4a2e3522"]],
       "msrp": [169, "published", ["nvidianews-nvidia-com-bb4a2e3522"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-660-desktop-2gb-gddr5": {
@@ -654,21 +452,6 @@
       "pcie": [3, "published", ["nvidia-com-5c56fac941"]],
       "release": ["2012-09-13", "published", ["nvidianews-nvidia-com-a96881bfc2"]],
       "msrp": [229, "published", ["nvidianews-nvidia-com-a96881bfc2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-660-oem-desktop-1-5gb-gddr5": {
@@ -697,20 +480,6 @@
       "base_mhz": [823, "published", ["nvidia-com-43df47ca16"]],
       "boost_mhz": [888, "published", ["nvidia-com-43df47ca16"]],
       "pcie": [3, "published", ["nvidia-com-43df47ca16"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-660-oem-desktop-3gb-gddr5": {
@@ -739,20 +508,6 @@
       "base_mhz": [823, "published", ["nvidia-com-43df47ca16"]],
       "boost_mhz": [888, "published", ["nvidia-com-43df47ca16"]],
       "pcie": [3, "published", ["nvidia-com-43df47ca16"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-660-oem-desktop-2gb-gddr5": {
@@ -780,19 +535,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-08-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-660-ti-desktop-2gb-gddr5": {
@@ -822,21 +564,6 @@
       "pcie": [3, "published", ["nvidia-com-7885d63caf"]],
       "release": ["2012-08-16", "published", ["nvidianews-nvidia-com-e6a39de3e4"]],
       "msrp": [299, "published", ["nvidianews-nvidia-com-e6a39de3e4"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-670-desktop-2gb-gddr5": {
@@ -866,21 +593,6 @@
       "pcie": [3, "published", ["nvidia-com-0f74992aa3"]],
       "release": ["2012-05-09", "published", ["nvidianews-nvidia-com-52bf66e55f"]],
       "msrp": [399, "published", ["nvidianews-nvidia-com-52bf66e55f"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-680-desktop-2gb-gddr5": {
@@ -910,21 +622,6 @@
       "pcie": [3, "published", ["nvidia-com-530bd04926"]],
       "release": ["2012-03-22", "published", ["nvidianews-nvidia-com-6246b9137d"]],
       "msrp": [499, "published", ["nvidianews-nvidia-com-6246b9137d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-690-x2-multi-4gb-gddr5": {
@@ -954,21 +651,6 @@
       "pcie": [3, "published", ["nvidia-com-48b6b90b62"]],
       "release": ["2012-05-03", "published", ["nvidianews-nvidia-com-1ced62285c"]],
       "msrp": [999, "published", ["nvidianews-nvidia-com-1ced62285c"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gt-710-oem-desktop-1gb-ddr3": {
@@ -994,17 +676,6 @@
       "pcie": [2, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-27", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-710-desktop-1gb-ddr3": {
@@ -1032,19 +703,6 @@
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-27", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [35, "reference", ["en-wikipedia-org-9ba6e339cd"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "gt-710-desktop-2gb-ddr3": {
@@ -1072,19 +730,6 @@
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-27", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [35, "reference", ["en-wikipedia-org-9ba6e339cd"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "gt-720-oem-desktop-1gb-ddr3": {
@@ -1110,17 +755,6 @@
       "base_mhz": [993, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated"
     }
   },
   "gt-720-desktop-1gb-ddr3": {
@@ -1148,19 +782,6 @@
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-09-29", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [49, "reference", ["en-wikipedia-org-9ba6e339cd"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated"
     }
   },
   "gt-730-oem-desktop-1gb-gddr5": {
@@ -1187,18 +808,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2015-04-09", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-730-desktop-1gb-gddr5": {
@@ -1227,20 +836,6 @@
       "release": ["2014-06-18", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [69, "reference", ["en-wikipedia-org-9ba6e339cd"]],
       "memory_type": ["GDDR5", "published", ["uk-pforce-nvidia-com-601f23e6c8"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official"
     }
   },
   "gt-740-oem-desktop-1gb-gddr5": {
@@ -1268,19 +863,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2015-04-14", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-740-desktop-1gb-gddr5": {
@@ -1309,20 +891,6 @@
       "release": ["2014-05-29", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [89, "reference", ["en-wikipedia-org-9ba6e339cd"]],
       "memory_type": ["GDDR5", "published", ["uk-pforce-nvidia-com-601f23e6c8"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official"
     }
   },
   "gtx-750-ti-oem-desktop-2gb-gddr5": {
@@ -1348,17 +916,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-02-18", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-760-oem-desktop-1-5gb-gddr5": {
@@ -1387,20 +944,6 @@
       "base_mhz": [823, "published", ["nvidia-com-982e5c7501"]],
       "boost_mhz": [888, "published", ["nvidia-com-982e5c7501"]],
       "pcie": [3, "published", ["nvidia-com-982e5c7501"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-760-oem-desktop-3gb-gddr5": {
@@ -1429,20 +972,6 @@
       "base_mhz": [823, "published", ["nvidia-com-982e5c7501"]],
       "boost_mhz": [888, "published", ["nvidia-com-982e5c7501"]],
       "pcie": [3, "published", ["nvidia-com-982e5c7501"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-760-desktop-2gb-gddr5": {
@@ -1472,21 +1001,6 @@
       "pcie": [3, "published", ["nvidia-com-a62a5f58fc"]],
       "release": ["2013-06-24", "published", ["nvidianews-nvidia-com-b3aa16a51a"]],
       "msrp": [249, "published", ["nvidianews-nvidia-com-b3aa16a51a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-760-ti-oem-desktop-2gb-gddr5": {
@@ -1515,20 +1029,6 @@
       "base_mhz": [915, "published", ["nvidia-com-786e2e93b9"]],
       "boost_mhz": [980, "published", ["nvidia-com-786e2e93b9"]],
       "pcie": [3, "published", ["nvidia-com-786e2e93b9"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official"
     }
   },
   "gtx-770-desktop-2gb-gddr5": {
@@ -1558,21 +1058,6 @@
       "pcie": [3, "published", ["nvidia-com-34b5d4dc96"]],
       "release": ["2013-05-30", "published", ["nvidianews-nvidia-com-30ad21d9a0"]],
       "msrp": [399, "published", ["nvidianews-nvidia-com-30ad21d9a0"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-770-desktop-4gb-gddr5": {
@@ -1600,19 +1085,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05-30", "published", ["nvidianews-nvidia-com-30ad21d9a0"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "official"
     }
   },
   "gtx-780-desktop-3gb-gddr5": {
@@ -1642,21 +1114,6 @@
       "pcie": [3, "published", ["nvidia-com-a84b88aaae"]],
       "release": ["2013-05-22", "published", ["nvidianews-nvidia-com-1b308f42fb"]],
       "msrp": [649, "published", ["nvidianews-nvidia-com-1b308f42fb"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "gtx-780-desktop-6gb-gddr5": {
@@ -1684,19 +1141,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-780-ti-desktop-3gb-gddr5": {
@@ -1726,21 +1170,6 @@
       "boost_mhz": [928, "published", ["nvidia-com-116bed0ef4"]],
       "pcie": [3, "published", ["nvidia-com-116bed0ef4"]],
       "msrp": [699, "published", ["nvidianews-nvidia-com-ea97f589aa"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "msrp": "official"
     }
   },
   "gtx-titan-desktop-6gb-gddr5": {
@@ -1771,22 +1200,6 @@
       "msrp": [999, "published", ["nvidianews-nvidia-com-9f6914fb9e"]],
       "fp32": [4.5, "published", ["nvidianews-nvidia-com-9f6914fb9e"]],
       "fp64": [1.3, "published", ["nvidianews-nvidia-com-9f6914fb9e"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "official",
-      "msrp": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   },
   "gtx-titan-black-desktop-6gb-gddr5": {
@@ -1817,22 +1230,6 @@
       "release": ["2014-02-18", "published", ["blogs-nvidia-com-eed0c55296"]],
       "msrp": [999, "published", ["blogs-nvidia-com-eed0c55296"]],
       "fp32": [5.1, "published", ["blogs-nvidia-com-eed0c55296"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "msrp": "official",
-      "fp32": "official"
     }
   },
   "gtx-titan-z-x2-multi-12gb-gddr5": {
@@ -1862,21 +1259,6 @@
       "release": ["2014-05-28", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [2999, "reference", ["en-wikipedia-org-9ba6e339cd"]],
       "memory_type": ["GDDR5", "published", ["uk-pforce-nvidia-com-601f23e6c8"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official"
     }
   },
   "gt-740-desktop-2gb-ddr3": {
@@ -1905,20 +1287,6 @@
       "base_mhz": [993, "reference", ["3dcenter-org-45dc630d84"]],
       "mem_rate": [1.8, "reference", ["3dcenter-org-45dc630d84"]],
       "memory_type": ["DDR3", "published", ["uk-pforce-nvidia-com-601f23e6c8"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "bandwidth_GBps": "media",
-      "power_w": "media",
-      "bus_bits": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "base_mhz": "media",
-      "mem_rate": "media",
-      "memory_type": "official"
     }
   },
   "gt-730-desktop-2gb-ddr3-v2": {
@@ -1941,14 +1309,6 @@
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-06-18", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "memory_type": ["DDR3", "published", ["uk-pforce-nvidia-com-601f23e6c8"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "cuda_cores": "official",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official"
     }
   },
   "gt-640m-le-laptop-1gb-ddr3": {
@@ -1975,18 +1335,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640m-le-laptop-2gb-ddr3": {
@@ -2013,18 +1361,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640m-laptop-1gb-ddr3": {
@@ -2051,18 +1387,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640m-laptop-2gb-ddr3": {
@@ -2089,18 +1413,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640m-laptop-1gb-gddr5": {
@@ -2127,18 +1439,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-640m-laptop-2gb-gddr5": {
@@ -2165,18 +1465,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-645m-laptop-1gb-ddr3": {
@@ -2203,18 +1491,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-645m-laptop-2gb-ddr3": {
@@ -2241,18 +1517,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-645m-laptop-1gb-gddr5": {
@@ -2279,18 +1543,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-645m-laptop-2gb-gddr5": {
@@ -2317,18 +1569,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-650m-laptop-1gb-ddr3": {
@@ -2356,19 +1596,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-650m-laptop-2gb-ddr3": {
@@ -2396,19 +1623,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-650m-laptop-1gb-gddr5": {
@@ -2435,18 +1649,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [735, "reference", ["notebookcheck-net-d66a659efe"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gt-650m-laptop-2gb-gddr5": {
@@ -2473,18 +1675,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [735, "reference", ["notebookcheck-net-d66a659efe"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-660m-laptop-2gb-gddr5": {
@@ -2512,19 +1702,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-03-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-670mx-laptop-1-5gb-gddr5": {
@@ -2551,18 +1728,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [600, "reference", ["cdrinfo-com-9630c50913"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-670mx-laptop-3gb-gddr5": {
@@ -2589,18 +1754,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [600, "reference", ["cdrinfo-com-9630c50913"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-675mx-laptop-4gb-gddr5": {
@@ -2627,18 +1780,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [600, "reference", ["cdrinfo-com-9630c50913"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-680m-laptop-4gb-gddr5": {
@@ -2665,18 +1806,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-04", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-680mx-laptop-4gb-gddr5": {
@@ -2703,18 +1832,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-10-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [720, "reference", ["cdrinfo-com-9630c50913"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "710m-laptop-1gb-ddr3-v2": {
@@ -2741,18 +1858,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-24", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-720m-laptop-2gb-ddr3-v2": {
@@ -2779,18 +1884,6 @@
       "pcie": [2, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-12-25", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-730m-laptop-2gb-ddr3": {
@@ -2817,18 +1910,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-735m-laptop-2gb-ddr3": {
@@ -2855,18 +1936,6 @@
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [575, "reference", ["notebookcheck-net-c6087912f6"]],
       "boost_mhz": [889, "reference", ["notebookcheck-net-c6087912f6"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media",
-      "boost_mhz": "media"
     }
   },
   "gt-740m-laptop-2gb-ddr3": {
@@ -2892,17 +1961,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-740m-laptop-2gb-ddr3-v2": {
@@ -2929,18 +1987,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-740m-laptop-2gb-gddr5": {
@@ -2967,18 +2013,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-745m-laptop-2gb-ddr3": {
@@ -3005,18 +2039,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-745m-laptop-2gb-gddr5": {
@@ -3043,18 +2065,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-750m-laptop-2gb-ddr3": {
@@ -3081,18 +2091,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-750m-laptop-2gb-gddr5": {
@@ -3119,18 +2117,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-04-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gt-755m-laptop-2gb-gddr5": {
@@ -3157,18 +2143,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-06-25", "reference", ["technical-city-4d25b823ce"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-760m-laptop-2gb-gddr5": {
@@ -3195,18 +2169,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [657, "reference", ["pcper-com-c40f29a94d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-765m-laptop-2gb-gddr5": {
@@ -3233,18 +2195,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [850, "reference", ["pcper-com-c40f29a94d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-770m-laptop-3gb-gddr5": {
@@ -3271,18 +2221,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [811, "reference", ["pcper-com-c40f29a94d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "gtx-780m-laptop-4gb-gddr5": {
@@ -3309,18 +2247,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-05", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "base_mhz": [823, "reference", ["pcper-com-c40f29a94d"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "base_mhz": "media"
     }
   },
   "825m-laptop-2gb-ddr3": {
@@ -3347,18 +2273,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-01-27", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-860m-laptop-4gb-gddr5": {
@@ -3386,19 +2300,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-12", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-870m-laptop-3gb-gddr5": {
@@ -3426,19 +2327,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-12", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-870m-laptop-6gb-gddr5": {
@@ -3466,19 +2354,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-12", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-880m-laptop-4gb-gddr5": {
@@ -3506,19 +2381,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-12", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "gtx-880m-laptop-8gb-gddr5": {
@@ -3546,19 +2408,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-03-12", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "920m-laptop-4gb-ddr3": {
@@ -3585,18 +2434,6 @@
       "pcie": [3, "reference", ["notebookcheck-net-ecf02bac33"]],
       "lanes": ["8", "reference", ["notebookcheck-net-ecf02bac33"]],
       "release": ["2015-01-27", "reference", ["notebookcheck-net-ecf02bac33"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "media",
-      "memory_gb": "media",
-      "cuda_cores": "media",
-      "power_w": "estimated",
-      "bus_bits": "media",
-      "mem_rate": "media",
-      "base_mhz": "media",
-      "pcie": "media",
-      "lanes": "media",
-      "release": "media"
     }
   },
   "quadro-410-desktop-0-5gb-ddr3": {
@@ -3625,20 +2462,6 @@
       "release": ["2012-08-07", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "msrp": [149, "reference", ["technical-city-6267cdd295"]],
       "memory_type": ["DDR3", "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-k600-desktop-1gb-ddr3": {
@@ -3666,19 +2489,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-03-05", "published", ["nvidianews-nvidia-com-1334dc805e"]],
       "msrp": [199, "published", ["nvidianews-nvidia-com-1334dc805e"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "quadro-k2000-desktop-2gb-gddr5": {
@@ -3707,20 +2517,6 @@
       "memory_type": ["GDDR5", "published", ["nvidia-com-230e18a022"]],
       "release": ["2013-03-05", "published", ["nvidianews-nvidia-com-1334dc805e"]],
       "msrp": [599, "published", ["nvidianews-nvidia-com-1334dc805e"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "quadro-k2000d-desktop-2gb-gddr5": {
@@ -3749,20 +2545,6 @@
       "memory_type": ["GDDR5", "published", ["nvidia-com-230e18a022"]],
       "release": ["2013-03-05", "published", ["nvidianews-nvidia-com-1334dc805e"]],
       "msrp": [599, "published", ["nvidianews-nvidia-com-1334dc805e"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "release": "official",
-      "msrp": "official"
     }
   },
   "quadro-k4000-desktop-3gb-gddr5": {
@@ -3792,21 +2574,6 @@
       "release": ["2013-03-05", "published", ["nvidianews-nvidia-com-1334dc805e"]],
       "msrp": [1269, "published", ["nvidianews-nvidia-com-1334dc805e"]],
       "fp32": [1.246, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "release": "official",
-      "msrp": "official",
-      "fp32": "official"
     }
   },
   "quadro-k5000-desktop-4gb-gddr5": {
@@ -3836,21 +2603,6 @@
       "memory_type": ["GDDR5", "published", ["nvidia-com-230e18a022"]],
       "msrp": [2249, "published", ["nvidianews-nvidia-com-1d1ee054dd"]],
       "fp32": [2.15, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "msrp": "official",
-      "fp32": "official"
     }
   },
   "quadro-k6000-desktop-12gb-gddr5": {
@@ -3882,23 +2634,6 @@
       "memory_type": ["GDDR5", "published", ["nvidia-com-230e18a022"]],
       "fp32": [5.196, "published", ["nvidia-com-230e18a022"]],
       "fp64": [1.732, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "boost_mhz": "estimated",
-      "memory_type": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   },
   "quadro-k420-desktop-1gb-ddr3": {
@@ -3926,19 +2661,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-07-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "memory_type": ["DDR3", "published", ["nvidia-com-6828e5466a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official"
     }
   },
   "quadro-k420-desktop-2gb-ddr3": {
@@ -3965,18 +2687,6 @@
       "pcie": [2, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2014-07-22", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "estimated",
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "quadro-k4200-desktop-4gb-gddr5": {
@@ -4005,20 +2715,6 @@
       "bus_bits": [256, "published", ["nvidia-com-927929f164"]],
       "pcie": [2, "published", ["nvidia-com-927929f164"]],
       "fp32": [2.39, "published", ["nvidia-com-6828e5466a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp32": "official"
     }
   },
   "quadro-k5200-desktop-8gb-gddr5": {
@@ -4047,20 +2743,6 @@
       "bus_bits": [256, "published", ["nvidia-com-a91fab1780"]],
       "pcie": [3, "published", ["nvidia-com-a91fab1780"]],
       "fp32": [4.037, "published", ["nvidia-com-6828e5466a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "fp32": "official"
     }
   },
   "quadro-k500m-laptop-1gb-ddr3": {
@@ -4087,18 +2769,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "quadro-k1000m-laptop-2gb-ddr3": {
@@ -4125,18 +2795,6 @@
       "pcie": [3, "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated"
     }
   },
   "quadro-k2000m-laptop-2gb-ddr3": {
@@ -4164,19 +2822,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.575, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k3000m-laptop-2gb-gddr5": {
@@ -4204,19 +2849,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.75, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k4000m-laptop-4gb-gddr5": {
@@ -4244,19 +2876,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-06-01", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [1.15, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k5000m-laptop-4gb-gddr5": {
@@ -4284,19 +2903,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2012-08-07", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [1.6, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k510m-laptop-1gb-gddr5": {
@@ -4324,19 +2930,6 @@
       "lanes": ["8", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.325, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k610m-laptop-1gb-gddr5": {
@@ -4364,19 +2957,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.375, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k1100m-laptop-2gb-gddr5": {
@@ -4404,19 +2984,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.55, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k2100m-laptop-2gb-gddr5": {
@@ -4444,19 +3011,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [0.75, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k3100m-laptop-4gb-gddr5": {
@@ -4484,19 +3038,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [1.05, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k4100m-laptop-4gb-gddr5": {
@@ -4524,19 +3065,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [1.6, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "quadro-k5100m-laptop-8gb-gddr5": {
@@ -4564,19 +3092,6 @@
       "lanes": ["16", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "release": ["2013-07-23", "reference", ["wikipedia-list-of-nvidia-graphics-processing-units"]],
       "fp32": [2.35, "published", ["nvidia-com-230e18a022"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "fp32": "official"
     }
   },
   "nvs-510-desktop-2gb-ddr3": {
@@ -4606,21 +3121,6 @@
       "msrp": [449, "reference", ["technical-city-78e3117f10"]],
       "memory_type": ["DDR3", "published", ["nvidia-com-6828e5466a"]],
       "fp32": [0.3, "published", ["nvidia-com-6828e5466a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official",
-      "fp32": "official"
     }
   },
   "grid-k1-x4-multi-16gb-ddr3": {
@@ -4649,20 +3149,6 @@
       "base_mhz": [850, "published", ["nvidia-com-a8aa9558ac"]],
       "mem_rate": [1.782, "published", ["nvidia-com-a8aa9558ac"]],
       "release": ["2013-03", "published", ["nvidianews-nvidia-com-d6a5a30c20"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "bandwidth_GBps": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "base_mhz": "official",
-      "mem_rate": "official",
-      "release": "official"
     }
   },
   "grid-k2-x2-multi-8gb-gddr5": {
@@ -4691,20 +3177,6 @@
       "base_mhz": [745, "published", ["nvidia-com-6014038d71"]],
       "mem_rate": [5, "published", ["nvidia-com-6014038d71"]],
       "release": ["2013-03", "published", ["nvidianews-nvidia-com-d6a5a30c20"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "bandwidth_GBps": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "pcie": "official",
-      "base_mhz": "official",
-      "mem_rate": "official",
-      "release": "official"
     }
   },
   "grid-k340-x4-multi-4gb-gddr5": {
@@ -4730,17 +3202,6 @@
       "msrp": [3299, "reference", ["technical-city-7fc75fb7e3"]],
       "release": ["2013-07-23", "reference", ["technical-city-7fc75fb7e3"]],
       "base_mhz": [950, "reference", ["technical-city-7fc75fb7e3"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "msrp": "estimated",
-      "release": "estimated",
-      "base_mhz": "estimated"
     }
   },
   "grid-k520-x2-multi-8gb-gddr5": {
@@ -4768,19 +3229,6 @@
       "release": ["2013-07-23", "reference", ["technical-city-e08c4bc4bd"]],
       "base_mhz": [745, "reference", ["technical-city-e08c4bc4bd"]],
       "mem_rate": [5, "reference", ["technical-city-e08c4bc4bd"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "estimated",
-      "power_w": "estimated",
-      "cuda_cores": "estimated",
-      "bandwidth_GBps": "estimated",
-      "bus_bits": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "msrp": "estimated",
-      "release": "estimated",
-      "base_mhz": "estimated",
-      "mem_rate": "estimated"
     }
   },
   "tesla-k10-x2-multi-8gb-gddr5": {
@@ -4811,22 +3259,6 @@
       "pcie": [3, "published", ["nvidia-com-5e275ebcd9"]],
       "fp32": [4.58, "published", ["nvidia-com-f9dd24b10c"]],
       "fp64": [0.19, "published", ["nvidia-com-f9dd24b10c"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   },
   "tesla-k20-pcie-5gb-gddr5": {
@@ -4857,22 +3289,6 @@
       "msrp": [3199, "published", ["nvidianews-nvidia-com-1d1ee054dd"]],
       "fp32": [3.52, "published", ["nvidianews-nvidia-com-9c19fc742b"]],
       "fp64": [1.17, "published", ["nvidianews-nvidia-com-9c19fc742b"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "msrp": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   },
   "tesla-k20x-pcie-6gb-gddr5": {
@@ -4902,21 +3318,6 @@
       "pcie": [2, "published", ["nvidia-com-07b7e0caff"]],
       "fp32": [3.95, "published", ["nvidianews-nvidia-com-9c19fc742b"]],
       "fp64": [1.31, "published", ["nvidianews-nvidia-com-9c19fc742b"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "release": "estimated",
-      "msrp": "estimated",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "pcie": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   },
   "tesla-k40-pcie-12gb-gddr5": {
@@ -4946,21 +3347,6 @@
       "boost_mhz": [875, "published", ["nvidia-com-b9023358ba"]],
       "release": ["2013-11-18", "published", ["nvidianews-nvidia-com-a9d06452a4"]],
       "fp32": [5.04, "published", ["nvidia-com-6828e5466a"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "estimated",
-      "cuda_cores": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "pcie": "estimated",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "release": "official",
-      "fp32": "official"
     }
   },
   "tesla-k80-x2-multi-24gb-gddr5": {
@@ -4991,22 +3377,6 @@
       "release": ["2014-11-17", "published", ["nvidianews-nvidia-com-5cdfd11bce"]],
       "fp32": [8.74, "published", ["nvidianews-nvidia-com-5cdfd11bce"]],
       "fp64": [2.91, "published", ["nvidianews-nvidia-com-5cdfd11bce"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "lanes": "estimated",
-      "memory_type": "official",
-      "bus_bits": "official",
-      "mem_rate": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "pcie": "official",
-      "release": "official",
-      "fp32": "official",
-      "fp64": "official"
     }
   }
 }

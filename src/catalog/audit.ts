@@ -162,7 +162,7 @@ function classifyField(g: GPU, k: string) {
   const sourceCategory =
     value == null || value === ''
       ? undefined
-      : (g.sourceCategories?.[k] ?? classifySource({ status: g.state[k], urls, value }))
+      : (g.sourceCategories[k] ?? classifySource({ status: g.state[k], sources: urls, value }))
   const result = (kind: string, reason: string) => ({ kind, reason, value, urls, sourceCategory })
   if (value == null || value === '') {
     const skip = irrelevant(g, k)

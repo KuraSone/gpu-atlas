@@ -24,27 +24,6 @@
     },
     "overrides": {
       "release": ["2026-07-23", "published", ["amd-com-78507b9553"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "boost_mhz": "official",
-      "fp4_acc32": "official",
-      "fp6_acc32": "official",
-      "fp8_acc32": "official",
-      "fp16_vector": "official",
-      "fp16_acc32": "official",
-      "fp16_sparse": "official",
-      "bf16_acc32": "official",
-      "bf16_sparse": "official",
-      "int8": "official",
-      "int8_sparse": "official",
-      "fp32": "official",
-      "fp32_matrix": "official",
-      "fp64": "official",
-      "fp64_matrix": "official",
-      "l2": "official",
-      "bandwidth_GBps": "official",
-      "release": "official"
     }
   }
 }

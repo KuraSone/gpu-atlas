@@ -21,24 +21,6 @@
       "lanes": ["16", "reference", ["en-wikipedia-org-05dcb45551"]],
       "pcie": ["3.0", "reference", ["en-wikipedia-org-05dcb45551"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 20|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "fp16_vector": "official",
-      "msrp": "estimated",
-      "fp64": "estimated",
-      "release": "estimated",
-      "lanes": "estimated",
-      "pcie": "estimated",
-      "l2": "estimated"
     }
   },
   "radeon-rx-vega-64-liquid-cooled-desktop-8gb-hbm2": {
@@ -63,24 +45,6 @@
       "lanes": ["16", "reference", ["en-wikipedia-org-05dcb45551"]],
       "pcie": ["3.0", "reference", ["en-wikipedia-org-05dcb45551"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "power_w": "official",
-      "mem_rate": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "fp16_vector": "official",
-      "msrp": "estimated",
-      "release": "estimated",
-      "lanes": "estimated",
-      "pcie": "estimated",
-      "l2": "estimated"
     }
   },
   "radeon-rx-vega-64-desktop-8gb-hbm2": {
@@ -105,24 +69,6 @@
       "lanes": ["16", "reference", ["en-wikipedia-org-05dcb45551"]],
       "pcie": ["3.0", "reference", ["en-wikipedia-org-05dcb45551"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "power_w": "official",
-      "mem_rate": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "fp16_vector": "official",
-      "msrp": "estimated",
-      "release": "estimated",
-      "lanes": "estimated",
-      "pcie": "estimated",
-      "l2": "estimated"
     }
   },
   "radeon-rx-vega-56-desktop-8gb-hbm2": {
@@ -147,24 +93,6 @@
       "lanes": ["16", "reference", ["en-wikipedia-org-05dcb45551"]],
       "pcie": ["3.0", "reference", ["en-wikipedia-org-05dcb45551"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "base_mhz": "official",
-      "boost_mhz": "official",
-      "fp32": "official",
-      "power_w": "official",
-      "mem_rate": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "fp16_vector": "official",
-      "msrp": "estimated",
-      "release": "estimated",
-      "lanes": "estimated",
-      "pcie": "estimated",
-      "l2": "estimated"
     }
   },
   "radeon-pro-vii-desktop-16gb-hbm2": {
@@ -193,24 +121,6 @@
       ],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 20|4}"],
       "infinity_fabric": [168, "reference", ["media-distrelec-com-474d2c0a98"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "official",
-      "l2": "estimated",
-      "infinity_fabric": "estimated"
     }
   },
   "radeon-pro-wx-8200-desktop-8gb-hbm2": {
@@ -238,23 +148,6 @@
         ["en-wikipedia-org-d1cd5a648d", "technical-city-839109ca7e", "amd-com-d489a97f61"]
       ],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "official",
-      "l2": "estimated"
     }
   },
   "radeon-pro-wx-9100-desktop-16gb-hbm2": {
@@ -282,23 +175,6 @@
         ["en-wikipedia-org-d1cd5a648d", "technical-city-e8da5ee29f", "amd-com-d489a97f61"]
       ],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "official",
-      "l2": "estimated"
     }
   },
   "radeon-pro-ssg-desktop-16gb-hbm2": {
@@ -321,22 +197,6 @@
       "lanes": ["16", "published", ["amd-com-d489a97f61"]],
       "boost_mhz": [1500, "reference", ["en-wikipedia-org-d1cd5a648d", "amd-com-d489a97f61"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "official",
-      "l2": "estimated"
     }
   },
   "radeon-vega-frontier-edition-liquid-cooled-desktop-16gb-hbm2": {
@@ -359,22 +219,6 @@
       "lanes": ["16", "published", ["amd-com-d489a97f61"]],
       "boost_mhz": [1600, "reference", ["technical-city-131b887f38", "amd-com-d489a97f61"]],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "boost_mhz": "official",
-      "l2": "estimated"
     }
   },
   "radeon-vega-frontier-edition-air-cooled-desktop-16gb-hbm2": {
@@ -402,23 +246,6 @@
         ["en-wikipedia-org-d1cd5a648d", "technical-city-661985ec83", "amd-com-d489a97f61"]
       ],
       "l2": [4, "derived", ["rocm-docs-amd-com-7086b3a908"], "{specs.memory-bus-not-cut-down|Vega 10|4}"]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "msrp": "estimated",
-      "release": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "official",
-      "l2": "estimated"
     }
   },
   "instinct-mi60-pcie-32gb-hbm2": {
@@ -444,25 +271,6 @@
       "infinity_fabric": [184, "derived", ["amd-com-bc8c27c520"], "{specs.total-links-gb-s-each|2|92}"],
       "mem_rate": [2, "derived", ["amd-com-bc8c27c520"], "{specs.effective-rate-pin-ghz-memory|1}"],
       "release": ["2018-11-18", "published", ["amd-com-bc8c27c520"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "fp16_vector": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "int8_dp4a": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "infinity_fabric": "estimated",
-      "mem_rate": "estimated",
-      "release": "official"
     }
   },
   "instinct-mi50-pcie-32gb-hbm2": {
@@ -488,25 +296,6 @@
       "infinity_fabric": [184, "derived", ["amd-com-4d69e6fe4b"], "{specs.total-links-gb-s-each|2|92}"],
       "mem_rate": [2, "derived", ["amd-com-4d69e6fe4b"], "{specs.effective-rate-pin-ghz-memory|1}"],
       "release": ["2018-11-18", "published", ["amd-com-4d69e6fe4b"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "fp16_vector": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "int8_dp4a": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "infinity_fabric": "estimated",
-      "mem_rate": "estimated",
-      "release": "official"
     }
   },
   "instinct-mi50-pcie-16gb-hbm2": {
@@ -532,25 +321,6 @@
       "infinity_fabric": [184, "derived", ["amd-com-4679b3dc62"], "{specs.total-links-gb-s-each|2|92}"],
       "mem_rate": [2, "derived", ["amd-com-4679b3dc62"], "{specs.effective-rate-pin-ghz-memory|1}"],
       "release": ["2018-11-18", "published", ["amd-com-4679b3dc62"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "boost_mhz": "official",
-      "fp16_vector": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "int8_dp4a": "official",
-      "power_w": "official",
-      "bus_bits": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "infinity_fabric": "estimated",
-      "mem_rate": "estimated",
-      "release": "official"
     }
   },
   "instinct-mi25-pcie-16gb-hbm2": {
@@ -575,24 +345,6 @@
       "pcie": ["3.0", "published", ["amd-com-2d3efae45a"]],
       "lanes": ["16", "published", ["amd-com-2d3efae45a"]],
       "release": ["2017-06", "published", ["amd-com-2d3efae45a"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "stream_processors": "official",
-      "compute_units": "official",
-      "fp16_vector": "official",
-      "fp32": "official",
-      "fp64": "official",
-      "power_w": "official",
-      "bandwidth_GBps": "official",
-      "l2": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "pcie": "official",
-      "lanes": "official",
-      "release": "official"
     }
   },
   "ayaneo-next-handheld-16gb-lpddr4x": {
@@ -627,19 +379,6 @@
         "{specs.fp32-over-16-double-precision}"
       ],
       "msrp": [1335, "reference", ["liliputing-com-0d03e9e4f0"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "fp64": "estimated",
-      "msrp": "media"
     }
   },
   "ayaneo-air-handheld-16gb-lpddr4x": {
@@ -675,20 +414,6 @@
       ],
       "power_w": [15, "published", ["ayaneo-com-0f04f4aecc"]],
       "msrp": [629, "reference", ["liliputing-com-a37e6d7ad4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "compute_units": "official",
-      "stream_processors": "estimated",
-      "fp32": "estimated",
-      "fp16_vector": "estimated",
-      "fp64": "estimated",
-      "power_w": "official",
-      "msrp": "media"
     }
   }
 }

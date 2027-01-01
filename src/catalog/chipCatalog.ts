@@ -86,7 +86,7 @@ function dieCell(code: string, spec: ChipSpec, key: 'die' | 'transistors'): Chip
   const row = chipConfigs[code]
   const field = spec[key] ?? row?.fields[key]
   return field
-    ? { ...field, sourceCategory: field.sourceCategory ?? classifySource(field), reason: field.formula }
+    ? { ...field, sourceCategory: classifySource(field), reason: field.formula }
     : gapCell(row?.gaps[key])
 }
 function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: ChipCell): ChipCell {
@@ -103,8 +103,7 @@ function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: Ch
 function configCell(row: ChipConfig | undefined, key: string): ChipCell {
   if (!row) return missing(config.missing.config)
   const field = row.fields[key]
-  if (field)
-    return { ...field, sourceCategory: field.sourceCategory ?? classifySource(field), reason: field.formula }
+  if (field) return { ...field, sourceCategory: classifySource(field), reason: field.formula }
   if (row.na.includes(key)) return { value: null, status: 'not_applicable', sources: [] }
   return gapCell(row.gaps[key])
 }

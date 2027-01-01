@@ -14,7 +14,7 @@ export default function ScoreSources({
     <p className="score-source">
       <span>{t('成绩来源：')}</span>
       {sources.map((source) => {
-        const category = source.sourceCategory ?? classifyUrl(source.url)
+        const category = classifyUrl(source.url)
         return (
           <a
             key={source.url}

@@ -3,7 +3,6 @@ import { at } from '../lib/at'
 import type { GPU } from './data'
 import source from '../../data/sources/measured-specs.json'
 import { writeSpec } from './specWriter'
-import type { SourceCategory } from './sourceCategories'
 
 // Readings that users posted from their own devices. Every record keeps its tool, its reading and its link.
 export type Entry = {
@@ -12,7 +11,6 @@ export type Entry = {
   count: number
   reading?: string
   urls: string[]
-  sourceCategory?: SourceCategory
 }
 const { specs: measured, gaps } = source
 
@@ -22,15 +20,7 @@ export function measuredSpecs(g: GPU) {
   for (const [k, entry] of Object.entries(measured[g.id] ?? {})) {
     const old = g.values[k]
     const value = k === 'codename' || k === 'lanes' ? String(entry.value) : Number(entry.value)
-    if (
-      !writeSpec(
-        g,
-        k,
-        { value, status: 'measured', sourceCategory: entry.sourceCategory, sources: entry.urls },
-        'measurement',
-      )
-    )
-      continue
+    if (!writeSpec(g, k, { value, status: 'measured', sources: entry.urls }, 'measurement')) continue
     // Dependent peaks follow a measured change in boost clock.
     if (k !== 'boost_mhz' || !old || old === value || g.state.fp32 !== 'derived') continue
     for (const m of ['fp32', 'fp64']) {

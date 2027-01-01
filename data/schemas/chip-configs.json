@@ -43,7 +43,7 @@
         "additionalProperties": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["value", "status", "sourceCategory", "sources"],
+          "required": ["value", "status", "sources"],
           "properties": {
             "value": {
               "type": "number",
@@ -51,9 +51,6 @@
             },
             "status": {
               "enum": ["published", "derived", "reference", "measured"]
-            },
-            "sourceCategory": {
-              "enum": ["official", "media", "community", "estimated"]
             },
             "sources": {
               "type": "array",

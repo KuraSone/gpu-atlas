@@ -13,16 +13,6 @@
       "int4": [262.144, "derived", ["cambricon-mlu270-s4"], "{cambricon.binary-tops|256}"],
       "pcie": ["3.0", "published", ["cambricon-mlu270-s4"]],
       "lanes": ["16", "published", ["cambricon-mlu270-s4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "int8": "estimated",
-      "int4": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   },
   "mlu270-f4-pcie-16gb-ddr4": {
@@ -39,16 +29,6 @@
       "int4": [262.144, "derived", ["cambricon-mlu270-f4"], "{cambricon.binary-tops|256}"],
       "pcie": ["3.0", "published", ["cambricon-mlu270-f4"]],
       "lanes": ["16", "published", ["cambricon-mlu270-f4"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bandwidth_GBps": "official",
-      "bus_bits": "official",
-      "power_w": "official",
-      "int8": "estimated",
-      "int4": "estimated",
-      "pcie": "official",
-      "lanes": "official"
     }
   }
 }

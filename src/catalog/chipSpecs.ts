@@ -4,13 +4,11 @@ import silicon from '../../data/catalog/silicon.json'
 import { resolveSource, resolveSources } from './links'
 import { canInheritTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
-import type { SourceCategory } from './sourceCategories'
 import type { GPU } from './data'
 
 export type ChipField<T extends string | number> = {
   value: T
   status: string
-  sourceCategory?: SourceCategory
   sources: string[]
   formula?: string
 }
@@ -78,12 +76,9 @@ export function applyChipSpecs(g: GPU) {
     if (!first || defined.length < rows.length) continue
     if (!defined.every((entry) => entry.value === first.value)) continue
     const status = defined.every((entry) => entry.status === first.status) ? first.status : 'reference'
-    const sourceCategory = defined.every((entry) => entry.sourceCategory === first.sourceCategory)
-      ? first.sourceCategory
-      : undefined
     const sources = [...new Set(defined.flatMap((entry) => entry.sources))]
     const formula = defined.every((entry) => entry.formula === first.formula) ? first.formula : undefined
-    writeSpec(g, key, { value: first.value, status, sourceCategory, sources, formula })
+    writeSpec(g, key, { value: first.value, status, sources, formula })
   }
   return g
 }

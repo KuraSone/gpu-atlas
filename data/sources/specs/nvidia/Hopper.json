@@ -27,30 +27,6 @@
       "tf32_sparse": [989, "published", ["nvidia-h200"]],
       "bf16_sparse": [1979, "published", ["nvidia-h200"]],
       "bus_bits": [6144, "reference", ["en-wikipedia-org-b40e278117"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "tf32": "estimated",
-      "int8": "estimated",
-      "cuda_cores": "estimated",
-      "bf16_acc32": "estimated",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp64": "official",
-      "release": "estimated",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "bus_bits": "estimated"
     }
   },
   "h200-nvl-pcie-141gb-hbm3e": {
@@ -81,30 +57,6 @@
       "bf16_sparse": [1671, "published", ["nvidia-h200"]],
       "base_mhz": [1365, "reference", ["technical-city-ebe88ff0f9"]],
       "release": ["2024-12", "published", ["blogs-nvidia-com-f0dc535ef6"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "tf32": "estimated",
-      "int8": "estimated",
-      "cuda_cores": "estimated",
-      "bf16_acc32": "estimated",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp64": "official",
-      "sm": "community",
-      "bus_bits": "community",
-      "l2": "community",
-      "boost_mhz": "community",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "base_mhz": "estimated",
-      "release": "official"
     }
   },
   "h100-sxm-80gb-hbm3": {
@@ -144,32 +96,6 @@
       "bf16_acc32": [989.5, "derived", ["nvidia-h100"], "{specs.nvidia-table-lists-only-sparse}"],
       "fp8_acc32": [1979, "derived", ["nvidia-h100"], "{specs.nvidia-table-lists-only-sparse}"],
       "int8": [1979, "derived", ["nvidia-h100"], "{specs.nvidia-table-lists-only-sparse}"]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "tf32": "estimated",
-      "fp16_acc32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "fp8_acc32": "estimated",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp64": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "estimated",
-      "sm": "official",
-      "tensor": "official",
-      "l2": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official"
     }
   },
   "h100-nvl-pcie-94gb-hbm3": {
@@ -196,26 +122,6 @@
       "tf32_sparse": [835, "published", ["nvidia-h100"]],
       "bf16_sparse": [1671, "published", ["nvidia-h100"]],
       "l2": [50, "reference", ["technical-city-c7a0171d05"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "tf32": "estimated",
-      "int8": "estimated",
-      "bf16_acc32": "estimated",
-      "cuda_cores": "official",
-      "tensor": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp64": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "l2": "estimated"
     }
   },
   "h100-pcie-80gb-hbm2e": {
@@ -243,26 +149,6 @@
       "l2": [50, "published", ["developer-nvidia-com-6e62ecdeb2"]],
       "nvlink": [600, "published", ["nvidia-com-883376472b"]],
       "cuda_cores": [14592, "published", ["developer-nvidia-com-6e62ecdeb2"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "fp32": "official",
-      "tf32": "official",
-      "fp16_acc32": "official",
-      "bf16_acc32": "official",
-      "int8": "official",
-      "fp8_acc32": "official",
-      "bus_bits": "official",
-      "release": "estimated",
-      "base_mhz": "official",
-      "fp64": "estimated",
-      "sm": "official",
-      "tensor": "official",
-      "l2": "official",
-      "nvlink": "official"
     }
   },
   "h800-sxm-80gb-hbm3": {
@@ -298,31 +184,6 @@
       "l2": [50, "reference", ["technical-city-da101669f1"]],
       "lanes": [16, "reference", ["technical-city-da101669f1"]],
       "memory_gb": [80, "published", ["docs-nvidia-com-9167dc5cc8"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "estimated",
-      "bus_bits": "estimated",
-      "release": "estimated",
-      "base_mhz": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "fp64": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "tf32": "estimated",
-      "bf16_acc32": "estimated",
-      "fp16_acc32": "estimated",
-      "int8": "estimated",
-      "fp8_acc32": "estimated",
-      "l2": "estimated",
-      "lanes": "estimated"
     }
   },
   "h800-pcie-80gb-hbm2e": {
@@ -360,33 +221,6 @@
       "l2": [50, "reference", ["technical-city-83dec9799a"]],
       "bus_bits": [5120, "reference", ["technical-city-83dec9799a"]],
       "release": ["2023-03-21", "reference", ["technical-city-83dec9799a"]]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "tf32": "estimated",
-      "bf16_acc32": "estimated",
-      "int8": "estimated",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "cuda_cores": "official",
-      "fp64": "official",
-      "nvlink": "official",
-      "pcie": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "fp16_acc32": "estimated",
-      "fp8_acc32": "estimated",
-      "lanes": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "memory_type": "official",
-      "base_mhz": "estimated",
-      "boost_mhz": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "release": "estimated"
     }
   },
   "h800-nvl-pcie-94gb-hbm3": {
@@ -405,15 +239,6 @@
       "memory_gb": [94, "published", ["docs-nvidia-com-9167dc5cc8"]],
       "memory_type": ["HBM3", "published", ["lenovopress-lenovo-com-9a1d2b13ec"]],
       "power_w": [400, "published", ["lenovopress-lenovo-com-9a1d2b13ec"]]
-    },
-    "sourceCategories": {
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "power_w": "official",
-      "pcie": "official",
-      "lanes": "official",
-      "nvlink": "official",
-      "memory_type": "official"
     }
   },
   "h20-hgx-96gb-hbm3": {
@@ -438,23 +263,6 @@
       "nvlink": [900, "reference", ["tomshardware-com-f6368402b5"]],
       "bus_bits": [6144, "derived", ["en-wikipedia-org-b40e278117"], "{specs.h20-96-gb-gh200-share}"],
       "memory_gb": [96, "published", ["docs-nvidia-com-147bb1d66b"]]
-    },
-    "sourceCategories": {
-      "fp32": "media",
-      "bandwidth_GBps": "media",
-      "memory_gb": "official",
-      "power_w": "media",
-      "cuda_cores": "estimated",
-      "tf32": "media",
-      "bf16_acc32": "media",
-      "fp16_acc32": "media",
-      "int8": "media",
-      "fp8_acc32": "media",
-      "pcie": "media",
-      "lanes": "media",
-      "fp64": "media",
-      "nvlink": "media",
-      "bus_bits": "estimated"
     }
   },
   "gh200-superchip-96gb-hbm3": {
@@ -487,29 +295,6 @@
       "tf32_sparse": [989, "published", ["catalogone-com-d584d4b20f"]],
       "bf16_sparse": [1979, "published", ["catalogone-com-d584d4b20f"]],
       "mem_rate": [5.208333, "derived", ["en-wikipedia-org-b40e278117"], "{specs.4000-gb-s-gpu-memory}"]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp64": "official",
-      "tf32": "official",
-      "bf16_acc32": "official",
-      "fp16_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "system_power": "official",
-      "cuda_cores": "community",
-      "tensor": "community",
-      "sm": "community",
-      "bus_bits": "community",
-      "l2": "community",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "mem_rate": "estimated"
     }
   },
   "gh200-superchip-144gb-hbm3e": {
@@ -542,29 +327,6 @@
       "l2": [60, "derived", ["nvidia-com-d846b7af5a"], "{specs.official-fp32-fp64-match-96}"],
       "bus_bits": [6144, "derived", ["nvidia-com-d846b7af5a"], "{specs.official-fp32-fp64-match-96}"],
       "mem_rate": [6.380208, "derived", ["nvidia-com-d846b7af5a"], "{specs.4900-gb-s-gpu-memory}"]
-    },
-    "sourceCategories": {
-      "fp32": "official",
-      "bandwidth_GBps": "official",
-      "memory_gb": "official",
-      "fp64": "official",
-      "tf32": "official",
-      "bf16_acc32": "official",
-      "fp16_acc32": "official",
-      "fp8_acc32": "official",
-      "int8": "official",
-      "fp16_sparse": "official",
-      "fp8_sparse": "official",
-      "int8_sparse": "official",
-      "system_power": "official",
-      "tf32_sparse": "official",
-      "bf16_sparse": "official",
-      "cuda_cores": "estimated",
-      "sm": "estimated",
-      "tensor": "estimated",
-      "l2": "estimated",
-      "bus_bits": "estimated",
-      "mem_rate": "estimated"
     }
   }
 }

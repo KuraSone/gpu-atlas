@@ -29,22 +29,6 @@
       "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
       "power_w": [37, "published", ["intel-com-97c0651960"]],
       "msrp": [799, "reference", ["tomshardware-com-62431b0394"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "media",
-      "xmx": "estimated",
-      "int8": "official",
-      "l2": "media",
-      "power_w": "official",
-      "msrp": "media"
     }
   },
   "msi-claw-8-ai-plus-handheld-32gb-lpddr5x": {
@@ -77,22 +61,6 @@
       "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
       "power_w": [37, "published", ["intel-com-97c0651960"]],
       "msrp": [899, "reference", ["tomshardware-com-62431b0394"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "official",
-      "bus_bits": "estimated",
-      "mem_rate": "official",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "media",
-      "xmx": "estimated",
-      "int8": "official",
-      "l2": "media",
-      "power_w": "official",
-      "msrp": "media"
     }
   },
   "onexplayer-x1-air-handheld-32gb-lpddr5x": {
@@ -124,21 +92,6 @@
       "int8": [64, "published", ["intel-com-97c0651960"]],
       "l2": [8, "reference", ["chipsandcheese-com-7639a19988"]],
       "power_w": [37, "reference", ["liliputing-com-03d6212225"]]
-    },
-    "sourceCategories": {
-      "memory_gb": "media",
-      "bus_bits": "estimated",
-      "mem_rate": "media",
-      "bandwidth_GBps": "estimated",
-      "boost_mhz": "official",
-      "xve": "media",
-      "xe_cores": "official",
-      "render_slices": "media",
-      "rt_units": "media",
-      "xmx": "estimated",
-      "int8": "official",
-      "l2": "media",
-      "power_w": "media"
     }
   }
 }

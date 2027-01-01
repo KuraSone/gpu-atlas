@@ -158,17 +158,6 @@
       },
       "overrides": {
         "$ref": "#/definitions/corrections"
-      },
-      "sourceCategories": {
-        "type": "object",
-        "additionalProperties": {
-          "enum": [
-            "official",
-            "media",
-            "community",
-            "estimated"
-          ]
-        }
       }
     },
     "minProperties": 1

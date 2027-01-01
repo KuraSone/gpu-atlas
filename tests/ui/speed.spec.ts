@@ -47,23 +47,13 @@ const kinds = (page: Page) =>
     return [...found.values()].map(({ key, name }) => ({ key, name: name.replace(/\s+/g, ' ').slice(0, 24) }))
   }, scopes) as Promise<Kind[]>
 
-/** Pages and dialogs come in small steps, and move into their place. */
+/** Pages and dialogs come in small steps, and move into their place. They are put there, because waiting would take long. */
 const settle = (page: Page) =>
   page.evaluate(async () => {
-    await new Promise((done) => setTimeout(done, 100))
-    const moves = document.getAnimations().filter((a) => {
-      const { target } = a.effect as KeyframeEffect
-      // Animations of rows out of sight stand still, and a fan may turn for long.
-      return (
-        a.playState === 'running' &&
-        target?.checkVisibility({ contentVisibilityAuto: true }) &&
-        !target.closest('header, svg')
-      )
-    })
-    await Promise.race([
-      Promise.allSettled(moves.map((a) => a.finished)),
-      new Promise((done) => setTimeout(done, 600)),
-    ])
+    await new Promise((done) => setTimeout(done, 50))
+    for (const animation of document.getAnimations())
+      // Some turn for ever, and have no end to go to.
+      if (animation.effect!.getComputedTiming().endTime !== Infinity) animation.finish()
     await new Promise((done) => requestIdleCallback(done, { timeout: 1000 }))
   })
 
@@ -75,8 +65,8 @@ const work = () => {
 }
 
 /** Milliseconds from the click to the picture that follows it. */
-async function timeOf(page: Page, cpu: CDPSession, key: string) {
-  await cpu.send('Emulation.setCPUThrottlingRate', { rate: slowdown })
+async function timeOf(page: Page, cpu: CDPSession, key: string, rate: number) {
+  await cpu.send('Emulation.setCPUThrottlingRate', { rate })
   const time = await page.evaluate((key) => {
     const target = document.querySelector<HTMLElement>('[data-kind="' + key + '"]')!
     return new Promise<number>((done) => {
@@ -105,19 +95,24 @@ for (const width of [390, 1280])
       const limit = budget * Math.max(1, (await page.evaluate(work)) / usualWork)
       await cpu.send('Emulation.setCPUThrottlingRate', { rate: 1 })
 
+      // The cards of the comparison, once they are picked.
+      let compared: string | null = null
       const fresh = async () => {
-        await page.evaluate(() => {
+        await page.evaluate((compared) => {
           localStorage.clear()
           sessionStorage.clear()
-        })
+          if (compared) localStorage.setItem('gpu-atlas.compare', compared)
+        }, compared)
         await page.goto('about:blank')
         await page.goto('/')
         await page.locator('.toolbar').waitFor()
-        if (name === 'compare')
+        if (name === 'compare' && !compared) {
           for (const i of [0, 1]) {
             await page.locator('.ranking-row .name').nth(i).click()
             await page.locator('.card-actions button').last().click()
           }
+          compared = await page.evaluate(() => localStorage.getItem('gpu-atlas.compare'))
+        }
         await openPage(page, name)
       }
       const slow: string[] = []
@@ -126,10 +121,10 @@ for (const width of [390, 1280])
       const attempt = async (path: Kind[]) => {
         await fresh()
         let time = 0
-        for (const { key } of path) {
+        for (const [i, { key }] of path.entries()) {
           await settle(page)
           if (!(await kinds(page)).some((k) => k.key === key)) return 0
-          time = await timeOf(page, cpu, key)
+          time = await timeOf(page, cpu, key, i === path.length - 1 ? slowdown : 1)
         }
         return time
       }

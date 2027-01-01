@@ -5,6 +5,12 @@ export default defineConfig({
   testDir: 'tests/ui',
   outputDir: 'work/ui-tests',
   fullyParallel: true,
+  workers: '100%',
+  projects: [
+    { name: 'pages', testMatch: 'pages.spec.ts' },
+    // It measures time, which needs some of the processor left free.
+    { name: 'speed', testMatch: 'speed.spec.ts', workers: '50%' },
+  ],
   timeout: 40_000,
   expect: { timeout: 8000 },
   use: {

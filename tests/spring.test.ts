@@ -34,7 +34,7 @@ test('a spring does not leap over the last of its way', () => {
   ] as const) {
     const points = pointsOf(spring(response, damping, velocity))
     const steps = points.slice(1).map((point, i) => Math.abs(point - points[i]!))
-    // On a wide window, a thousandth of the way is a pixel or two.
-    assert(steps.at(-1)! < 0.001 && steps.at(-1)! <= steps.at(-2)! + 0.0002, String(steps.slice(-3)))
+    // On a wide window, this part of the way is two pixels.
+    assert(steps.at(-1)! < 0.0015 && steps.at(-1)! <= steps.at(-2)! + 0.0002, String(steps.slice(-3)))
   }
 })

@@ -1,6 +1,6 @@
 .fs-rows .fs-bar i {
   flex: none;
-  width: max(0.1875rem, (100% - 5.25rem) * var(--ratio));
+  width: max(0.1875rem, (100% - 0.625rem - 1ch * var(--digits)) * var(--ratio));
   height: 0.8125rem;
   border-radius: var(--r-bar);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
@@ -157,6 +157,11 @@ button.fs-entry:hover b {
   align-items: center;
   gap: 0.625rem;
   font-size: var(--t-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fs-rows .fs-bar strong {
+  font-weight: inherit;
 }
 /* Columns: the grid lies behind the scrolling list and shares its scale. */
 .fs-columns {
@@ -314,7 +319,6 @@ button.fs-entry:hover b {
   }
   .fs-rows .fs-bar i {
     height: 0.625rem;
-    width: max(0.1875rem, (100% - 4.5rem) * var(--ratio));
   }
   .fs-columns {
     --axis: 3.125rem;

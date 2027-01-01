@@ -17,7 +17,7 @@ import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
-import { chipName, defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
+import { chipName, defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
 import { NoneShown, ShownBar } from './ShownBar'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
@@ -251,7 +251,15 @@ export default function CatalogPage({
   return (
     <div className="layout">
       <CatalogFilters catalog={catalog} t={t} compact={compact} open={filtersOpen} expand={expandFilters} />
-      <article className="panel" ref={list}>
+      <article
+        className="panel"
+        ref={list}
+        style={
+          ranking
+            ? valueRoom(rows.map((g) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })))
+            : undefined
+        }
+      >
         <RowSlide list={list} rows={rows} />
         <Toolbar
           t={t}

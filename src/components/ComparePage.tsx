@@ -5,7 +5,7 @@ import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
 import FilterBar from './FilterBar'
 import UnitChoice, { type PickUnit } from './UnitChoice'
-import { chipName, metrics, textsFor, useMeasure, visibleKeys } from './gpuDisplay'
+import { chipName, metrics, textsFor, useMeasure, valueRoom, visibleKeys } from './gpuDisplay'
 import Toolbar from './Toolbar'
 import { Button } from './ui/button'
 
@@ -102,7 +102,14 @@ export default function ComparePage({
               const list = byMetric(picked, k)
               const top = list[0]?.values[k] ?? 0
               return (
-                <section className="ladder" key={k} aria-label={metricTitle(t, k)}>
+                <section
+                  className="ladder"
+                  key={k}
+                  aria-label={metricTitle(t, k)}
+                  style={valueRoom(
+                    list.map((g) => ({ value: t(fmt(g, k)), ratio: top ? (g.values[k] ?? 0) / top : 0 })),
+                  )}
+                >
                   <h3>
                     {t(at(metrics, k))} <small>{unitOf(k)}</small>
                   </h3>

@@ -92,6 +92,10 @@
 }
 /* A bar with its value right behind it, so no empty rail is needed. */
 .chart {
+  /* The bar measures its room in these digits. */
+  font-size: var(--t-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -100,14 +104,13 @@
 }
 .chart i {
   flex: none;
-  width: max(0.1875rem, (100% - 5.25rem) * var(--ratio));
+  width: max(0.1875rem, (100% - 0.625rem - 1ch * var(--digits)) * var(--ratio));
   height: 0.8125rem;
   border-radius: var(--r-bar);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
 }
 .chart strong {
-  font-size: var(--t-strong);
-  font-variant-numeric: tabular-nums;
+  font-weight: inherit;
   white-space: nowrap;
 }
 sup {
@@ -181,8 +184,6 @@ sup {
   }
   .chart {
     grid-column: 2;
-  }
-  .chart strong {
     font-size: var(--t-text);
   }
   .headings {

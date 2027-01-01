@@ -88,4 +88,12 @@ const chinese = texts(chineseText, (g) => g.name)
 const english = texts(translate, (g) => modelName(g.name))
 export const textsFor = (inEnglish: boolean) => (inEnglish ? english : chinese)
 // A bar reads its length, from 0 to 1, in CSS.
+/** Room behind the longest bars for their values, in digits. Set on a list, so that its bars reach as far as they can. */
+export function valueRoom(rows: { value: string; ratio: number }[]) {
+  // A shorter bar leaves enough room by itself.
+  const beside = rows.filter(({ ratio }) => ratio > 0.8)
+  const digits = ({ value }: { value: string }) =>
+    [...value].reduce((n, c) => n + (c === '%' ? 1.5 : /[.,]/.test(c) ? 0.5 : 1), 0)
+  return { '--digits': Math.max(1, ...beside.map(digits)) } as CSSProperties
+}
 export const barStyle = (ratio: number) => ({ '--ratio': ratio }) as CSSProperties

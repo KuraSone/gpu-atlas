@@ -456,6 +456,47 @@ for (const width of [390, 1280])
     },
   )
 
+for (const width of [320, 390, 1280])
+  test('the longest bar and its value fill their row, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    const full = async (where: string) => {
+      const gaps = await page.evaluate(() => {
+        document.getAnimations().forEach((a) => a.finish())
+        const lists = [...document.querySelectorAll('.ladder, .game-panel, .fs-list, .layout > .panel')]
+        return lists
+          .filter((list) => list.querySelector('.chart, .fs-bar'))
+          .map((list) =>
+            Math.min(
+              ...[...list.querySelectorAll('.chart, .fs-bar')].slice(0, 30).map((bar) => {
+                const range = document.createRange()
+                range.selectNodeContents(bar.querySelector('strong')!)
+                return bar.getBoundingClientRect().right - range.getBoundingClientRect().right
+              }),
+            ),
+          )
+      })
+      expect(gaps.length, where).toBeGreaterThan(0)
+      for (const gap of gaps) {
+        expect(gap, where).toBeGreaterThanOrEqual(-1)
+        expect(gap, where).toBeLessThan(10)
+      }
+    }
+    for (const unit of ['GFLOPS', 'TFLOPS', 'PFLOPS']) {
+      await page.locator('.units button', { hasText: unit }).click()
+      await full(unit)
+    }
+    await page.locator('.tool.expand').click()
+    await full('fullscreen')
+    await page.locator('.fs-exit').click()
+    for (const i of [0, 3]) await onCard(page, i, '加入对比')
+    await onCard(page, 3, '设为基准')
+    await full('relative')
+    await openPage(page, 'compare')
+    await full('compare')
+    await openPage(page, 'games')
+    await full('games')
+  })
+
 test('a game card without specifications can be hidden and count as 100% too', async ({ page }) => {
   await openPage(page, 'games')
   await page.locator('.metrics button', { hasText: 'Wild Life' }).click()

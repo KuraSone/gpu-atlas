@@ -22,7 +22,7 @@ import FilterBar from './FilterBar'
 import FullscreenLadder, { type Stage } from './FullscreenLadder'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount, formatPercent } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
 import ScoreSources from './ScoreSources'
 import ScoreDialog from './ScoreDialog'
 import { NoneShown, ShownBar } from './ShownBar'
@@ -213,7 +213,11 @@ export default function GameLadder({
         expand={expand}
         total={rows.length}
       />
-      <article className="panel game-panel" ref={list}>
+      <article
+        className="panel game-panel"
+        ref={list}
+        style={valueRoom(rows.map((s) => ({ value: fmt(s), ratio: s.score / top })))}
+      >
         <RowSlide list={list} rows={rows} />
         <Toolbar
           t={t}

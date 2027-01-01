@@ -266,6 +266,6 @@ for (const theme of ['light', 'dark'] as const)
         return ctx.getImageData(0, 0, 1, 1).data[3]
       })
     for (const selector of ['header', '.to-top']) expect(await seeThrough(selector), selector).toBe(255)
-    await page.getByRole('button', { name: '选卡' }).click()
+    await page.locator('.tool.choose').click()
     expect(await seeThrough('.select-bar')).toBe(255)
   })

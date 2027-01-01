@@ -1,13 +1,13 @@
 import type { Status } from '../catalog/status'
 import display from '../../data/catalog/display.json'
-import { ExternalLink } from 'lucide-react'
 import { Badge } from './ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { configKeys, enabledShaders, fieldLabel, type Chip } from '../catalog/chipCatalog'
-import { classifySource, classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
+import { classifySource, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { vendorLabels } from '../catalog/vendors'
 import { attributes, type ListedGPU } from '../catalog/data'
+import { SourceList, SourceRefs } from './Sources'
 import { ChipValue, chipFieldTitle } from './chipDisplay'
 
 export default function ChipDialog({
@@ -36,12 +36,7 @@ export default function ChipDialog({
       ...(spec.cc?.sources ?? []),
     ]),
   ]
-  const refs = (urls: string[]) =>
-    urls.map((url) => (
-      <a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>
-        [{sources.indexOf(url) + 1}]
-      </a>
-    ))
+  const refs = (urls: string[]) => <SourceRefs urls={urls} among={sources} />
   const text = (label: string, field?: { value: string; status: Status; sources: string[] }) => {
     if (!field) return null
     const category = classifySource(field)
@@ -131,20 +126,7 @@ export default function ChipDialog({
           <p className="legend">
             {t('右侧数字是该显卡启用的着色器数和完整核心的着色器数。')} {t(display.legend)}
           </p>
-          <h3>{t('参考来源')}</h3>
-          <div className="source-list">
-            {sources.map((u, i) => {
-              const category = classifyUrl(u)
-              return (
-                <a key={u} href={u} target="_blank" rel="noreferrer">
-                  <span>{i + 1}</span>
-                  {new URL(u).hostname}
-                  <em className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</em>
-                  <ExternalLink />
-                </a>
-              )
-            })}
-          </div>
+          <SourceList urls={sources} t={t} />
         </div>
       </DialogContent>
     </Dialog>

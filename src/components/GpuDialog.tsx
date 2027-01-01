@@ -1,8 +1,9 @@
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
+import { SourceList, SourceRefs } from './Sources'
 import CardActions from './CardActions'
 import type { CardAction } from '../lib/dialog'
 import { Badge } from './ui/badge'
@@ -19,7 +20,7 @@ import {
 } from '../catalog/data'
 import { headings, isDisplayMode, options } from '../catalog/filters'
 import { inspectField } from '../catalog/audit'
-import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
+import { sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
 import { encodingInfo, encodingOf } from '../catalog/formats'
@@ -109,15 +110,10 @@ export default function GpuDialog({
   const aiKeys = vendors[vendorOf(modal)].aiKeys
   const foreign = (g: GPU, k: string) => (fieldOwner(k) ?? vendorOf(g)) !== vendorOf(g)
   const refs = (g: GPU, k: string) => (
-    <>
-      {g.evidence[k]
-        ?.toSorted((a, b) => g.sources.indexOf(a) - g.sources.indexOf(b))
-        .map((url) => (
-          <a className="ref" key={url} href={url} target="_blank" rel="noreferrer" title={url}>
-            [{g.sources.indexOf(url) + 1}]
-          </a>
-        ))}
-    </>
+    <SourceRefs
+      urls={(g.evidence[k] ?? []).toSorted((a, b) => g.sources.indexOf(a) - g.sources.indexOf(b))}
+      among={g.sources}
+    />
   )
   const details = (g: GPU) => (
     <div className="scroll comparison">
@@ -301,20 +297,7 @@ export default function GpuDialog({
             {'\u3000'}
             {t('未核实表示缺少同口径资料')}
           </p>
-          <h3>{t('参考来源')}</h3>
-          <div className="source-list">
-            {modal.sources.map((u, i) => {
-              const category = classifyUrl(u)
-              return (
-                <a key={u} href={u} target="_blank" rel="noreferrer">
-                  <span>{i + 1}</span>
-                  {new URL(u).hostname}
-                  <em className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</em>
-                  <ExternalLink />
-                </a>
-              )
-            })}
-          </div>
+          <SourceList urls={modal.sources} t={t} />
         </div>
         <CardActions actions={actions} t={t} close={close} />
       </DialogContent>

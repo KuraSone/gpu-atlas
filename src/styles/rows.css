@@ -102,7 +102,8 @@
   min-width: 0;
   width: 100%;
 }
-.chart i {
+.chart i,
+.fs-rows .fs-bar i {
   flex: none;
   width: max(0.1875rem, (100% - 0.625rem - 1ch * var(--digits)) * var(--ratio));
   height: 0.8125rem;

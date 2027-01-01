@@ -3,6 +3,8 @@ import { cn } from '../lib/utils'
 import { Button } from './ui/button'
 
 type Translate = (text: string) => string
+/** `absent` marks a chosen card that the current metric or filters leave out. */
+export type ChosenCard = { id: string; label: string; absent?: boolean }
 // Says which cards the list is limited to, or which ones it leaves out.
 export function ShownBar({
   only,
@@ -12,8 +14,7 @@ export function ShownBar({
   clear,
 }: {
   only: boolean
-  // `absent` marks a chosen card that the current metric or filters leave out.
-  items: { id: string; label: string; absent?: boolean }[]
+  items: ChosenCard[]
   t: Translate
   remove: (id: string) => void
   clear: () => void

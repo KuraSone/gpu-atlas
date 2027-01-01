@@ -13,14 +13,12 @@ import ComparePage from './components/ComparePage'
 import Dialogs from './components/Dialogs'
 import type { GameView } from './catalog/gameView'
 import {
-  defaultMetric,
   defaultUnits,
   Measure,
   measureIn,
   quantities,
   textsFor,
   unitsOf,
-  visibleKeys,
   type Quantity,
 } from './components/gpuDisplay'
 import Header from './components/Header'
@@ -35,16 +33,10 @@ import { PageTurn, scrollToPlace } from './lib/pageTurn'
 import { chipAtlasPage, gameLadderPage, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useCompact } from './lib/useCompact'
-import { useFilters } from './lib/useFilters'
 import { useFullscreen } from './lib/useFullscreen'
 
 const GameLadder = onDemand(gameLadderPage)
 const ChipAtlas = onDemand(chipAtlasPage)
-
-function savedMetric() {
-  const saved = load('tab', 'metric')
-  return typeof saved === 'string' && visibleKeys.includes(saved) ? saved : defaultMetric
-}
 
 function savedUnits() {
   const units = { ...defaultUnits }
@@ -58,7 +50,6 @@ function savedUnits() {
 // Holds the state that outlives a page change. Each page lives in its own component.
 export default function App({ language }: { language: Language }) {
   const [page, setPage] = useState<number>(initialPage)
-  const [metric, setMetric] = useState(savedMetric)
   const [units, setUnits] = useState(savedUnits)
   const [base, setBase] = useState(() => gpus.find((g) => g.id === load('visits', 'base')))
   useEffect(() => save('visits', 'base', base?.id), [base])
@@ -71,13 +62,11 @@ export default function App({ language }: { language: Language }) {
     save('visits', quantity, unit)
     if (ranks) setBase(undefined)
   }
-  const [asc, sort] = useState(false)
   const [gameView, setGameView] = useState<GameView>()
   const [chipView, setChipView] = useState<ChipView>()
   const [horizontal, setHorizontal] = useState(false)
-  // A refresh returns to the same page and metric. A new visit starts at the front.
+  // A refresh returns to the same page. A new visit starts at the front.
   useEffect(() => save('tab', 'page', page), [page])
-  useEffect(() => save('tab', 'metric', metric), [metric])
   useEffect(warmPages, [])
 
   useEffect(
@@ -92,7 +81,6 @@ export default function App({ language }: { language: Language }) {
   const main = useRef<HTMLElement>(null)
 
   const compact = useCompact()
-  const [filtersOpen, expandFilters] = useFilters(compact)
 
   const { english, englishRow, switchLanguage } = useLanguage(language)
   const { t, nameOf, subtitle } = textsFor(english)
@@ -102,7 +90,7 @@ export default function App({ language }: { language: Language }) {
   }, [title])
 
   const { picked, toggle, clear, compare } = usePicked()
-  const catalog = useCatalog(page, metric, asc)
+  const catalog = useCatalog(page, compact)
   const [fullscreenOn, toggleFullscreen] = useFullscreen(compact)
   const fullscreen =
     fullscreenOn && (page === sections.compute || page === sections.games)
@@ -124,8 +112,6 @@ export default function App({ language }: { language: Language }) {
   }
   const goHome = () => {
     go(sections.compute)
-    setMetric(defaultMetric)
-    sort(false)
     catalog.resetHome()
   }
   const compareCards = (cards: ListedGPU[]) => {
@@ -137,7 +123,7 @@ export default function App({ language }: { language: Language }) {
     const full = !inComparison && picked.length >= maxPicked
     return [
       ...((page === sections.compute || page === sections.library) && catalog.rows.includes(g)
-        ? [{ label: '隐藏', icon: EyeOff, run: () => catalog.hide(g.id) }]
+        ? [{ label: '隐藏', icon: EyeOff, run: () => catalog.choice.hide(g.id) }]
         : []),
       ...(ranks ? [baseAction(g === base, () => setBase(g === base ? undefined : g))] : []),
       {
@@ -149,7 +135,7 @@ export default function App({ language }: { language: Language }) {
       },
     ]
   }
-  const shared = { english, show, compact, fullscreen }
+  const shared = { english, compact, show, picked, compareCards, fullscreen, toggleFullscreen }
   return (
     <Measure value={measure}>
       <div className={'app' + (fullscreen ? ' fullscreen-mode' : '')}>
@@ -172,15 +158,7 @@ export default function App({ language }: { language: Language }) {
           <main ref={main} className={fullscreen ? undefined : 'wrap'}>
             {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
             {page === sections.games ? (
-              <GameLadder
-                {...shared}
-                view={gameView}
-                setView={setGameView}
-                t={t}
-                compareCards={compareCards}
-                picked={picked}
-                onFullscreen={toggleFullscreen}
-              />
+              <GameLadder {...shared} t={t} view={gameView} setView={setGameView} />
             ) : page === sections.dies ? (
               <ChipAtlas
                 view={chipView}
@@ -207,17 +185,7 @@ export default function App({ language }: { language: Language }) {
                 {...shared}
                 page={page}
                 catalog={catalog}
-                title={title}
-                metric={metric}
-                setMetric={setMetric}
-                asc={asc}
-                sort={sort}
                 englishRow={englishRow}
-                picked={picked}
-                compareCards={compareCards}
-                filtersOpen={filtersOpen}
-                expandFilters={expandFilters}
-                toggleFullscreen={toggleFullscreen}
                 pickUnit={pickUnit}
                 setBase={setBase}
               />

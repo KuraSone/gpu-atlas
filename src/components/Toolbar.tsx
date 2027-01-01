@@ -29,14 +29,14 @@ export default function Toolbar({
   title: string
   count: number
   /** The longest count, so that a shorter one does not move the controls beside it. */
-  digits?: number
+  digits?: number | undefined
   t: Translate
   asc?: boolean
   sort?: (asc: boolean) => void
   selection?: Selection
   /** Shares the list, on a page without cards to tick. Elsewhere the ticked ones are shared. */
   build?: () => ShareData
-  onFullscreen?: () => void
+  onFullscreen?: (() => void) | undefined
   /** Opens the filters, on a phone. */
   filter?: { count: number; open: () => void } | false
   children?: ReactNode

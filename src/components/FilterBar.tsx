@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { cn } from '../lib/utils'
 
 /** The card that counts as 100%. `missing` tells that it has no figure for the current metric. */
-type Base = { name: string; detail: string; missing: boolean; clear: () => void }
+export type Base = { name: string; detail: string; missing: boolean; clear: () => void }
 export type Picked = { group: string; title: string; labels: string[]; remove: (index?: number) => void }
 
 /** What the list is filtered by. It keeps its one row when empty, so that a filter never moves the list. */

@@ -1,5 +1,5 @@
 import { at } from '../lib/at'
-import { useCallback, useMemo, useRef } from 'react'
+import { useCallback, useMemo } from 'react'
 import { Info } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
@@ -7,22 +7,16 @@ import { groups, headings, matchesOption, options } from '../catalog/filters'
 import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
 import { cardsOf, type useCatalog } from '../catalog/useCatalog'
-import { RowSlide } from '../lib/motion'
-import { cn } from '../lib/utils'
 import CatalogFilters from './CatalogFilters'
 import { catalogImage } from './catalogImage'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
 import UnitChoice, { type PickUnit } from './UnitChoice'
-import FilterBar from './FilterBar'
-import FullscreenLadder, { type Stage } from './FullscreenLadder'
+import FullscreenLadder from './FullscreenLadder'
+import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
 import { defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
-import SelectBar from './SelectBar'
-import { NoneShown, ShownBar } from './ShownBar'
-import Toolbar from './Toolbar'
-import { Button } from './ui/button'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
@@ -43,52 +37,31 @@ function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: str
 export default function CatalogPage({
   page,
   catalog,
-  title,
-  metric,
-  setMetric,
-  asc,
-  sort,
   english,
   englishRow,
+  compact,
   show,
   picked,
   compareCards,
-  compact,
-  filtersOpen,
-  expandFilters,
   fullscreen,
   toggleFullscreen,
   pickUnit,
   setBase,
-}: {
+}: ListPageProps & {
   page: number
   catalog: ReturnType<typeof useCatalog>
-  title: string
-  metric: string
-  setMetric: (metric: string) => void
-  asc: boolean
-  sort: (asc: boolean) => void
-  english: boolean
   englishRow: (index: number) => boolean
-  show: (target: ListedGPU) => void
-  picked: ListedGPU[]
-  compareCards: (cards: ListedGPU[]) => void
-  compact: boolean
-  filtersOpen: boolean
-  expandFilters: (open: boolean) => void
-  fullscreen?: Stage
-  toggleFullscreen: () => void
   pickUnit: PickUnit
   setBase: (g?: ListedGPU) => void
 }) {
   const ranking = page === sections.compute
-  const { rows, allRows, shown, selection, chosen, max, hasMatches, reset } = catalog
+  const { rows, allRows, choice, chosen, max, metric, setMetric, asc } = catalog
+  const { shown, selection, tick } = choice
   const { t, nameOf, subtitle } = textsFor(english)
   const measure = useMeasure()
   const { fmt, metricTitle, unitOf, amount, isRelative, base } = measure
   const relative = isRelative(metric)
   const baseLabel = relative && nameOf(base!) + ' = 100%'
-  const list = useRef<HTMLElement>(null)
   const { vendor } = catalog.filters
   // What the figures of the metric count, for the cards of the picked vendors.
   const format = useMemo(
@@ -113,15 +86,12 @@ export default function CatalogPage({
     missing: !relative,
     clear: () => setBase(),
   }
-  const { ids, toggle } = selection
-  const limited = shown.ids.length > 0
-  const { hide } = catalog
-  // A limited list follows every tick at once.
-  const tick = useCallback((g: ListedGPU) => (limited ? hide : toggle)(g.id), [limited, hide, toggle])
+  const { ids } = selection
+  const tickCard = useCallback((g: ListedGPU) => tick(g.id), [tick])
   const rowProps = (g: ListedGPU, index: number) => ({
     g,
     english: englishRow(index),
-    show: ids ? tick : show,
+    show: ids ? tickCard : show,
     ticked: ids?.has(g.id),
     picked: picked.includes(g),
   })
@@ -129,6 +99,7 @@ export default function CatalogPage({
   const shareTicked = (ids: string[]) => {
     const rows = catalog.inOrder(cardsOf(ids))
     const max = Math.max(0, ...rows.map((g) => g.values[metric] ?? 0))
+    const title = t(at(display.titles, page))
     return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   }
   if (fullscreen)
@@ -159,26 +130,6 @@ export default function CatalogPage({
         t={t}
       />
     )
-  const empty = allRows.length ? (
-    <NoneShown only={shown.only} t={t} clear={catalog.showAll} />
-  ) : (
-    <>
-      {t(hasMatches ? '所选配置暂无该指标数据，可切换指标或查看规格库' : '没有匹配的显卡')}
-      <br />
-      <Button
-        className="primary"
-        onClick={() => {
-          reset()
-          if (ranking) {
-            setMetric(defaultMetric)
-            sort(false)
-          }
-        }}
-      >
-        {t(ranking ? '恢复默认排名' : '重置筛选')}
-      </Button>
-    </>
-  )
   const library = (
     <div className="specs">
       <Table>
@@ -231,82 +182,65 @@ export default function CatalogPage({
       />
     </>
   )
+  const conditions = [
+    ...groups.map((group) => ({
+      group,
+      title: t(headings[group]),
+      labels: catalog.filters[group].map((id) => t(options[group][id] ?? id)),
+      remove: (index?: number) => catalog.clear(group, index),
+    })),
+    {
+      group: 'query',
+      title: '',
+      labels: [catalog.filters.query.trim()].filter(Boolean),
+      remove: () => catalog.search(''),
+    },
+  ]
   return (
-    <div className="layout">
-      <CatalogFilters catalog={catalog} t={t} compact={compact} open={filtersOpen} expand={expandFilters} />
-      <article
-        className={cn('panel', ids && 'selecting')}
-        ref={list}
-        style={
-          ranking
-            ? valueRoom(rows.map((g) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })))
-            : undefined
-        }
-      >
-        <RowSlide list={list} rows={rows} />
-        <Toolbar
-          t={t}
-          title={t(ranking ? '算力排名' : '硬件规格')}
-          count={rows.length}
-          filter={compact && { count: catalog.filterCount, open: () => expandFilters(true) }}
-          digits={ranking ? 3 : 4}
-          asc={asc}
-          sort={sort}
-          selection={selection}
-          onFullscreen={ranking ? toggleFullscreen : undefined}
-        >
-          <UnitChoice shown={ranking ? [metric] : specs} t={t} pick={pickUnit} />
-        </Toolbar>
+    <LadderFrame
+      t={t}
+      title={t(ranking ? '算力排名' : '硬件规格')}
+      digits={ranking ? 3 : 4}
+      style={
+        ranking
+          ? valueRoom(rows.map((g) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })))
+          : undefined
+      }
+      filters={<CatalogFilters catalog={catalog} t={t} compact={compact} />}
+      openFilters={compact && (() => catalog.expandFilters(true))}
+      asc={asc}
+      sort={catalog.sort}
+      onFullscreen={ranking ? toggleFullscreen : undefined}
+      tools={<UnitChoice shown={ranking ? [metric] : specs} t={t} pick={pickUnit} />}
+      tabs={
         <Choices
           className="metrics"
           options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
           value={metric}
           pick={setMetric}
         />
-        <FilterBar
-          t={t}
-          base={ranking ? baseChip : undefined}
-          picked={[
-            ...groups.map((group) => ({
-              group,
-              title: t(headings[group]),
-              labels: catalog.filters[group].map((id) => t(options[group][id] ?? id)),
-              remove: (index?: number) => catalog.clear(group, index),
-            })),
-            {
-              group: 'query',
-              title: '',
-              labels: [catalog.filters.query.trim()].filter(Boolean),
-              remove: () => catalog.search(''),
-            },
-          ]}
-        />
-        <ShownBar
-          only={shown.only}
-          items={chosenItems}
-          t={t}
-          remove={catalog.remove}
-          clear={catalog.showAll}
-        />
-        {rows.length ? (
-          <>
-            {ranking ? ladder : library}
-            <div className="foot">{t(ranking ? '仅列出有该指标数据的配置' : '— 暂无数据')}</div>
-          </>
-        ) : (
-          <div className="empty">{empty}</div>
-        )}
-      </article>
-      <SelectBar
-        selection={selection}
-        shown={shown}
-        listed={rows.map((g) => g.id)}
-        apply={catalog.apply}
-        comparable={cardsOf}
-        compare={compareCards}
-        share={shareTicked}
-        t={t}
-      />
-    </div>
+      }
+      conditions={conditions}
+      base={ranking ? baseChip : undefined}
+      rows={rows}
+      listed={rows.map((g) => g.id)}
+      choice={choice}
+      chosen={chosenItems}
+      found={allRows.length > 0}
+      none={{
+        text: catalog.hasMatches ? '所选配置暂无该指标数据，可切换指标或查看规格库' : '没有匹配的显卡',
+        label: ranking ? '恢复默认排名' : '重置筛选',
+        reset: () => {
+          catalog.reset()
+          if (ranking) catalog.resetRanking()
+        },
+      }}
+      comparable={cardsOf}
+      compare={compareCards}
+      share={shareTicked}
+    >
+      {ranking ? ladder : library}
+      <div className="foot">{t(ranking ? '仅列出有该指标数据的配置' : '— 暂无数据')}</div>
+    </LadderFrame>
   )
 }

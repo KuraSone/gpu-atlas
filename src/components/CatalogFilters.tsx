@@ -13,14 +13,10 @@ export default function CatalogFilters({
   catalog,
   t,
   compact,
-  open,
-  expand,
 }: {
   catalog: ReturnType<typeof useCatalog>
   t: (text: string) => string
   compact: boolean
-  open: boolean
-  expand: (open: boolean) => void
 }) {
   const { filters, filterCount, reset, search, counts, ranked, version, select, update } = catalog
   if (!counts) return null
@@ -35,8 +31,8 @@ export default function CatalogFilters({
       id="filter-options"
       t={t}
       compact={compact}
-      open={open}
-      expand={expand}
+      open={catalog.filtersOpen}
+      expand={catalog.expandFilters}
       count={filterCount}
       total={catalog.rows.length}
       reset={reset}

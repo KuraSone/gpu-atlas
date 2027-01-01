@@ -113,11 +113,10 @@ function pull(dialog: HTMLElement, signal: AbortSignal) {
     if (way < dialog.offsetHeight / 4 && !(way > 40 && speed > 0.5)) return settle()
     thrown = Math.min(12, (speed * 1000) / Math.max(1, dialog.offsetHeight - way))
     dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
+    // React has closed the dialog by then, and the next closing is not part of the throw.
+    queueMicrotask(() => (thrown = 0))
     // Closing may only lead one step back, which keeps the dialog.
-    setTimeout(() => {
-      thrown = 0
-      if (dialog.isConnected) settle()
-    })
+    setTimeout(() => dialog.isConnected && settle())
   })
   on('touchcancel', settle)
 }

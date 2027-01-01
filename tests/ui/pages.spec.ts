@@ -434,6 +434,7 @@ for (const width of [390, 1280])
         const box = await boxOf(row)
         await page.mouse.click(box.x + box.width - 4, box.y + box.height / 2)
         await expect(page.getByRole('dialog')).toHaveCount(1)
+        await actions.first().waitFor()
         const labels = (await actions.allInnerTexts()).join()
         expect(labels).toContain('隐藏')
         expect(labels.includes('设为基准')).toBe(name !== 'library')
@@ -805,6 +806,36 @@ test.describe('with a finger', () => {
     await expect(dialog.locator('.pick-gpus')).toBeVisible()
     await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
     expect(await closing()).toBe(usual)
+  })
+  test('a click right after a throw closes at the usual speed', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const dialog = page.getByRole('dialog')
+    await page.locator('.tool.share').click()
+    await dialog.locator('.pick-gpus').click()
+    await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
+    // Two closings in one step: the throw leads back to the picture, and the click closes that.
+    const closings = page.evaluate(
+      () =>
+        new Promise<string | undefined>((done) =>
+          document.addEventListener('touchend', async () => {
+            for (let i = 0; i < 20; i++) await Promise.resolve()
+            document.querySelector<HTMLElement>('[data-slot="dialog-close"]')!.click()
+            for (let i = 0; i < 20; i++) await Promise.resolve()
+            done(document.querySelector('.dialog.leaving')!.getAnimations()[0]!.effect!.getTiming().easing)
+          }),
+        ),
+    )
+    await pull(page, 400)
+    const quick = await closings
+    await expect(page.locator('.leaving')).toHaveCount(0)
+    await page.locator('.tool.share').click()
+    await expect.poll(() => dialog.evaluate((e) => e.getAnimations().length)).toBe(0)
+    const usual = await page.evaluate(async () => {
+      document.querySelector<HTMLElement>('[data-slot="dialog-close"]')!.click()
+      for (let i = 0; i < 20; i++) await Promise.resolve()
+      return document.querySelector('.dialog.leaving')!.getAnimations()[0]!.effect!.getTiming().easing
+    })
+    expect(quick).toBe(usual)
   })
   test('every button reacts within 44px, and the cards start high', async ({ page }) => {
     const missed = () =>

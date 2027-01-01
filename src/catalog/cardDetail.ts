@@ -5,16 +5,19 @@ const scopes: Record<string, string> = scopeInDetail
 type Card = Pick<GPU, 'form' | 'category'>
 export const scopeOf = ({ form, category }: Card) => scopes[form] ?? (category === 'datacenter' ? form : '')
 
-// What tells cards of one name apart when their memory is the same, the most telling first.
+const typeOf = (g: GPU) => g.mem.split(' GB ')[1] ?? ''
+
+// What tells cards of one name apart when they have as much memory, the most telling first.
 const extras: ((g: GPU) => string)[] = [
   scopeOf,
+  typeOf,
   (g) => g.codenames.join(' / '),
   (g) => (g.values.bus_bits ? g.values.bus_bits + ' bit' : ''),
 ]
 
-/** The line beside a name: the memory, and no more than it takes to tell the cards of one name apart. */
+/** The line beside a name: the size of the memory, and no more than it takes to tell the cards of one name apart. */
 export function describeCards(cards: GPU[]) {
-  for (const g of cards) g.detail = g.mem
+  for (const g of cards) g.detail = g.mem.replace(/ GB .*/, ' GB')
   for (const extra of extras) {
     const alike = new Map<string, GPU[]>()
     for (const g of cards) {
@@ -23,6 +26,9 @@ export function describeCards(cards: GPU[]) {
     }
     for (const group of alike.values())
       if (new Set(group.map(extra)).size > 1)
-        for (const g of group) g.detail = [g.detail, extra(g)].filter(Boolean).join(' · ')
+        for (const g of group)
+          // The type belongs to the size, as in 2 GB DDR4.
+          if (extra === typeOf) g.detail = g.detail.replace(/^[\d.]+ GB/, g.mem)
+          else g.detail = [g.detail, extra(g)].filter(Boolean).join(' · ')
   }
 }

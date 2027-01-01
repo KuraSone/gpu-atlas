@@ -10,6 +10,7 @@ const listed = [
   'codenames',
   'category',
   'form',
+  'mem',
   'detail',
   'values',
   'gameRendering',

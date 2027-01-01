@@ -29,7 +29,7 @@ function searchText(g: ListedGPU) {
       ? modifiedSearch.adapter
       : modifiedSearch.memory
   const vendor = vendorOf(g)
-  const facts = [g.arch, g.detail, scopeOf(g)]
+  const facts = [g.arch, g.mem, g.detail, scopeOf(g)]
   return compactText(
     [
       g.name,

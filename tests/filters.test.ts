@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/data'
+import { detailed } from '../src/catalog/details'
 import { groups, options, emptyFilters, matchesOption } from '../src/catalog/filters'
 import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
@@ -110,12 +111,17 @@ test('a card with unlocked cores has the units of the full chip and the memory o
   assert(cards.length > 0)
   for (const g of cards) {
     const base = gpus.find(({ id }) => id === g.unlocked)!
-    for (const key of ['memory_gb', 'bandwidth_GBps', 'power_w', 'boost_mhz'])
+    for (const key of ['memory_gb', 'bandwidth_GBps', 'boost_mhz'])
       assert.equal(g.values[key], base.values[key], g.id + ' ' + key)
     for (const key of ['cuda_cores', 'fp32', 'fp64'])
       assert(g.values[key]! > base.values[key]!, g.id + ' ' + key)
     for (const key of ['fp16_acc32', 'int8']) assert(g.values[key]! > 0 && base.values[key] == null, key)
     assert.equal(g.codenames.length, 1)
+    // Boards with the larger chip can have another power limit than the listed card.
+    assert.equal(g.values.power_w, 90, g.id)
+    // A measurement above the calculated peak means that the peak is wrong.
+    const measured = detailed(g).calculations!.fp16_acc32!.match(/coresTest\|FP16\|[\d.]+\|([\d.]+)/)!
+    assert(+measured[1]! <= g.values.fp16_acc32! && +measured[1]! > g.values.fp16_acc32! * 0.9, g.id)
   }
 })
 

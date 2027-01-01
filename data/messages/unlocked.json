@@ -20,8 +20,8 @@
     "en": "No sparse results after unlocking are available."
   },
   "cores": {
-    "zh": "只有用 <1> 核心的 <2> 能这样解锁，由 nv-uefi-unlocker 在开机时打开出厂屏蔽的单元。CUDA 核心从 <3> 个增加到 <4> 个，RT Core 和 Tensor Core 也随之启用。显存、位宽和功耗上限不变。目前只有一张卡解锁到全部核心，另一张只到 1536 个，能开多少看芯片体质。每次冷启动都要重新解锁，长期稳定性没有验证。",
-    "en": "Only a <2> built on the <1> chip can be unlocked this way. nv-uefi-unlocker turns on units disabled at the factory each time the computer starts. CUDA cores go from <3> to <4>, and the RT and Tensor Cores come on with them. Memory, bus width and the power limit do not change. So far one card has reached every core and another stopped at 1,536, so results depend on the chip. The unlock must be repeated after every cold start, and long-term stability is untested."
+    "zh": "只有用 <1> 核心的 <2> 能这样解锁，由 nv-uefi-unlocker 在开机时打开出厂屏蔽的单元。CUDA 核心从 <3> 个增加到 <4> 个，RT Core 和 Tensor Core 也随之启用。显存和位宽不变，功耗上限仍是这一版出厂的 <5> W。目前只有一张卡解锁到全部核心，另一张只到 1536 个，能开多少看芯片体质。每次冷启动都要重新解锁，长期稳定性没有验证。",
+    "en": "Only a <2> built on the <1> chip can be unlocked this way. nv-uefi-unlocker turns on units disabled at the factory each time the computer starts. CUDA cores go from <3> to <4>, and the RT and Tensor Cores come on with them. Memory and bus width do not change, and the power limit stays at the <5> W of this version. So far one card has reached every core and another stopped at 1,536, so results depend on the chip. The unlock must be repeated after every cold start, and long-term stability is untested."
   },
   "coresFp32": {
     "zh": "<1> 个 CUDA 核心 × 2 × 原卡加速频率 <2> MHz。",

@@ -3,14 +3,15 @@
     "baseId": "geforce-gtx-1650-desktop-4gb-gddr6",
     "referenceId": "geforce-rtx-2070-desktop-8gb-gddr6",
     "chip": "TU106",
-    "source": "tomshardware-gtx-1650-tu106-unlock",
     "specs": {
       "cuda_cores": 2304,
-      "sm": 36
+      "sm": 36,
+      "power_w": 90
     },
     "tests": {
       "fp32": [3.24, 6.66],
-      "fp16_acc32": [0.79, 45.41]
-    }
+      "fp16_acc32": [0.79, 57.35]
+    },
+    "sources": ["nv-uefi-unlocker-gtx-1650-tu106", "tomshardware-gtx-1650-tu106-unlock"]
   }
 ]

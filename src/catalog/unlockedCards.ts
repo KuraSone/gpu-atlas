@@ -6,7 +6,7 @@ import { at } from '../lib/at'
 import type { GPU } from './baseCards'
 import { unlockedPeaks } from './derivedPeaks'
 import { applyChipSpecs } from './chipSpecs'
-import { resolveSource } from './links'
+import { resolveSource, resolveSources } from './links'
 import { modelRules } from './modelPatterns'
 import { writeSpec } from './specWriter'
 
@@ -64,7 +64,7 @@ const replaced = ['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors
 /** A card whose maker disabled part of a larger chip. The reference card has all of that chip. */
 function unlockedCoreCard(row: (typeof unlockedCores)[number], base: GPU, reference: GPU): GPU {
   const { chip, specs, tests } = row
-  const source = resolveSource(row.source)
+  const reports = resolveSources(row.sources)
   const g: GPU = {
     ...structuredClone(base),
     id: base.id + '-unlocked',
@@ -74,15 +74,15 @@ function unlockedCoreCard(row: (typeof unlockedCores)[number], base: GPU, refere
     codenames: [chip],
   }
   without(g, replaced)
-  writeSpec(g, 'codename', { value: chip, status: 'reference', sources: [source] }, 'override')
+  writeSpec(g, 'codename', { value: chip, status: 'reference', sources: reports }, 'override')
   applyChipSpecs(g)
   for (const [k, value] of Object.entries(specs))
-    writeSpec(g, k, { value, status: 'reference', sources: [source] }, 'override')
+    writeSpec(g, k, { value, status: 'reference', sources: reports }, 'override')
   const derive = (k: string, value: number, formula: string, sources: string[]) =>
     writeSpec(
       g,
       k,
-      { value: +value.toFixed(3), status: 'derived', sources: [source, ...sources], formula },
+      { value: +value.toFixed(3), status: 'derived', sources: [...reports, ...sources], formula },
       'override',
     )
   const tested = (k: keyof typeof tests, label: string) => say('unlocked.coresTest', label, ...tests[k])
@@ -112,7 +112,14 @@ function unlockedCoreCard(row: (typeof unlockedCores)[number], base: GPU, refere
       at(reference.evidence, k),
     )
   derive('ai_tops', at(g.values, 'int8')!, say('unlocked.coresTops'), at(reference.evidence, 'int8'))
-  g.notes = say('unlocked.cores', chip, base.name, at(base.values, 'cuda_cores')!, specs.cuda_cores)
+  g.notes = say(
+    'unlocked.cores',
+    chip,
+    base.name,
+    at(base.values, 'cuda_cores')!,
+    specs.cuda_cores,
+    specs.power_w,
+  )
   return g
 }
 

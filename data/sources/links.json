@@ -1307,5 +1307,6 @@
   "nvidianews-nvidia-com-6b2f4cd35f": "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers",
   "back2gaming-com-e82b780ec8": "https://www.back2gaming.com/news/nvidia-dgx-spark-64gb-launches-at-us4999-built-to-be-clustered/",
   "docs-nvidia-com-4a7b345c32": "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html",
-  "tomshardware-gtx-1650-tu106-unlock": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
+  "tomshardware-gtx-1650-tu106-unlock": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores",
+  "nv-uefi-unlocker-gtx-1650-tu106": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue449-1f0a-tu106-gpc-tpc-1230/README.md"
 }

@@ -10,6 +10,9 @@
       "forums.developer.nvidia.com",
       "devtalk.nvidia.com"
     ],
+    "userPaths": [
+      "/en-us/geforce/forums"
+    ],
     "fields": [
       "cuda_cores",
       "sm",

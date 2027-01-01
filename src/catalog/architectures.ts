@@ -1,12 +1,20 @@
 import data from '../../data/catalog/architectures.json'
+import type { capabilities } from '../../data/catalog/audit.json'
 import type { ChipField } from './chipSpecs'
 import type { Vendor } from './vendors'
 
+type Sources = { default: string } & Partial<Record<string, string>>
 export type Architecture = {
   vendor: Vendor
+  /** What the hardware does without, by the names in audit.json. */
+  lacks?: (keyof typeof capabilities)[]
   defaults?: Partial<Record<'cc' | 'tensor_gen', ChipField<string>>>
   ratios?: Record<string, number>
+  /** Links for the ratios, by field. */
+  ratioSource?: Sources
   sameClock?: boolean
+  /** Links for the peaks of modified cards, by category. */
+  modifiedSource?: Sources
   modifiedSparse?: boolean
   modifiedFP64?: number
 }

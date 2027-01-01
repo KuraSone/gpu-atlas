@@ -7,6 +7,7 @@ type Profile = {
   // Domains that publish the vendor's own documents, and their user-written areas.
   hosts: string[]
   userHosts: string[]
+  userPaths?: string[]
   // Metrics that only exist on this vendor's hardware.
   fields: string[]
   // Extra rows of the detail table, shown when the card has a value.
@@ -36,10 +37,14 @@ export function publishes(vendor: Vendor, url: string) {
   const { hostname } = new URL(url)
   return vendors[vendor].hosts.some((domain) => within(hostname, domain))
 }
-// Forum posts live on vendor subdomains but are written by users.
-export function isOfficialSource(url: string) {
-  return entries.some(
-    ([id, { userHosts }]) =>
-      publishes(id, url) && !userHosts.some((domain) => within(new URL(url).hostname, domain)),
-  )
+// Forum posts live on vendor domains but are written by users.
+export function isOfficial(url: string) {
+  return entries.some(([id, { userHosts, userPaths = [] }]) => {
+    if (!publishes(id, url)) return false
+    const { hostname, pathname } = new URL(url)
+    return (
+      !userHosts.some((domain) => within(hostname, domain)) &&
+      !userPaths.some((path) => pathname.toLowerCase().startsWith(path))
+    )
+  })
 }

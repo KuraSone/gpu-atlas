@@ -1,6 +1,5 @@
 import config from '../../data/catalog/sources.json'
-import { isOfficial } from './specWriter'
-import { within } from './vendors'
+import { isOfficial, within } from './vendors'
 
 export type SourceCategory = keyof typeof config.labels
 export const sourceCategoryLabels: Record<SourceCategory, string> = config.labels
@@ -11,7 +10,9 @@ const matchesHost = (url: string, domains: string[]) => {
   return domains.some((domain) => within(hostname, domain))
 }
 
-const isOfficialOrPartnerUrl = (url: string) => isOfficial(url) || matchesHost(url, config.officialHosts)
+export const isPartner = (url: string) => matchesHost(url, config.partnerHosts)
+const isOfficialOrPartnerUrl = (url: string) =>
+  isOfficial(url) || isPartner(url) || matchesHost(url, config.officialHosts)
 const isMediaUrl = (url: string) => matchesHost(url, config.mediaHosts)
 const isCommunityUrl = (url: string) => matchesHost(url, config.communityHosts)
 

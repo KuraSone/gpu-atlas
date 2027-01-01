@@ -1,13 +1,365 @@
 {
-  "models": {
-    "mx": "^MX",
-    "gt10": "^GT 10",
-    "gtx16": "^GTX 16",
-    "desktopCache": "^RTX (40|50|30)",
-    "laptopBase": "^RTX 50"
-  },
-  "proAmpereMemory": [
-    12,
-    8
+  "checked": [
+    {
+      "group": "oem",
+      "reason": "{official.oem}"
+    },
+    {
+      "group": "restricted",
+      "reason": "{official.limited}"
+    },
+    {
+      "group": "china",
+      "reason": "{official.china}"
+    },
+    {
+      "name": "^MX",
+      "reason": "{official.mx}"
+    },
+    {
+      "name": "^GT 10",
+      "reason": "{official.gt10}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "architectures": [
+        "Maxwell"
+      ],
+      "reason": "{official.mobileMaxwell}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "architectures": [
+        "Pascal"
+      ],
+      "reason": "{official.mobilePascal}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "name": "^GTX 16",
+      "reason": "{official.mobile16}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "architectures": [
+        "Turing"
+      ],
+      "reason": "{official.mobileTuring}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "group": "mobile2050",
+      "reason": "{official.mobile2050}"
+    },
+    {
+      "category": "consumer",
+      "form": "laptop",
+      "reason": "{official.mobile}"
+    },
+    {
+      "category": "consumer",
+      "group": "titanXp",
+      "reason": "{official.titanXp}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Volta"
+      ],
+      "reason": "{official.volta}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Maxwell"
+      ],
+      "reason": "{official.maxwell}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Pascal"
+      ],
+      "reason": "{official.pascal}"
+    },
+    {
+      "category": "consumer",
+      "name": "^GTX 16",
+      "reason": "{official.gtx16}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Turing"
+      ],
+      "reason": "{official.turing}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Ampere"
+      ],
+      "reason": "{official.ampere}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Ada Lovelace"
+      ],
+      "reason": "{official.ada}"
+    },
+    {
+      "category": "consumer",
+      "architectures": [
+        "Blackwell"
+      ],
+      "reason": "{official.blackwell}"
+    },
+    {
+      "form": "superchip",
+      "reason": "{official.superchip}"
+    },
+    {
+      "category": "workstation",
+      "form": "laptop",
+      "architectures": [
+        "Maxwell",
+        "Pascal"
+      ],
+      "reason": "{official.legacyMobile}"
+    },
+    {
+      "category": "workstation",
+      "form": "laptop",
+      "reason": "{official.proMobile}"
+    },
+    {
+      "category": "workstation",
+      "group": "a800",
+      "reason": "{official.a800}"
+    },
+    {
+      "category": "workstation",
+      "architectures": [
+        "Maxwell",
+        "Pascal",
+        "Volta"
+      ],
+      "reason": "{official.legacyPro}"
+    },
+    {
+      "category": "workstation",
+      "architectures": [
+        "Turing"
+      ],
+      "reason": "{official.proTuring}"
+    },
+    {
+      "category": "workstation",
+      "architectures": [
+        "Ampere"
+      ],
+      "reason": "{official.proAmpere}"
+    },
+    {
+      "category": "workstation",
+      "architectures": [
+        "Ada Lovelace"
+      ],
+      "reason": "{official.proAda}"
+    },
+    {
+      "category": "workstation",
+      "architectures": [
+        "Blackwell"
+      ],
+      "reason": "{official.proBlackwell}"
+    },
+    {
+      "reason": "{official.generic}"
+    }
+  ],
+  "findings": [
+    {
+      "fields": "^release$",
+      "group": "mx150",
+      "reason": "{official.mx150Date}"
+    },
+    {
+      "fields": "^release$",
+      "group": "proAmpereLaptop",
+      "reason": "{official.proAmpereDate}"
+    },
+    {
+      "fields": "^release$",
+      "group": "proAdaLaptop",
+      "reason": "{official.proAdaDate}"
+    },
+    {
+      "fields": "^release$",
+      "category": "workstation",
+      "form": "laptop",
+      "architectures": [
+        "Blackwell"
+      ],
+      "reason": "{official.proBlackwellDate}"
+    },
+    {
+      "fields": "^release$",
+      "reason": "{official.noDate}"
+    },
+    {
+      "fields": "^msrp$",
+      "group": "superPrice",
+      "reason": "{official.superPrice}"
+    },
+    {
+      "fields": "^msrp$",
+      "category": "datacenter",
+      "reason": "{official.dataCenterPrice}"
+    },
+    {
+      "fields": "^msrp$",
+      "form": "superchip",
+      "reason": "{official.dataCenterPrice}"
+    },
+    {
+      "fields": "^msrp$",
+      "category": "workstation",
+      "reason": "{official.proPrice}"
+    },
+    {
+      "fields": "^msrp$",
+      "reason": "{official.noPrice}"
+    },
+    {
+      "fields": "^cc$",
+      "group": "quadroM",
+      "reason": "{official.quadroM}"
+    },
+    {
+      "fields": "^cc$",
+      "group": "quadroM620",
+      "reason": "{official.quadroM620}"
+    },
+    {
+      "fields": "^cc$",
+      "group": "quadroK",
+      "reason": "{official.quadroK}"
+    },
+    {
+      "fields": "^cc$",
+      "reason": "{official.cc}"
+    },
+    {
+      "fields": "^codename$",
+      "reason": "{official.noCode}"
+    },
+    {
+      "fields": "^l2$",
+      "form": "desktop",
+      "name": "^RTX (40|50|30)",
+      "reason": "{official.desktopCache}"
+    },
+    {
+      "fields": "^l2$",
+      "reason": "{official.cache}"
+    },
+    {
+      "fields": "^lanes$",
+      "architectures": [
+        "Tesla",
+        "Fermi",
+        "Kepler"
+      ],
+      "reason": "{official.lanes}"
+    },
+    {
+      "fields": "^lanes$",
+      "category": "consumer",
+      "form": "desktop",
+      "reason": "{official.consumerLanes}"
+    },
+    {
+      "fields": "^lanes$",
+      "reason": "{official.lanes}"
+    },
+    {
+      "fields": "^pcie$",
+      "reason": "{official.pcie}"
+    },
+    {
+      "fields": "^base_mhz$",
+      "form": "laptop",
+      "name": "^RTX 50",
+      "reason": "{official.laptopBase}"
+    },
+    {
+      "fields": "^(base|boost)_mhz$",
+      "category": "workstation",
+      "reason": "{official.proClock}"
+    },
+    {
+      "fields": "^(base|boost)_mhz$",
+      "reason": "{official.clock}"
+    },
+    {
+      "fields": "^(bandwidth_GBps|mem_rate)$",
+      "group": "rtx4060",
+      "reason": "{official.rtx4060Memory}"
+    },
+    {
+      "fields": "^(bandwidth_GBps|mem_rate)$",
+      "category": "consumer",
+      "architectures": [
+        "Ada Lovelace",
+        "Ampere"
+      ],
+      "reason": "{official.consumerMemory}"
+    },
+    {
+      "fields": "^(bandwidth_GBps|mem_rate)$",
+      "reason": "{official.memory}"
+    },
+    {
+      "fields": "^nvlink$",
+      "reason": "{official.nvlink}"
+    },
+    {
+      "fields": "^fp6_acc32$",
+      "reason": "{official.fp6}"
+    },
+    {
+      "fields": "^power_w$",
+      "reason": "{official.power}"
+    },
+    {
+      "fields": "^system_power$",
+      "reason": "{official.modulePower}"
+    },
+    {
+      "fields": "^vendor_tensor$",
+      "reason": "{official.vendorTensor}"
+    },
+    {
+      "fields": "^ai_tops$",
+      "reason": "{official.aiTops}"
+    },
+    {
+      "fields": "^(cuda_cores|sm|tensor|rt|tensor_gen|bus_bits|memory_gb|memory_type)$",
+      "reason": "{official.parameter}"
+    },
+    {
+      "fields": "^(fp32|fp64|tf32|bf16|fp\\d+_|int\\d+)",
+      "reason": "{official.precision}"
+    },
+    {
+      "reason": "{official.missing}"
+    }
   ]
 }

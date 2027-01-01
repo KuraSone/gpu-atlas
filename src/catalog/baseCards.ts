@@ -21,7 +21,6 @@ export type Supplement = {
   inputs?: string[]
 }
 const models = modelPatterns(rates.models)
-const { adaPaper, paper: consumerPaper } = rates
 
 export const memoryTypes = new Map<string, string>()
 function hydrate(p: (typeof products)[number]) {
@@ -140,11 +139,15 @@ function supplement(g: GPU) {
     values.fp32
   ) {
     const peak = values.fp32
-    const ratios = architecture(arch).ratios ?? {}
+    const { ratios = {}, ratioSource } = architecture(arch)
     for (const [k, r] of Object.entries(ratios)) {
       if (values[k] != null) continue
-      const ref = arch === 'Turing' ? rates.turingPaper : k === 'int4' ? adaPaper + '#page=30' : consumerPaper
-      add(ref, { [k]: +(peak * r).toFixed(1) }, true, evidence.fp32)
+      add(
+        resolveSource(ratioSource?.[k] ?? ratioSource?.default ?? ''),
+        { [k]: +(peak * r).toFixed(1) },
+        true,
+        evidence.fp32,
+      )
     }
   }
   return g

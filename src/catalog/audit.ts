@@ -1,5 +1,7 @@
 import { say } from '../i18n/messages'
-import { inGroup, modelPatterns } from './modelPatterns'
+import { architecture } from './architectures'
+import { ruleReason, type CardRule } from './cardRules'
+import { inGroup } from './modelPatterns'
 import text from '../../data/catalog/audit.json'
 import { chips } from './chipSpecs'
 import { isUnlockedPeak } from './derivedPeaks'
@@ -17,14 +19,18 @@ import { officialGap } from './officialGaps'
 import { measuredGap, measuredReason } from './measuredSpecs'
 import { vendorGap, vendorMirror, vendorSource, vendorUnsupported } from './vendorRules'
 import { fieldOwner, isNvidia, publishes, vendorLabels, vendorOf } from './vendors'
-import { classifySource } from './sourceCategories'
+import { classifySource, isPartner } from './sourceCategories'
 
-const models = modelPatterns(text.models)
-const partner = (u: string) =>
-  /^https?:\/\/(?:lenovopress\.lenovo\.com|psref\.lenovo\.com|www\.pny\.com)\//i.test(u)
 const coreFields = ['process', 'transistors', 'die']
 const scope: Record<string, string> = text.scope
 const disputed: Record<string, string> = text.disputed
+const capabilities: Record<string, CardRule[]> = text.capabilities
+// Cards on an architecture with tensor cores can still go without them.
+function lacking(g: GPU) {
+  const { lacks = [] } = architecture(g.arch)
+  const missing = lacksTensor(g) ? new Set(['tensor', ...lacks]) : new Set<string>(lacks)
+  return Object.entries(capabilities).flatMap(([name, rows]) => (missing.has(name) ? rows : []))
+}
 function irrelevant(g: GPU, k: string) {
   if (g.form === 'console') {
     if (k === 'nvlink') return say('audit.consoleNoLink')
@@ -46,45 +52,18 @@ function irrelevant(g: GPU, k: string) {
   }
   const legacy = legacyIrrelevant(g, k)
   if (legacy) return legacy
-  const old = ['Maxwell', 'Pascal'].includes(g.arch)
-  const noTC = lacksTensor(g)
-  if (k === 'ai_tops' && noTC) return say('audit.noTensorAI')
   if (k === 'nvlink' && g.state[k] === 'not_applicable') return say('audit.noLink')
-  if (k === 'ai_tops' && g.arch === 'Volta') return say('audit.voltaAI')
   // Grace superchips without a listed GPU host interface reach the CPU over NVLink-C2C.
   if (g.form === 'superchip' && (k === 'pcie' || k === 'lanes')) return say('audit.graceNoPcie')
-  const early = old || ['Volta', 'Turing'].includes(g.arch)
-  if ((k === 'int4' || k === 'int4_sparse') && ['Hopper', 'Blackwell', 'Blackwell Ultra'].includes(g.arch))
-    return say('audit.noInt4')
-  if (k === 'nvlink' && g.category === 'consumer' && ['Ada Lovelace', 'Blackwell'].includes(g.arch))
-    return say('audit.geforceNoLink')
-  if (k === 'nvlink' && g.arch === 'Maxwell') return say('audit.maxwellNoLink')
-  if (
-    k === 'nvlink' &&
-    g.category === 'consumer' &&
-    !g.modded &&
-    (g.arch === 'Pascal' ||
-      models.gtx16.test(g.name) ||
-      models.mx.test(g.name) ||
-      (g.form === 'desktop' && models.noLink.test(g.name)))
-  )
-    return say('audit.noConnector')
+  const unsupported = ruleReason([...lacking(g), ...text.unsupported], g, k)
+  if (unsupported) return unsupported
   if (k === 'system_power' && g.form !== 'superchip') return say('shared.entry-covers-graphics-card-or')
   if (k === 'power_w' && g.form === 'superchip')
     return say('audit.superchipPower', g.attrs?.system_power ?? '整模组功耗')
-  if (k === 'int8_dp4a' && g.arch !== 'Pascal') return say('audit.dp4a')
   if (k === 'msrp' && g.form === 'laptop') return say('audit.laptopPrice')
-  if (g.arch === 'Pascal' && chips[g.codenames[0] ?? '']?.noDP4A && k === 'int8_dp4a')
-    return say('audit.gp100')
-  if (k === 'rt' && (noTC || g.arch === 'Volta' || chips[g.codenames[0] ?? '']?.noRT))
-    return say('audit.noRT')
-  if (noTC && /^(tf32|fp\d+_|int[48]$|int[48]_sparse|bf16|tensor|vendor_tensor)/.test(k))
-    return say('audit.noTensor', g.arch)
-  if (early && (k.endsWith('_sparse') || k === 'tf32' || k === 'bf16_acc32'))
-    return say('audit.sparseAndTF32')
-  if ((early || g.arch === 'Ampere') && k.startsWith('fp8')) return say('audit.noFP8')
-  if (!g.arch.startsWith('Blackwell') && /^fp[46]_/.test(k)) return say('audit.noFP4')
-  if (g.arch === 'Volta' && /^int[48]$/.test(k)) return say('audit.voltaInteger')
+  const chip = chips[g.codenames[0] ?? '']
+  if (k === 'int8_dp4a' && chip?.noDP4A) return say('audit.gp100')
+  if (k === 'rt' && chip?.noRT) return say('audit.noRT')
   if (g.state[k] === 'not_applicable') return say('audit.notApplicable')
   return ''
 }
@@ -202,33 +181,9 @@ function classifyField(g: GPU, k: string) {
   if (g.state[k] === 'same_clock') return result('同频峰值', say('audit.sameClock'))
   if (g.state[k] === 'derived') return result('本站推算', calculation(g, k))
   if (g.state[k] === 'reference') {
-    const url = urls[0] ?? ''
-    if (url.includes('technical.city/')) return result('第三方参考', say('audit.technicalCity'))
-    if (/wiki\.gacrc\.uga\.edu|l2cache-size-of-a800|pytorch\/issues\/105872/.test(url))
-      return result('第三方参考', say('audit.deviceQuery'))
-    if (/nesc\.cn|knom\.or\.kr/.test(url)) return result('第三方参考', say('audit.research'))
+    const reason = ruleReason(text.references, g, k, urls[0])
+    if (reason) return result('第三方参考', reason)
   }
-  if (
-    g.state[k] === 'reference' &&
-    urls[0]?.includes('notebookcheck.net') &&
-    ['base_mhz', 'boost_mhz', 'bus_bits'].includes(k)
-  )
-    return result('第三方参考', say('audit.notebook'))
-  if (
-    g.state[k] === 'reference' &&
-    ['pcie', 'lanes'].includes(k) &&
-    /axiomgaming|GeForce_\d+_series/.test(urls[0] ?? '')
-  )
-    return result('第三方参考', say('audit.pcie'))
-  if (
-    g.state[k] === 'reference' &&
-    ['base_mhz', 'boost_mhz', 'l2'].includes(k) &&
-    urls[0]?.includes('/wiki/GeForce_')
-  )
-    return result('第三方参考', say('audit.wiki'))
-  if (coreFields.includes(k) && g.state[k] === 'reference' && urls[0]?.includes('/wiki/GeForce_'))
-    return result('第三方参考', say('audit.wikiChip', g.codenames.join('/')))
-  if (urls[0]?.includes('sunwaytech.co.jp')) return result('第三方参考', say('audit.sunway'))
   if (g.modded && (k === 'codename' || (k === 'cuda_cores' && urls.length > 1)))
     return result('原卡参考', say('audit.originalCard'))
   if (g.modded) return result('改装记录', say('audit.modification'))
@@ -257,7 +212,7 @@ function classifyField(g: GPU, k: string) {
   }
   if (vendor !== 'nvidia' && g.form !== 'console' && g.state[k] === 'reference')
     return result('第三方参考', vendorSource(g, k))
-  if (urls.some(partner)) return result('设备厂商', say('audit.partner'))
+  if (urls.some(isPartner)) return result('设备厂商', say('audit.partner'))
   if (g.state[k] === 'published')
     return result(
       '外站资料',

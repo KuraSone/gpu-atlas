@@ -1,9 +1,6 @@
 import type { GPU } from './data'
 import { classifySource, type SourceCategory } from './sourceCategories'
-import { isOfficialSource } from './vendors'
-
-export const isOfficial = (url: string) =>
-  isOfficialSource(url) && !/^https?:\/\/[^/]+\/en-us\/geforce\/forums/i.test(url)
+import { isOfficial } from './vendors'
 
 function currentValue(g: GPU, k: string) {
   return k === 'codename' ? g.codenames[0] : (g.attrs?.[k] ?? g.values[k])

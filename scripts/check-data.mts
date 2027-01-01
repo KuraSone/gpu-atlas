@@ -1,6 +1,7 @@
 import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import type { CardRule } from '../src/catalog/cardRules.ts'
 import { at } from '../src/lib/at.ts'
 import { read, specFiles } from './data.mts'
 import { readMessages } from './messages.mts'
@@ -39,7 +40,34 @@ for (const [name, profile] of Object.entries(architectures)) {
   assert(Object.hasOwn(vendors, profile.vendor), name)
   if (profile.ratios) numbers(profile.ratios)
   for (const field of Object.keys(profile.defaults ?? {})) assert(['cc', 'tensor_gen'].includes(field), field)
+  // A new NVIDIA architecture has to say what it does without. Other vendors list it in their own file.
+  assert.equal(profile.lacks != null, profile.vendor === 'nvidia', name + ' lacks')
+  assert.equal(profile.ratioSource != null, profile.ratios != null, name + ' ratioSource')
+  if (profile.modifiedSparse) assert(profile.modifiedSource, name + ' modifiedSource')
+  for (const links of [profile.ratioSource, profile.modifiedSource])
+    Object.values(links ?? {}).forEach((id) => linkId(id!))
 }
+// Rows that are read from the top, see src/catalog/cardRules.ts.
+const { capabilities, unsupported, references } = read('catalog/audit')
+const { checked, findings } = read('catalog/officialGaps')
+const lacking = new Set<string>(Object.values(architectures).flatMap(({ lacks = [] }) => lacks))
+assert.deepEqual([...lacking].toSorted(), Object.keys(capabilities).toSorted(), 'capabilities in audit.json')
+const allFields = ['codename', ...Object.keys(metrics), ...Object.keys(attributes)]
+const { groups } = read('catalog/modelRules')
+const cardRules: CardRule[][] = [...Object.values(capabilities), unsupported, references, checked, findings]
+for (const row of cardRules.flat()) {
+  const where = JSON.stringify(row)
+  if (row.fields)
+    assert(
+      allFields.some((k) => new RegExp(row.fields!).test(k)),
+      where,
+    )
+  if (row.group) assert(Object.hasOwn(groups, row.group), where)
+  for (const arch of row.architectures ?? []) assert(Object.hasOwn(architectures, arch), where)
+  for (const text of [row.name, row.url]) assert(text == null || new RegExp(text).source, where)
+}
+// The last row takes every card that is left.
+for (const rows of [checked, findings]) assert.deepEqual(Object.keys(rows.at(-1)!), ['reason'])
 for (const chip of Object.values(read('sources/chips')))
   assert(Object.hasOwn(architectures, chip.arch), chip.arch)
 const exclusive = Object.values(vendors).flatMap((v) => v.fields)
@@ -184,9 +212,10 @@ for (const rule of formats.encodings) {
 }
 
 const { patterns } = read('catalog/modelRules')
-const { vendorAliases } = read('catalog/search')
+const { vendorAliases, productLines } = read('catalog/search')
 for (const pattern of Object.values(patterns)) assert(new RegExp(pattern).source)
-for (const vendor of Object.keys(vendorAliases)) assert(Object.hasOwn(vendors, vendor), vendor)
+for (const vendor of Object.keys({ ...vendorAliases, ...productLines }))
+  assert(Object.hasOwn(vendors, vendor), vendor)
 const { anomalyTest } = read('gaming/benchmarks')
 assert(Object.hasOwn(tests, anomalyTest))
 
@@ -241,6 +270,21 @@ for (const [, text] of textFiles('src', /\.tsx?$/))
   for (const [, id] of text.matchAll(/'([a-z]+\.[A-Za-z0-9.-]+)'/g))
     if (id && Object.hasOwn(messages, id)) used.add(id)
 for (const id of Object.keys(messages)) assert(used.has(id), 'Unused message ' + id)
+// Searches read the names of architectures in the details before the dictionary has loaded.
+const english = (file: string): Record<string, string> =>
+  JSON.parse(readFileSync('src/i18n/' + file + '.en.json', 'utf8'))
+const ui = english('ui')
+const detailTerms = english('detailTerms')
+for (const name of Object.keys(architectures))
+  if (/\p{Script=Han}/u.test(name)) assert(detailTerms[name], name + ' needs a name in detailTerms.en.json')
+for (const [zh, en] of Object.entries(detailTerms)) assert.equal(en, ui[zh] ?? en, zh)
+// Facts belong in data: no architecture, web address or page of a document in the code.
+const names = Object.keys(architectures).map((name) => name.replaceAll('.', '\\.'))
+const fact = new RegExp(
+  `(['"\`])(${names.join('|')})\\1|https?:\\\\?/\\\\?/\\w|#page=|\\w\\\\?\\.(com|cn|net|org|edu|jp|kr)\\b`,
+)
+for (const [file, text] of textFiles('src', /\.tsx?$/))
+  text.split('\n').forEach((line, i) => assert.doesNotMatch(line, fact, `${file}:${i + 1} belongs in data`))
 await prepareCatalog()
 // Documents point to files that still exist.
 for (const file of ['README.md', 'AGENTS.md', 'data/NOTES.md']) {

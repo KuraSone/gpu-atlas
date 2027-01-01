@@ -1,9 +1,10 @@
 import data from '../../data/catalog/tensor.json'
+import { architecture } from './architectures'
 import type { GPU } from './data'
 
 type Card = Pick<GPU, 'id' | 'arch'>
 export function lacksTensor(g: Card) {
-  return data.unsupportedTensor.includes(g.arch) || data.unsupportedIds.includes(g.id)
+  return !!architecture(g.arch).lacks?.includes('tensor') || data.unsupportedIds.includes(g.id)
 }
 
 // Unverified models must not inherit the capabilities of the full chip.

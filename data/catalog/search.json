@@ -793,5 +793,15 @@
       "曦思",
       "MetaX"
     ]
+  },
+  "productLines": {
+    "nvidia": {
+      "pattern": "^(RTX \\d|GTX|GT |GTS|MX|\\d)",
+      "line": "GeForce"
+    },
+    "amd": {
+      "pattern": "^RX ",
+      "line": "Radeon"
+    }
   }
 }

@@ -30,13 +30,6 @@
       "FP16"
     ]
   ],
-  "unsupportedTensor": [
-    "Maxwell",
-    "Pascal",
-    "Kepler",
-    "Fermi",
-    "Tesla"
-  ],
   "uncertainFields": [
     "tensor",
     "rt",

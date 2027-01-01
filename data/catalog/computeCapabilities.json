@@ -218,6 +218,7 @@
       "fp8": true,
       "fp4": true,
       "blackwell": true
-    }
+    },
+    "fp6OfFp4": 0.5
   }
 }

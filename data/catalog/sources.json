@@ -5,10 +5,12 @@
     "community": "社区实测",
     "estimated": "推测"
   },
-  "officialHosts": [
+  "partnerHosts": [
     "lenovopress.lenovo.com",
     "psref.lenovo.com",
-    "pny.com",
+    "pny.com"
+  ],
+  "officialHosts": [
     "advantech.com",
     "asus.com",
     "msi.com",

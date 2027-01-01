@@ -8,8 +8,7 @@ import kunlunxin from '../../data/catalog/kunlunxin.json'
 import hygon from '../../data/catalog/hygon.json'
 import biren from '../../data/catalog/biren.json'
 import metax from '../../data/catalog/metax.json'
-import { isOfficial } from './specWriter'
-import { vendorOf, type Vendor } from './vendors'
+import { isOfficial, vendorOf, type Vendor } from './vendors'
 import type { GPU } from './data'
 
 type Unsupported = {
@@ -43,7 +42,7 @@ type Rules = {
   agreedPeak?: string
   rendering: Rendering[]
 }
-// NVIDIA keeps its own audit rules in audit.ts and officialGaps.ts.
+// NVIDIA has more kinds of rules, in audit.json and officialGaps.json.
 const byVendor: Partial<Record<Vendor, Rules>> = {
   amd,
   intel,

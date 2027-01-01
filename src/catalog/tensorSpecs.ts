@@ -1,4 +1,5 @@
 import { at } from '../lib/at'
+import { architecture } from './architectures'
 import { lacksTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
 import { chips } from './chipSpecs'
@@ -64,7 +65,7 @@ export function tensorSpecs(g: GPU) {
     if (url) na('nvlink', url)
   }
   if (lacksTensor(g)) {
-    const source = data.unsupportedTensor.includes(arch)
+    const source = architecture(arch).lacks?.includes('tensor')
       ? volta
       : category === 'consumer'
         ? compare

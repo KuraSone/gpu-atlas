@@ -1,3 +1,4 @@
+import detailTerms from './detailTerms.en.json'
 import modelTerms from './modelTerms.en.json'
 
 export type Language = 'zh-CN' | 'en'
@@ -23,23 +24,6 @@ export async function loadChinese() {
 }
 export const chineseText = (text: string) => (explain && text.includes('{') ? explain(text) : text)
 
-const detailTerms = {
-  'MUSA（代次未公布）': 'MUSA (gen. unknown)',
-  'MetaX（代次未公布）': 'MetaX (gen. unknown)',
-  整板合计: 'Board total',
-  超级芯片: 'Superchip',
-  游戏主机: 'Game console',
-  'PC 掌机': 'Handheld gaming PC',
-  苏堤: 'Sudi',
-  春晓: 'Chunxiao',
-  曲院: 'Quyuan',
-  平湖: 'Pinghu',
-  花港: 'Huagang',
-  深算三号: 'Shensuan 3',
-  '深算（代次未公布）': 'Shensuan (gen. unknown)',
-  深算一号: 'Shensuan 1',
-  壁立仞: 'Biliren',
-}
 const han = /[一-龥]/
 export function translate(text: string): string {
   if (!han.test(text) && !text.includes('{')) return text

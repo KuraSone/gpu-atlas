@@ -5,8 +5,8 @@ import { canInheritTensor } from './tensorSupport'
 import specs from '../../data/catalog/official.json'
 import computeCapabilities from '../../data/catalog/computeCapabilities.json'
 import type { GPU } from './data'
-import { isNvidia } from './vendors'
-import { writeSpec, inputSources, valueIsOfficial, isOfficial } from './specWriter'
+import { isNvidia, isOfficial } from './vendors'
+import { writeSpec, inputSources, valueIsOfficial } from './specWriter'
 
 // Units per SM and throughput ratios, keyed by CUDA compute capability.
 type Family = {

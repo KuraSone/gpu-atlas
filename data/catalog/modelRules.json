@@ -186,50 +186,17 @@
       "mx150-25w-laptop-2gb-gddr5",
       "mx150-25w-laptop-4gb-gddr5"
     ],
-    "proAmpere": [
-      "rtx-a5500-desktop-24gb-gddr6",
-      "rtx-a5000-desktop-24gb-gddr6",
-      "rtx-a4500-desktop-20gb-gddr6",
-      "rtx-a2000-desktop-6gb-gddr6",
-      "rtx-a2000-desktop-12gb-gddr6",
-      "rtx-a1000-desktop-8gb-gddr6",
+    "proAmpereLaptop": [
       "rtx-a500-laptop-4gb-gddr6",
       "rtx-a1000-laptop-4gb-gddr6",
       "rtx-a1000-laptop-6gb-gddr6",
-      "rtx-a2000-laptop-4gb-gddr6",
-      "rtx-a3000-laptop-6gb-gddr6",
       "rtx-a3000-laptop-12gb-gddr6",
       "rtx-a4500-laptop-16gb-gddr6",
       "rtx-a5000-laptop-16gb-gddr6",
       "rtx-a5500-laptop-16gb-gddr6",
-      "rtx-a2000-laptop-8gb-gddr6",
-      "rtx-a2000-laptop-8gb-gddr6-mod-8"
+      "rtx-a2000-laptop-8gb-gddr6"
     ],
-    "proAmpereStandard": [
-      "rtx-a5500-desktop-24gb-gddr6",
-      "rtx-a5000-desktop-24gb-gddr6",
-      "rtx-a4500-desktop-20gb-gddr6",
-      "rtx-a1000-desktop-8gb-gddr6",
-      "rtx-a500-laptop-4gb-gddr6",
-      "rtx-a1000-laptop-4gb-gddr6",
-      "rtx-a1000-laptop-6gb-gddr6",
-      "rtx-a4500-laptop-16gb-gddr6",
-      "rtx-a5000-laptop-16gb-gddr6",
-      "rtx-a5500-laptop-16gb-gddr6"
-    ],
-    "proAda": [
-      "rtx-5000-ada-generation-desktop-32gb-gddr6",
-      "rtx-4000-ada-generation-desktop-20gb-gddr6",
-      "rtx-4000-sff-ada-generation-desktop-20gb-gddr6",
-      "rtx-2000-ada-generation-desktop-16gb-gddr6",
-      "quadro-rtx-4000-desktop-8gb-gddr6",
-      "quadro-rtx-5000-desktop-16gb-gddr6",
-      "quadro-rtx-3000-laptop-6gb-gddr6",
-      "quadro-rtx-3000-max-q-laptop-6gb-gddr6",
-      "quadro-rtx-4000-laptop-8gb-gddr6",
-      "quadro-rtx-4000-max-q-laptop-8gb-gddr6",
-      "quadro-rtx-5000-laptop-16gb-gddr6",
-      "quadro-rtx-5000-max-q-laptop-16gb-gddr6",
+    "proAdaLaptop": [
       "rtx-2000-ada-laptop-8gb-gddr6",
       "rtx-3000-ada-laptop-8gb-gddr6",
       "rtx-3500-ada-laptop-12gb-gddr6",

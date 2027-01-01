@@ -1,9 +1,18 @@
 {
   "Blackwell Ultra": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "int4",
+      "dp4a"
+    ]
   },
   "Blackwell": {
     "vendor": "nvidia",
+    "lacks": [
+      "int4",
+      "geforceNvlink",
+      "dp4a"
+    ],
     "ratios": {
       "tf32": 1,
       "fp16_acc32": 2,
@@ -12,13 +21,26 @@
       "fp8_acc32": 4,
       "fp4_acc32": 16
     },
-    "sameClock": true
+    "sameClock": true,
+    "ratioSource": {
+      "default": "images-nvidia-cn-ff49fcd4af"
+    }
   },
   "Hopper": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "fp4",
+      "int4",
+      "dp4a"
+    ]
   },
   "Ada Lovelace": {
     "vendor": "nvidia",
+    "lacks": [
+      "fp4",
+      "geforceNvlink",
+      "dp4a"
+    ],
     "ratios": {
       "tf32": 1,
       "fp16_acc32": 2,
@@ -38,10 +60,22 @@
           "https://developer.nvidia.com/cuda-gpus"
         ]
       }
+    },
+    "ratioSource": {
+      "default": "images-nvidia-cn-ff49fcd4af",
+      "int4": "images-nvidia-com-9b45040dff"
+    },
+    "modifiedSource": {
+      "default": "images-nvidia-com-7d8d82a23b"
     }
   },
   "Ampere": {
     "vendor": "nvidia",
+    "lacks": [
+      "fp8",
+      "fp4",
+      "dp4a"
+    ],
     "ratios": {
       "tf32": 1,
       "fp16_acc32": 2,
@@ -51,34 +85,81 @@
     },
     "sameClock": true,
     "modifiedSparse": true,
-    "modifiedFP64": 64
+    "modifiedFP64": 64,
+    "ratioSource": {
+      "default": "images-nvidia-cn-ff49fcd4af",
+      "int4": "images-nvidia-com-9b45040dff"
+    },
+    "modifiedSource": {
+      "default": "nvidia-ampere-whitepaper-p14",
+      "workstation": "nvidia-ampere-ga102-p15"
+    }
   },
   "Turing": {
     "vendor": "nvidia",
+    "lacks": [
+      "sparsity",
+      "fp8",
+      "fp4",
+      "dp4a"
+    ],
     "ratios": {
       "fp16_acc32": 4,
       "int8": 16,
       "int4": 32
     },
-    "modifiedFP64": 32
+    "modifiedFP64": 32,
+    "ratioSource": {
+      "default": "nvidia-com-2db1235569"
+    }
   },
   "Volta": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "rt",
+      "sparsity",
+      "fp8",
+      "fp4",
+      "tensorInteger",
+      "aiTops",
+      "dp4a"
+    ]
   },
   "Pascal": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "tensor",
+      "nvlinkConnector"
+    ]
   },
   "Maxwell": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "tensor",
+      "nvlink",
+      "dp4a"
+    ]
   },
   "Kepler": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "tensor",
+      "dp4a"
+    ]
   },
   "Fermi": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "tensor",
+      "dp4a"
+    ]
   },
   "Tesla": {
-    "vendor": "nvidia"
+    "vendor": "nvidia",
+    "lacks": [
+      "tensor",
+      "dp4a"
+    ]
   },
   "CDNA 5": {
     "vendor": "amd"

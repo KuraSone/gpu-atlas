@@ -71,6 +71,7 @@ export type Profile = {
   quadroRatio?: number
   turing?: boolean
   dp4a?: number
+  fp6OfFp4?: number
   oem?: boolean
   int4Divisor?: number
   int4Ratio?: number
@@ -204,7 +205,7 @@ export function completeSpecs(g: GPU) {
   }
   if (silicon.multiBF16Ids.includes(g.id) && v.fp16_acc32)
     put('bf16_acc32', v.fp16_acc32, ada, say('formula.fourGpuBf16'), ['fp16_acc32'])
-  if (profile.dp4a && g.arch === 'Pascal')
+  if (profile.dp4a)
     put('int8_dp4a', profile.dp4a * v.fp32, docs.pascalDP4A, say('formula.dp4a'), ['fp32', 'cc'])
   if (
     profile.oem &&
@@ -235,8 +236,8 @@ export function completeSpecs(g: GPU) {
       if (dense) put(precision + '_sparse', 2 * dense, sparsePaper, say('formula.sparse'), [key, 'cc'])
     }
   }
-  // CUTLASS lists FP6 at the FP8 rate on GB20x dies, which is half of FP4.
-  if (g.arch === 'Blackwell' && cc === '12.0' && v.fp4_acc32)
-    put('fp6_acc32', v.fp4_acc32 / 2, docs.cutlass, say('formula.fp6'), ['fp4_acc32'])
+  // CUTLASS lists FP6 at the FP8 rate on GB20x dies.
+  if (profile.fp6OfFp4 && v.fp4_acc32)
+    put('fp6_acc32', v.fp4_acc32 * profile.fp6OfFp4, docs.cutlass, say('formula.fp6'), ['fp4_acc32'])
   return g
 }

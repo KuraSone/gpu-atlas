@@ -14,7 +14,6 @@ import { writeSpec } from './specWriter'
 
 const modded: Record<string, { source?: string; ratios: Record<string, number>; sparse?: boolean }> =
   rates.modded
-const { adaPaper, ampere } = rates
 const computeMetrics = new Set(fields.computeMetrics)
 export const originalByMod = new Map<string, GPU>()
 
@@ -108,10 +107,8 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       )
     }
   }
-  const paper =
-    base.arch === 'Ampere'
-      ? ampere + '#page=' + (base.category === 'workstation' ? 15 : 14)
-      : adaPaper + '#page=29'
+  const { modifiedFP64, modifiedSparse, modifiedSource } = architecture(base.arch)
+  const paper = () => resolveSource(modifiedSource?.[base.category] ?? modifiedSource?.default ?? '')
   const mod = modded[m.baseId]
   if (mod) {
     let peak = values.fp32!
@@ -121,17 +118,16 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       refs = [...at(evidence, 'cuda_cores'), ...at(evidence, 'boost_mhz'), mod.source]
       estimate('fp32', peak, refs)
     }
-    for (const [k, r] of Object.entries(mod.ratios)) estimate(k, peak * r, [paper, ...refs])
+    for (const [k, r] of Object.entries(mod.ratios)) estimate(k, peak * r, [paper(), ...refs])
     if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, at(evidence, 'fp16_acc32'))
   }
-  const divisor = architecture(base.arch).modifiedFP64
-  if (values.fp64 == null && values.fp32 != null && divisor) {
-    estimate('fp64', values.fp32 / divisor, [rates.cuda, ...at(evidence, 'fp32')])
+  if (values.fp64 == null && values.fp32 != null && modifiedFP64) {
+    estimate('fp64', values.fp32 / modifiedFP64, [rates.cuda, ...at(evidence, 'fp32')])
   }
-  if (architecture(base.arch).modifiedSparse) {
+  if (modifiedSparse) {
     for (const [k, dense] of Object.entries(rates.sparse)) {
       if (values[k] == null && values[dense] != null)
-        estimate(k, 2 * values[dense], [paper, ...at(evidence, dense)])
+        estimate(k, 2 * values[dense], [paper(), ...at(evidence, dense)])
     }
   }
   if (

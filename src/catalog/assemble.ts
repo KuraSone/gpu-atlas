@@ -154,9 +154,8 @@ function matchSameClock(g: GPU) {
     )
   }
 }
-// Equal BF16 and FP16 peaks share the official category of either one. CDNA 1 runs BF16 at half the FP16 rate.
+// Equal BF16 and FP16 peaks share the official category of either one.
 function shareOfficialCategory(g: GPU) {
-  if (g.arch === 'CDNA 1') return
   const { values, sourceCategories } = g
   if (values.fp16_acc32 == null || values.fp16_acc32 !== values.bf16_acc32) return
   if (sourceCategories.fp16_acc32 === 'official' || sourceCategories.bf16_acc32 === 'official')

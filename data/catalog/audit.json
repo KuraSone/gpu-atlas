@@ -922,13 +922,148 @@
       "reason": "{audit.3-gb-192-bit-gm204}"
     }
   ],
-  "models": {
-    "gtx16": "^GTX 16",
-    "noLink": "^(RTX 30(50|60|70|80)|RTX 2060|RTX 2070$)",
-    "mx": "^MX"
-  },
   "mx570Source": "MX570-GPU",
   "conflictingIds": [
     "rtx-3060-oem-desktop-6gb-gddr6"
+  ],
+  "capabilities": {
+    "tensor": [
+      {
+        "fields": "^ai_tops$",
+        "reason": "{audit.noTensorAI}"
+      },
+      {
+        "fields": "^rt$",
+        "reason": "{audit.noRT}"
+      },
+      {
+        "fields": "^(tf32|fp\\d+_|int[48]$|int[48]_sparse|bf16|tensor|vendor_tensor)",
+        "reason": "{audit.noTensor|<arch>}"
+      }
+    ],
+    "rt": [
+      {
+        "fields": "^rt$",
+        "reason": "{audit.noRT}"
+      }
+    ],
+    "aiTops": [
+      {
+        "fields": "^ai_tops$",
+        "reason": "{audit.voltaAI}"
+      }
+    ],
+    "sparsity": [
+      {
+        "fields": "_sparse$|^(tf32|bf16_acc32)$",
+        "reason": "{audit.sparseAndTF32}"
+      }
+    ],
+    "fp8": [
+      {
+        "fields": "^fp8",
+        "reason": "{audit.noFP8}"
+      }
+    ],
+    "fp4": [
+      {
+        "fields": "^fp[46]_",
+        "reason": "{audit.noFP4}"
+      }
+    ],
+    "int4": [
+      {
+        "fields": "^int4(_sparse)?$",
+        "reason": "{audit.noInt4}"
+      }
+    ],
+    "tensorInteger": [
+      {
+        "fields": "^int[48]$",
+        "reason": "{audit.voltaInteger}"
+      }
+    ],
+    "dp4a": [
+      {
+        "fields": "^int8_dp4a$",
+        "reason": "{audit.dp4a}"
+      }
+    ],
+    "nvlink": [
+      {
+        "fields": "^nvlink$",
+        "reason": "{audit.maxwellNoLink}"
+      }
+    ],
+    "geforceNvlink": [
+      {
+        "fields": "^nvlink$",
+        "category": "consumer",
+        "reason": "{audit.geforceNoLink}"
+      }
+    ],
+    "nvlinkConnector": [
+      {
+        "fields": "^nvlink$",
+        "category": "consumer",
+        "modded": false,
+        "reason": "{audit.noConnector}"
+      }
+    ]
+  },
+  "unsupported": [
+    {
+      "fields": "^nvlink$",
+      "category": "consumer",
+      "modded": false,
+      "name": "^(GTX 16|MX)",
+      "reason": "{audit.noConnector}"
+    },
+    {
+      "fields": "^nvlink$",
+      "category": "consumer",
+      "modded": false,
+      "form": "desktop",
+      "name": "^(RTX 30(50|60|70|80)|RTX 2060|RTX 2070$)",
+      "reason": "{audit.noConnector}"
+    }
+  ],
+  "references": [
+    {
+      "url": "technical\\.city/",
+      "reason": "{audit.technicalCity}"
+    },
+    {
+      "url": "wiki\\.gacrc\\.uga\\.edu|l2cache-size-of-a800|pytorch/issues/105872",
+      "reason": "{audit.deviceQuery}"
+    },
+    {
+      "url": "nesc\\.cn|knom\\.or\\.kr",
+      "reason": "{audit.research}"
+    },
+    {
+      "url": "notebookcheck\\.net",
+      "fields": "^(base_mhz|boost_mhz|bus_bits)$",
+      "reason": "{audit.notebook}"
+    },
+    {
+      "url": "axiomgaming|GeForce_\\d+_series",
+      "fields": "^(pcie|lanes)$",
+      "reason": "{audit.pcie}"
+    },
+    {
+      "url": "/wiki/GeForce_",
+      "fields": "^(base_mhz|boost_mhz|l2)$",
+      "reason": "{audit.wiki}"
+    },
+    {
+      "url": "/wiki/GeForce_",
+      "fields": "^(process|transistors|die)$",
+      "reason": "{audit.wikiChip|<chips>}"
+    },
+    {
+      "url": "sunwaytech\\.co\\.jp",
+      "reason": "{audit.sunway}"
+    }
   ]
 }

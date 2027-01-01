@@ -50,7 +50,7 @@ export function calm() {
 }
 
 // The copies that still fade from the last change are not part of the list, nor is the space for the rows to come.
-const listed = ':is(.ranking-row, tbody tr):not(.gone, .rest)'
+export const cardRows = ':is(.ranking-row, tbody tr):not(.gone, .rest)'
 
 type Before = { places: Map<Element, number>; seen: Map<HTMLElement, DOMRect>; panel: DOMRect }
 type SlideProps = { list: RefObject<HTMLElement | null>; rows: unknown[] }
@@ -63,7 +63,7 @@ export class RowSlide extends Component<SlideProps> {
   override getSnapshotBeforeUpdate(last: SlideProps): Before | null {
     const panel = this.props.list.current
     if (reduced.matches || last.rows === this.props.rows || !panel) return null
-    const rows = [...panel.querySelectorAll<HTMLElement>(listed)]
+    const rows = [...panel.querySelectorAll<HTMLElement>(cardRows)]
     const seen = new Map<HTMLElement, DOMRect>()
     for (const row of rows) {
       const box = row.getBoundingClientRect()
@@ -79,7 +79,7 @@ export class RowSlide extends Component<SlideProps> {
     if (!before || !panel || ![...before.places.keys()].some((row) => row.isConnected)) return
     const frame = panel.getBoundingClientRect()
     const now: [HTMLElement, DOMRect][] = []
-    for (const row of panel.querySelectorAll<HTMLElement>(listed)) {
+    for (const row of panel.querySelectorAll<HTMLElement>(cardRows)) {
       // A row may still be on its way from the last change.
       for (const animation of row.getAnimations()) animation.cancel()
       // Bars grow when a page opens. A row that only moved up among the first ones has shown its bar before.

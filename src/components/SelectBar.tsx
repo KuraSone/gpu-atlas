@@ -89,7 +89,7 @@ export default function SelectBar({
     <div className={'select-bar' + (on ? ' on' : '')} role="region" aria-label={t('选择显卡')} inert={!on}>
       {/* A dialog hides the page around every live element, which would touch the whole page each time. */}
       <span className="select-count" aria-live={on ? 'polite' : undefined}>
-        {chosen.length ? t('已选 <1> 款').replace('<1>', String(chosen.length)) : t('点选榜单里的显卡')}
+        {chosen.length ? t('已选 <1> 款').replace('<1>', String(chosen.length)) : t('点选，或沿方框拖选')}
       </span>
       <div className="tick-all">
         <button disabled={full || limited} onClick={() => set([...new Set([...chosen, ...listed])])}>

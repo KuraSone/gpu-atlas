@@ -4,6 +4,7 @@ import type { CardAction } from '../lib/dialog'
 import { RowSlide } from '../lib/motion'
 import type { ShareData } from '../lib/shareImage'
 import type { Choice } from '../lib/useChoice'
+import { useSweep } from '../lib/useSweep'
 import { cn } from '../lib/utils'
 import FilterBar, { type Base, type Picked } from './FilterBar'
 import type { Stage } from './FullscreenLadder'
@@ -82,6 +83,7 @@ export default function LadderFrame({
 }) {
   const list = useRef<HTMLElement>(null)
   const { shown, selection, remove, apply, showAll } = choice
+  const sweep = useSweep(list, listed, choice)
   const count = conditions.reduce((n, { labels }) => n + labels.length, 0)
   return (
     <div className="layout">
@@ -89,6 +91,7 @@ export default function LadderFrame({
       <article
         className={cn('panel', className, selection.ids && 'selecting')}
         ref={list}
+        {...sweep}
         style={rows.length ? style : undefined}
       >
         <RowSlide list={list} rows={rows} />

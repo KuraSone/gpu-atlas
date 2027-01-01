@@ -381,7 +381,7 @@
   "有些显卡为什么没有分数": "Why a card has no score",
   "每项测试收录的卡不同，可以换一项看看。多数测试一开始只列桌面显卡，笔记本和核显要在筛选里勾选。": "Each test covers different cards, so try another one. Most tests start with desktop cards only. Tick laptops and integrated graphics in the filters.",
   "已选 <1> 款": "<1> selected",
-  "点选榜单里的显卡": "Tap to select",
+  "点选，或沿方框拖选": "Tap or drag the boxes",
   "清空": "Clear",
   "只显示": "Showing only",
   "不看": "Hide",

@@ -51,7 +51,7 @@ export function useSelection(
       setOn(place)
     },
     stop: useCallback(() => setOn(undefined), []),
-    set: (ids) => setTicks({ ...ticks, [place]: ids }),
+    set: (ids) => setTicks((prev) => ({ ...prev, [place]: ids })),
     toggle: useCallback(
       (id) => setTicks((prev) => ({ ...prev, [place]: flip(prev[place] ?? [], id) })),
       [place],

@@ -36,6 +36,23 @@
     max-width: calc(100% - 1.75rem);
   }
 }
+/*
+ * A finger drags along this strip to tick many cards, see src/lib/useSweep.ts. In the ladders it is as high as the row,
+ * which contains its layout. The browser asks the box itself about `touch-action`, not its `::after`.
+ */
+.selecting [data-slot='checkbox'] {
+  touch-action: none;
+}
+.selecting [data-slot='checkbox']::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--inset) + 2.25rem);
+}
+.selecting .specs [data-slot='checkbox']::after {
+  inset: -1.75rem -0.5rem -1.75rem calc(-1 * var(--inset));
+  width: auto;
+}
 .item.ticked,
 .specs tr.ticked {
   background: var(--pale);

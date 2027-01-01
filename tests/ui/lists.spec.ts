@@ -164,19 +164,20 @@ for (const width of [320, 390, 1280])
     await full('games')
   })
 
-test('the heading tells what the metric is in PyTorch, and what it counts', async ({ page }) => {
+test('the heading tells when PyTorch uses the metric, and what it counts', async ({ page }) => {
   const tip = page.locator('.metric-tip')
   const explains = async (metric: string, ...words: string[]) => {
     await page.locator('.metrics button', { hasText: metric }).first().click()
     await page.locator('.headings button, .specs th button').click()
     for (const word of words) await expect(tip).toContainText(word)
+    await expect(tip.locator('code')).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(tip).toHaveCount(0)
   }
-  await explains('TF32', "torch.set_float32_matmul_precision('high')", '稠密 TF32 · FP32 累加')
-  await explains('BF16', 'torch.bfloat16', '稠密 BF16 · FP32 累加')
-  await explains('FP32', 'torch.float32', 'FP32 向量运算')
-  await explains('FP16', 'torch.float16')
+  await explains('TF32', '卷积默认就用 TF32', '稠密 TF32 · FP32 累加')
+  await explains('BF16', 'PyTorch 混合精度选 BF16 后', '稠密 BF16 · FP32 累加')
+  await explains('FP32', 'PyTorch 默认的数据类型', 'FP32 向量运算')
+  await explains('FP16', '不指定类型时用的就是它')
   // Other vendors leave the accumulator open, and the explanation says so.
   await openPage(page, 'library')
   await explains('BF16', '稠密 BF16 · FP32 累加（部分未公布）')

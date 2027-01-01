@@ -386,11 +386,11 @@
   "只显示": "Showing only",
   "不看": "Hide",
   "勾选显卡，再只看、不看、对比或分享它们": "Tick GPUs, then show, hide, compare or share them",
-  "用 FP32 跑计算密集型任务的主要指标，比如没改成半精度的训练。PyTorch 里要手动开启。": "The main figure for compute-heavy work in FP32, such as training without half precision. PyTorch needs it switched on.",
-  "渲染、仿真等通用计算的主要指标。AI 模型大多用半精度，要看 BF16。": "The main figure for rendering, simulation and other general work. Most AI models use half precision, so look at BF16.",
-  "同样看计算密集型任务，适合用 FP16 跑的模型，如 SDXL，以及不支持 BF16 的老显卡。": "Also for compute-heavy work: models that run in FP16, such as SDXL, and older cards without BF16.",
+  "没开混合精度时，计算密集型任务的主要指标。PyTorch 里 FP32 的卷积默认就用 TF32，线性层和注意力的矩阵乘法要手动开启，否则用 FP32。": "The main figure for compute-heavy work without mixed precision. In PyTorch, FP32 convolutions use TF32 by default. The matrix products of linear layers and attention stay in FP32 until you switch TF32 on.",
+  "渲染、仿真等通用计算的主要指标。PyTorch 默认的数据类型，开了混合精度后，归一化、Softmax 和损失函数仍用它，但这些很少是瓶颈。": "The main figure for rendering, simulation and other general work. It is the default type of PyTorch. With mixed precision, normalization, softmax and losses still use it, but they rarely hold a model back.",
+  "同样看计算密集型任务，适合 SDXL 等用 FP16 跑的模型，以及不支持 BF16 的老显卡。PyTorch 在显卡上开混合精度，不指定类型时用的就是它，范围和 BF16 一样。": "Also for compute-heavy work: models that run in FP16, such as SDXL, and older cards without BF16. Mixed precision in PyTorch uses it on a GPU unless you name another type, for the same operations as BF16.",
   "决定模型放不放得下。用 BF16 时，每 10 亿参数约占 2 GB。": "Decides whether a model fits. In BF16, a billion parameters take about 2 GB.",
-  "计算密集型任务的主要指标：扩散模型生图和生视频、大模型预训练和微调。": "The main figure for compute-heavy work: images and videos from diffusion models, pretraining and fine-tuning.",
+  "计算密集型任务的主要指标：扩散模型生图和生视频、大模型预训练和微调。PyTorch 混合精度选 BF16 后，卷积、线性层和注意力的矩阵乘法都用它。": "The main figure for compute-heavy work: images and videos from diffusion models, pretraining and fine-tuning. With mixed precision set to BF16, PyTorch uses it for convolutions, linear layers and the matrix products of attention.",
   "大模型逐字生成的主要指标，如聊天，以及强化学习（RL）的采样。瓶颈是读显存，不是算力。": "The main figure for large models writing text, as in chats and in the sampling of RL. Reading the memory holds them back, not computing.",
   "权重和激活都用 <1>（<2>）": "Weights and activations both in <1> (<2>)"
 }

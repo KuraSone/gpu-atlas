@@ -711,6 +711,21 @@ for (const name of ['compute', 'games'] as const)
   })
 
 for (const name of ['compute', 'games', 'library'] as const)
+  test(`without a tick the whole list is shared, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    const count = await page.locator('.toolbar h2 > :last-child').innerText()
+    await page.locator('.tool.choose').click()
+    await page.locator('.tool.share').click()
+    await expect(page.locator('.share-pane img')).toBeVisible()
+    await expect(page.locator('.share-pages')).toContainText('1–20 / ' + count)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    // Nothing is left to share when a search finds nothing.
+    await page.locator('aside [data-slot=input]').fill('no such card')
+    await expect(page.locator('.tool.share')).toBeDisabled()
+  })
+
+for (const name of ['compute', 'games', 'library'] as const)
   test(`ticked cards are shared in one picture, ${name}`, async ({ page }) => {
     // The page draws it, where the test can read along.
     await page.addInitScript(() => {

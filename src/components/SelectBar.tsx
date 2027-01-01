@@ -96,9 +96,10 @@ export default function SelectBar({
         <ShareImage
           t={t}
           // All of a long list would be one endless picture, so that starts with the first ones.
-          whole={!full}
-          disabled={!on || !firstSection(share(chosen)).rows.length}
-          build={() => share(chosen)}
+          whole={chosen.length > 0 && !full}
+          disabled={!on || !firstSection(share(chosen.length ? chosen : listed.slice(0, 1))).rows.length}
+          // Without a tick nothing is left out, as with the filters.
+          build={() => share(chosen.length ? chosen : listed)}
         />
       </div>
       <Button variant="ghost" size="icon-sm" className="select-close" aria-label={t('取消')} onClick={stop}>

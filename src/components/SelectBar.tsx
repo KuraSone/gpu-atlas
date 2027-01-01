@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Eye, EyeOff, Scale, X } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
+import { everything, type Shown } from '../catalog/shown'
 import { maxPicked } from '../catalog/usePicked'
 import { addLayer } from '../lib/navigation'
 import { firstSection, type ShareData } from '../lib/shareImage'
@@ -8,10 +9,21 @@ import type { Selection } from '../lib/useSelection'
 import ShareImage from './ShareImage'
 import { Button } from './ui/button'
 
+type Action = {
+  label: string
+  icon: ReactNode
+  run: () => void
+  /** Stays on until it is pressed again. */
+  pressed?: boolean
+  disabled?: boolean
+  title?: string
+}
+
 /** Says what can be done with the cards ticked in the list. It rises from the bottom edge while cards are ticked. */
 export default function SelectBar({
   selection: { ids, set, stop },
   listed,
+  shown,
   apply,
   comparable,
   compare,
@@ -21,7 +33,9 @@ export default function SelectBar({
   selection: Selection
   /** Every card of the list, also those further down. */
   listed: string[]
-  apply: (only: boolean, ids: string[]) => void
+  shown: Shown
+  /** Limits the list to the ticked cards, leaves them out, or shows everything again. */
+  apply: (shown: Shown) => void
   /** Those of the cards that have specifications to compare. */
   comparable: (ids: string[]) => ListedGPU[]
   compare: (cards: ListedGPU[]) => void
@@ -49,21 +63,28 @@ export default function SelectBar({
   const cards = comparable(chosen)
   const fits = cards.length === chosen.length && cards.length > 1 && cards.length <= maxPicked
   const full = listed.length > 0 && listed.every((id) => last?.has(id))
-  const finish = (run: () => void) => () => {
-    stop()
-    run()
+  const limited = shown.ids.length > 0
+  const view = (only: boolean) => {
+    const pressed = limited && shown.only === only
+    return { pressed, run: () => apply(pressed ? everything : { only, ids: chosen }) }
   }
-  const actions = [
-    { label: '只看', icon: <Eye />, run: () => apply(true, chosen) },
-    { label: '不看', icon: <EyeOff />, run: () => apply(false, chosen) },
+  const actions: Action[] = [
+    { label: '只看', icon: <Eye />, ...view(true) },
+    { label: '不看', icon: <EyeOff />, ...view(false) },
     {
       label: '对比',
       icon: <Scale />,
-      run: () => compare(cards),
+      run: () => {
+        stop()
+        compare(cards)
+      },
       disabled: !fits,
       title: '选 2 到 4 款有规格资料的显卡来对比',
     },
   ]
+  // What is left of the list when cards are left out or none is ticked. Otherwise the ticked ones.
+  const rest = !chosen.length || (limited && !shown.only)
+  const shared = rest ? listed : chosen
   return (
     <div className={'select-bar' + (on ? ' on' : '')} role="region" aria-label={t('选择显卡')} inert={!on}>
       {/* A dialog hides the page around every live element, which would touch the whole page each time. */}
@@ -71,22 +92,29 @@ export default function SelectBar({
         {chosen.length ? t('已选 <1> 款').replace('<1>', String(chosen.length)) : t('点选榜单里的显卡')}
       </span>
       <div className="tick-all">
-        <button disabled={full} onClick={() => set([...new Set([...chosen, ...listed])])}>
+        <button disabled={full || limited} onClick={() => set([...new Set([...chosen, ...listed])])}>
           {t('全选')}
         </button>
-        <button disabled={!chosen.length} onClick={() => set([])}>
+        <button
+          disabled={!chosen.length}
+          onClick={() => {
+            set([])
+            apply(everything)
+          }}
+        >
           {t('清空')}
         </button>
       </div>
       <div className="select-actions">
-        {actions.map(({ label, icon, run, disabled, title }) => (
+        {actions.map(({ label, icon, run, pressed, disabled, title }) => (
           <Button
             key={label}
             variant="outline"
             className="tool"
             disabled={!chosen.length || disabled}
             title={title && t(title)}
-            onClick={finish(run)}
+            aria-pressed={pressed}
+            onClick={run}
           >
             {icon}
             {t(label)}
@@ -96,13 +124,12 @@ export default function SelectBar({
         <ShareImage
           t={t}
           // All of a long list would be one endless picture, so that starts with the first ones.
-          whole={chosen.length > 0 && !full}
-          disabled={!on || !firstSection(share(chosen.length ? chosen : listed.slice(0, 1))).rows.length}
-          // Without a tick nothing is left out, as with the filters.
-          build={() => share(chosen.length ? chosen : listed)}
+          whole={!rest && (limited || !full)}
+          disabled={!on || !firstSection(share(rest ? listed.slice(0, 1) : chosen)).rows.length}
+          build={() => share(shared)}
         />
       </div>
-      <Button variant="ghost" size="icon-sm" className="select-close" aria-label={t('取消')} onClick={stop}>
+      <Button variant="ghost" size="icon-sm" className="select-close" aria-label={t('关闭')} onClick={stop}>
         <X />
       </Button>
     </div>

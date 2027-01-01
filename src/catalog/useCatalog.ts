@@ -192,9 +192,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
   )
   const allRows = useMemo(() => inOrder(result?.rows ?? []), [result, inOrder])
   const selection = useSelection('ticks', page, shown, (id) => byId.has(id))
-  // Every card can be ticked, so all of them come back for that time.
-  const limit = selection.ids ? everything : shown
-  const rows = useMemo(() => keepShown(allRows, limit, (g) => g.id), [allRows, limit])
+  const rows = useMemo(() => keepShown(allRows, shown, (g) => g.id), [allRows, shown])
   const chosen = useMemo(() => cardsOf(shown.ids), [shown])
   const max = page === 0 ? (rows[asc ? rows.length - 1 : 0]?.values[key] ?? 0) : 0
   return {
@@ -214,7 +212,7 @@ export function useCatalog(page: number, key: string, asc: boolean) {
     chosen,
     hide,
     remove: (id: string) => setShown((prev) => unchoose(prev, id)),
-    apply: (only: boolean, ids: string[]) => setShown(() => ({ only, ids })),
+    apply: (shown: Shown) => setShown(() => shown),
     showAll,
     max,
     counts: result?.counts,

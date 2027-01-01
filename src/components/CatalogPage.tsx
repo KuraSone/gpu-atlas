@@ -108,7 +108,10 @@ export default function CatalogPage({
     clear: () => setBase(),
   }
   const { ids, toggle } = selection
-  const tick = useCallback((g: ListedGPU) => toggle(g.id), [toggle])
+  const limited = shown.ids.length > 0
+  const { hide } = catalog
+  // A limited list follows every tick at once.
+  const tick = useCallback((g: ListedGPU) => (limited ? hide : toggle)(g.id), [limited, hide, toggle])
   const rowProps = (g: ListedGPU, index: number) => ({
     g,
     english: englishRow(index),
@@ -266,7 +269,7 @@ export default function CatalogPage({
         />
         <ShownBar
           only={shown.only}
-          items={ids ? [] : chosenItems}
+          items={chosenItems}
           t={t}
           remove={catalog.remove}
           clear={catalog.showAll}
@@ -282,6 +285,7 @@ export default function CatalogPage({
       </article>
       <SelectBar
         selection={selection}
+        shown={shown}
         listed={rows.map((g) => g.id)}
         apply={catalog.apply}
         comparable={cardsOf}

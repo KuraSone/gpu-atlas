@@ -19,16 +19,14 @@ async function choose(page: Page, names: string[], action: '只看' | '不看') 
   await page.locator('.tool.choose').click()
   for (const name of names) await named(page, name).click()
   await page.locator('.select-bar').getByRole('button', { name: action }).click()
+  await page.locator('.select-close').click()
   await expect(page.locator('.select-bar')).toBeHidden()
 }
-/** Opens the picture of the whole list. Where cards can be ticked, all of them are. */
+/** Opens the picture of the whole list. Where cards can be ticked, none is. */
 async function share(page: Page) {
   const bar = page.locator('.select-bar')
-  if (await page.locator('.tool.choose').count()) {
-    if (!(await bar.isVisible())) await page.locator('.tool.choose').click()
-    const all = bar.getByRole('button', { name: /^(全选|Select all)$/ })
-    if (await all.isEnabled()) await all.click()
-  }
+  if ((await page.locator('.tool.choose').count()) && !(await bar.isVisible()))
+    await page.locator('.tool.choose').click()
   await page.locator('.tool.share').click()
 }
 /** The checklist of the share image. */
@@ -663,14 +661,15 @@ test('ticks outlast a search, and a limited list can be changed', async ({ page 
   await search.fill('')
   await bar.getByRole('button', { name: '只看' }).click()
   await expect(cards(page)).toHaveCount(found + 1)
-  // The others come back while the choice is changed.
-  await page.locator('.tool.choose').click()
-  await expect(bar).toContainText(`已选 ${found + 1} 款`)
-  await named(page, 'B300').click()
+  // A limited list follows every tick. Released, the button brings the others back.
+  await named(page, 'GB200').click()
+  await expect(cards(page)).toHaveCount(found)
   await bar.getByRole('button', { name: '只看' }).click()
-  await expect(cards(page)).toHaveCount(found + 2)
+  await named(page, 'B300').click()
+  await expect(bar).toContainText(`已选 ${found + 1} 款`)
+  await bar.getByRole('button', { name: '只看' }).click()
+  await expect(cards(page)).toHaveCount(found + 1)
   // It ends with the page.
-  await page.locator('.tool.choose').click()
   await openPage(page, 'library')
   await expect(bar).toBeHidden()
   await openPage(page, 'compute')
@@ -691,12 +690,12 @@ for (const name of ['compute', 'games'] as const)
     const names = [1, 3].map((i) => page.locator('.ranking-row .name').nth(i))
     for (const row of names) await row.click()
     const ticked = await Promise.all(names.map((row) => row.locator('b').innerText()))
-    await act('取消')
+    await act('关闭')
     await open()
     await act('不看')
     const shown = async () => (await cards(page).allInnerTexts()).filter((name) => ticked.includes(name))
     await expect.poll(shown).toEqual([])
-    await open()
+    await expect(bar).toContainText('已选 2 款')
     await act('只看')
     await expect(cards(page)).toHaveText(ticked)
     await page.reload()
@@ -708,6 +707,33 @@ for (const name of ['compute', 'games'] as const)
     // Starting over takes the ticks along.
     await page.locator('aside .reset').click()
     await expect(page.locator('article [data-state=checked]')).toHaveCount(0)
+  })
+
+for (const name of ['compute', 'games', 'library'] as const)
+  test(`with some cards left out, the rest is shared, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    const bar = page.locator('.select-bar')
+    const count = Number(await page.locator('.toolbar h2 > :last-child').innerText())
+    const shares = async (total: number) => {
+      await page.locator('.tool.share').click()
+      await expect(page.locator('.share-pages')).toContainText('1–20 / ' + total)
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+    }
+    const names = page.locator('.ranking-row .name, tbody .name')
+    await page.locator('.tool.choose').click()
+    for (const i of [1, 3]) await names.nth(i).click()
+    await bar.getByRole('button', { name: '不看' }).click()
+    await shares(count - 2)
+    // One more leaves the list at once.
+    await names.nth(0).click()
+    await shares(count - 3)
+    // And it is the same after coming back.
+    await bar.getByRole('button', { name: '关闭' }).click()
+    await page.locator('.tool.choose').click()
+    await shares(count - 3)
+    await bar.getByRole('button', { name: '清空' }).click()
+    await shares(count)
   })
 
 for (const name of ['compute', 'games', 'library'] as const)

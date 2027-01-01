@@ -80,8 +80,7 @@ export default function GameLadder({
     setView((prev = firstGameView) => ({ ...openTest(prev.test), base: prev.base }))
     selection.set([])
   }
-  // Every card can be ticked, so all of them come back for that time.
-  const ranked = keepShown(allRanked, ids ? everything : shown, (s) => s.card)
+  const ranked = keepShown(allRanked, shown, (s) => s.card)
   const listed = new Set(allRanked.map((s) => s.card))
   const base = cardOf(view.base)
   const relative = base?.test === view.test
@@ -127,7 +126,12 @@ export default function GameLadder({
     baseAction(s.card === view.base, () => change({ base: s.card === view.base ? '' : s.card })),
   ]
   const openCard = (s: Score) => (s.gpu ? show(s.gpu, actionsOf(s)) : setBare(s))
-  const press = (s: Score) => (ids ? selection.toggle(s.card) : openCard(s))
+  const press = (s: Score) => {
+    if (!ids) openCard(s)
+    // A limited list follows every tick at once.
+    else if (shown.ids.length) change({ shown: hideFrom(shown, s.card) })
+    else selection.toggle(s.card)
+  }
   const bareCard = bare && (
     <ScoreDialog
       name={nameOf(bare)}
@@ -237,7 +241,7 @@ export default function GameLadder({
         <FilterBar t={t} picked={conditions} base={baseChip} />
         <ShownBar
           only={shown.only}
-          items={ids ? [] : chosenItems}
+          items={chosenItems}
           t={t}
           remove={(id) => change({ shown: unchoose(shown, id) })}
           clear={showAll}
@@ -309,7 +313,8 @@ export default function GameLadder({
       <SelectBar
         selection={selection}
         listed={rows.map((s) => s.card)}
-        apply={(only, ids) => change({ shown: { only, ids } })}
+        shown={shown}
+        apply={(shown) => change({ shown })}
         comparable={(ids) => [...new Set(ids.flatMap((id) => cardOf(id)?.gpu ?? []))]}
         compare={compareCards}
         share={shareTicked}

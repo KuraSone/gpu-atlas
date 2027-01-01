@@ -76,7 +76,6 @@ export async function renderImage(
   const site = new URL('./', window.location.href)
   const canvas = document.createElement('canvas')
   const paged = data.sections.length === 1
-  const total = firstSection(data).rows.length
   const sections = data.sections.map((s) => ({
     ...s,
     rows: paged ? s.rows.slice(start, start + size) : s.rows,
@@ -166,9 +165,6 @@ export async function renderImage(
 
   rect(0, 0, width, canvas.height, page)
   text(data.title, pad, 74, Math.min(760, right - pad), 46, ink, true)
-  const range =
-    paged && total > size ? start + 1 + '–' + (start + at(sections, 0).rows.length) + ' / ' + total : ''
-  if (range) text(range, right, 76, 260, 24, muted, false, true)
   if (paged && !isTable)
     text(at(firstSection(data).labels, 1), pad, 126, Math.min(900, right - pad), 26, muted)
   let y = headerHeight
@@ -238,17 +234,21 @@ export async function renderImage(
         } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
         y += headingHeight
       }
+      // Room for the values behind the longest bars. A shorter bar leaves enough by itself.
+      ctx.font = font(27, true)
+      const longest = rows.filter(({ ratio }) => (ratio ?? 0) > 0.8)
+      const behind = 16 + Math.max(0, ...longest.map(({ cells }) => ctx.measureText(at(cells, 0)).width))
       for (const row of rows) {
         const middle = y + rowHeight / 2
         const left = row.rank ? pad + 62 : pad
         if (row.rank) text(row.rank, pad, middle, 54, 25, Number(row.rank) <= 3 ? accent : muted, true)
-        const barLeft = 480
+        const barLeft = 510
         const room = (isTable ? right - columns * colWidth : barLeft) - left - 24
         text(row.name, left, row.detail ? middle - 15 : middle, room, 28, ink, true)
         if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
         if (isTable) row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
         else {
-          const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - 130) * row.ratio)
+          const length = row.ratio == null ? 0 : Math.max(5, (right - barLeft - behind) * row.ratio)
           if (length) bar(barLeft, middle, length, colors[row.color ?? ''] ?? '#12b28b')
           text(at(row.cells, 0), barLeft + (length ? length + 16 : 0), middle, 300, 27, ink, true)
         }

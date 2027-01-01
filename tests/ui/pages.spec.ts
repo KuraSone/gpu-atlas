@@ -1567,6 +1567,37 @@ test('the share image can be cut, paged and saved', async ({ page }) => {
   }
 })
 
+test('the share image says no more than the list, and its bars reach the edge', async ({ page }) => {
+  // Everything drawn into the image, with its distance from the right side.
+  const drawn: { text: string; end: number }[] = []
+  page.on('console', (message) => {
+    const [, end, text] = /^drawn (\S+) (.*)/.exec(message.text()) ?? []
+    if (text) drawn.push({ text, end: Number(end) })
+  })
+  await page.evaluate(() => {
+    const { fillText } = CanvasRenderingContext2D.prototype
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+      const beyond = this.textAlign === 'right' ? 0 : this.measureText(text).width
+      console.log('drawn', this.canvas.width - x - beyond, text)
+      fillText.call(this, text, x, y)
+    }
+  })
+  for (const unit of ['GFLOPS', 'PFLOPS']) {
+    await page.locator('.units button', { hasText: unit }).click()
+    const value = await page.locator('.ranking-row .chart strong').first().innerText()
+    drawn.length = 0
+    await page.locator('.tool.share').click()
+    await expect(page.locator('.share-panel img')).toBeVisible()
+    await expect.poll(() => drawn.some(({ text }) => text === 'GPU Atlas')).toBe(true)
+    // Which part of the ranking it is can be read from the ranks.
+    expect(drawn.filter(({ text }) => /\d–\d/.test(text))).toEqual([])
+    expect(drawn.filter(({ text }) => text.endsWith('…'))).toEqual([])
+    // The margin of the image.
+    expect(Math.abs(drawn.find(({ text }) => text === value)!.end - 56), unit).toBeLessThan(4)
+    await page.keyboard.press('Escape')
+  }
+})
+
 // Steps that end late, after the reader has moved on.
 test('leaving fullscreen before the browser is in it leaves nothing behind', async ({ page }) => {
   await page.evaluate(() => {

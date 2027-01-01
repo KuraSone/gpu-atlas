@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
-import { expect, openPage, pageNames, pages, test } from './site'
+import { expect, openPage, pageNames, pages, test, type PageName } from './site'
 
 const cardNames = (page: Page) => page.locator('article :is(.ranking-row, tbody tr) .name b')
 const cards = (page: Page) => page.locator('.ranking-row .name b')
@@ -740,7 +740,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const)
             return {
               all: moves.length,
               rows: effects.filter((e) => e.target?.matches('.ranking-row')).length,
-              pageParts: effects.filter((e) => e.target?.matches('.hero h1, article.panel > *')).length,
+              pageParts: effects.filter((e) => e.target?.matches('main, .last-page')).length,
               highlights: effects.filter((e) => e.target?.matches('.choices *') && e.pseudoElement).length,
             }
           },
@@ -1063,59 +1063,49 @@ test('hover styles are for a mouse, because an iPhone may take a tap for a hover
 })
 
 for (const width of [390, 1280])
-  test(
-    'a new page slides in from the side of its tab, and its controls stay, at ' + width,
-    async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await page.setViewportSize({ width, height: 844 })
-      // Every page is loaded before it counts.
-      for (const name of pageNames) await openPage(page, name)
-      const order = [
-        'compute',
-        'games',
-        'library',
-        'dies',
-        'compare',
-        'dies',
-        'games',
-        'library',
-        'compute',
-      ] as const
-      for (const [i, name] of order.entries()) {
-        const seen = await page.evaluate(async (index) => {
-          for (const animation of document.getAnimations()) animation.finish()
-          document.querySelectorAll<HTMLElement>('nav button')[index]!.click()
-          // The browser skips what is not on the screen yet, so entrances may start some frames later.
-          for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
-          const moves = document
-            .getAnimations()
+  test('a new page slides over the last one from the side of its tab, at ' + width, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width, height: 844 })
+    // Every page is loaded before it counts.
+    for (const name of pageNames) await openPage(page, name)
+    const turn = (name: PageName) =>
+      page.evaluate(async (index) => {
+        document.querySelectorAll<HTMLElement>('nav button')[index]!.click()
+        // The browser skips what is not on the screen yet, so entrances may start some frames later.
+        for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
+        const main = document.querySelector('main')!
+        return {
+          side: Math.sign(main.getBoundingClientRect().left + main.clientWidth / 2 - innerWidth / 2),
+          // Bars that grow again, and controls that move on their own.
+          others: main
+            .lastElementChild!.getAnimations({ subtree: true })
             .filter((a) => !(a instanceof CSSTransition))
-            .map((a) => a.effect as KeyframeEffect)
-            // The mark below the tabs and the fans move as well.
-            .filter((e) => e.target?.closest('main') && !e.target.closest('.gpu'))
-          const slides = moves.filter((e) => String(e.getKeyframes()[0]!.transform).startsWith('translateX'))
-          return {
-            sides: slides.map((e) =>
-              Math.sign(parseFloat(String(e.getKeyframes()[0]!.transform).slice('translateX('.length))),
-            ),
-            // Bars that grow again, or a card or control that moves.
-            others: moves
-              .filter(
-                (e) =>
-                  !slides.includes(e) || e.target!.matches('aside, .panel, .toolbar, .choices, .filter-bar'),
-              )
-              .map((e) => e.target!.outerHTML.slice(0, 80)),
-            title: slides.some((e) => e.target!.matches('h1')),
-            list: slides.some((e) => e.target!.matches('article.panel > *')),
-            wide: document.documentElement.scrollWidth > innerWidth,
-          }
-        }, pages[name])
-        const from = pages[i ? order[i - 1]! : 'compare']
-        expect(new Set(seen.sides), name).toEqual(new Set([Math.sign(pages[name] - from)]))
-        expect(seen, name).toMatchObject({ others: [], title: true, list: true, wide: false })
-      }
-    },
-  )
+            .map((a) => (a.effect as KeyframeEffect).target!.outerHTML.slice(0, 80)),
+          lastPages: document.querySelectorAll('.last-page').length,
+          top: scrollY,
+          wide: document.documentElement.scrollWidth > innerWidth,
+        }
+      }, pages[name])
+    const rest = () => expect(page.locator('.last-page, .turning')).toHaveCount(0)
+    await rest()
+    let from = pages.compare
+    for (const name of ['compute', 'games', 'library', 'dies', 'games', 'library', 'compute'] as const) {
+      await page.evaluate(() => scrollTo(0, 600))
+      expect(await turn(name), name).toEqual({
+        side: Math.sign(pages[name] - from),
+        others: [],
+        lastPages: 1,
+        top: 0,
+        wide: false,
+      })
+      await rest()
+      from = pages[name]
+    }
+    // A reader who changes their mind half way gets one sheet at a time, and the last page chosen.
+    for (const name of ['games', 'dies', 'library'] as const) expect((await turn(name)).lastPages).toBe(1)
+    await rest()
+    await expect(page.locator('nav button').nth(pages.library)).toHaveAttribute('aria-current', 'page')
+  })
 
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {
   const tab = page.locator('nav button').nth(pages.dies)

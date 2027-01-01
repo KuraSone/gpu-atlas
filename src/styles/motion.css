@@ -1,4 +1,4 @@
-/* Every animation of the page, apart from the ones in src/lib/motion.ts and dialogMotion.ts. Readers who ask for less motion get none. */
+/* Every animation of the page, apart from the ones in src/lib/motion.ts, pageTurn.ts and dialogMotion.ts. Readers who ask for less motion get none. */
 @keyframes grow-right {
   from {
     transform: scaleX(0);
@@ -45,6 +45,34 @@
   syntax: '<number>';
   inherits: true;
   initial-value: 0;
+}
+/* While one page slides over the other. See src/lib/pageTurn.ts. */
+.turning {
+  overflow: clip;
+}
+.turning > main {
+  position: relative;
+  z-index: 2;
+}
+/* The sheet reaches from edge to edge, and below a short page too. */
+.turning > main::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  inset: 0 calc(50% - 50vw) -100vh;
+  background: var(--bg);
+  box-shadow: 0 0 2.5rem rgb(0 0 0 / var(--shade));
+}
+.last-page {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--bg);
+}
+.last-page * {
+  animation: none !important;
+  transition: none !important;
 }
 /* The copy of a row that a filter took away, below the rows that take its place. See RowSlide. */
 .gone {

@@ -1,5 +1,6 @@
 import { EyeOff, Minus, Plus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import display from '../data/catalog/display.json'
 import { gpus, type ListedGPU } from './catalog/data'
 import { sections } from './catalog/sections'
@@ -29,8 +30,8 @@ import type { Language } from './i18n'
 import { useLanguage } from './i18n/useLanguage'
 import { at } from './lib/at'
 import { baseAction, show, type CardAction } from './lib/dialog'
-import { usePageSlide } from './lib/motion'
 import { openPage, startNavigation } from './lib/navigation'
+import { PageTurn } from './lib/pageTurn'
 import { chipAtlasPage, gameLadderPage, warmPages } from './lib/pages'
 import { load, save } from './lib/stored'
 import { useCompact } from './lib/useCompact'
@@ -89,7 +90,6 @@ export default function App({ language }: { language: Language }) {
   )
 
   const main = useRef<HTMLElement>(null)
-  usePageSlide(main, display.tabs.indexOf(page))
 
   const compact = useCompact()
   const [filtersOpen, expandFilters] = useFilters(compact)
@@ -110,7 +110,8 @@ export default function App({ language }: { language: Language }) {
       : undefined
 
   const go = (next: number) => {
-    setPage(next)
+    // The last page leaves from where it was scrolled to.
+    flushSync(() => setPage(next))
     openPage(next)
     show(null)
     window.scrollTo(0, 0)
@@ -215,6 +216,7 @@ export default function App({ language }: { language: Language }) {
             )}
           </main>
         </Measure>
+        <PageTurn main={main} tab={display.tabs.indexOf(page)} />
         {!fullscreen && <BackToTop t={t} />}
         <Dialogs page={page} actionsOf={actionsOf} t={t} nameOf={nameOf} subtitle={subtitle} />
       </div>

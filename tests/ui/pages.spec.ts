@@ -1063,7 +1063,7 @@ test('hover styles are for a mouse, because an iPhone may take a tap for a hover
 })
 
 for (const width of [390, 1280])
-  test('a new page slides over the last one from the side of its tab, at ' + width, async ({ page }) => {
+  test('a new page pushes the last one out from the side of its tab, at ' + width, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width, height: 844 })
     // Every page is loaded before it counts.
@@ -1074,8 +1074,12 @@ for (const width of [390, 1280])
         // The browser skips what is not on the screen yet, so entrances may start some frames later.
         for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
         const main = document.querySelector('main')!
+        const moved = (e: Element) => new DOMMatrix(getComputedStyle(e).transform).e
+        const [sheet, shift] = [moved(document.querySelector('.last-page')!), moved(main)]
         return {
-          side: Math.sign(main.getBoundingClientRect().left + main.clientWidth / 2 - innerWidth / 2),
+          side: Math.sign(shift),
+          // Side by side, with neither a gap nor an overlap.
+          apart: Math.abs(Math.round(Math.abs(shift - sheet) - innerWidth)),
           // Bars that grow again, and controls that move on their own.
           others: main
             .lastElementChild!.getAnimations({ subtree: true })
@@ -1093,6 +1097,7 @@ for (const width of [390, 1280])
       await page.evaluate(() => scrollTo(0, 600))
       expect(await turn(name), name).toEqual({
         side: Math.sign(pages[name] - from),
+        apart: 0,
         others: [],
         lastPages: 1,
         top: 0,

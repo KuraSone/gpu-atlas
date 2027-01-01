@@ -1,4 +1,4 @@
-// A new page slides over the last one like a sheet of paper, from the side its tab is on. The last one gives way a little.
+// The pages lie side by side like their tabs. A new one pushes the last one out of the window.
 import { Component, type RefObject } from 'react'
 import { spring } from './spring'
 
@@ -39,7 +39,7 @@ function copyInView(node: Element): Element {
 }
 
 type Props = { main: RefObject<HTMLElement | null>; tab: number }
-type Last = { sheet: HTMLElement; start: string }
+type Last = { sheet: HTMLElement; shift: number }
 
 /** A class, because only a class can look at the page right before it changes. */
 export class PageTurn extends Component<Props> {
@@ -50,15 +50,14 @@ export class PageTurn extends Component<Props> {
     if (reduced.matches || last.tab === this.props.tab || !main || !main.matches('.wrap')) return null
     const box = main.getBoundingClientRect()
     // It may still be on its way.
-    const { transform } = getComputedStyle(main)
     const copy = copyInView(main) as HTMLElement
-    const shift = new DOMMatrix(transform).e
+    const shift = new DOMMatrix(getComputedStyle(main).transform).e
     copy.style.cssText = `position: absolute; margin: 0; top: ${box.top}px; left: ${box.left - shift}px; width: ${box.width}px`
     const sheet = document.createElement('div')
     sheet.className = 'last-page'
     sheet.inert = true
     sheet.append(copy)
-    return { sheet, start: transform }
+    return { sheet, shift }
   }
 
   override componentDidUpdate(last: Props, _state: unknown, before: Last | null) {
@@ -66,15 +65,15 @@ export class PageTurn extends Component<Props> {
     const app = main?.parentElement
     if (!before || !main || !app) return
     this.stop()
-    const { sheet, start } = before
-    const way = Math.sign(this.props.tab - last.tab)
+    const { sheet, shift } = before
+    const way = Math.sign(this.props.tab - last.tab) * innerWidth
     const timing = spring(0.55)
     app.append(sheet)
     app.classList.add('turning')
-    const end = `translateX(${-30 * way}vw)`
+    const at = (x: number) => ({ transform: `translateX(${x}px)` })
     const moves = [
-      sheet.animate([{ transform: start }, { transform: end }], { ...timing, fill: 'forwards' }),
-      main.animate([{ transform: `translateX(${100 * way}vw)` }, { transform: 'none' }], timing),
+      sheet.animate([at(shift), at(-way)], { ...timing, fill: 'forwards' }),
+      main.animate([at(shift + way), at(0)], timing),
     ]
     this.stop = () => {
       this.stop = () => {}

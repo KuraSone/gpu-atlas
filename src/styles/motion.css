@@ -46,29 +46,14 @@
   inherits: true;
   initial-value: 0;
 }
-/* While one page slides over the other. See src/lib/pageTurn.ts. */
+/* While one page pushes the other out. See src/lib/pageTurn.ts. */
 .turning {
   overflow: clip;
-}
-.turning > main {
-  position: relative;
-  z-index: 2;
-}
-/* The sheet reaches from edge to edge, and below a short page too. */
-.turning > main::before {
-  content: '';
-  position: absolute;
-  z-index: -3;
-  inset: 0 calc(50% - 50vw) -100vh;
-  background: var(--bg);
-  box-shadow: 0 0 2.5rem rgb(0 0 0 / var(--shade));
 }
 .last-page {
   position: fixed;
   inset: 0;
-  z-index: 1;
   overflow: hidden;
-  background: var(--bg);
 }
 .last-page * {
   animation: none !important;

@@ -26,7 +26,7 @@
         "GT200B"
       ],
       "divisor": 12,
-      "source": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf"
+      "source": "nvidia-com-c80e8c173f"
     },
     {
       "chips": [
@@ -35,7 +35,7 @@
       ],
       "category": "consumer",
       "divisor": 8,
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
     },
     {
       "chips": [
@@ -53,7 +53,7 @@
         "GF110"
       ],
       "divisor": 2,
-      "source": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf"
+      "source": "nvidia-com-227b87d493"
     },
     {
       "chips": [
@@ -66,7 +66,7 @@
         "GF119"
       ],
       "divisor": 12,
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
     },
     {
       "chips": [
@@ -76,14 +76,14 @@
         "GK208"
       ],
       "divisor": 24,
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units"
     },
     {
       "chips": [
         "GK110"
       ],
       "divisor": 24,
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units",
       "productIds": [
         "gtx-780-desktop-3gb-gddr5",
         "gtx-780-desktop-6gb-gddr5",
@@ -105,7 +105,7 @@
         "GK210"
       ],
       "divisor": 3,
-      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf"
+      "source": "nvidia-com-795329a4be"
     }
   ],
   "noFp64": {
@@ -114,10 +114,10 @@
       "1.1",
       "1.2"
     ],
-    "source": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf"
+    "source": "nvidia-com-c80e8c173f"
   },
-  "noL2Source": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf",
-  "boostSource": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf",
+  "noL2Source": "nvidia-com-227b87d493",
+  "boostSource": "nvidia-com-49c077058a",
   "reasons": {
     "boost_mhz": "{legacy.reasons.boost_mhz}",
     "fp64": "{legacy.reasons.fp64}",
@@ -813,7 +813,7 @@
         "gt-740-desktop-2gb-ddr3",
         "gt-730-desktop-2gb-ddr3-v2"
       ],
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units",
       "reason": "noBoost"
     },
     {
@@ -826,7 +826,7 @@
         "quadro-k5000-desktop-4gb-gddr5",
         "nvs-510-desktop-2gb-ddr3"
       ],
-      "source": "https://at-web1.www.anandtech.com/print/6813/nvidia-launches-quadro-k4000-k2000-k2000d-k600",
+      "source": "at-web1-www-anandtech-com-6bc7ad9a9d",
       "reason": "noBoost"
     },
     {
@@ -836,7 +836,7 @@
         "grid-k340-x4-multi-4gb-gddr5",
         "grid-k520-x2-multi-8gb-gddr5"
       ],
-      "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+      "source": "wikipedia-list-of-nvidia-graphics-processing-units",
       "reason": "noBoost"
     },
     {
@@ -845,7 +845,7 @@
         "tesla-k20-pcie-5gb-gddr5",
         "tesla-k20x-pcie-6gb-gddr5"
       ],
-      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/gpu-boost-tesla-k40-app-note.pdf",
+      "source": "nvidia-com-b9023358ba",
       "reason": "noTeslaBoost"
     }
   ],
@@ -857,7 +857,7 @@
     "chips": [
       "GF108"
     ],
-    "source": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf",
+    "source": "nvidia-com-49c077058a",
     "formula": "{legacy.partition.formula}",
     "excludedIds": [
       "gt-635m-laptop-2gb-ddr3",

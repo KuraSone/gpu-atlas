@@ -1,16 +1,16 @@
 {
   "sources": {
-    "bridge": "https://www.nvidia.com/en-us/products/workstations/nvlink-bridges/",
-    "compare": "https://gcp-cdnx.nvidia.com/en-gb/geforce/graphics-cards/compare/",
-    "turing": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
-    "mx": "https://www.notebookcheck.net/NVIDIA-GeForce-MX570-GPU-Benchmarks-and-Specs.586934.0.html",
-    "ada": "https://www.techpowerup.com/299107/jensen-confirms-nvlink-support-in-ada-lovelace-is-gone",
-    "teslaV100": "https://www.nvidia.com/en-us/data-center/v100./",
-    "pascal": "https://developer.nvidia.com/blog/inside-pascal/",
-    "quadroMobile": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf#page=2",
-    "adaWorkstation": "https://www.nvidia.com/en-us/products/workstations/rtx-6000/",
-    "adaException": "https://www.nvidia.com/en-us/products/workstations/rtx-4000/",
-    "ampereWorkstation": "https://www.nvidia.com/en-us/products/workstations/rtx-a400/"
+    "bridge": "nvidia-com-9b8e1721da",
+    "compare": "gcp-cdnx-nvidia-com-b851efe27c",
+    "turing": "nvidia-com-5001941ecf",
+    "mx": "notebookcheck-net-6610eee42b",
+    "ada": "techpowerup-com-cfe6181f10",
+    "teslaV100": "nvidia-com-2a22c41e00",
+    "pascal": "developer-nvidia-com-d18c41ebbf",
+    "quadroMobile": "nvidia-com-35a606085f",
+    "adaWorkstation": "nvidia-com-23da20c675",
+    "adaException": "nvidia-com-7b78a8f0c6",
+    "ampereWorkstation": "nvidia-rtx-a400"
   },
   "formats": [
     [

@@ -1,7 +1,6 @@
 import { say } from '../i18n/messages'
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
-import rates from '../../data/catalog/throughput.json'
 import { amdSpecs } from './amdSpecs'
 import { architecture } from './architectures'
 import { inspectField } from './audit'
@@ -12,10 +11,11 @@ import { dSeriesTf32Ids, sharedFp32Ids } from './derivedPeaks'
 import { attributes, metrics } from './fields'
 import { intelSpecs } from './intelSpecs'
 import { legacySpecs } from './legacySpecs'
-import { resolveSources } from './links'
+import { resolveSource, resolveSources } from './links'
 import { measuredSpecs } from './measuredSpecs'
 import { moddedCards, originalByMod } from './moddedCards'
-import { inGroup, modelPatterns } from './modelPatterns'
+import { inGroup } from './modelPatterns'
+import { nvidiaRules, ratesOf } from './nvidia'
 import { preferOfficial } from './officialSpecs'
 import { boardOverrides } from './productSpecs'
 import { renderingEvidence } from './rendering'
@@ -27,8 +27,9 @@ import { videoOutputFor } from './videoOutputs'
 export type { GPU }
 export { dSeriesTf32Ids, sharedFp32Ids }
 
-const limited: Record<string, { baseId: string; divisor: number; inherit?: boolean }> = rates.limited
-const models = modelPatterns(rates.models)
+const limited: Record<string, { baseId: string; inherit?: boolean }> = nvidiaRules.limited
+const sameClockNames = new RegExp(nvidiaRules.sameClock)
+const sameClockSource = resolveSource(nvidiaRules.sameClockSource)
 
 function enrich(g: GPU) {
   const attrs: Record<string, string> = {}
@@ -90,8 +91,9 @@ function addLimitedTf32(g: GPU) {
   const base = g.modded ? originalByMod.get(g.id) : g
   const limit = base && limited[base.id]
   if (!limit) return
-  const { baseId, divisor } = limit
-  const standardCard = originals.get(baseId)!
+  const standardCard = originals.get(limit.baseId)!
+  const { aiTops, ratio } = ratesOf(base)
+  const divisor = ratio(aiTops!.field)
   if (base.values.ai_tops == null) return
   const written = writeSpec(
     g,
@@ -115,7 +117,7 @@ function addLimitedTf32(g: GPU) {
 // Compare dense TF32 and FP32 at the same clock, after mobile clock corrections.
 // Both peaks share one source category, because these GeForce cards run them at the same rate.
 function matchSameClock(g: GPU) {
-  if (g.category !== 'consumer' || !models.sameClock.test(g.name) || inGroup(g, 'restricted')) return
+  if (g.category !== 'consumer' || !sameClockNames.test(g.name) || inGroup(g, 'restricted')) return
   if (!architecture(g.arch).sameClock) return
   if (g.values.fp32 != null) {
     const category =
@@ -128,7 +130,7 @@ function matchSameClock(g: GPU) {
       {
         value: g.values.fp32,
         status: 'same_clock',
-        sources: [...at(g.evidence, 'fp32'), rates.paper],
+        sources: [...at(g.evidence, 'fp32'), sameClockSource],
       },
       'replaceEstimate',
     )
@@ -144,7 +146,7 @@ function matchSameClock(g: GPU) {
       {
         value: g.values.tf32,
         status: 'same_clock',
-        sources: [...at(g.evidence, 'tf32'), rates.paper],
+        sources: [...at(g.evidence, 'tf32'), sameClockSource],
       },
       'replaceEstimate',
     )

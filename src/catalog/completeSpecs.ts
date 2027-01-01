@@ -1,20 +1,15 @@
-import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { fitsCard, type CardMatch } from './cardRules'
-import { inGroup, modelRules, names } from './modelPatterns'
+import { inGroup, modelRules } from './modelPatterns'
 import { writeSpec, inputSources } from './specWriter'
 import { chips as chipCatalog } from './chipSpecs'
 import rules from '../../data/catalog/boardRules.json'
 import perProductSpecs from '../../data/sources/board-specs.json'
 import { resolveSource } from './links'
-import silicon from '../../data/catalog/silicon.json'
-import computeCapabilities from '../../data/catalog/computeCapabilities.json'
-import docs from '../../data/catalog/completion.json'
-import { volta, cuda } from './nvidiaDocs'
+import { capabilityOf, nvidiaRules, ratesOf, sparsePairs, unitSpecs } from './nvidia'
 import type { GPU } from './data'
 import { isNvidia } from './vendors'
 
-const { blackwell, ada, smTable, turing, gaPaper, ampere } = docs
 export type BoardSpec = CardMatch & {
   source: string
   values?: Record<string, number | undefined>
@@ -31,40 +26,10 @@ const boardSpecs: Record<
   'priority' | 'reference' | 'fallback' | 'final',
   Record<string, BoardSpec[]>
 > = perProductSpecs
-export type Profile = {
-  cores: number
-  smSource?: string
-  fp64?: number
-  completeFp64?: boolean
-  tensor?: number
-  completeTensor?: boolean
-  tensorSource?: string
-  generation?: string
-  generationSource?: string
-  rt: boolean
-  completeRt?: boolean
-  sparsePaper?: string
-  pairs?: Record<string, string | undefined>
-  pro?: { fp8: boolean; fp4: boolean; blackwell: boolean }
-  voltaRatio?: number
-  quadroRatio?: number
-  turing?: boolean
-  dp4a?: number
-  fp6OfFp4?: number
-  oem?: boolean
-  int4Divisor?: number
-  int4Ratio?: number
-}
-const profiles: Record<string, Profile> = computeCapabilities
-const tensorSources: Record<string, string> = { volta, blackwell, ada, cuda }
-const rtPattern = new RegExp(silicon.rtPattern)
-const { professional } = silicon
-
 // Apply after all source overrides. Never replace an existing measurement or an explicit exclusion.
 export function completeSpecs(g: GPU) {
   if (g.modded || g.form === 'console' || !isNvidia(g)) return g
   const { values: v, state, name, form } = g
-  const cc = g.attrs?.cc ?? ''
   function put(
     k: string,
     n: number,
@@ -110,15 +75,6 @@ export function completeSpecs(g: GPU) {
   }
   rules.fallback.forEach(apply)
   boardSpecs.fallback[g.id]?.forEach(apply)
-  const ccProfile = profiles[cc]
-  if (g.attrs && !g.attrs.tensor_gen && ccProfile?.generation && ccProfile.generationSource) {
-    writeSpec(g, 'tensor_gen', {
-      value: ccProfile.generation,
-      status: 'derived',
-      sources: inputSources(g, ['cc'], ccProfile.generationSource),
-      formula: say('formula.tensorGeneration', g.arch, cc),
-    })
-  }
   rules.final.forEach(apply)
   boardSpecs.final[g.id]?.forEach(apply)
   if (
@@ -132,90 +88,54 @@ export function completeSpecs(g: GPU) {
       'bus_bits',
     ])
   }
-  const profile: Partial<Profile> = profiles[cc] ?? {}
-  const { cores, fp64, pro, sparsePaper, pairs } = profile
-  if (v.cuda_cores && cores && v.cuda_cores % cores === 0)
-    put('sm', v.cuda_cores / cores, profile.smSource ?? smTable, say('formula.sm', cores, cc), [
-      'cuda_cores',
-      'cc',
+  unitSpecs(g, 'missing', (k, n, formula, inputs, source) => put(k, n, source ?? '', formula, inputs))
+  const family = capabilityOf(g)
+  if (!v.fp32 || !family) return g
+  const { rated, dp4a, fp6OfFp4, cores, tensor = 0 } = family
+  const source = (k: keyof typeof family.sources) => resolveSource(family.sources[k] ?? '')
+  const ofFp32 = (k: string, ratio: number, url: string) =>
+    put(k, v.fp32! * ratio, url, say('formula.seriesRatio', ratio), ['fp32', 'cc'])
+  // Every SM has its tensor cores, so nothing limits the card to a part of the rates of its class.
+  const whole = !!v.tensor && v.tensor * cores === v.cuda_cores! * tensor
+  const rates = ratesOf(g)
+  if (rated && whole && fitsCard(rated, g)) {
+    const { fp16_acc32: fp16 = 0, ...others } = rates.dense
+    ofFp32('fp16_acc32', fp16, rates.source('fp16_acc32'))
+    for (const [k, ratio] of Object.entries(others)) {
+      if (k === 'int4') continue
+      if (['fp8_acc32', 'fp4_acc32'].includes(k)) ofFp32(k, ratio, rates.source(k))
+      else if (v.fp16_acc32) {
+        const formula = family.int8Reason ?? say('formula.professionalFp16', ratio / fp16)
+        put(k, (v.fp16_acc32 * ratio) / fp16, rates.source(k), formula, ['fp16_acc32'])
+      }
+    }
+  }
+  const { fourGpuBf16, geforceRates } = nvidiaRules
+  if (fitsCard(fourGpuBf16, g) && v.fp16_acc32)
+    put('bf16_acc32', v.fp16_acc32, resolveSource(fourGpuBf16.source), say('formula.fourGpuBf16'), [
+      'fp16_acc32',
     ])
-  if (cores && v.sm && v.sm * cores === v.cuda_cores) {
-    if (profile.tensor && profile.completeTensor !== false) {
-      const count = profile.tensor
-      put(
-        'tensor',
-        v.sm * count,
-        at(tensorSources, profile.tensorSource ?? 'cuda'),
-        say('formula.tensor', count),
-        ['sm', 'cc'],
-      )
-    }
-    if (profile.rt && profile.completeRt !== false && rtPattern.test(name))
-      put('rt', v.sm, blackwell, say('formula.rt'), ['sm', 'cc'])
-  }
-  if (!v.fp32) {
-    return g
-  }
-  const ratio = (k: string, r: number, url: string) =>
-    put(k, v.fp32! * r, url, say('formula.seriesRatio', r), ['fp32', 'cc'])
-  if (fp64 && profile.completeFp64 !== false)
-    put('fp64', v.fp32 / fp64, profile.turing ? turing : cuda, say('formula.fp64', cc, fp64), ['fp32', 'cc'])
-  if (profile.voltaRatio && v.tensor) ratio('fp16_acc32', profile.voltaRatio, volta)
-  if (profile.quadroRatio && name.startsWith(names.quadroRtx)) ratio('fp16_acc32', profile.quadroRatio, ada)
-  // Professional RTX ratios differ from GeForce. Avoid restricted, OEM and server SKUs.
-  if (
-    g.category === 'workstation' &&
-    ['desktop', 'laptop'].includes(form) &&
-    name.startsWith(names.professional) &&
-    pro &&
-    v.tensor &&
-    v.tensor * professional.cudaPerTensor === v.cuda_cores &&
-    !silicon.skipRatiosIds.includes(g.id)
-  ) {
-    const paper = pro.blackwell ? blackwell : ada
-    ratio('fp16_acc32', professional.fp16, paper)
-    if (v.fp16_acc32) {
-      for (const [k, r] of Object.entries(professional.ratios))
-        put(k, v.fp16_acc32 * r, paper, say('formula.professionalFp16', r), ['fp16_acc32'])
-    }
-    if (pro.fp8) ratio('fp8_acc32', professional.fp8, paper)
-    if (pro.fp4) ratio('fp4_acc32', professional.fp4, paper)
-  }
-  if (silicon.multiBF16Ids.includes(g.id) && v.fp16_acc32)
-    put('bf16_acc32', v.fp16_acc32, ada, say('formula.fourGpuBf16'), ['fp16_acc32'])
-  if (profile.dp4a)
-    put('int8_dp4a', profile.dp4a * v.fp32, docs.pascalDP4A, say('formula.dp4a'), ['fp32', 'cc'])
-  if (
-    profile.oem &&
-    silicon.oemIds.includes(g.id) &&
-    v.tensor &&
-    v.tensor * professional.cudaPerTensor === v.cuda_cores
-  ) {
-    for (const [key, r] of Object.entries(silicon.oemRatios)) ratio(key, r, gaPaper)
-  }
-  if (profile.quadroRatio && name.startsWith(names.quadroRtx) && v.fp16_acc32)
-    put('int8', 2 * v.fp16_acc32, ada, silicon.quadroReason, ['fp16_acc32'])
-  if (v.int4_sparse && profile.int4Divisor)
-    put('int4', v.int4_sparse / profile.int4Divisor, ampere, say('formula.sparseInt4'), ['int4_sparse'])
-  if (v.int8 && profile.int4Ratio && modelRules.rtx.test(name))
-    put('int4', profile.int4Ratio * v.int8, ada, say('formula.int4FromInt8'), ['int8'])
+  if (dp4a) put('int8_dp4a', dp4a * v.fp32, source('dp4a'), say('formula.dp4a'), ['fp32', 'cc'])
+  if (fitsCard(geforceRates, g) && whole)
+    for (const [k, ratio] of Object.entries(rates.dense))
+      if (k !== 'int4') ofFp32(k, ratio, resolveSource(geforceRates.source))
+  if (v.int4_sparse && family.sources.int4)
+    put('int4', v.int4_sparse / 2, source('int4'), say('formula.sparseInt4'), ['int4_sparse'])
+  if (v.int8 && rates.dense.int4 && modelRules.rtx.test(name))
+    put('int4', 2 * v.int8, source('int4'), say('formula.int4FromInt8'), ['int8'])
   // Only infer 2:4 peaks for families with matching dense/sparse throughput tables.
   if (
-    pairs &&
-    sparsePaper &&
+    family.sources.sparse &&
     v.tensor &&
     !inGroup(g, 'restricted') &&
     !inGroup(g, 'server') &&
-    !silicon.skipRatiosIds.includes(g.id)
+    !nvidiaRules.skipSparseIds.includes(g.id)
   ) {
-    for (const [precision, key] of Object.entries(pairs)) {
-      if (!key) continue
-      const dense = v[key]
-      if (dense) put(precision + '_sparse', 2 * dense, sparsePaper, say('formula.sparse'), [key, 'cc'])
-    }
+    for (const [k, dense] of sparsePairs)
+      if (v[dense]) put(k, 2 * v[dense], source('sparse'), say('formula.sparse'), [dense, 'cc'])
   }
   // CUTLASS lists FP6 at the FP8 rate on GB20x dies.
-  if (profile.fp6OfFp4 && v.fp4_acc32)
-    put('fp6_acc32', v.fp4_acc32 * profile.fp6OfFp4, docs.cutlass, say('formula.fp6'), ['fp4_acc32'])
+  if (fp6OfFp4 && v.fp4_acc32)
+    put('fp6_acc32', v.fp4_acc32 * fp6OfFp4, source('fp6'), say('formula.fp6'), ['fp4_acc32'])
   return g
 }

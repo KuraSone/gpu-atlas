@@ -2,223 +2,267 @@
   "1.0": {
     "cores": 8,
     "rt": false,
-    "smSource": "https://www.nvidia.com/content/PDF/Geforce_8800/GeForce_8800_GPU_Architecture_Technical_Brief.pdf",
-    "paper": "https://www.nvidia.com/content/PDF/Geforce_8800/GeForce_8800_GPU_Architecture_Technical_Brief.pdf"
+    "sources": {
+      "sm": "nvidia-com-07d189a517",
+      "paper": "nvidia-com-07d189a517"
+    }
   },
   "1.1": {
     "cores": 8,
     "rt": false,
-    "smSource": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    "sources": {
+      "sm": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
   },
   "1.2": {
     "cores": 8,
     "rt": false,
-    "smSource": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    "sources": {
+      "sm": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
   },
   "1.3": {
     "cores": 8,
     "rt": false,
-    "smSource": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf",
-    "paper": "https://www.nvidia.com/docs/io/55506/geforce_gtx_200_gpu_technical_brief.pdf"
+    "sources": {
+      "sm": "nvidia-com-c80e8c173f",
+      "paper": "nvidia-com-c80e8c173f"
+    }
   },
   "2.0": {
     "cores": 32,
     "rt": false,
-    "smSource": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf",
-    "paper": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidia_fermi_compute_architecture_whitepaper.pdf"
+    "sources": {
+      "sm": "nvidia-com-227b87d493",
+      "paper": "nvidia-com-227b87d493"
+    }
   },
   "2.1": {
     "cores": 48,
     "rt": false,
-    "smSource": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+    "sources": {
+      "sm": "wikipedia-list-of-nvidia-graphics-processing-units"
+    }
   },
   "3.0": {
     "cores": 192,
     "rt": false,
-    "smSource": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf",
-    "paper": "https://www.nvidia.com/content/PDF/product-specifications/GeForce_GTX_680_Whitepaper_FINAL.pdf"
+    "sources": {
+      "sm": "nvidia-com-49c077058a",
+      "paper": "nvidia-com-49c077058a"
+    }
   },
   "3.5": {
     "cores": 192,
     "rt": false,
-    "smSource": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf",
-    "paper": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf"
+    "sources": {
+      "sm": "nvidia-com-795329a4be",
+      "paper": "nvidia-com-795329a4be"
+    }
   },
   "3.7": {
     "cores": 192,
     "rt": false,
-    "smSource": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf",
-    "paper": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NVIDIA-Kepler-GK110-GK210-Architecture-Whitepaper.pdf"
+    "sources": {
+      "sm": "nvidia-com-795329a4be",
+      "paper": "nvidia-com-795329a4be"
+    }
   },
   "5.0": {
     "cores": 128,
     "fp64": 32,
     "rt": false,
-    "paper": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html#arithmetic-instructions"
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "paper": "docs-nvidia-com-5568e92b9e"
+    }
   },
   "5.2": {
     "cores": 128,
     "fp64": 32,
     "rt": false,
-    "paper": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html#arithmetic-instructions"
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "paper": "docs-nvidia-com-5568e92b9e"
+    }
   },
   "6.0": {
     "cores": 64,
     "fp64": 2,
-    "completeFp64": false,
     "rt": false,
-    "paper": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html#arithmetic-instructions"
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "paper": "docs-nvidia-com-5568e92b9e"
+    }
   },
   "6.1": {
     "cores": 128,
     "fp64": 32,
     "rt": false,
-    "paper": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html#arithmetic-instructions",
-    "dp4a": 4
+    "dp4a": 4,
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "paper": "docs-nvidia-com-5568e92b9e",
+      "dp4a": "developer-nvidia-com-373be1bfee"
+    }
   },
   "7.0": {
     "cores": 64,
     "fp64": 2,
     "tensor": 8,
-    "tensorSource": "volta",
-    "generation": "1",
-    "generationSource": "https://docs.nvidia.com/ai-enterprise/release-7/latest/reference/glossary.html",
     "rt": false,
-    "paper": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/volta-architecture-whitepaper.pdf",
-    "voltaRatio": 8
+    "rated": {
+      "architectures": [
+        "Volta"
+      ]
+    },
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "nvidia-com-03a28ef88c",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "paper": "nvidia-com-03a28ef88c"
+    }
   },
   "7.5": {
     "cores": 64,
     "fp64": 32,
     "tensor": 8,
-    "completeTensor": false,
-    "generation": "2",
     "rt": true,
-    "completeRt": false,
-    "paper": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
-    "quadroRatio": 8,
-    "turing": true,
-    "int4Ratio": 2
+    "rated": {
+      "name": "^Quadro RTX"
+    },
+    "int8Reason": "{formula.estimated-using-2-1-dense}",
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "docs-nvidia-com-5568e92b9e",
+      "rt": "nvidia-com-9843a906d6",
+      "fp64": "docs-nvidia-com-fe81c5aa3c",
+      "paper": "images-nvidia-com-04e1daab4c",
+      "int4": "images-nvidia-com-69c1253680"
+    }
   },
   "8.0": {
     "cores": 64,
     "fp64": 2,
-    "completeFp64": false,
     "tensor": 4,
-    "generation": "3",
     "rt": false,
-    "paper": "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/",
-    "sparsePaper": "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/",
-    "pairs": {
-      "tf32": "tf32",
-      "fp16": "fp16_acc32",
-      "bf16": "bf16_acc32",
-      "int8": "int8",
-      "int4": "int4"
-    },
-    "int4Divisor": 2
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "docs-nvidia-com-5568e92b9e",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "sparse": "developer-nvidia-com-966fddba19",
+      "paper": "developer-nvidia-com-966fddba19",
+      "int4": "developer-nvidia-com-966fddba19"
+    }
   },
   "8.6": {
     "cores": 128,
     "fp64": 64,
     "tensor": 4,
-    "completeTensor": false,
-    "generation": "3",
     "rt": true,
-    "paper": "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf",
-    "sparsePaper": "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf",
-    "pairs": {
-      "tf32": "tf32",
-      "fp16": "fp16_acc32",
-      "bf16": "bf16_acc32",
-      "int8": "int8",
-      "int4": "int4"
+    "rated": {
+      "category": "workstation",
+      "forms": [
+        "desktop",
+        "laptop"
+      ],
+      "name": "^RTX ",
+      "exceptIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ]
     },
-    "pro": {
-      "fp8": false,
-      "fp4": false,
-      "blackwell": false
-    },
-    "oem": true,
-    "int4Ratio": 2
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "docs-nvidia-com-5568e92b9e",
+      "rt": "nvidia-com-9843a906d6",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "sparse": "nvidia-com-4f12f744cf",
+      "paper": "nvidia-com-f2efb5c679",
+      "int4": "images-nvidia-com-69c1253680"
+    }
   },
   "8.9": {
     "cores": 128,
     "fp64": 64,
     "tensor": 4,
-    "tensorSource": "ada",
-    "generation": "4",
-    "generationSource": "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29",
     "rt": true,
-    "paper": "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf",
-    "sparsePaper": "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf#page=29",
-    "pairs": {
-      "tf32": "tf32",
-      "fp16": "fp16_acc32",
-      "bf16": "bf16_acc32",
-      "int8": "int8",
-      "int4": "int4",
-      "fp8": "fp8_acc32"
+    "rated": {
+      "category": "workstation",
+      "forms": [
+        "desktop",
+        "laptop"
+      ],
+      "name": "^RTX ",
+      "exceptIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ]
     },
-    "pro": {
-      "fp8": true,
-      "fp4": false,
-      "blackwell": false
-    },
-    "int4Ratio": 2
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "images-nvidia-com-69c1253680",
+      "rt": "nvidia-com-9843a906d6",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "sparse": "images-nvidia-com-69c1253680",
+      "paper": "images-nvidia-com-a0ea64f9aa",
+      "int4": "images-nvidia-com-69c1253680"
+    }
   },
   "9.0": {
     "cores": 128,
     "fp64": 2,
-    "completeFp64": false,
     "tensor": 4,
-    "generation": "4",
-    "generationSource": "https://docs.nvidia.com/ai-enterprise/release-9/latest/infra-software/vgpu/reference/hopper.html",
     "rt": false,
-    "paper": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
-    "sparsePaper": "https://developer.nvidia.com/blog/?p=67288",
-    "pairs": {
-      "tf32": "tf32",
-      "fp16": "fp16_acc32",
-      "bf16": "bf16_acc32",
-      "int8": "int8",
-      "fp8": "fp8_acc32"
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "docs-nvidia-com-5568e92b9e",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "sparse": "developer-nvidia-com-5688464b3e",
+      "paper": "developer-nvidia-com-6e62ecdeb2"
     }
   },
   "10.0": {
     "cores": 128,
-    "generation": "5",
-    "generationSource": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46",
-    "rt": false
+    "rt": false,
+    "sources": {
+      "sm": "github-com-47771b47f3"
+    }
   },
   "10.3": {
     "cores": 128,
-    "generation": "5",
-    "generationSource": "https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/overview.html",
-    "rt": false
+    "rt": false,
+    "sources": {
+      "sm": "github-com-47771b47f3"
+    }
   },
   "12.0": {
     "cores": 128,
     "fp64": 64,
     "tensor": 4,
-    "tensorSource": "blackwell",
-    "generation": "5",
     "rt": true,
-    "paper": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf",
-    "sparsePaper": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf#page=46",
-    "pairs": {
-      "tf32": "tf32",
-      "fp16": "fp16_acc32",
-      "bf16": "bf16_acc32",
-      "int8": "int8",
-      "fp8": "fp8_acc32",
-      "fp4": "fp4_acc32"
+    "fp6OfFp4": 0.5,
+    "rated": {
+      "category": "workstation",
+      "forms": [
+        "desktop",
+        "laptop"
+      ],
+      "name": "^RTX ",
+      "exceptIds": [
+        "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+      ]
     },
-    "pro": {
-      "fp8": true,
-      "fp4": true,
-      "blackwell": true
-    },
-    "fp6OfFp4": 0.5
+    "sources": {
+      "sm": "github-com-47771b47f3",
+      "tensor": "nvidia-com-9843a906d6",
+      "rt": "nvidia-com-9843a906d6",
+      "fp64": "docs-nvidia-com-5568e92b9e",
+      "sparse": "nvidia-com-9843a906d6",
+      "paper": "nvidia-com-211c7aa98d",
+      "fp6": "docs-nvidia-com-adf759b374"
+    }
   }
 }

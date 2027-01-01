@@ -7,12 +7,15 @@ import { chips } from './chipSpecs'
 import data from '../../data/catalog/tensor.json'
 import overrides from '../../data/sources/tensor-overrides.json'
 import { resolveSource, resolveSources } from './links'
-import { volta } from './nvidiaDocs'
+import { nvidiaRules } from './nvidia'
 import type { GPU } from './data'
 import { isNvidia } from './vendors'
 
-const { compare, mx } = data.sources
-const sources: Record<string, string> = data.sources
+const sources = Object.fromEntries(
+  Object.entries(data.sources).map(([name, link]) => [name, resolveSource(link)]),
+) as Record<keyof typeof data.sources, string>
+const { compare, mx } = sources
+const sourceOf = (name: string) => at(sources as Record<string, string>, name)
 const noLink: Record<string, string> = Object.fromEntries(
   Object.entries(overrides.noBridge).map(([id, link]) => [id, resolveSource(link)]),
 )
@@ -29,7 +32,7 @@ function noBridge(g: GPU): string | undefined {
       continue
     }
     if (rule.input) return g.evidence[rule.input]?.[0]
-    if (rule.source) return sources[rule.source]
+    if (rule.source) return sourceOf(rule.source)
   }
 }
 
@@ -65,10 +68,10 @@ export function tensorSpecs(g: GPU) {
   }
   if (lacksTensor(g)) {
     const source = architecture(arch).lacks?.includes('tensor')
-      ? volta
+      ? resolveSource(nvidiaRules.noTensorSource)
       : category === 'consumer'
         ? compare
-        : data.sources.quadroMobile
+        : sources.quadroMobile
     for (const k of ['ai_tops', 'tensor', 'vendor_tensor']) na(k, source)
   }
   if (data.uncertainIds.includes(g.id)) {
@@ -77,14 +80,14 @@ export function tensorSpecs(g: GPU) {
   applyRatings('ai_tops')
   const skipHeadline = data.excludedHeadlineIds.includes(g.id)
   if (skipHeadline)
-    evidence.vendor_tensor = evidence.ai_tops = [data.sources.adaException, ...at(evidence, 'fp8_sparse')]
+    evidence.vendor_tensor = evidence.ai_tops = [sources.adaException, ...at(evidence, 'fp8_sparse')]
   for (const rule of data.derivedTops) {
     if (!fitsCard(rule, g) || (rule.excludeHeadline && skipHeadline)) continue
     if (rule.requireTensor && (!v.tensor || data.excludedTensorPeakIds.includes(g.id))) continue
     const value = v[rule.input]
     if (!value) continue
     const refs = at(evidence, rule.input)
-    rate('ai_tops', value, rule.source ? sources[rule.source] : refs[0], rule.formula, refs)
+    rate('ai_tops', value, rule.source ? sourceOf(rule.source) : refs[0], rule.formula, refs)
   }
   applyRatings('ai_tops', true)
   function headline(value: string, urls?: string[]) {

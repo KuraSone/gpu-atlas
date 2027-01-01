@@ -1,114 +1,150 @@
 {
-  "derive": {
-    "fp64": [
-      {
-        "architectures": [
-          "GCN 4",
-          "GCN 5",
-          "RDNA 1",
-          "RDNA 2"
-        ],
-        "exceptChips": [
-          "Vega 20"
-        ],
-        "divisor": 16,
-        "source": "https://www.amd.com/en/products/specifications/professional-graphics.html",
-        "formula": "{shared.fp32-over-16-double-precision}"
-      },
-      {
-        "architectures": [
-          "RDNA 4"
-        ],
-        "divisor": 64,
-        "source": "https://catalog.almalinux.org/results/runs/98d6d87d-9afe-4830-a916-91d5dce1009f/",
-        "formula": "{amd.public-rx-9070-xt-test}"
-      }
-    ],
-    "ratios": [
-      {
-        "architectures": [
-          "GCN 5",
-          "RDNA 1",
-          "RDNA 2"
-        ],
-        "from": "fp32",
-        "to": "fp16_vector",
-        "factor": 2,
-        "source": "https://www.amd.com/en/products/specifications/graphics.html",
-        "formula": "{amd.fp32-times-2-ratio-amd}"
-      },
-      {
-        "architectures": [
-          "RDNA 3"
-        ],
-        "from": "fp16_acc32",
-        "to": "int8",
-        "factor": 1,
-        "source": "https://www.amd.com/en/products/specifications/professional-graphics.html",
-        "formula": "{amd.equal-dense-fp16-matrix-peak}"
-      },
-      {
-        "architectures": [
-          "RDNA 3"
-        ],
-        "from": "fp16_acc32",
-        "to": "int4",
-        "factor": 2,
-        "source": "https://www.amd.com/en/products/specifications/professional-graphics.html",
-        "formula": "{amd.dense-fp16-matrix-peak-times}"
-      },
-      {
-        "architectures": [
-          "RDNA 4"
-        ],
-        "from": "int8_sparse",
-        "to": "int8",
-        "factor": 0.5,
-        "formula": "{amd.amd-lists-only-sparse-peak}"
-      },
-      {
-        "architectures": [
-          "RDNA 4"
-        ],
-        "from": "int4_sparse",
-        "to": "int4",
-        "factor": 0.5,
-        "formula": "{amd.amd-lists-only-sparse-peak}"
-      },
-      {
-        "architectures": [
-          "RDNA 3"
-        ],
-        "from": "fp16_acc32",
-        "to": "bf16_acc32",
-        "factor": 1,
-        "source": "https://gpuopen.com/learn/wmma_on_rdna3/",
-        "formula": "{amd.amd-developer-documentation-gives-rdna}"
-      },
-      {
-        "architectures": [
-          "RDNA 4"
-        ],
-        "from": "fp16_acc32",
-        "to": "bf16_acc32",
-        "factor": 1,
-        "source": "https://gpuopen.com/learn/using_matrix_core_amd_rdna4/",
-        "formula": "{amd.amd-developer-documentation-gives-rdna-4}"
-      },
-      {
-        "architectures": [
-          "RDNA 4"
-        ],
-        "from": "fp16_sparse",
-        "to": "bf16_sparse",
-        "factor": 1,
-        "source": "https://gpuopen.com/learn/using_matrix_core_amd_rdna4/",
-        "formula": "{amd.rdna-4-sparse-matrix-instructions}"
-      }
-    ],
-    "memRate": "{amd.derive.memRate}",
-    "busWidth": "{amd.derive.busWidth}"
-  },
+  "derive": [
+    {
+      "architectures": [
+        "GCN 4",
+        "GCN 5",
+        "RDNA 1",
+        "RDNA 2"
+      ],
+      "exceptChips": [
+        "Vega 20"
+      ],
+      "to": "fp64",
+      "inputs": [
+        "fp32"
+      ],
+      "factor": 0.0625,
+      "sources": [
+        "https://www.amd.com/en/products/specifications/professional-graphics.html"
+      ],
+      "formula": "{shared.fp32-over-16-double-precision}"
+    },
+    {
+      "architectures": [
+        "RDNA 4"
+      ],
+      "to": "fp64",
+      "inputs": [
+        "fp32"
+      ],
+      "factor": 0.015625,
+      "sources": [
+        "https://catalog.almalinux.org/results/runs/98d6d87d-9afe-4830-a916-91d5dce1009f/"
+      ],
+      "formula": "{amd.public-rx-9070-xt-test}"
+    },
+    {
+      "architectures": [
+        "GCN 5",
+        "RDNA 1",
+        "RDNA 2"
+      ],
+      "to": "fp16_vector",
+      "inputs": [
+        "fp32"
+      ],
+      "factor": 2,
+      "sources": [
+        "https://www.amd.com/en/products/specifications/graphics.html"
+      ],
+      "formula": "{amd.fp32-times-2-ratio-amd}"
+    },
+    {
+      "architectures": [
+        "RDNA 3"
+      ],
+      "to": "int8",
+      "inputs": [
+        "fp16_acc32"
+      ],
+      "factor": 1,
+      "sources": [
+        "https://www.amd.com/en/products/specifications/professional-graphics.html"
+      ],
+      "formula": "{amd.equal-dense-fp16-matrix-peak}"
+    },
+    {
+      "architectures": [
+        "RDNA 3"
+      ],
+      "to": "int4",
+      "inputs": [
+        "fp16_acc32"
+      ],
+      "factor": 2,
+      "sources": [
+        "https://www.amd.com/en/products/specifications/professional-graphics.html"
+      ],
+      "formula": "{amd.dense-fp16-matrix-peak-times}"
+    },
+    {
+      "architectures": [
+        "RDNA 4"
+      ],
+      "to": "int8",
+      "inputs": [
+        "int8_sparse"
+      ],
+      "factor": 0.5,
+      "formula": "{amd.amd-lists-only-sparse-peak}"
+    },
+    {
+      "architectures": [
+        "RDNA 4"
+      ],
+      "to": "int4",
+      "inputs": [
+        "int4_sparse"
+      ],
+      "factor": 0.5,
+      "formula": "{amd.amd-lists-only-sparse-peak}"
+    },
+    {
+      "architectures": [
+        "RDNA 3"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "fp16_acc32"
+      ],
+      "factor": 1,
+      "sources": [
+        "https://gpuopen.com/learn/wmma_on_rdna3/"
+      ],
+      "formula": "{amd.amd-developer-documentation-gives-rdna}"
+    },
+    {
+      "architectures": [
+        "RDNA 4"
+      ],
+      "to": "bf16_acc32",
+      "inputs": [
+        "fp16_acc32"
+      ],
+      "factor": 1,
+      "sources": [
+        "https://gpuopen.com/learn/using_matrix_core_amd_rdna4/"
+      ],
+      "formula": "{amd.amd-developer-documentation-gives-rdna-4}"
+    },
+    {
+      "architectures": [
+        "RDNA 4"
+      ],
+      "to": "bf16_sparse",
+      "inputs": [
+        "fp16_sparse"
+      ],
+      "factor": 1,
+      "sources": [
+        "https://gpuopen.com/learn/using_matrix_core_amd_rdna4/"
+      ],
+      "formula": "{amd.rdna-4-sparse-matrix-instructions}"
+    }
+  ],
+  "memRate": "{amd.derive.memRate}",
+  "busWidth": "{amd.derive.busWidth}",
   "unsupported": [
     {
       "architectures": [

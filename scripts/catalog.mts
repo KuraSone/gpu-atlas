@@ -39,7 +39,8 @@ function checkProductRules(ids: Set<string>) {
     'catalog/officialGaps',
     'catalog/tensor',
     'catalog/filters',
-    'catalog/silicon',
+    'catalog/nvidia',
+    'catalog/computeCapabilities',
     'catalog/rendering',
     'catalog/amd',
     'catalog/intel',
@@ -240,6 +241,23 @@ export async function prepareCatalog() {
     // A smaller gain is within the variation between two runs.
     for (const [before, after] of Object.values(tests)) assert(after! > before! * 1.04, name)
   }
+  // Rules name their documents by link, wherever they need one.
+  const registerRules = (value: unknown) => {
+    if (typeof value === 'string' && Object.hasOwn(links, value)) used.add(value)
+    else if (value && typeof value === 'object') Object.values(value).forEach(registerRules)
+  }
+  for (const file of [
+    'catalog/architectures',
+    'catalog/computeCapabilities',
+    'catalog/legacy',
+    'catalog/nvidia',
+    'catalog/tensor',
+    'catalog/vendors',
+  ] as const) {
+    const rules = read(file)
+    assert.doesNotMatch(JSON.stringify(rules), /"https:/, file + ' repeats an address')
+    registerRules(rules)
+  }
   const tensorOverrides = read('sources/tensor-overrides')
   for (const row of tensorOverrides.ratings) {
     if (row.source !== 'vendor_tensor') register('tensor-overrides.ratings', [row.source])
@@ -297,7 +315,12 @@ export async function prepareCatalog() {
     for (const rule of video.rules)
       assert(Object.hasOwn(video.defaults, rule.use), 'Unknown output rule ' + rule.use)
     for (const id of Object.keys(video.overrides)) assert(ids.has(id), 'Unknown output override ' + id)
-    const rates = read('catalog/throughput')
+    const rates = read('catalog/nvidia')
+    // A new generation needs its units before its cards can be calculated.
+    const capabilities = read('catalog/computeCapabilities')
+    for (const g of gpus)
+      if (g.attrs?.cc && g.values.sm == null)
+        assert(Object.hasOwn(capabilities, g.attrs.cc), g.id + ' needs compute capability ' + g.attrs.cc)
     for (const table of [rates.limited, rates.modded, read('sources/compute-peaks')])
       for (const id of Object.keys(table)) assert(baseIds.has(id), 'Unknown base product ' + id)
     for (const row of [...Object.values(rates.limited), ...read('sources/modded-gpus')])

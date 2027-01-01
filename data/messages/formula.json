@@ -79,10 +79,6 @@
     "zh": "按相同核心代号与完整显存位宽的 NVIDIA 参考配置估算 L2，具体型号的缓存裁剪未单独确认。",
     "en": "Estimated L2 from an NVIDIA reference configuration with the same chip and full memory bus width. Cache cuts for this model are unconfirmed."
   },
-  "tensorGeneration": {
-    "zh": "按 <1> 架构与计算能力 <2> 匹配 Tensor Core 代数。",
-    "en": "Tensor Core generation based on <1> and compute capability <2>."
-  },
   "memRate": {
     "zh": "由带宽（GB/s）× 8 ÷ 位宽（bit）估算每引脚有效速率，标称带宽可能已取整。",
     "en": "Per-pin rate from bandwidth (GB/s) × 8 ÷ bus width (bits). Rated bandwidth may be rounded."
@@ -170,10 +166,6 @@
   "officialTensor": {
     "zh": "按每个 SM 配置 <1> 个 Tensor Core 换算，SM 数由官方资料确定。",
     "en": "<1> Tensor Cores per SM, with the SM count from NVIDIA data."
-  },
-  "officialTensorGeneration": {
-    "zh": "按官方计算能力 <1> 对应的架构确定 Tensor Core 代数。",
-    "en": "Tensor Core generation based on the architecture of official compute capability <1>."
   },
   "officialRt": {
     "zh": "该代每个 SM 配置 1 个 RT Core，SM 数由官方资料确定。",

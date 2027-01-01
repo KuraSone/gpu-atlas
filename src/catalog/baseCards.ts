@@ -1,13 +1,12 @@
 import supplements from '../../data/sources/compute-peaks.json'
 import products from '../../data/sources/products.json'
-import rates from '../../data/catalog/throughput.json'
 import { at } from '../lib/at'
-import { architecture } from './architectures'
 import { chips } from './chipSpecs'
 import { chipMapping } from './codenames'
 import { metrics } from './fields'
+import { nvidiaRules, ratesOf } from './nvidia'
 import { resolveSource, resolveSources } from './links'
-import { inGroup, modelPatterns } from './modelPatterns'
+import { inGroup } from './modelPatterns'
 import { productSpecs } from './productSpecs'
 import type { RenderingStatus } from './rendering'
 import { classifySource, type SourceCategory } from './sourceCategories'
@@ -19,7 +18,7 @@ export type Supplement = {
   derived?: boolean
   inputs?: string[]
 }
-const models = modelPatterns(rates.models)
+const consumerNames = new RegExp(nvidiaRules.consumer)
 
 export const memoryTypes = new Map<string, string>()
 function hydrate(p: (typeof products)[number]) {
@@ -100,7 +99,7 @@ export type GPU = ReturnType<typeof hydrate> & {
   missing?: Record<string, string>
 }
 function supplement(g: GPU) {
-  const { name, values, evidence, arch } = g
+  const { name, values, evidence } = g
   function add(source: string, fields: Record<string, number>, derived = false, inputs: string[] = []) {
     for (const [k, v] of Object.entries(fields)) {
       writeSpec(
@@ -122,21 +121,16 @@ function supplement(g: GPU) {
   // Use the GeForce throughput ratios only for unrestricted consumer SKUs.
   if (
     g.category === 'consumer' &&
-    models.consumer.test(name) &&
+    consumerNames.test(name) &&
     !inGroup(g, 'oem') &&
     !inGroup(g, 'restricted') &&
     values.fp32
   ) {
     const peak = values.fp32
-    const { ratios = {}, ratioSource } = architecture(arch)
-    for (const [k, r] of Object.entries(ratios)) {
+    const { dense, source } = ratesOf(g)
+    for (const [k, r] of Object.entries(dense)) {
       if (values[k] != null) continue
-      add(
-        resolveSource(ratioSource?.[k] ?? ratioSource?.default ?? ''),
-        { [k]: +(peak * r).toFixed(1) },
-        true,
-        evidence.fp32,
-      )
+      add(source(k), { [k]: +(peak * r).toFixed(1) }, true, evidence.fp32)
     }
   }
   return g

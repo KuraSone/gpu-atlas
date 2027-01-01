@@ -1,7 +1,6 @@
 import { say } from '../i18n/messages'
 import fields from '../../data/catalog/fields.json'
 import filters from '../../data/catalog/filters.json'
-import rates from '../../data/catalog/throughput.json'
 import mods from '../../data/sources/modded-gpus.json'
 import { at } from '../lib/at'
 import { architecture } from './architectures'
@@ -10,10 +9,10 @@ import { sharedFp32Ids } from './derivedPeaks'
 import { metrics } from './fields'
 import { resolveSource } from './links'
 import { modelRules } from './modelPatterns'
+import { nvidiaRules, ratesOf, sparsePairs } from './nvidia'
 import { writeSpec } from './specWriter'
 
-const modded: Record<string, { source?: string; ratios: Record<string, number>; sparse?: boolean }> =
-  rates.modded
+const modded: Record<string, { source?: string; sparse?: boolean }> = nvidiaRules.modded
 const computeMetrics = new Set(fields.computeMetrics)
 export const originalByMod = new Map<string, GPU>()
 
@@ -115,17 +114,20 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     let refs = at(evidence, 'fp32')
     if (mod.source) {
       peak = (values.cuda_cores! * values.boost_mhz! * 2) / 1e6
-      refs = [...at(evidence, 'cuda_cores'), ...at(evidence, 'boost_mhz'), mod.source]
+      refs = [...at(evidence, 'cuda_cores'), ...at(evidence, 'boost_mhz'), resolveSource(mod.source)]
       estimate('fp32', peak, refs)
     }
-    for (const [k, r] of Object.entries(mod.ratios)) estimate(k, peak * r, [paper(), ...refs])
+    for (const [k, r] of Object.entries(ratesOf(base).dense)) estimate(k, peak * r, [paper(), ...refs])
     if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, at(evidence, 'fp16_acc32'))
   }
   if (values.fp64 == null && values.fp32 != null && modifiedFP64) {
-    estimate('fp64', values.fp32 / modifiedFP64, [rates.cuda, ...at(evidence, 'fp32')])
+    estimate('fp64', values.fp32 / modifiedFP64, [
+      resolveSource(nvidiaRules.modifiedFp64Source),
+      ...at(evidence, 'fp32'),
+    ])
   }
   if (modifiedSparse) {
-    for (const [k, dense] of Object.entries(rates.sparse)) {
+    for (const [k, dense] of sparsePairs) {
       if (values[k] == null && values[dense] != null)
         estimate(k, 2 * values[dense], [paper(), ...at(evidence, dense)])
     }

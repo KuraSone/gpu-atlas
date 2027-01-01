@@ -1,46 +1,33 @@
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { inGroup } from './modelPatterns'
-import { canInheritTensor } from './tensorSupport'
-import specs from '../../data/catalog/official.json'
-import computeCapabilities from '../../data/catalog/computeCapabilities.json'
+import { resolveSource } from './links'
+import { densePeaks, ratesOf, unitSpecs } from './nvidia'
 import type { GPU } from './data'
 import { isNvidia, isOfficial } from './vendors'
 import { writeSpec, inputSources, valueIsOfficial } from './specWriter'
 
-// Units per SM and throughput ratios, keyed by CUDA compute capability.
-type Family = {
-  cores: number
-  fp64?: number
-  tensor?: number
-  generation?: string
-  rt?: boolean
-  paper?: string
-}
-const families: Record<string, Family> = computeCapabilities
-const precision = specs.precision
-
 // Replace third-party values with figures computed from NVIDIA inputs. Never touch an NVIDIA listing.
 export function preferOfficial(g: GPU) {
   if (g.modded || g.form === 'superchip' || g.form === 'console' || !isNvidia(g)) return g
-  const { values: v, state, evidence, arch, form } = g
+  const { values: v, state, evidence, form } = g
   const known = (k: string) => valueIsOfficial(g, k)
   function derive(
     k: string,
-    n: number | string,
+    n: number,
     formula: string,
     inputs: string[],
     paper?: string,
     digits = 3,
     recompute = false,
   ) {
-    if (typeof n === 'number' && (!Number.isFinite(n) || n <= 0)) return
+    if (!Number.isFinite(n) || n <= 0) return
     if (!inputs.every(known)) return
     writeSpec(
       g,
       k,
       {
-        value: typeof n === 'number' ? +n.toFixed(digits) : n,
+        value: +n.toFixed(digits),
         status: 'derived',
         sources: inputSources(g, inputs, paper),
         formula,
@@ -56,7 +43,7 @@ export function preferOfficial(g: GPU) {
     'boost_mhz',
   ])
   if (known('fp32') && old && stale.size)
-    for (const k of precision) {
+    for (const k of densePeaks) {
       if (state[k] !== 'derived' || v[k] == null || !evidence[k]?.some((u) => stale.has(u))) continue
       const ratio = Math.round((v[k]! / old) * 2) / 2
       writeSpec(
@@ -74,28 +61,27 @@ export function preferOfficial(g: GPU) {
   // NVIDIA rates AI TOPS as sparse FP4 on Blackwell, sparse FP8 on professional Ada and sparse INT8 on GeForce Ada.
   // GeForce runs FP32-accumulating formats at half the professional rate, so the divisors differ.
   const geforce = g.category === 'consumer'
-  const profile =
-    specs.conversions[arch as keyof typeof specs.conversions]?.[geforce ? 'consumer' : 'professional']
-  const top = profile?.top
+  const { aiTops, ratio, peaks } = ratesOf(g)
   if (
-    top &&
+    aiTops &&
     !inGroup(g, 'restricted') &&
     ['desktop', 'laptop'].includes(form) &&
-    known(top) &&
-    v.ai_tops === v[top]
+    known(aiTops.field) &&
+    v.ai_tops === v[aiTops.field]
   ) {
-    const { steps, paper } = profile
+    const top = aiTops.field
+    const paper = resolveSource(aiTops.source)
     // Some laptop AI TOPS assume a clock far above the listed boost. Rate every precision at the listed boost
     // like FP32 and TF32, so formats stay comparable. The published headline itself is kept.
-    const base = steps.tf32
-    const atBoost = geforce && known('fp32') && v[top]! / base > v.fp32! * 1.03
-    const label = top.startsWith('fp4') ? 'FP4' : top.startsWith('fp8') ? 'FP8' : 'INT8'
-    for (const [k, step] of Object.entries(steps)) {
+    const atBoost = geforce && known('fp32') && v[top]! / ratio(top) > v.fp32! * 1.03
+    const label = top.replace('_sparse', '').toUpperCase()
+    for (const k of peaks) {
+      if (k === top) continue
       if (atBoost) {
-        const ratio = base / step
-        derive(k, v.fp32! * ratio, say('formula.boostClockRatio', ratio), ['fp32'], paper, 1, true)
+        derive(k, v.fp32! * ratio(k), say('formula.boostClockRatio', ratio(k)), ['fp32'], paper, 1, true)
         continue
       }
+      const step = ratio(top) / ratio(k)
       derive(
         k,
         v[top]! / step,
@@ -123,24 +109,8 @@ export function preferOfficial(g: GPU) {
     'bandwidth_GBps',
     'bus_bits',
   ])
-  const family = families[g.attrs?.cc ?? '']
-  if (!family || !family.paper) return g
-  const { cores, fp64, tensor, generation, paper } = family
-  if (v.cuda_cores && v.cuda_cores % cores === 0)
-    derive('sm', v.cuda_cores / cores, say('formula.officialSm', cores), ['cuda_cores', 'cc'], paper)
-  if (tensor && state.tensor !== 'not_applicable' && canInheritTensor(g)) {
-    derive('tensor', v.sm! * tensor, say('formula.officialTensor', tensor), ['sm'], paper)
-    if (generation && g.attrs && !known('tensor_gen') && known('cc')) {
-      derive(
-        'tensor_gen',
-        generation,
-        say('formula.officialTensorGeneration', at(g.attrs, 'cc')),
-        ['cc'],
-        paper,
-      )
-    }
-    if (family.rt) derive('rt', v.sm!, say('formula.officialRt'), ['sm'], paper)
-  }
-  if (fp64) derive('fp64', v.fp32! / fp64, say('formula.officialFp64', fp64), ['fp32', 'cc'], paper, 4)
+  unitSpecs(g, 'listed', (k, n, formula, inputs, source) =>
+    derive(k, n, formula, inputs, source, k === 'fp64' ? 4 : 3),
+  )
   return g
 }

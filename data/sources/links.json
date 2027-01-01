@@ -1317,5 +1317,20 @@
   "nv-uefi-unlocker-rtx-2060-tu104": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue415-tu104-gpc0-two-pass-flr/README.md",
   "nv-uefi-unlocker-rtx-2060-tu106": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue460-1f08-sabertooth-1230/README.md",
   "nv-uefi-unlocker-rtx-2060-laptop": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue359-1f11-dell-g7-tpc/README.md",
-  "nv-uefi-unlocker-gtx-1660-super": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue490-21c4-1660s-22to24sm-1231/README.md"
+  "nv-uefi-unlocker-gtx-1660-super": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/docs/evidence/issue490-21c4-1660s-22to24sm-1231/README.md",
+  "notebookcheck-net-6610eee42b": "https://www.notebookcheck.net/NVIDIA-GeForce-MX570-GPU-Benchmarks-and-Specs.586934.0.html",
+  "techpowerup-com-cfe6181f10": "https://www.techpowerup.com/299107/jensen-confirms-nvlink-support-in-ada-lovelace-is-gone",
+  "nvidia-com-2a22c41e00": "https://www.nvidia.com/en-us/data-center/v100./",
+  "nvidia-com-35a606085f": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx/quadro-ampere-linecard-us-nvidia.pdf#page=2",
+  "nvidia-com-7b78a8f0c6": "https://www.nvidia.com/en-us/products/workstations/rtx-4000/",
+  "at-web1-www-anandtech-com-6bc7ad9a9d": "https://at-web1.www.anandtech.com/print/6813/nvidia-launches-quadro-k4000-k2000-k2000d-k600",
+  "github-com-47771b47f3": "https://github.com/NVIDIA/cuda-samples/blob/master/Common/helper_cuda.h#L616-L635",
+  "docs-nvidia-com-5568e92b9e": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html#arithmetic-instructions",
+  "developer-nvidia-com-373be1bfee": "https://developer.nvidia.com/blog/?p=7311",
+  "docs-nvidia-com-fe81c5aa3c": "https://docs.nvidia.com/cuda/pdf/Turing_Tuning_Guide.pdf#page=13",
+  "images-nvidia-com-04e1daab4c": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+  "nvidia-com-f2efb5c679": "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf",
+  "images-nvidia-com-a0ea64f9aa": "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf",
+  "developer-nvidia-com-5688464b3e": "https://developer.nvidia.com/blog/?p=67288",
+  "nvidia-com-211c7aa98d": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
 }

@@ -1,0 +1,56 @@
+{
+  "sameClockSource": "images-nvidia-cn-ff49fcd4af",
+  "modifiedFp64Source": "docs-nvidia-com-4a7b345c32",
+  "noTensorSource": "nvidia-com-03a28ef88c",
+  "sparse": {
+    "tf32_sparse": "tf32",
+    "fp16_sparse": "fp16_acc32",
+    "bf16_sparse": "bf16_acc32",
+    "fp8_sparse": "fp8_acc32",
+    "int8_sparse": "int8",
+    "int4_sparse": "int4",
+    "fp4_sparse": "fp4_acc32"
+  },
+  "consumer": "^RTX [2-5]\\d{3}",
+  "sameClock": "^RTX (2050|[345]0\\d\\d)",
+  "skipDieIds": [
+    "rtx-3060-oem-desktop-6gb-gddr6"
+  ],
+  "skipSparseIds": [
+    "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
+  ],
+  "fourGpuBf16": {
+    "productIds": [
+      "a16-x4-multi-64gb-gddr6"
+    ],
+    "source": "images-nvidia-com-69c1253680"
+  },
+  "geforceRates": {
+    "productIds": [
+      "rtx-3050-oem-desktop-8gb-gddr6",
+      "rtx-3060-oem-desktop-6gb-gddr6"
+    ],
+    "source": "nvidia-com-4f12f744cf"
+  },
+  "limited": {
+    "rtx-4090-d-desktop-24gb-gddr6x": {
+      "baseId": "geforce-rtx-4090-desktop-24gb-gddr6x"
+    },
+    "rtx-5090-d-desktop-32gb-gddr7": {
+      "inherit": true,
+      "baseId": "geforce-rtx-5090-desktop-32gb-gddr7"
+    },
+    "rtx-5090-d-v2-desktop-24gb-gddr7": {
+      "inherit": true,
+      "baseId": "geforce-rtx-5090-desktop-32gb-gddr7"
+    }
+  },
+  "modded": {
+    "rtx-4090-d-desktop-24gb-gddr6x": {
+      "source": "nvidia-cn-1f789647e2"
+    },
+    "rtx-a2000-laptop-8gb-gddr6": {
+      "sparse": true
+    }
+  }
+}

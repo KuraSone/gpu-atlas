@@ -1,6 +1,7 @@
 import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import type { RateClass } from '../src/catalog/architectures.ts'
 import type { CardRule } from '../src/catalog/cardRules.ts'
 import { at } from '../src/lib/at.ts'
 import { read, specFiles } from './data.mts'
@@ -38,14 +39,17 @@ for (const field of visibleKeys) assert(Object.hasOwn(metrics, field), field)
 const architectures = read('catalog/architectures')
 for (const [name, profile] of Object.entries(architectures)) {
   assert(Object.hasOwn(vendors, profile.vendor), name)
-  if (profile.ratios) numbers(profile.ratios)
+  for (const own of ['consumer', 'professional'] as const)
+    if (profile.ratios) {
+      numbers(profile.ratios[own])
+      Object.values(profile.ratioSource?.[own] ?? {}).forEach((id) => linkId(id!))
+    }
   for (const field of Object.keys(profile.defaults ?? {})) assert(['cc', 'tensor_gen'].includes(field), field)
   // A new NVIDIA architecture has to say what it does without. Other vendors list it in their own file.
   assert.equal(profile.lacks != null, profile.vendor === 'nvidia', name + ' lacks')
   assert.equal(profile.ratioSource != null, profile.ratios != null, name + ' ratioSource')
   if (profile.modifiedSparse) assert(profile.modifiedSource, name + ' modifiedSource')
-  for (const links of [profile.ratioSource, profile.modifiedSource])
-    Object.values(links ?? {}).forEach((id) => linkId(id!))
+  Object.values(profile.modifiedSource ?? {}).forEach((id) => linkId(id!))
 }
 for (const { staffPosts = [] } of Object.values(vendors)) staffPosts.forEach(linkId)
 // Rows that are read from the top, see src/catalog/cardRules.ts.
@@ -159,14 +163,23 @@ for (const row of tensorOverrides.headlines) row.sources.forEach(linkId)
 for (const link of Object.values(tensorOverrides.noBridge)) linkId(link)
 for (const row of Object.values(computeCapabilities)) {
   assert(row.cores > 0)
-  if (row.paper) source(row.paper)
-  if (row.generationSource) source(row.generationSource)
-  if (row.sparsePaper) {
-    source(row.sparsePaper)
-    for (const [precision, key] of Object.entries(row.pairs ?? {}))
-      assert(metrics[precision + '_sparse'] && key && metrics[key], precision)
-  }
+  Object.values(row.sources).forEach(linkId)
+  for (const unit of ['tensor', 'rt', 'fp64', 'dp4a'] as const)
+    assert.equal(!!row.sources[unit], !!row[unit], 'Source of ' + unit)
+  assert.equal(!!row.sources.fp6, !!row.fp6OfFp4, 'Source of fp6')
 }
+const nvidia = read('catalog/nvidia')
+for (const [sparse, dense] of Object.entries(nvidia.sparse)) assert(metrics[sparse] && metrics[dense], sparse)
+for (const [name, { ratios, aiTops }] of Object.entries(architectures))
+  for (const [own, top] of Object.entries(aiTops ?? {})) {
+    linkId(top.source)
+    const dense = at(nvidia.sparse as Record<string, string>, top.field)
+    assert(ratios?.[own as RateClass][dense], name + ' has no ratio for its AI TOPS')
+    // What professional cards count is also written where AI TOPS are filled in.
+    if (own === 'professional')
+      for (const row of tensor.derivedTops)
+        if (row.architectures.includes(name)) assert.equal(row.input, top.field, name + ' AI TOPS')
+  }
 assert(Object.hasOwn(tests, read('gaming/benchmarks').crossPlatform))
 assert.equal(powerBands.length, powerLimits.length + 2)
 assert(powerLimits.every((x, i) => x > 0 && (!i || x > at(powerLimits, i - 1))))

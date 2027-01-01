@@ -14,16 +14,41 @@
       "dp4a"
     ],
     "ratios": {
-      "tf32": 1,
-      "fp16_acc32": 2,
-      "bf16_acc32": 2,
-      "int8": 8,
-      "fp8_acc32": 4,
-      "fp4_acc32": 16
+      "consumer": {
+        "tf32": 1,
+        "fp16_acc32": 2,
+        "bf16_acc32": 2,
+        "int8": 8,
+        "fp8_acc32": 4,
+        "fp4_acc32": 16
+      },
+      "professional": {
+        "tf32": 2,
+        "fp16_acc32": 4,
+        "bf16_acc32": 4,
+        "int8": 8,
+        "fp8_acc32": 8,
+        "fp4_acc32": 16
+      }
     },
     "sameClock": true,
     "ratioSource": {
-      "default": "images-nvidia-cn-ff49fcd4af"
+      "consumer": {
+        "default": "images-nvidia-cn-ff49fcd4af"
+      },
+      "professional": {
+        "default": "nvidia-com-9843a906d6"
+      }
+    },
+    "aiTops": {
+      "consumer": {
+        "field": "fp4_sparse",
+        "source": "images-nvidia-cn-ff49fcd4af"
+      },
+      "professional": {
+        "field": "fp4_sparse",
+        "source": "nvidia-com-9843a906d6"
+      }
     }
   },
   "Hopper": {
@@ -42,12 +67,22 @@
       "dp4a"
     ],
     "ratios": {
-      "tf32": 1,
-      "fp16_acc32": 2,
-      "bf16_acc32": 2,
-      "int8": 8,
-      "fp8_acc32": 4,
-      "int4": 16
+      "consumer": {
+        "tf32": 1,
+        "fp16_acc32": 2,
+        "bf16_acc32": 2,
+        "int8": 8,
+        "fp8_acc32": 4,
+        "int4": 16
+      },
+      "professional": {
+        "tf32": 2,
+        "fp16_acc32": 4,
+        "bf16_acc32": 4,
+        "int8": 8,
+        "fp8_acc32": 8,
+        "int4": 16
+      }
     },
     "sameClock": true,
     "modifiedSparse": true,
@@ -57,16 +92,31 @@
         "value": "8.9",
         "status": "published",
         "sources": [
-          "https://developer.nvidia.com/cuda-gpus"
+          "developer-nvidia-com-81c6e9244d"
         ]
       }
     },
     "ratioSource": {
-      "default": "images-nvidia-cn-ff49fcd4af",
-      "int4": "images-nvidia-com-9b45040dff"
+      "consumer": {
+        "default": "images-nvidia-cn-ff49fcd4af",
+        "int4": "images-nvidia-com-9b45040dff"
+      },
+      "professional": {
+        "default": "images-nvidia-com-69c1253680"
+      }
     },
     "modifiedSource": {
       "default": "images-nvidia-com-7d8d82a23b"
+    },
+    "aiTops": {
+      "consumer": {
+        "field": "int8_sparse",
+        "source": "nvidia-ada-whitepaper-p29"
+      },
+      "professional": {
+        "field": "fp8_sparse",
+        "source": "images-nvidia-com-69c1253680"
+      }
     }
   },
   "Ampere": {
@@ -77,18 +127,32 @@
       "dp4a"
     ],
     "ratios": {
-      "tf32": 1,
-      "fp16_acc32": 2,
-      "bf16_acc32": 2,
-      "int8": 8,
-      "int4": 16
+      "consumer": {
+        "tf32": 1,
+        "fp16_acc32": 2,
+        "bf16_acc32": 2,
+        "int8": 8,
+        "int4": 16
+      },
+      "professional": {
+        "tf32": 2,
+        "fp16_acc32": 4,
+        "bf16_acc32": 4,
+        "int8": 8,
+        "int4": 16
+      }
     },
     "sameClock": true,
     "modifiedSparse": true,
     "modifiedFP64": 64,
     "ratioSource": {
-      "default": "images-nvidia-cn-ff49fcd4af",
-      "int4": "images-nvidia-com-9b45040dff"
+      "consumer": {
+        "default": "images-nvidia-cn-ff49fcd4af",
+        "int4": "images-nvidia-com-9b45040dff"
+      },
+      "professional": {
+        "default": "images-nvidia-com-69c1253680"
+      }
     },
     "modifiedSource": {
       "default": "nvidia-ampere-whitepaper-p14",
@@ -104,13 +168,25 @@
       "dp4a"
     ],
     "ratios": {
-      "fp16_acc32": 4,
-      "int8": 16,
-      "int4": 32
+      "consumer": {
+        "fp16_acc32": 4,
+        "int8": 16,
+        "int4": 32
+      },
+      "professional": {
+        "fp16_acc32": 8,
+        "int8": 16,
+        "int4": 32
+      }
     },
     "modifiedFP64": 32,
     "ratioSource": {
-      "default": "nvidia-com-2db1235569"
+      "consumer": {
+        "default": "nvidia-com-2db1235569"
+      },
+      "professional": {
+        "default": "images-nvidia-com-69c1253680"
+      }
     }
   },
   "Volta": {
@@ -123,7 +199,23 @@
       "tensorInteger",
       "aiTops",
       "dp4a"
-    ]
+    ],
+    "ratios": {
+      "consumer": {
+        "fp16_acc32": 8
+      },
+      "professional": {
+        "fp16_acc32": 8
+      }
+    },
+    "ratioSource": {
+      "consumer": {
+        "default": "nvidia-com-03a28ef88c"
+      },
+      "professional": {
+        "default": "nvidia-com-03a28ef88c"
+      }
+    }
   },
   "Pascal": {
     "vendor": "nvidia",

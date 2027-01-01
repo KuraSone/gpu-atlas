@@ -4,6 +4,7 @@ import { fitsCard, ruleReason, type CardMatch } from './cardRules'
 import { inGroup } from './modelPatterns'
 import rules from '../../data/catalog/legacy.json'
 import { chips } from './chipSpecs'
+import { resolveSource } from './links'
 import { inputSources, writeSpec } from './specWriter'
 import type { GPU } from './data'
 
@@ -32,7 +33,10 @@ function partitionedCache(g: GPU) {
   if (!first || entries.some((entry) => entry?.l2 !== first.l2)) return undefined
   // completeSpecs covers a single chip on its full bus.
   if (entries.length === 1 && first.full) return undefined
-  return { value: first.l2, sources: [partition.source, ...entries.map((entry) => entry!.source)] }
+  return {
+    value: first.l2,
+    sources: [resolveSource(partition.source), ...entries.map((entry) => entry!.source)],
+  }
 }
 
 export const isLegacy = (g: Pick<GPU, 'arch'>) => Object.hasOwn(peaks, g.arch)
@@ -45,7 +49,7 @@ export function legacySpecs(g: GPU) {
   const { values: v, arch } = g
   const na = (k: string, source: string) => {
     if (v[k] == null)
-      writeSpec(g, k, { value: null, status: 'not_applicable', sources: [source] }, 'override')
+      writeSpec(g, k, { value: null, status: 'not_applicable', sources: [resolveSource(source)] }, 'override')
   }
   if (splitClock(g)) na('boost_mhz', rules.boostSource)
   else na('shader_mhz', rules.boostSource)
@@ -75,7 +79,7 @@ export function legacySpecs(g: GPU) {
     writeSpec(g, 'fp64', {
       value: +(v.fp32 / rate.divisor).toPrecision(4),
       status: 'derived',
-      sources: inputSources(g, ['fp32'], rate.source),
+      sources: inputSources(g, ['fp32'], resolveSource(rate.source ?? '')),
       formula: say('formula.fp64Ratio', rate.divisor),
     })
   return g

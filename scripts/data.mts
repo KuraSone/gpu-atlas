@@ -6,7 +6,8 @@ import type { Supplement } from '../src/catalog/baseCards'
 import type { ChipConfig } from '../src/catalog/chipCatalog'
 import type { ChipSpec } from '../src/catalog/chipSpecs'
 import type { CodenameEntry } from '../src/catalog/codenames'
-import type { BoardSpec, Profile } from '../src/catalog/completeSpecs'
+import type { BoardSpec } from '../src/catalog/completeSpecs'
+import type { Capability } from '../src/catalog/nvidia'
 import type { Chart, Device, GameModel } from '../src/catalog/games'
 import type { Entry } from '../src/catalog/measuredSpecs'
 import type { Specs } from '../src/catalog/productSpecs'
@@ -21,7 +22,7 @@ type Files = {
   'catalog/audit': typeof import('../data/catalog/audit.json')
   'catalog/boardRules': Table<BoardSpec[]>
   'catalog/chipFields': { fields: Table<string>; cardFields: Table<string[]> }
-  'catalog/computeCapabilities': Table<Profile & { paper?: string }>
+  'catalog/computeCapabilities': Table<Capability>
   'catalog/display': typeof import('../data/catalog/display.json')
   'catalog/fields': { metrics: Table<string>; attributes: Table<string> }
   'catalog/formats': typeof import('../data/catalog/formats.json')
@@ -30,6 +31,7 @@ type Files = {
   'catalog/huawei': typeof import('../data/catalog/huawei.json')
   'catalog/intel': typeof import('../data/catalog/intel.json')
   'catalog/legacy': typeof import('../data/catalog/legacy.json')
+  'catalog/nvidia': typeof import('../data/catalog/nvidia.json')
   'catalog/modelRules': typeof import('../data/catalog/modelRules.json')
   'catalog/moorethreads': typeof import('../data/catalog/moorethreads.json')
   'catalog/cambricon': typeof import('../data/catalog/cambricon.json')
@@ -40,12 +42,7 @@ type Files = {
   'catalog/officialGaps': typeof import('../data/catalog/officialGaps.json')
   'catalog/rendering': typeof import('../data/catalog/rendering.json')
   'catalog/search': typeof import('../data/catalog/search.json')
-  'catalog/silicon': typeof import('../data/catalog/silicon.json')
   'catalog/tensor': typeof import('../data/catalog/tensor.json')
-  'catalog/throughput': {
-    limited: Table<{ baseId: string }>
-    modded: Table<object>
-  }
   'catalog/vendors': Table<{
     fields: string[]
     detailKeys: string[]

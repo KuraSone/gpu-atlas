@@ -3,11 +3,6 @@
     "rtx": "^(RTX |Quadro RTX |TITAN RTX)",
     "founders": " FE$"
   },
-  "names": {
-    "quadro": "Quadro",
-    "quadroRtx": "Quadro RTX",
-    "professional": "RTX "
-  },
   "groups": {
     "mx570": [
       "mx570-laptop-2gb-gddr6",

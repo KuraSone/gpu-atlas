@@ -1,6 +1,6 @@
 import { architecture } from './architectures'
 import rawChips from '../../data/sources/chips.json'
-import silicon from '../../data/catalog/silicon.json'
+import { skipDieIds } from '../../data/catalog/nvidia.json'
 import { resolveSource, resolveSources } from './links'
 import { canInheritTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
@@ -37,13 +37,13 @@ function resolveChipField<T extends string | number>(field?: ChipField<T>): Chip
 export const chips: Record<string, ChipSpec> = Object.fromEntries(
   Object.entries(rawChips).map(([code, raw]) => {
     const chip = raw as ChipSpec
+    const { cc, tensor_gen } = architecture(chip.arch).defaults ?? {}
     return [
       code,
       {
-        ...architecture(chip.arch).defaults,
         ...chip,
-        cc: resolveChipField(chip.cc) ?? architecture(chip.arch).defaults?.cc,
-        tensor_gen: resolveChipField(chip.tensor_gen) ?? architecture(chip.arch).defaults?.tensor_gen,
+        cc: resolveChipField(chip.cc ?? cc),
+        tensor_gen: resolveChipField(chip.tensor_gen ?? tensor_gen),
         process: resolveChipField(chip.process),
         die: resolveChipField(chip.die),
         transistors: resolveChipField(chip.transistors),
@@ -65,7 +65,7 @@ export function applyChipSpecs(g: GPU) {
     if (!chip) throw Error('未知核心 ' + code + ' (' + g.id + ')')
     return chip
   })
-  const skipDie = silicon.skipChipIds.includes(g.id)
+  const skipDie = skipDieIds.includes(g.id)
   for (const key of chipFields) {
     if (skipDie && dieFields.has(key)) continue
     if (rows.some((row) => row.fullPackage?.fields.includes(key) && !row.fullPackage.cards.includes(g.id)))

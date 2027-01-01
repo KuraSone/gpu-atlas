@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { at } from '../lib/at'
 import { useSlidingMark } from '../lib/motion'
 import { useTheme, type Theme } from '../lib/theme'
-import { Info, ListX, Moon, Sun, SunMoon } from 'lucide-react'
+import { GalleryHorizontal, Info, ListX, Moon, Sun, SunMoon } from 'lucide-react'
 import display from '../../data/catalog/display.json'
 import { sections } from '../catalog/sections'
 import { maxPicked } from '../catalog/usePicked'
@@ -26,6 +26,8 @@ export default function Header({
   clearPicked,
   showInfo,
   switchLanguage,
+  slides,
+  switchSlides,
 }: {
   t: (text: string) => string
   english: boolean
@@ -36,6 +38,8 @@ export default function Header({
   clearPicked: () => void
   showInfo: () => void
   switchLanguage: () => void
+  slides: boolean
+  switchSlides: () => void
 }) {
   const { theme, nextTheme } = useTheme()
   const { label, Icon } = themes[theme]
@@ -107,6 +111,17 @@ export default function Header({
             onClick={switchLanguage}
           >
             {english ? '中文' : 'EN'}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="slides"
+            title={t(slides ? '滑动翻页：开' : '滑动翻页：关')}
+            aria-label={t('滑动翻页')}
+            aria-pressed={slides}
+            onClick={switchSlides}
+          >
+            <GalleryHorizontal />
           </Button>
           <Button
             variant="ghost"

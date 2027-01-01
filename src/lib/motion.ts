@@ -30,25 +30,6 @@ export function useSlidingMark(
   }, [row, current, mark, value])
 }
 
-// The browser skips these until they are on the screen, so their entrances only start with the next frame.
-const late = '.chart i, [data-slot=checkbox] svg'
-
-/** Shows a new page at once. Bars that grow, ticks that pop and marks that slide are for changes within a page. */
-export function useStillPage(parent: RefObject<HTMLElement | null>, page: number) {
-  const last = useRef(page)
-  useLayoutEffect(() => {
-    if (last.current === page) return
-    last.current = page
-    // A tick joins its box one step later, still before the page is drawn.
-    queueMicrotask(() => {
-      const view = parent.current?.lastElementChild
-      for (const mark of view?.querySelectorAll<HTMLElement | SVGElement>(late) ?? [])
-        mark.style.animation = 'none'
-      for (const animation of view?.getAnimations({ subtree: true }) ?? []) animation.finish()
-    })
-  }, [parent, page])
-}
-
 // The copies that still fade from the last change are not part of the list, nor is the space for the rows to come.
 const listed = ':is(.ranking-row, tbody tr):not(.gone, .rest)'
 

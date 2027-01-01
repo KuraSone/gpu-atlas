@@ -1,4 +1,6 @@
 type Timing = { duration: number; easing: string }
+/** `speedAt` tells how fast it moves after so many seconds, so that the next motion can go on from there. */
+type Spring = Timing & { speedAt: (seconds: number) => number }
 
 // Safari before 17.2 throws on a curve made of points.
 const drawsPoints = globalThis.CSS?.supports('transition-timing-function', 'linear(0, 1)') ?? true
@@ -8,7 +10,7 @@ const drawsPoints = globalThis.CSS?.supports('transition-timing-function', 'line
  * `response` is the time of one swing in seconds. With a `damping` of 1 it stops without passing its goal, below 1 it
  * goes a little too far and comes back. `velocity` is how fast it moves already, in whole ways per second.
  */
-export function spring(response: number, damping = 1, velocity = 0): Timing {
+export function spring(response: number, damping = 1, velocity = 0): Spring {
   const speed = (2 * Math.PI) / response
   const decay = damping * speed
   const swing = speed * Math.sqrt(Math.max(0, 1 - damping ** 2))
@@ -17,13 +19,14 @@ export function spring(response: number, damping = 1, velocity = 0): Timing {
     (swing
       ? Math.cos(swing * t) + ((decay - velocity) / swing) * Math.sin(swing * t)
       : 1 + (decay - velocity) * t)
+  const speedAt = (t: number) => (left(t) - left(t + 0.001)) * 1000
   // What is left of the way is too short to see.
   const seconds = Math.log(400) / decay + (damping === 1 ? 0.3 * response : 0)
   const duration = Math.round(seconds * 1000)
-  if (!drawsPoints) return { duration, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' }
+  if (!drawsPoints) return { speedAt, duration, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' }
   const count = Math.ceil(seconds * 60)
   const points = Array.from({ length: count + 1 }, (_, i) =>
     i === 0 ? 0 : i === count ? 1 : +(1 - left((seconds * i) / count)).toFixed(4),
   )
-  return { duration, easing: `linear(${points.join(', ')})` }
+  return { speedAt, duration, easing: `linear(${points.join(', ')})` }
 }

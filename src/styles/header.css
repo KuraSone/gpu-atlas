@@ -5,6 +5,7 @@ nav button,
   gap: 0.5rem;
 }
 .info,
+.slides,
 .theme {
   color: var(--muted);
   font-size: var(--t-text);
@@ -54,6 +55,10 @@ nav {
 nav .on {
   color: var(--green);
 }
+.slides[aria-pressed='true'] {
+  color: var(--green);
+}
+.slides svg,
 .theme svg {
   width: 1.1875rem;
   height: 1.1875rem;
@@ -157,6 +162,13 @@ header nav [data-slot='badge'] {
   header .wrap {
     grid-template-columns: auto 1fr auto;
   }
+  /* An icon leaves the tabs more room than the words. */
+  .header-tools .clear-picked svg {
+    display: block;
+  }
+  .header-tools .clear-picked span {
+    display: none;
+  }
 }
 @media (width <= 47.5rem) {
   /* The browser paints the status bar above in the colour of the page, and the two should read as one. */
@@ -190,7 +202,7 @@ header nav [data-slot='badge'] {
     gap: 0;
     margin-right: -0.6875rem;
   }
-  .header-tools > :is(.clear-picked, .info, .theme) {
+  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
     width: 2.75rem;
     height: 2.75rem;
   }
@@ -231,5 +243,22 @@ header nav [data-slot='badge'] {
     min-width: 0.9375rem;
     height: 0.9375rem;
     font-size: var(--t-note);
+  }
+}
+/* Five buttons beside the name, in one row. */
+@media (width <= 23.5rem) {
+  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
+    width: 2.25rem;
+  }
+  .header-tools.header-tools {
+    margin-right: -0.4375rem;
+  }
+}
+@media (width <= 21.5rem) {
+  .header-tools > :is(.clear-picked, .info, .slides, .theme) {
+    width: 2rem;
+  }
+  .app .header-tools .language {
+    width: 2.625rem;
   }
 }

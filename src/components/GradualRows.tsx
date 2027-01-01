@@ -1,3 +1,4 @@
+import { afterTurn } from '../lib/pageTurn'
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 const step = 40
@@ -66,13 +67,16 @@ export default function GradualRows<T>({
     if (left <= 0) return
     const more = () => setShown(shown + step)
     if (!rest.current) {
-      const timer = setTimeout(more, 16)
-      return () => clearTimeout(timer)
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const forget = afterTurn(() => (timer = setTimeout(more, 16)))
+      return () => {
+        forget()
+        clearTimeout(timer)
+      }
     }
     const target = rest.current
     let near: IntersectionObserver | undefined
-    // Asking for a style right after the click would have the page laid out twice.
-    const frame = requestAnimationFrame(() => {
+    const forget = afterTurn(() => {
       // A list in a dialog scrolls by itself.
       const parent = target.parentElement!
       const root = getComputedStyle(parent).overflowY === 'auto' ? parent : null
@@ -83,7 +87,7 @@ export default function GradualRows<T>({
       near.observe(target)
     })
     return () => {
-      cancelAnimationFrame(frame)
+      forget()
       near?.disconnect()
     }
   }, [left, shown, view])

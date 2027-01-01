@@ -202,7 +202,7 @@ export default function CatalogPage({
       <div className="row headings">
         <span>{t('排名')}</span>
         <span>{t(display.model)}</span>
-        <MetricInfo {...about} title={about.hint}>
+        <MetricInfo {...about}>
           {metricName} ({unitOf(metric)}) <Info />
         </MetricInfo>
       </div>

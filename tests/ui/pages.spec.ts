@@ -2471,6 +2471,23 @@ test('a copied image does not mark the next one as copied', async ({ page }) => 
   await expect(copy).toHaveText('已复制')
 })
 
+test('the number format shows on hover at the metrics, and at the heading only on a click', async ({
+  page,
+}) => {
+  const hint = page.locator('.hint')
+  await page.locator('.metrics button').first().hover()
+  await expect(hint).toBeVisible()
+  const text = await hint.innerText()
+  const heading = page.locator('.headings button')
+  await heading.hover()
+  await expect(hint).toBeHidden()
+  // Longer than a hint waits.
+  await page.waitForTimeout(600)
+  await expect(hint).toBeHidden()
+  await heading.click()
+  await expect(page.locator('.metric-tip')).toContainText(text)
+})
+
 test('passing over a hint leaves no listener behind', async ({ page }) => {
   await page.evaluate(() => {
     const count = (by: number) => {

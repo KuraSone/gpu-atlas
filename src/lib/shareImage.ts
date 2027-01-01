@@ -260,10 +260,8 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
           const beside = room - text(value, right, middle - 12, 300, 27, ink, true, true) - 24
           const used = text(row.name, left, middle - 12, beside, 28, ink, true) + 16
           text(row.detail, left + used, middle - 11, beside - used, 20, muted)
-          if (row.ratio != null) {
-            rect(left, middle + 13, room, 10, soft, 5)
+          if (row.ratio != null)
             bar(left, middle + 18, Math.max(5, room * row.ratio), colors[row.color ?? ''] ?? '#12b28b')
-          }
         }
         y += rowHeight
       }

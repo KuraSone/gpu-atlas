@@ -80,7 +80,8 @@ export default function Toolbar({
             <span>{t('选卡')}</span>
           </Button>
         )}
-        <ShareImage t={t} disabled={!count} build={build} choosable={!selection} />
+        {/* It shares the list as it is. While cards are ticked, the bar shares those instead. */}
+        <ShareImage t={t} disabled={!count || !!selection?.ids} build={build} choosable={!selection} />
         {onFullscreen && (
           <Button
             variant="outline"

@@ -203,10 +203,10 @@ export class PageTurn extends Component<Props> {
   }
 
   arrive() {
-    this.stop()
+    this.main.style.transform = this.main.style.visibility = ''
     for (const { element } of this.sheets) element.remove()
     this.sheets = []
-    this.main.style.transform = this.main.style.visibility = ''
+    this.stop()
     this.main.parentElement!.classList.remove('turning')
     arrived()
   }

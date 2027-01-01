@@ -23,3 +23,18 @@ test('only a loose spring passes its goal, and only a little', () => {
 test('a spring goes on as fast as the finger let it go', () => {
   assert(pointsOf(spring(0.4, 1, 10))[2]! > pointsOf(spring(0.4))[2]!)
 })
+
+test('a spring does not leap over the last of its way', () => {
+  for (const [response, damping, velocity] of [
+    [0.43, 1, 0],
+    [0.56, 1, 0],
+    [0.43, 1, 12],
+    [0.43, 1, -6],
+    [0.4, 0.8, 0],
+  ] as const) {
+    const points = pointsOf(spring(response, damping, velocity))
+    const steps = points.slice(1).map((point, i) => Math.abs(point - points[i]!))
+    // On a wide window, a thousandth of the way is a pixel or two.
+    assert(steps.at(-1)! < 0.001 && steps.at(-1)! <= steps.at(-2)! + 0.0002, String(steps.slice(-3)))
+  }
+})

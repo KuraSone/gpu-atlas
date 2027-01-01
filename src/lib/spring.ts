@@ -21,12 +21,14 @@ export function spring(response: number, damping = 1, velocity = 0): Spring {
       : 1 + (decay - velocity) * t)
   const speedAt = (t: number) => (left(t) - left(t + 0.001)) * 1000
   // What is left of the way is too short to see.
-  const seconds = Math.log(400) / decay + (damping === 1 ? 0.3 * response : 0)
+  const seconds = Math.log(400) / decay + (damping === 1 ? 0.45 * response : 0)
   const duration = Math.round(seconds * 1000)
   if (!drawsPoints) return { speedAt, duration, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' }
   const count = Math.ceil(seconds * 60)
+  // A spring never quite arrives. Spread over the whole way, what is missing does not show as a leap at the end.
+  const reached = 1 - left(seconds)
   const points = Array.from({ length: count + 1 }, (_, i) =>
-    i === 0 ? 0 : i === count ? 1 : +(1 - left((seconds * i) / count)).toFixed(4),
+    i === 0 ? 0 : i === count ? 1 : +((1 - left((seconds * i) / count)) / reached).toFixed(5),
   )
   return { speedAt, duration, easing: `linear(${points.join(', ')})` }
 }

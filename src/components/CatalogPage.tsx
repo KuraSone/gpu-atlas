@@ -25,6 +25,20 @@ import Toolbar from './Toolbar'
 import { Button } from './ui/button'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
+function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
+  const { input, vector, accumulators, open } = format
+  const text = vector
+    ? '<1> 向量运算'
+    : accumulators.length
+      ? '稠密 <1> · <2> 累加'
+      : '稠密 <1> · 累加类型未公布'
+  const partly = open && (vector || accumulators.length)
+  return (
+    t(text).replace('<1>', input).replace('<2>', accumulators.join(' / ')) +
+    (partly ? t('（部分未公布）') : '')
+  )
+}
+
 /** The compute ladder and the library: two views of one catalog. */
 export default function CatalogPage({
   page,
@@ -76,26 +90,18 @@ export default function CatalogPage({
   const baseLabel = relative && nameOf(base!) + ' = 100%'
   const list = useRef<HTMLElement>(null)
   const { vendor } = catalog.filters
-  const counted = useMemo(() => {
-    const cards = gpus.filter((g) => !vendor.length || vendor.some((id) => matchesOption(g, 'vendor', id)))
-    return Object.fromEntries(Object.keys(metrics).map((k) => [k, countedIn(cards, k)]))
-  }, [vendor])
-  const hint = (k: string) => {
-    const format = counted[k]
-    if (!format) return undefined
-    const text = format.vector
-      ? '<1> 向量运算'
-      : format.accumulators.length
-        ? '稠密 <1> · <2> 累加'
-        : '稠密 <1> · 累加类型未公布'
-    const partly = format.open && (format.vector || format.accumulators.length)
-    return (
-      t(text).replace('<1>', format.input).replace('<2>', format.accumulators.join(' / ')) +
-      (partly ? t('（部分未公布）') : '')
-    )
-  }
+  // What the figures of the metric count, for the cards of the picked vendors.
+  const format = useMemo(
+    () =>
+      countedIn(
+        gpus.filter((g) => !vendor.length || vendor.some((id) => matchesOption(g, 'vendor', id))),
+        metric,
+      ),
+    [vendor, metric],
+  )
+  const hint = format && hintOf(format, t)
   const metricName = t(at(metrics, metric))
-  const about = { metric, name: metricName, hint: hint(metric), t }
+  const about = { metric, name: metricName, hint, t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
@@ -181,7 +187,15 @@ export default function CatalogPage({
             <TableHead>{t(display.model)}</TableHead>
             <TableHead>{t('核心代号')}</TableHead>
             {specs.map((k) => (
-              <TableHead key={k}>{metricTitle(t, k)}</TableHead>
+              <TableHead key={k}>
+                {k === metric ? (
+                  <MetricInfo {...about}>
+                    {metricTitle(t, k)} <Info />
+                  </MetricInfo>
+                ) : (
+                  metricTitle(t, k)
+                )}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -245,7 +259,7 @@ export default function CatalogPage({
         </Toolbar>
         <Choices
           className="metrics"
-          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label), title: hint(id) }))}
+          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
           value={metric}
           pick={setMetric}
         />

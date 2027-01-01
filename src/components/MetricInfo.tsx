@@ -3,7 +3,9 @@ import { Popover } from 'radix-ui'
 import display from '../../data/catalog/display.json'
 import { at } from '../lib/at'
 
-/** A button that says in plain words what the current metric tells, and below that how its figures count. */
+const torch: Record<string, string> = display.torch
+
+/** A button that says in plain words what the current metric tells, how PyTorch names it, and how its figures count. */
 export default function MetricInfo({
   metric,
   name,
@@ -31,6 +33,7 @@ export default function MetricInfo({
         >
           <b>{name}</b>
           <p>{t(at(display.about, metric))}</p>
+          {torch[metric] && <code>{torch[metric]}</code>}
           {hint && <small>{hint}</small>}
         </Popover.Content>
       </Popover.Portal>

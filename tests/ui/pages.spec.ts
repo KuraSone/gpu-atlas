@@ -861,18 +861,36 @@ test('the scale of the fullscreen columns follows the unit', async ({ page }) =>
   expect(last).toBeLessThanOrEqual(figure(value))
 })
 
-test('hovering a metric tells what it counts', async ({ page }) => {
-  const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
-  await expect(metric('TF32')).toHaveAttribute('title', '稠密 TF32 · FP32 累加')
-  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加')
-  await expect(metric('FP32')).toHaveAttribute('title', 'FP32 向量运算')
-  await expect(metric('显存带宽')).not.toHaveAttribute('title')
-  // Other vendors leave the accumulator open, and the hint says so.
+test('the heading tells what the metric is in PyTorch, and what it counts', async ({ page }) => {
+  const tip = page.locator('.metric-tip')
+  const explains = async (metric: string, ...words: string[]) => {
+    await page.locator('.metrics button', { hasText: metric }).first().click()
+    await page.locator('.headings button, .specs th button').click()
+    for (const word of words) await expect(tip).toContainText(word)
+    await page.keyboard.press('Escape')
+    await expect(tip).toHaveCount(0)
+  }
+  await explains('TF32', "torch.set_float32_matmul_precision('high')", '稠密 TF32 · FP32 累加')
+  await explains('BF16', 'torch.bfloat16', '稠密 BF16 · FP32 累加')
+  await explains('FP32', 'torch.float32', 'FP32 向量运算')
+  await explains('FP16', 'torch.float16')
+  // Other vendors leave the accumulator open, and the explanation says so.
   await openPage(page, 'library')
-  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加（部分未公布）')
+  await explains('BF16', '稠密 BF16 · FP32 累加（部分未公布）')
   await openPage(page, 'compute')
   await switchLanguage(page, 'en')
-  await expect(metric('TF32')).toHaveAttribute('title', 'Dense TF32 with FP32 accum.')
+  await explains('TF32', 'Dense TF32 with FP32 accum.')
+})
+
+test('a metric is explained in one place only', async ({ page }) => {
+  for (const name of ['compute', 'library'] as const) {
+    await openPage(page, name)
+    await expect(page.locator('.metrics [title], .headings [title], .specs th [title]')).toHaveCount(0)
+    for (const width of [320, 390, 800, 1000, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      await expect(page.locator('.headings button, .specs th button')).toBeVisible()
+    }
+  }
 })
 
 for (const width of [390, 1280])
@@ -881,7 +899,7 @@ for (const width of [390, 1280])
     const tip = page.locator('.metric-tip')
     const explain = page.locator('.headings button')
     await explain.click()
-    await expect(tip).toContainText('AI 训练用的格式')
+    await expect(tip).toContainText('只在矩阵乘法时降低精度')
     await expect(tip).toContainText('稠密 TF32 · FP32 累加')
     const box = await boxOf(tip)
     expect(box.x).toBeGreaterThanOrEqual(0)
@@ -911,18 +929,19 @@ for (const width of [390, 1280])
   })
 
 test('hints look like the rest of the site', async ({ page }) => {
-  const metric = (name: string) => page.locator('.metrics button', { hasText: name }).first()
+  const name = page.locator('.ranking-row .name').first()
   const hint = page.locator('.hint')
-  await metric('BF16').hover()
-  await expect(hint).toHaveText('稠密 BF16 · FP32 累加')
+  const title = (await name.getAttribute('title'))!
+  await name.hover()
+  await expect(hint).toHaveText(title)
   // The browser would show its own box for a title.
-  await expect(metric('BF16')).not.toHaveAttribute('title')
-  const [button, bubble] = [await boxOf(metric('BF16')), await boxOf(hint)]
+  await expect(name).not.toHaveAttribute('title')
+  const [button, bubble] = [await boxOf(name), await boxOf(hint)]
   expect(bubble.y).toBeGreaterThan(button.y + button.height)
   expect(Math.abs(bubble.x + bubble.width / 2 - button.x - button.width / 2)).toBeLessThan(1)
-  await metric('显存带宽').hover()
+  await page.locator('.metrics button').first().hover()
   await expect(hint).toBeHidden()
-  await expect(metric('BF16')).toHaveAttribute('title', '稠密 BF16 · FP32 累加')
+  await expect(name).toHaveAttribute('title', title)
   // The words are on the button already.
   await page.locator('.tool.sort').hover()
   await page.waitForTimeout(600)
@@ -2469,23 +2488,6 @@ test('a copied image does not mark the next one as copied', async ({ page }) => 
   await expect(copy).toHaveText('复制图片')
   await copy.click()
   await expect(copy).toHaveText('已复制')
-})
-
-test('the number format shows on hover at the metrics, and at the heading only on a click', async ({
-  page,
-}) => {
-  const hint = page.locator('.hint')
-  await page.locator('.metrics button').first().hover()
-  await expect(hint).toBeVisible()
-  const text = await hint.innerText()
-  const heading = page.locator('.headings button')
-  await heading.hover()
-  await expect(hint).toBeHidden()
-  // Longer than a hint waits.
-  await page.waitForTimeout(600)
-  await expect(hint).toBeHidden()
-  await heading.click()
-  await expect(page.locator('.metric-tip')).toContainText(text)
 })
 
 test('passing over a hint leaves no listener behind', async ({ page }) => {

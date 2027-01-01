@@ -69,12 +69,18 @@
     }
   ],
   "about": {
-    "tf32": "AI 训练用的格式，比 FP32 快，精度略低。",
-    "bf16_acc32": "大模型训练和推理最常用的精度。",
-    "bandwidth_GBps": "显存每秒能传多少数据。大模型生成得快不快，常常由它决定。",
-    "fp32": "图形和通用计算的标准精度，不使用 AI 单元。",
-    "fp16_acc32": "AI 推理常用的精度，数值范围比 BF16 小。",
-    "memory_gb": "显存有多大。能装下多大的模型，主要看它。"
+    "tf32": "数据仍是 FP32，只在矩阵乘法时降低精度来提速。默认关闭，要手动开启。",
+    "bf16_acc32": "大模型训练和推理最常用。占用是 FP32 的一半，数值范围相同。",
+    "bandwidth_GBps": "显存每秒能传多少数据。大模型逐字生成时，速度主要受它限制。",
+    "fp32": "PyTorch 的默认精度。这里只算普通计算单元，不含 AI 单元。",
+    "fp16_acc32": "占用是 FP32 的一半，但数值范围小，训练时常要配合 GradScaler。",
+    "memory_gb": "决定能装下多大的模型。用 BF16 时，每 10 亿参数约占 2 GB。"
+  },
+  "torch": {
+    "tf32": "torch.set_float32_matmul_precision('high')",
+    "bf16_acc32": "torch.bfloat16",
+    "fp32": "torch.float32",
+    "fp16_acc32": "torch.float16"
   },
   "defaultMetric": "tf32",
   "visibleKeys": ["tf32", "bf16_acc32", "bandwidth_GBps", "fp32", "fp16_acc32", "memory_gb"],

@@ -37,6 +37,19 @@
   font-weight: 500;
   background: none;
 }
+.specs th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+.specs th svg {
+  flex: none;
+  width: 0.875rem;
+}
+.specs th button:hover {
+  color: var(--green);
+}
 .specs :is(th, td) {
   padding: 0.375rem 0.5625rem;
   border: 0;
@@ -75,11 +88,20 @@
   text-overflow: ellipsis;
 }
 @container (width <= 43.125rem) {
-  .specs table thead,
-  .specs thead {
+  /* The cards name their own figures. Only the current metric keeps its heading, which explains it. */
+  .specs thead tr {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.375rem var(--inset);
+  }
+  .specs th:nth-child(n) {
+    height: auto;
+    padding: 0;
+  }
+  .specs th:not(:first-child, :has(button)) {
     display: none;
   }
-  .specs tr {
+  .specs tbody tr {
     display: grid;
     grid-template-rows: 3.5625rem;
     grid-auto-rows: minmax(3.75rem, auto);
@@ -117,7 +139,7 @@
   }
 }
 @container (width <= 29.375rem) {
-  .specs tr {
+  .specs tbody tr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

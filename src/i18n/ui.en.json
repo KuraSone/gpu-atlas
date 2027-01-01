@@ -6,12 +6,6 @@
   "跑大模型看 BF16 和 FP16。能装下多大的模型，看显存容量。生成得快不快，还要看显存带宽。": "For large models, look at BF16 and FP16. Memory size decides how large a model fits. Memory bandwidth has a big say in how fast it generates.",
   "可以粗略比。各家的计算方式不完全一样，差距不大时别太当真。核心数量不能跨厂商比。": "A rough comparison works. Vendors count in slightly different ways, so ignore small gaps. Core counts cannot be compared across vendors.",
   "算力天梯只列有当前指标数据的卡。全部型号都在规格库里。": "The compute ladder lists only cards with a figure for the current metric. The library has every card.",
-  "AI 训练用的格式，比 FP32 快，精度略低。": "A format for AI training. Faster than FP32, slightly less precise.",
-  "大模型训练和推理最常用的精度。": "The most common format for training and running large models.",
-  "显存每秒能传多少数据。大模型生成得快不快，常常由它决定。": "How much data the memory moves per second. It often decides how fast a large model generates.",
-  "图形和通用计算的标准精度，不使用 AI 单元。": "The standard format for graphics and general computing. It does not use the AI units.",
-  "AI 推理常用的精度，数值范围比 BF16 小。": "A common format for AI inference, with a smaller range than BF16.",
-  "显存有多大。能装下多大的模型，主要看它。": "How much memory there is. It mostly decides how large a model fits.",
   "稠密 <1> · <2> 累加": "Dense <1> with <2> accum.",
   "<1> 向量运算": "Vector <1>",
   "<1> 核 GPU": "<1>-core GPU",
@@ -391,5 +385,11 @@
   "清空": "Clear",
   "只显示": "Showing only",
   "不看": "Hide",
-  "勾选显卡，再只看、不看、对比或分享它们": "Tick GPUs, then show, hide, compare or share them"
+  "勾选显卡，再只看、不看、对比或分享它们": "Tick GPUs, then show, hide, compare or share them",
+  "数据仍是 FP32，只在矩阵乘法时降低精度来提速。默认关闭，要手动开启。": "The data stays FP32. Only matrix multiplications round it, to run faster. Off by default.",
+  "大模型训练和推理最常用。占用是 FP32 的一半，数值范围相同。": "The usual choice for large models. Half the size of FP32, with the same range.",
+  "显存每秒能传多少数据。大模型逐字生成时，速度主要受它限制。": "How much data the memory moves per second. It mostly limits how fast a large model writes.",
+  "PyTorch 的默认精度。这里只算普通计算单元，不含 AI 单元。": "The default in PyTorch. Counts the general units only, not the AI units.",
+  "占用是 FP32 的一半，但数值范围小，训练时常要配合 GradScaler。": "Half the size of FP32, but with a small range. Training usually needs GradScaler.",
+  "决定能装下多大的模型。用 BF16 时，每 10 亿参数约占 2 GB。": "Decides how large a model fits. In BF16, a billion parameters take about 2 GB."
 }

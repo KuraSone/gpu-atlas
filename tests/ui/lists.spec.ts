@@ -305,6 +305,9 @@ for (const width of [320, 390, 780, 1000, 1280])
             .filter(
               (e) =>
                 e.getBoundingClientRect().top < e.closest('.row')!.getBoundingClientRect().top + 1 ||
+                // No name runs into its value.
+                e.getBoundingClientRect().right >
+                  e.closest('.row')!.querySelector('.chart strong')!.getBoundingClientRect().left ||
                 [...e.querySelectorAll('b, small')].some(
                   (text) =>
                     text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 2,
@@ -320,27 +323,33 @@ for (const width of [320, 390, 780, 1000, 1280])
   })
 
 for (const width of [390, 1280])
-  test(
-    'a row holds the name with its details, and the bar below from the same edge, at ' + width,
-    async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 })
-      for (const name of ['compute', 'games'] as const) {
-        await openPage(page, name)
-        const row = page.locator('.ranking-row').first()
-        const box = async (part: string) => (await row.locator(part).boundingBox())!
-        const [title, detail, bar] = [await box('.name b'), await box('.name small'), await box('.chart i')]
-        expect(detail.x).toBeGreaterThan(title.x + title.width)
-        expect(Math.abs(detail.y + detail.height / 2 - title.y - title.height / 2)).toBeLessThan(4)
-        expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
-        expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
-        // Close to its own bar, clearly apart from the next card.
+  test('the name, its details and the value share a line above a slim bar, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const name of ['compute', 'games'] as const) {
+      await openPage(page, name)
+      const row = page.locator('.ranking-row').first()
+      const box = async (part: string) => (await row.locator(part).boundingBox())!
+      const [title, detail, bar, value, metric] = [
+        await box('.name b'),
+        await box('.name small'),
+        await box('.chart i'),
+        await box('.chart strong'),
+        (await page.locator('.headings > :nth-child(3)').boundingBox())!,
+      ]
+      const middle = ({ y, height }: typeof title) => y + height / 2
+      expect(detail.x).toBeGreaterThan(title.x + title.width)
+      for (const other of [detail, value]) expect(Math.abs(middle(other) - middle(title))).toBeLessThan(3)
+      // The values stand below the name of the metric.
+      expect(Math.abs(value.x + value.width - metric.x - metric.width)).toBeLessThan(2)
+      expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
+      expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
+      // Close to its own bar, clearly apart from the next card.
       const next = (await page.locator('.ranking-row .name b').nth(1).boundingBox())!
       const within = bar.y - title.y - title.height
-      expect(next.y - bar.y - bar.height).toBeGreaterThan(2 * within)
-      expect((await row.boundingBox())!.height).toBeLessThan(60)
-      }
-    },
-  )
+      expect(next.y - bar.y - bar.height).toBeGreaterThan(1.5 * within)
+      expect((await row.boundingBox())!.height).toBeLessThanOrEqual(52)
+    }
+  })
 
 test('a long list draws only the rows near the screen, and the others in time', async ({ page }) => {
   await openPage(page, 'library')

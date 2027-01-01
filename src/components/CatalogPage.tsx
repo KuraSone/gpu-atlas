@@ -15,7 +15,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
-import { defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
+import { defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
@@ -190,11 +190,6 @@ export default function CatalogPage({
       t={t}
       title={t(ranking ? '算力排名' : '硬件规格')}
       digits={ranking ? 3 : 4}
-      style={
-        ranking
-          ? valueRoom(rows.map((g) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })))
-          : undefined
-      }
       filters={<CatalogFilters catalog={catalog} t={t} compact={compact} />}
       openFilters={compact && (() => catalog.expandFilters(true))}
       asc={asc}

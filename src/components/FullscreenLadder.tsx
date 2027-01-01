@@ -4,7 +4,7 @@ import { load, save } from '../lib/stored'
 import Choices from './Choices'
 import { Button } from './ui/button'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent } from './gpuDisplay'
 
 type Item = {
   id: string
@@ -190,7 +190,7 @@ export default function FullscreenLadder({
             ))}
           </div>
         )}
-        <div ref={scroller} key={String(horizontal)} className="fs-list" style={valueRoom(items)}>
+        <div ref={scroller} key={String(horizontal)} className="fs-list">
           <GradualRows
             rows={items}
             view={view}

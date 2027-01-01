@@ -28,7 +28,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent } from './gpuDisplay'
 import ScoreSources from './ScoreSources'
 import ScoreDialog from './ScoreDialog'
 
@@ -187,7 +187,6 @@ export default function GameLadder({
         t={t}
         title={t('3DMark 排名')}
         className="game-panel"
-        style={valueRoom(rows.map((s) => ({ value: fmt(s), ratio: s.score / top })))}
         filters={
           <GameFilters
             view={view}

@@ -32,7 +32,7 @@ const font = (size: number, bold = false) =>
 // Phones refuse to draw more than 16,384 pixels in height or 16.7 million in all.
 const fit = (width: number, height: number) =>
   Math.min(1, 16_000 / height, Math.sqrt(16e6 / (width * height)))
-const fullRow = 82
+const fullRow = 78
 const fullHeight = (count: number) => 172 + 44 + count * fullRow + 32 + footerHeight
 
 /**
@@ -172,7 +172,7 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
     const fill = ctx.createLinearGradient(x, 0, x + w, 0)
     fill.addColorStop(0, tone + '9e')
     fill.addColorStop(1, tone)
-    rect(x, y - 10, w, 20, fill, [4, 10, 10, 4])
+    rect(x, y - 5, w, 10, fill, 5)
   }
 
   rect(0, 0, width, height, page)
@@ -246,10 +246,6 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
         } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
         y += headingHeight
       }
-      // Room for the values behind the longest bars. A shorter bar leaves enough by itself.
-      ctx.font = font(27, true)
-      const longest = rows.filter(({ ratio }) => (ratio ?? 0) > 0.8)
-      const behind = 16 + Math.max(0, ...longest.map(({ cells }) => ctx.measureText(at(cells, 0)).width))
       for (const row of rows) {
         const middle = y + rowHeight / 2
         const left = row.rank ? pad + 62 : pad
@@ -260,11 +256,14 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
           if (row.detail) text(row.detail, left, middle + 19, room, 20, muted)
           row.cells.forEach((v, i) => text(v, end(i), middle, colWidth - 16, 26, ink, true, true))
         } else {
-          const used = text(row.name, left, middle - 16, room, 28, ink, true) + 16
-          text(row.detail, left + used, middle - 15, room - used, 20, muted)
-          const length = row.ratio == null ? 0 : Math.max(5, (right - left - behind) * row.ratio)
-          if (length) bar(left, middle + 17, length, colors[row.color ?? ''] ?? '#12b28b')
-          text(at(row.cells, 0), left + (length ? length + 16 : 0), middle + 17, 300, 27, ink, true)
+          const value = at(row.cells, 0)
+          const beside = room - text(value, right, middle - 12, 300, 27, ink, true, true) - 24
+          const used = text(row.name, left, middle - 12, beside, 28, ink, true) + 16
+          text(row.detail, left + used, middle - 11, beside - used, 20, muted)
+          if (row.ratio != null) {
+            rect(left, middle + 13, room, 10, soft, 5)
+            bar(left, middle + 18, Math.max(5, room * row.ratio), colors[row.color ?? ''] ?? '#12b28b')
+          }
         }
         y += rowHeight
       }

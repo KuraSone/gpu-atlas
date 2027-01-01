@@ -57,7 +57,6 @@ html {
   --r-nested: var(--r-least);
   --r-dot: 3px;
   --r-end: 7px;
-  --r-bar: var(--r-dot) var(--r-end) var(--r-end) var(--r-dot);
   /* Legacy aliases mapped to shadcn tokens */
   --bg: var(--background);
   --card: var(--card-surface);

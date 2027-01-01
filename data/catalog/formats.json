@@ -970,11 +970,13 @@
         "fp8_acc32",
         "fp8_sparse"
       ],
-      "encodings": [],
-      "sources": [
-        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      "encodings": [
+        "E4M3",
+        "E5M2"
       ],
-      "reason": "{formats.gaudi2Encoding}"
+      "sources": [
+        "https://docs.habana.ai/en/latest/PyTorch/PyTorch_FP8_Training/index.html"
+      ]
     },
     {
       "vendor": "huawei",
@@ -1024,5 +1026,70 @@
       ],
       "reason": "{formats.mtEncoding}"
     }
-  ]
+  ],
+  "encodingInfo": {
+    "E4M3": {
+      "text": "{formats.encoding-e4m3}",
+      "sources": [
+        "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    "E5M2": {
+      "text": "{formats.encoding-e5m2}",
+      "sources": [
+        "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    "E4M3FNUZ": {
+      "text": "{formats.encoding-e4m3fnuz}",
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ]
+    },
+    "E5M2FNUZ": {
+      "text": "{formats.encoding-e5m2fnuz}",
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ]
+    },
+    "E2M1": {
+      "text": "{formats.encoding-e2m1}",
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html",
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    "NVFP4": {
+      "text": "{formats.encoding-nvfp4}",
+      "sources": [
+        "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/"
+      ]
+    },
+    "MXFP4": {
+      "text": "{formats.encoding-mxfp4}",
+      "sources": [
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    "MXFP8": {
+      "text": "{formats.encoding-mxfp8}",
+      "sources": [
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    "HiF8": {
+      "text": "{formats.encoding-hif8}",
+      "sources": [
+        "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+      ]
+    },
+    "FP8": {
+      "text": "{formats.encoding-fp8}",
+      "sources": [
+        "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+      ]
+    }
+  }
 }

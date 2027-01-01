@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
-import { encodingOf, formatMetrics, formatOf } from '../src/catalog/formats'
+import { encodingInfo, encodingOf, formatMetrics, formatOf } from '../src/catalog/formats'
 import { metrics, attributes } from '../src/catalog/data'
 import { resolveSource } from '../src/catalog/links'
 import { classifySource, classifyUrl } from '../src/catalog/sourceCategories'
@@ -49,6 +49,8 @@ test('every FP8 and FP4 figure names its operands and its encoding, or why not',
       const { operands, encodings, reason, sources } = encodingOf(g, k)
       assert.equal(operands, k === 'fp8_acc32' ? 'W8A8' : 'W4A4', g.id)
       assert(encodings.length ? sources.length : reason, g.arch + ' ' + k)
+      for (const name of encodings)
+        assert(encodingInfo[name]?.text && encodingInfo[name].sources.length, name)
     }
   const of = (id: string, k: string) => encodingOf(card(id), k).encodings
   assert.deepEqual(of('geforce-rtx-4090-desktop-24gb-gddr6x', 'fp8_acc32'), ['E4M3', 'E5M2'])

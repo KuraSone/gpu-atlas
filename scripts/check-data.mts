@@ -161,6 +161,15 @@ for (const rule of formats.accumulation) {
 
 for (const [k, metric] of Object.entries(formats.metrics))
   if ('operands' in metric) assert(/^W\d+A\d+$/.test(metric.operands), k)
+for (const [name, { text, sources }] of Object.entries(formats.encodingInfo)) {
+  assert(/^\{formats\.encoding-[a-z0-9]+\}$/.test(text), name)
+  assert(sources.length, name)
+  sources.forEach(source)
+  assert(
+    formats.encodings.some((rule) => (rule.encodings as string[]).includes(name)),
+    'Unused encoding ' + name,
+  )
+}
 for (const rule of formats.encodings) {
   const where = rule.vendor + ' ' + rule.fields.join(',')
   assert(Object.hasOwn(vendors, rule.vendor), where)
@@ -171,6 +180,7 @@ for (const rule of formats.encodings) {
   rule.sources.forEach(source)
   // An empty list says that the vendor leaves it open, and why.
   assert.equal(!rule.encodings.length, 'reason' in rule, where)
+  for (const name of rule.encodings) assert(Object.hasOwn(formats.encodingInfo, name), where + ' ' + name)
 }
 
 const { patterns } = read('catalog/modelRules')

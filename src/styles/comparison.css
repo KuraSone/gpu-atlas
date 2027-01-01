@@ -94,3 +94,12 @@
     gap: 0.1875rem 0.4375rem;
   }
 }
+/* One encoding a line, its name first. */
+.comparison .encodings span {
+  display: block;
+  margin-top: 0.25rem;
+}
+.comparison .encodings b {
+  color: var(--ink);
+  font-weight: 600;
+}

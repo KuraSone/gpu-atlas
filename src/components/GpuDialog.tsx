@@ -22,7 +22,7 @@ import { inspectField, isVendorListing } from '../catalog/audit'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { encodingOf } from '../catalog/formats'
+import { encodingInfo, encodingOf } from '../catalog/formats'
 import { chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
 
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
@@ -52,10 +52,17 @@ function encodingLine(g: GPU, k: string, t: (text: string) => string) {
   const { input, operands, encodings, reason } = encodingOf(g, k)
   if (!input || !operands || !display.cardKeys.includes(k)) return null
   return (
-    <small className="block">
+    <small className="block encodings">
       {t('权重和激活都用 <1>（<2>）').replace('<1>', input).replace('<2>', operands)}
-      {' · '}
-      {encodings.length ? t('编码 <1>').replace('<1>', encodings.join(' / ')) : t(reason ?? '')}
+      {encodings.length ? (
+        encodings.map((name) => (
+          <span key={name}>
+            <b>{name}</b> {t(at(encodingInfo, name).text)}
+          </span>
+        ))
+      ) : (
+        <span>{t(reason ?? '')}</span>
+      )}
     </small>
   )
 }

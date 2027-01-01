@@ -67,6 +67,8 @@ type Encoding = {
   reason?: string
 }
 const encodings = config.encodings as Encoding[]
+/** What each encoding is, in a few words. */
+export const encodingInfo: Record<string, { text: string; sources: string[] }> = config.encodingInfo
 
 /** Which formats the two inputs of a low precision figure are in, as W8A8 names weights and activations. */
 export function encodingOf(g: { arch: string }, k: string) {

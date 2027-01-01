@@ -1,6 +1,10 @@
+import { afterTurn } from '../lib/pageTurn'
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 const step = 40
+// No row is lower than this, so they fill the screen. More would only delay the answer to a click.
+const lowest = 60
+const screenful = () => Math.min(step, Math.ceil(innerHeight / lowest))
 
 type Render<T> = (row: T, index: number) => ReactNode
 // Adding a step leaves the rows already on the page untouched.
@@ -44,11 +48,11 @@ export default function GradualRows<T>({
   view: string
   rest?: 'div' | 'tr'
 }) {
-  const [shown, setShown] = useState(step)
+  const [shown, setShown] = useState(screenful)
   const [current, setCurrent] = useState(view)
   if (current !== view) {
     setCurrent(view)
-    setShown(step)
+    setShown(screenful())
   }
   const rest = useRef<HTMLElement>(null)
   const left = rows.length - shown
@@ -63,18 +67,29 @@ export default function GradualRows<T>({
     if (left <= 0) return
     const more = () => setShown(shown + step)
     if (!rest.current) {
-      const timer = setTimeout(more, 16)
-      return () => clearTimeout(timer)
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const forget = afterTurn(() => (timer = setTimeout(more, 16)))
+      return () => {
+        forget()
+        clearTimeout(timer)
+      }
     }
-    // A list in a dialog scrolls by itself.
-    const parent = rest.current.parentElement!
-    const root = getComputedStyle(parent).overflowY === 'auto' ? parent : null
-    const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && more(), {
-      root,
-      rootMargin: '0px 0px 200% 0px',
+    const target = rest.current
+    let near: IntersectionObserver | undefined
+    const forget = afterTurn(() => {
+      // A list in a dialog scrolls by itself.
+      const parent = target.parentElement!
+      const root = getComputedStyle(parent).overflowY === 'auto' ? parent : null
+      near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && more(), {
+        root,
+        rootMargin: '0px 0px 200% 0px',
+      })
+      near.observe(target)
     })
-    near.observe(rest.current)
-    return () => near.disconnect()
+    return () => {
+      forget()
+      near?.disconnect()
+    }
   }, [left, shown, view])
   return (
     <>

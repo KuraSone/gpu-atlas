@@ -1106,11 +1106,67 @@ for (const width of [390, 1280])
       await rest()
       from = pages[name]
     }
-    // A reader who changes their mind half way gets one sheet at a time, and the last page chosen.
-    for (const name of ['games', 'dies', 'library'] as const) expect((await turn(name)).lastPages).toBe(1)
+    // A reader who changes their mind half way sees every page go on from where it is. None vanishes.
+    await turn('dies')
+    const places = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.last-page'), document.querySelector('main')!].map((e) =>
+          Math.round(new DOMMatrix(getComputedStyle(e).transform).e),
+        ),
+      )
+    const hold = (at: number) =>
+      page.evaluate((at) => {
+        for (const e of document.querySelectorAll('.last-page, main'))
+          for (const move of e.getAnimations()) {
+            move.pause()
+            move.currentTime = at
+          }
+      }, at)
+    await hold(200)
+    const before = await places()
+    await page.evaluate(
+      (i) => document.querySelectorAll<HTMLElement>('nav button')[i]!.click(),
+      pages.compare,
+    )
+    await hold(0)
+    const after = await places()
+    expect(after.slice(0, 2)).toEqual(before)
+    expect(after[2]).toBe(before[1]! + width)
+    await page.evaluate(() =>
+      document
+        .querySelector('main')!
+        .getAnimations()
+        .forEach((a) => a.finish()),
+    )
     await rest()
-    await expect(page.locator('nav button').nth(pages.library)).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav button').nth(pages.compare)).toHaveAttribute('aria-current', 'page')
   })
+
+test('nothing is added or drawn anew while a page slides, and the rest follows', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  for (const name of pageNames) await openPage(page, name)
+  for (const name of ['library', 'compute', 'games', 'dies'] as const) {
+    const seen = await page.evaluate(async (index) => {
+      const rows = () => document.querySelectorAll('main :is(.item, tbody tr)').length
+      document.querySelectorAll<HTMLElement>('nav button')[index]!.click()
+      const first = rows()
+      const fan = document.querySelector('main .fan')
+      const state = fan && getComputedStyle(fan).animationPlayState
+      const [move] = document.querySelector('main')!.getAnimations()
+      // The reader sees the page set off from its first place, however long it took to draw.
+      const waits = move!.playState
+      const added: number[] = []
+      while (document.querySelector('.turning')) {
+        added.push(rows() - first)
+        await new Promise(requestAnimationFrame)
+      }
+      return { fan: state ?? 'paused', waits, added: Math.max(...added), first }
+    }, pages[name])
+    expect(seen, name).toMatchObject({ fan: 'paused', waits: 'paused', added: 0 })
+    expect(seen.first, name).toBeLessThan(30)
+    await expect.poll(() => page.locator('main :is(.item, tbody tr)').count(), name).toBeGreaterThan(40)
+  }
+})
 
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {
   const tab = page.locator('nav button').nth(pages.dies)

@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: '100%',
   projects: [
-    { name: 'pages', testMatch: 'pages.spec.ts' },
+    { name: 'pages', testIgnore: 'speed.spec.ts' },
     // It measures time, which needs some of the processor left free.
     { name: 'speed', testMatch: 'speed.spec.ts', workers: '50%' },
   ],

@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium, type Browser, type Page } from '@playwright/test'
 import { preview } from 'vite'
-import { openPage } from '../tests/ui/site.ts'
+import { openPage, still } from '../tests/ui/site.ts'
 
 type Style = Record<string, string>
 // The end of the path to an element, its own text and its computed style.
@@ -60,7 +60,7 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
   page.setDefaultTimeout(8000)
   const save = async (state: string) => {
     await page.mouse.move(0, 0)
-    await page.waitForTimeout(400)
+    await still(page)
     result[width + ' ' + state] = await read(page)
   }
   const press = () => page.keyboard.press('Escape')

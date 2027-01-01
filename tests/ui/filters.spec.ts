@@ -1,0 +1,201 @@
+import { expect, openPage, test } from './site'
+import { cards, switchLanguage, choose, boxOf } from './steps'
+
+test('the filters stay short, and say what is picked', async ({ page }) => {
+  await openPage(page, 'library')
+  const group = (title: string) =>
+    page.locator('.facet', { has: page.locator('summary', { hasText: title }) })
+  const [arch, memory] = [group('芯片架构'), group('显存容量')]
+  const bar = page.locator('.filter-bar')
+  // Ten vendors and three console brands are listed, one row each.
+  expect((await boxOf(page.locator('aside'))).height).toBeLessThan(1700)
+  await expect(arch).not.toHaveAttribute('open')
+  await expect(bar).toHaveText('未加筛选条件')
+  await group('厂商').locator('.option', { hasText: 'AMD' }).click()
+  // Opened, the group shows the architectures of the picked vendor only.
+  await arch.locator('summary').click()
+  await expect(arch.locator('.option', { hasText: 'RDNA 4' })).toBeVisible()
+  await expect(arch.locator('.option', { hasText: 'Blackwell' }).first()).toBeHidden()
+  await arch.getByRole('button', { name: /^NVIDIA/ }).click()
+  await expect(arch.locator('.option', { hasText: 'Blackwell' }).first()).toBeVisible()
+  await arch.locator('.option', { hasText: 'RDNA 4' }).click()
+  await arch.locator('summary').click()
+  await expect(arch.locator('summary small')).toHaveText('RDNA 4')
+  await memory.locator('summary').click()
+  expect(await memory.locator('.option').count()).toBeLessThan(9)
+  await expect(bar.getByRole('button')).toHaveCount(2)
+  await bar.getByRole('button', { name: 'RDNA 4' }).click()
+  await bar.getByRole('button', { name: 'AMD' }).click()
+  await expect(bar).toHaveText('未加筛选条件')
+  await expect(page.locator('aside').getByRole('checkbox', { checked: true })).toHaveCount(0)
+})
+
+for (const name of ['compute', 'games', 'library', 'dies'] as const)
+  test(`a group of filters without a tick says that it takes everything, ${name}`, async ({ page }) => {
+    await openPage(page, name)
+    for (const group of await page.locator('aside .facet').all()) {
+      const note = group.locator('summary small')
+      if (!(await group.evaluate((e: HTMLDetailsElement) => e.open))) await group.locator('summary').click()
+      const ticked = group.getByRole('checkbox', { checked: true })
+      for (let left = await ticked.count(); left > 0; left = await ticked.count())
+        await ticked.first().click()
+      await expect(note).toHaveText('全部')
+      await expect(note).toBeVisible()
+      const height = (await boxOf(group)).height
+      await group.getByRole('checkbox').first().click()
+      await expect(group.getByText('全部', { exact: true })).toHaveCount(0)
+      expect((await boxOf(group)).height).toBe(height)
+      await ticked.first().click()
+    }
+  })
+
+for (const width of [800, 1000, 1280])
+  test('the filters line up with the search field, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+      await openPage(page, name)
+      const off = await page.evaluate(() => {
+        const aside = document.querySelector('aside')!
+        const field = aside.querySelector('.search-field input')!.getBoundingClientRect()
+        // The edges of the text itself, without the room around it.
+        const edges = (e: Element) => {
+          const range = document.createRange()
+          range.selectNodeContents(e)
+          return e.getAttribute('role') ? e.getBoundingClientRect() : range.getBoundingClientRect()
+        }
+        const seen = (selector: string) =>
+          [...aside.querySelectorAll(selector)].filter((e) => e.checkVisibility())
+        const wrong = (elements: Element[], side: 'left' | 'right') =>
+          elements
+            .filter((e) => Math.abs(edges(e)[side] - field[side]) > 1)
+            .map((e) => `${side} ${e.textContent} ${edges(e)[side] - field[side]}`)
+        return [
+          ...wrong(seen('summary > span:first-child'), 'left'),
+          ...wrong(
+            seen('.facet > div > .option:not(.single-form) [role=checkbox], .arch-head [role=checkbox]'),
+            'left',
+          ),
+          ...wrong(seen('.facet > div > .option small, .reset span'), 'right'),
+        ]
+      })
+      expect(off, name).toEqual([])
+    }
+  })
+
+for (const width of [780, 1000, 1280])
+  test('no name in the sidebar is cut, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const lang of ['zh-CN', 'en'] as const) {
+      if (lang === 'en') await switchLanguage(page, 'en')
+      for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+        await openPage(page, name)
+        await page.evaluate(() =>
+          document.querySelectorAll('aside details').forEach((d) => d.setAttribute('open', '')),
+        )
+        const folded = page.locator('aside .arch-head [aria-expanded=false]')
+        while (await folded.count()) await folded.first().click()
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('aside .option span')]
+            .filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.scrollWidth > e.clientWidth)
+            .map((e) => e.textContent),
+        )
+        expect(cut, name + ' ' + lang).toEqual([])
+      }
+    }
+  })
+
+test('on a phone the filters are even chips, two in a row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  // The status bar has the colour of the page, and so has the header below it.
+  const colour = (selector: string) =>
+    page.locator(selector).evaluate((e) => getComputedStyle(e).backgroundColor)
+  expect(await colour('header')).toBe(await colour('.app'))
+  await page.locator('.filter-open').click()
+  const sheet = page.locator('.filter-sheet')
+  await sheet.waitFor()
+  await expect.poll(() => sheet.evaluate((e) => e.getAnimations().length)).toBe(0)
+  const [title, reset, close] = [
+    await boxOf(sheet.locator('.filter')),
+    await boxOf(sheet.locator('.reset')),
+    await boxOf(sheet.getByRole('button', { name: '关闭' })),
+  ]
+  expect(reset.x + reset.width).toBeLessThanOrEqual(close.x + 1)
+  expect(Math.abs(reset.y + reset.height / 2 - close.y - close.height / 2)).toBeLessThan(3)
+  const [first, second] = [sheet.locator('.facet .option').first(), sheet.locator('.facet .option').nth(1)]
+  const [left, right] = [await boxOf(first), await boxOf(second)]
+  expect(left.y).toBe(right.y)
+  expect(Math.abs(left.width - right.width)).toBeLessThan(1)
+  expect(Math.abs(left.x - title.x)).toBeLessThan(2)
+  await expect(first).toHaveClass(/active/)
+  await second.click()
+  await expect(second).toHaveClass(/active/)
+})
+
+for (const width of [320, 360, 390])
+  test('no name in the phone filters is cut, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    for (const lang of ['zh-CN', 'en'] as const) {
+      if (lang === 'en') await switchLanguage(page, lang)
+      for (const name of ['compute', 'games', 'library', 'dies'] as const) {
+        await openPage(page, name)
+        // Every vendor has a memory size.
+        if (name === 'compute') await page.locator('.metrics button').last().click()
+        await page.locator('.filter-open').click()
+        const sheet = page.locator('.filter-sheet')
+        await sheet.waitFor()
+        await sheet.locator('.facet:not([open]) summary').evaluateAll((all) => {
+          for (const summary of all as HTMLElement[]) summary.click()
+        })
+        const closed = sheet.locator('.arch-head > [aria-expanded=false]')
+        // One by one, because each click starts from what the one before it has opened.
+        await expect(async () => {
+          while (await closed.count()) await closed.first().evaluate((e: HTMLElement) => e.click())
+        }).toPass({ timeout: 8000 })
+        const cut = await sheet
+          .locator('.option span')
+          .evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent))
+        expect(cut, [lang, name].join(' ')).toEqual([])
+        await page.goBack()
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+      }
+    }
+  })
+
+test('the filters are never wider than their panel', async ({ page }) => {
+  for (const lang of ['zh-CN', 'en'] as const) {
+    if (lang === 'en') await switchLanguage(page, lang)
+    for (const width of [320, 390, 761, 800, 1000, 1300]) {
+      await page.setViewportSize({ width, height: 800 })
+      if (width <= 760) await page.locator('.filter-open').click()
+      const options = page.locator(width <= 760 ? '.filter-sheet .options' : 'aside .options')
+      await options.waitFor()
+      const outside = await options.evaluate((panel) => {
+        const { left, right } = panel.getBoundingClientRect()
+        return [...panel.querySelectorAll('button, .option')]
+          .filter((e) => e.checkVisibility())
+          .filter((e) => {
+            const box = e.getBoundingClientRect()
+            return box.left < left - 1 || box.right > right + 1 || e.scrollWidth > e.clientWidth + 1
+          })
+          .map((e) => e.textContent)
+      })
+      expect(outside, lang + ' ' + width).toEqual([])
+      if (width <= 760) await page.goBack()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+    }
+  }
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true })
+  test('a gaming choice follows the test', async ({ page }) => {
+    await openPage(page, 'games')
+    await choose(page, ['4090', '9070 XT'], '只看')
+    await expect(cards(page)).toHaveCount(2)
+    const chosen = await cards(page).allInnerTexts()
+    await page.getByRole('button', { name: 'Time Spy', exact: true }).click()
+    await expect.poll(async () => (await cards(page).allInnerTexts()).sort()).toEqual(chosen.sort())
+    await page.locator('.tool.expand').click()
+    await expect(page.locator('.fs-entry')).toHaveCount(2)
+  })
+})

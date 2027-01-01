@@ -21,12 +21,21 @@ export default defineConfig([
           message: 'Use toSorted() or toReversed().',
         },
         {
+          selector: "CallExpression[callee.property.name='waitForTimeout']",
+          message: 'Wait for a state with expect() or still(). pause() is for a test about time itself.',
+        },
+        {
           selector:
             ':matches(BinaryExpression[operator=/^[!=]==$/], SwitchCase) > Literal[value=/[\\u4e00-\\u9fff]/]',
           message: 'Compare an id. Labels are only for display.',
         },
       ],
     },
+  },
+  {
+    // One topic per file.
+    files: ['tests/**/*.ts'],
+    rules: { 'max-lines': ['error', { max: 450, skipBlankLines: true, skipComments: true }] },
   },
   {
     files: ['src/**/*.{ts,tsx}'],

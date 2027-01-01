@@ -20,6 +20,29 @@ export async function openPage(page: Page, name: PageName) {
   await page.locator('.toolbar').waitFor()
 }
 
+/** Waits until nothing is moving and nothing was added or changed for a moment. What spins for ever does not count. */
+export const still = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        let since = performance.now()
+        const restart = () => (since = performance.now())
+        const changes = new MutationObserver(restart)
+        changes.observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
+        const moves = (a: Animation) =>
+          a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity
+        const look = () => {
+          if (document.getAnimations().some(moves)) restart()
+          if (performance.now() - since < 100) return requestAnimationFrame(look)
+          changes.disconnect()
+          done()
+        }
+        look()
+      }),
+  )
+/** For a test about time itself: the pace of a finger, or something that must not come later. */
+export const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
+
 /** Opens the site before every test, and fails the test on any error of the page. */
 export const test = base.extend({
   page: async ({ page }, use) => {

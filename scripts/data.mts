@@ -28,6 +28,7 @@ type Files = {
   'catalog/formats': typeof import('../data/catalog/formats.json')
   'catalog/filters': typeof import('../data/catalog/filters.json')
   'catalog/handheld': typeof import('../data/catalog/handheld.json')
+  'catalog/hardware': typeof import('../data/catalog/hardware.json')
   'catalog/huawei': typeof import('../data/catalog/huawei.json')
   'catalog/intel': typeof import('../data/catalog/intel.json')
   'catalog/legacy': typeof import('../data/catalog/legacy.json')

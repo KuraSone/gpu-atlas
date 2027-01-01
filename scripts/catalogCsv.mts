@@ -11,7 +11,8 @@ export async function catalogRows(load: Load) {
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
   const { vendorLabels, vendorOf } = await load('/src/catalog/vendors.ts')
-  const { hardwareForm, headings, isDisplayMode, options } = await load('/src/catalog/filters.ts')
+  const { headings, isDisplayMode, options } = await load('/src/catalog/filters.ts')
+  const { kindOf } = await load('/src/catalog/hardware.ts')
   const display = read('catalog/display')
   const fields = Object.entries({ ...attributes, ...metrics })
   const rows = [
@@ -47,7 +48,7 @@ export async function catalogRows(load: Load) {
       g.codenames.join(' / '),
       g.evidence.codename?.join(' ') ?? '',
       g.mem,
-      options.scope[hardwareForm(g)] ?? g.form,
+      at(options.scope, kindOf(g)),
       at(options.rendering, g.gameRendering ?? 'unknown'),
       g.gameRenderingReason ?? '',
       g.gameRenderingSource ?? '',

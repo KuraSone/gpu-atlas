@@ -3,7 +3,7 @@ import display from '../../data/catalog/display.json'
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
-import { ArchitectureGroups } from './ArchitectureFilter'
+import OptionGroups from './OptionGroups'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import FilterBar from './FilterBar'
 import Toolbar from './Toolbar'
@@ -166,10 +166,10 @@ export default function ChipAtlas({
               folded={group === 'arch'}
             >
               {group === 'arch' ? (
-                <ArchitectureGroups
+                <OptionGroups
                   ids={ids}
                   selected={selected}
-                  vendors={view.vendor}
+                  unfolded={view.vendor}
                   change={(arch) => change({ arch })}
                   count={total}
                   render={option}

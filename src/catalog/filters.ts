@@ -1,22 +1,12 @@
 import config from '../../data/catalog/filters.json'
 import { labels as renderingLabels } from '../../data/catalog/rendering.json'
+import { kindOf, kinds } from './hardware'
 import { vendorLabels, vendorOf } from './vendors'
-import { gpus, categories, architectures, type ListedGPU } from './data'
+import { gpus, architectures, type ListedGPU } from './data'
 
-export const groups = [
-  'version',
-  'vendor',
-  'category',
-  'scope',
-  'rendering',
-  'video',
-  'arch',
-  'memory',
-] as const
+export const groups = ['version', 'vendor', 'scope', 'rendering', 'video', 'arch', 'memory'] as const
 export type Group = (typeof groups)[number]
 export const headings = config.headings
-const singleForms = config.singleForms
-export const formHints: Record<string, string> = config.formHints
 // Announcement dates order architectures; a slash marks a family released over several years. Only years are shown.
 const archReleaseDates: Record<string, string> = config.archRelease
 export const archRelease: Record<string, string> = Object.fromEntries(
@@ -30,10 +20,6 @@ export const archRelease: Record<string, string> = Object.fromEntries(
 )
 export const newestArchFirst = (a: string, b: string) =>
   (archReleaseDates[b] ?? '').localeCompare(archReleaseDates[a] ?? '')
-export function hardwareForm(g: ListedGPU) {
-  // A800 Active is a workstation compute accelerator in a desktop chassis.
-  return (config.hardwareForms as Record<string, string>)[g.id] ?? g.form
-}
 // Game consoles can be found by brand as well as by the vendor of their chip.
 const consoleBrands = Object.entries(config.consoleBrands)
 export const consoleBrandOf = (g: Pick<ListedGPU, 'form' | 'id'>) =>
@@ -46,7 +32,6 @@ export const vendorOptions: Record<string, string> = {
 }
 const displayModes = config.displayModes
 export const isDisplayMode = (id = '') => Object.hasOwn(displayModes, id)
-export const isSingle = (id: string) => Object.hasOwn(singleForms, id)
 const capacities = gpus.flatMap((g) => g.values.memory_gb ?? [])
 const { memoryLimits, memoryEnds } = config
 // A band is named after the smallest and the largest memory of the cards in it.
@@ -63,16 +48,7 @@ export function memoryBand(n?: number | null) {
   return memoryBands.at(band)!
 }
 export const options: Record<Group, Record<string, string>> = {
-  scope: {
-    single: config.scope.single,
-    ...singleForms,
-    multi: config.scope.multi,
-    superchip: config.scope.superchip,
-    apu: config.scope.apu,
-    console: config.scope.console,
-    handheld: config.scope.handheld,
-  },
-  category: categories,
+  scope: Object.fromEntries(Object.entries(kinds).map(([id, { label }]) => [id, label])),
   rendering: renderingLabels,
   video: {
     supported: config.video.supported,
@@ -92,7 +68,7 @@ export const options: Record<Group, Record<string, string>> = {
   arch: Object.fromEntries(architectures.map((x) => [x, x])),
 }
 function value(g: ListedGPU, group: Group) {
-  if (group === 'scope') return hardwareForm(g)
+  if (group === 'scope') return kindOf(g)
   if (group === 'video') return g.videoOutput ?? ''
   if (group === 'rendering') return g.gameRendering ?? 'unknown'
   if (group === 'version') return g.unlocked ? 'unlocked' : g.modded ? 'mod' : 'standard'
@@ -105,12 +81,11 @@ export function matchesOption(g: ListedGPU, group: Group, id: string) {
   if (group === 'vendor' && consoleBrandOf(g) === id) return true
   const item = value(g, group)
   if (group === 'video' && id === 'supported') return isDisplayMode(item)
-  return group === 'scope' && id === 'single' ? isSingle(item) : item === id
+  return item === id
 }
 export const emptyFilters = {
   rendering: [],
   video: [],
-  category: [],
   memory: [],
   arch: [],
   query: '',

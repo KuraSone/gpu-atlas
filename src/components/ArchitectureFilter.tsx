@@ -1,12 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Popover } from 'radix-ui'
-import { ChevronDown, Info } from 'lucide-react'
-import { architecture } from '../catalog/architectures'
-import { archRelease, newestArchFirst } from '../catalog/filters'
+import { Info } from 'lucide-react'
+import { archRelease } from '../catalog/filters'
 import { seriesOfArchitecture } from '../catalog/gameArchitecture'
-import { vendorLabels } from '../catalog/vendors'
-import { cn, flip } from '../lib/utils'
-import { FilterOption } from './FilterPanel'
+import { cn } from '../lib/utils'
 import { Checkbox } from './ui/checkbox'
 
 type Translate = (text: string) => string
@@ -66,66 +63,5 @@ export function ArchitectureOption({
         <Popover.Arrow />
       </Popover.Content>
     </Popover.Root>
-  )
-}
-
-// Architectures under their vendor, newest first. The vendor row ticks or clears its whole group.
-// Entries without a vendor follow at the end.
-export function ArchitectureGroups({
-  ids,
-  selected,
-  change,
-  count,
-  render,
-  labels = vendorLabels,
-  vendorOf = (id) => architecture(id).vendor,
-  vendors,
-}: {
-  ids: string[]
-  selected: string[]
-  change: (selected: string[]) => void
-  count: (id: string) => number
-  render: (id: string) => ReactNode
-  labels?: Record<string, string>
-  vendorOf?: (id: string) => string | undefined
-  /** The vendors picked in their own filter. Their architectures start unfolded. */
-  vendors: string[]
-}) {
-  const [open, setOpen] = useState(() => [...vendors, ...selected.map(vendorOf)])
-  const groups = Object.entries(labels).map(([vendor, label]) => {
-    const list = ids.filter((id) => vendorOf(id) === vendor).sort(newestArchFirst)
-    if (!list.length) return null
-    const picked = list.filter((id) => selected.includes(id)).length
-    const all = picked === list.length
-    const others = selected.filter((id) => !list.includes(id))
-    return (
-      <div className="arch-group" key={vendor}>
-        <div className={cn('arch-head', all && 'active')}>
-          <FilterOption
-            className="arch-parent"
-            label={label}
-            count={list.reduce((n, id) => n + count(id), 0)}
-            checked={all || (picked > 0 && 'indeterminate')}
-            pick={() => change(all ? others : [...others, ...list])}
-          />
-          <button
-            type="button"
-            aria-label={label + ' · ' + list.length}
-            aria-expanded={open.includes(vendor)}
-            onClick={() => setOpen(flip(open, vendor))}
-          >
-            <ChevronDown />
-          </button>
-        </div>
-        <div className="arch-children">{list.map(render)}</div>
-      </div>
-    )
-  })
-  const rest = ids.filter((id) => !vendorOf(id))
-  return (
-    <>
-      {groups}
-      {rest.length > 0 && <div className="arch-group">{rest.map(render)}</div>}
-    </>
   )
 }

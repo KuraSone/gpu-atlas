@@ -1,0 +1,182 @@
+{
+  "kinds": {
+    "desktop": {
+      "category": "consumer",
+      "label": "桌面独立显卡"
+    },
+    "laptop": {
+      "category": "consumer",
+      "label": "笔记本显卡"
+    },
+    "apu": {
+      "category": "consumer",
+      "label": "APU",
+      "hint": "处理器内置 GPU 并共用大容量内存，例如 Ryzen AI Max，不含普通核显"
+    },
+    "handheld": {
+      "category": "consumer",
+      "label": "PC 掌机",
+      "hint": "运行 Windows 或 SteamOS 的 x86 掌机"
+    },
+    "console": {
+      "category": "consumer",
+      "label": "游戏主机"
+    },
+    "workstation-desktop": {
+      "category": "workstation",
+      "label": "桌面工作站显卡"
+    },
+    "workstation-laptop": {
+      "category": "workstation",
+      "label": "移动工作站显卡"
+    },
+    "workstation-superchip": {
+      "category": "workstation",
+      "label": "APU / 超级芯片",
+      "hint": "CPU 和 GPU 共用内存，例如 Ryzen AI Max PRO 和 DGX Spark"
+    },
+    "PCIe": {
+      "category": "datacenter",
+      "label": "PCIe 加速卡",
+      "hint": "插在服务器 PCIe 插槽上的 GPU，含少数 MXM 小卡"
+    },
+    "SXM": {
+      "category": "datacenter",
+      "label": "SXM 模组",
+      "hint": "NVIDIA 的 GPU 模组，装在 HGX 等底板上"
+    },
+    "OAM": {
+      "category": "datacenter",
+      "label": "OAM 模组",
+      "hint": "按开放标准 OAM 设计的 GPU 模组"
+    },
+    "NPU": {
+      "category": "datacenter",
+      "label": "NPU 加速卡",
+      "hint": "专用 AI 处理器，例如华为昇腾和 Intel Gaudi，含 PCIe 卡和模组"
+    },
+    "superchip": {
+      "category": "datacenter",
+      "label": "超级芯片 / APU",
+      "hint": "CPU 和 GPU 封装在一起，例如 GB200 和 Instinct MI300A"
+    }
+  },
+  "places": [
+    {
+      "kind": "NPU",
+      "vendor": "huawei"
+    },
+    {
+      "kind": "NPU",
+      "vendor": "cambricon"
+    },
+    {
+      "kind": "NPU",
+      "vendor": "kunlunxin"
+    },
+    {
+      "kind": "NPU",
+      "architectures": [
+        "Gaudi 2",
+        "Gaudi 3"
+      ]
+    },
+    {
+      "kind": "superchip",
+      "productIds": [
+        "instinct-mi300a-oam-128gb-hbm3"
+      ]
+    },
+    {
+      "kind": "superchip",
+      "category": "datacenter",
+      "forms": [
+        "superchip"
+      ]
+    },
+    {
+      "kind": "SXM",
+      "category": "datacenter",
+      "forms": [
+        "SXM",
+        "HGX"
+      ]
+    },
+    {
+      "kind": "OAM",
+      "category": "datacenter",
+      "forms": [
+        "OAM"
+      ]
+    },
+    {
+      "kind": "PCIe",
+      "category": "datacenter",
+      "forms": [
+        "PCIe",
+        "MXM",
+        "multi"
+      ]
+    },
+    {
+      "kind": "workstation-superchip",
+      "category": "workstation",
+      "forms": [
+        "apu",
+        "superchip"
+      ]
+    },
+    {
+      "kind": "workstation-laptop",
+      "category": "workstation",
+      "forms": [
+        "laptop"
+      ]
+    },
+    {
+      "kind": "workstation-desktop",
+      "category": "workstation",
+      "forms": [
+        "desktop",
+        "multi",
+        "PCIe"
+      ]
+    },
+    {
+      "kind": "desktop",
+      "category": "consumer",
+      "forms": [
+        "desktop",
+        "multi"
+      ]
+    },
+    {
+      "kind": "laptop",
+      "category": "consumer",
+      "forms": [
+        "laptop"
+      ]
+    },
+    {
+      "kind": "apu",
+      "category": "consumer",
+      "forms": [
+        "apu"
+      ]
+    },
+    {
+      "kind": "handheld",
+      "category": "consumer",
+      "forms": [
+        "handheld"
+      ]
+    },
+    {
+      "kind": "console",
+      "category": "consumer",
+      "forms": [
+        "console"
+      ]
+    }
+  ]
+}

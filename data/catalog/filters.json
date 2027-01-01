@@ -2,7 +2,7 @@
   "headings": {
     "rendering": "游戏渲染",
     "video": "视频输出",
-    "scope": "硬件形态",
+    "scope": "产品类型",
     "category": "产品定位",
     "version": "显卡版本",
     "memory": "显存容量",
@@ -23,46 +23,18 @@
       "productIds": ["nintendo-switch-console-4gb-lpddr4", "nintendo-switch-2-console-12gb-lpddr5x"]
     }
   },
-  "singleForms": {
-    "desktop": "桌面显卡",
-    "PCIe": "计算加速卡",
-    "laptop": "笔记本显卡",
-    "SXM": "SXM 模组",
-    "HGX": "HGX 平台",
-    "MXM": "MXM 模组",
-    "OAM": "OAM 模组",
-    "NPU": "NPU 模组"
-  },
-  "formHints": {
-    "desktop": "用于桌面电脑和工作站的显卡。",
-    "PCIe": "用于计算或服务器的 PCIe 加速卡，部分型号支持视频输出。",
-    "superchip": "CPU 和 GPU 封装在一起的模组，例如 GB200 和 DGX Spark 用的 GB10。",
-    "apu": "GPU 核心集成在处理器内，和 CPU 共用大容量内存，例如 Ryzen AI Max。普通核显不收录。",
-    "handheld": "运行 Windows 或 SteamOS 的 x86 掌机，GPU 核心集成在处理器内。"
-  },
   "displayModes": {
     "on": "默认开启",
     "off": "默认关闭",
     "unspecified": "默认状态未核实"
   },
   "memoryLimits": [8, 16, 32, 64, 128, 256],
-  "hardwareForms": {
-    "a800-40gb-active-desktop-40gb-hbm2": "PCIe"
-  },
   "memoryEnds": { "below": "8 GB 以下", "above": "256 GB 及以上" },
   "version": {
     "all": "全部",
     "standard": "原版",
     "mod": "改装版",
     "unlocked": "解锁版"
-  },
-  "scope": {
-    "single": "全部单卡",
-    "multi": "多 GPU 显卡",
-    "superchip": "超级芯片",
-    "apu": "APU",
-    "console": "游戏主机",
-    "handheld": "PC 掌机"
   },
   "scopeInDetail": {
     "multi": "整板合计",

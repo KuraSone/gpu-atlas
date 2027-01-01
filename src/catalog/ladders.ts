@@ -1,8 +1,9 @@
 import benchmarks from '../../data/gaming/benchmarks.json'
 import display from '../../data/catalog/display.json'
-import type { ListedGPU } from './data'
+import { gpus, type ListedGPU } from './data'
 import type { Score } from './games'
 import { architectureOf } from './gameArchitecture'
+import { kindOf } from './hardware'
 import { vendorOf } from './vendors'
 
 const computeRule = display.ladders.compute
@@ -28,10 +29,11 @@ export function inComputeLadder(g: Pick<ListedGPU, 'arch' | 'category' | 'form' 
 
 // Filter options that the Compute Ladder can never match.
 const ladderVendors = new Set<string>(computeRule.architectures.map((arch) => vendorOf({ arch })))
+const ladderKinds = new Set(gpus.filter(inComputeLadder).map(kindOf))
 export function outsideComputeLadder(group: string, id: string) {
   if (group === 'arch') return !computeArchitectures.has(id)
   if (group === 'vendor') return !ladderVendors.has(id)
-  if (group === 'scope') return id !== 'single' && !computeForms.has(id)
+  if (group === 'scope') return !ladderKinds.has(id)
   return false
 }
 

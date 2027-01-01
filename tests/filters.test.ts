@@ -6,6 +6,7 @@ import { detailed } from '../src/catalog/details'
 import { groups, options, emptyFilters, matchesOption } from '../src/catalog/filters'
 import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
+import { kindOf, kinds } from '../src/catalog/hardware'
 import { inComputeLadder, inGameLadder, outsideComputeLadder } from '../src/catalog/ladders'
 import { everything, hideFrom, keepShown, unchoose } from '../src/catalog/shown'
 import { filterCatalog } from '../src/catalog/useCatalog'
@@ -146,11 +147,11 @@ test('a card that gets the tensor cores of a larger chip ranks by their full spe
 })
 
 test('processors with large shared memory rank beside graphics cards', () => {
-  for (const [query, form] of [
-    ['AI Max+ 395', 'apu'],
-    ['DGX Spark', 'superchip'],
+  for (const [query, form, kind] of [
+    ['AI Max+ 395', 'apu', 'apu'],
+    ['DGX Spark', 'superchip', 'workstation-superchip'],
   ] as const) {
-    const filters = { ...emptyFilters, scope: [form], vendor: [], version: [], query }
+    const filters = { ...emptyFilters, scope: [kind], vendor: [], version: [], query }
     for (const key of ['fp32', 'memory_gb']) {
       const { rows } = filterCatalog(filters, key, true)
       assert(rows.length > 0 && rows.every((g) => g.form === form), query + ' ' + key)
@@ -275,7 +276,7 @@ test('handhelds stay out of the compute ladder', () => {
 test('facet counts match an independent count', () => {
   const cases = [
     {},
-    { scope: ['single'], version: ['standard'] },
+    { scope: ['desktop', 'laptop', 'apu'], version: ['standard'] },
     { scope: ['PCIe'], video: ['supported'] },
     { rendering: ['conditional'], video: ['off'] },
     { scope: ['desktop', 'laptop'] },
@@ -283,8 +284,8 @@ test('facet counts match an independent count', () => {
     { scope: ['handheld'], vendor: ['intel'] },
     { vendor: ['xbox', 'nintendo'] },
     { vendor: ['amd', 'playstation'], scope: ['console'] },
-    { vendor: ['amd'], scope: ['single'] },
-    { vendor: ['amd', 'nvidia'], category: ['datacenter'] },
+    { vendor: ['amd'], scope: ['OAM', 'superchip'] },
+    { vendor: ['huawei', 'intel'], scope: ['NPU'] },
     { vendor: ['intel', 'amd', 'nvidia'], scope: ['laptop'] },
     { arch: ['Ampere'], scope: ['PCIe', 'SXM'], video: ['off', 'on'] },
   ]
@@ -354,4 +355,14 @@ test('Apple chips of one generation are faster with more GPU cores', () => {
       generation,
     )
   }
+})
+
+test('every card has one product type, in its own market segment', () => {
+  const found = new Set(gpus.map(kindOf))
+  assert.deepEqual([...found].toSorted(), Object.keys(kinds).toSorted())
+  for (const g of gpus) assert.equal(at(kinds, kindOf(g)).category, g.category, g.id)
+  const kindsNamed = (pattern: RegExp) => [...new Set(gpus.filter((g) => pattern.test(g.name)).map(kindOf))]
+  assert.deepEqual(kindsNamed(/^(Ascend|Atlas|Gaudi)/), ['NPU'])
+  assert.deepEqual(kindsNamed(/^(B200|B300|H20)$/), ['SXM'])
+  assert.deepEqual(kindsNamed(/^(GB200|GH200|Instinct MI300A)$/), ['superchip'])
 })

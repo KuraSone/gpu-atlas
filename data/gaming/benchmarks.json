@@ -10,6 +10,8 @@
     "steelnomadvulkan": "Steel Nomad (Vulkan)"
   },
   "devices": {
+    "desktop": "桌面显卡",
+    "laptop": "笔记本显卡",
     "integrated": "核显",
     "soc": "SoC"
   },

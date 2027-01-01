@@ -1,8 +1,8 @@
 {
   "categories": {
     "consumer": "消费级",
-    "workstation": "工作站级",
-    "datacenter": "数据中心级"
+    "workstation": "专业级 / 工作站",
+    "datacenter": "数据中心 / AI 算力"
   },
   "metrics": {
     "fp32": "FP32",

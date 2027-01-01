@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import display from '../../data/catalog/display.json'
 import { gpus, type ListedGPU } from './data'
 import { modelName, translate } from '../i18n'
-import { groups, options, isSingle, isDisplayMode, emptyFilters, matchesOption, type Group } from './filters'
+import { groups, options, isDisplayMode, emptyFilters, matchesOption, type Group } from './filters'
 import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
 import { sections } from './sections'
@@ -176,12 +176,11 @@ export function useCatalog(page: number, compact: boolean) {
     if (group === 'version') return setOwn((prev) => ({ ...prev, version: id }))
     const toggleOption = (prev: string[]) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id)
-      const parent = group === 'scope' ? 'single' : group === 'video' ? 'supported' : null
-      const child = group === 'scope' ? isSingle : isDisplayMode
-      const keep = parent
-        ? prev.filter((x) => (id === parent ? !child(x) : !child(id) || x !== parent))
-        : prev
-      return [...keep, id]
+      if (group !== 'video') return [...prev, id]
+      // Any video output stands for all of its kinds.
+      const fits = (x: string) =>
+        id === 'supported' ? !isDisplayMode(x) : !isDisplayMode(id) || x !== 'supported'
+      return [...prev.filter(fits), id]
     }
     if (group === 'scope' || group === 'vendor')
       return setOwn((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
@@ -231,6 +230,7 @@ export function useCatalog(page: number, compact: boolean) {
     clear,
     version,
     update,
+    pickKinds: (scope: string[]) => setOwn((prev) => ({ ...prev, scope })),
     rows,
     allRows,
     inOrder,

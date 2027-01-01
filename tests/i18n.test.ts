@@ -4,7 +4,7 @@ import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
 import { chipList, cellKeys, configFields, sortKeys, fieldLabel, chipUnit } from '../src/catalog/chipCatalog'
 import { attributes, metrics, categories, unit } from '../src/catalog/data'
-import { options, headings, formHints, matchesOption, archRelease } from '../src/catalog/filters'
+import { options, headings, matchesOption, archRelease } from '../src/catalog/filters'
 import {
   pcSeries,
   seriesOfArchitecture,
@@ -12,6 +12,7 @@ import {
   unverifiedArchitecture,
   gameVendorLabels,
 } from '../src/catalog/gameArchitecture'
+import { kinds } from '../src/catalog/hardware'
 import { gameValues, seriesOf } from '../src/catalog/gameFilters'
 import { scores, devices, brands } from '../src/catalog/games'
 import { sourceCategoryLabels } from '../src/catalog/sourceCategories'
@@ -24,7 +25,6 @@ await loadEnglish()
 await loadChinese()
 const display = read('catalog/display')
 const benchmarks = read('gaming/benchmarks')
-for (const key of ['desktop', 'laptop'] as const) assert.equal(devices[key], options.scope[key])
 const fields = { ...attributes, ...metrics, codename: '核心代号' }
 const check = (text: string) => assert.doesNotMatch(text, /[\p{Script=Han}，。]/u)
 
@@ -49,7 +49,7 @@ test('labels have English texts', () => {
     display.model,
     display.legend,
     ...Object.values(options.video),
-    ...Object.values(formHints),
+    ...Object.values(kinds).flatMap(({ hint }) => hint ?? []),
     ...Object.values(sourceCategoryLabels),
     headings.video,
   ])

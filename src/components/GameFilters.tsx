@@ -5,7 +5,8 @@ import { extraGroups, gameFilterValues, gameOptions } from '../catalog/gameFilte
 import { brands, brandsIn, devices, devicesIn, type Device } from '../catalog/games'
 import type { Filtered, GameView } from '../catalog/gameView'
 import { flip } from '../lib/utils'
-import { ArchitectureGroups, ArchitectureOption } from './ArchitectureFilter'
+import { ArchitectureOption } from './ArchitectureFilter'
+import OptionGroups from './OptionGroups'
 import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 
 export default function GameFilters({
@@ -117,16 +118,16 @@ export default function GameFilters({
         if (k === 'arch')
           return (
             <Facet t={t} key={k} title={t(gameHeadings.arch)} picked={view.arch.map((id) => t(id))} folded>
-              <ArchitectureGroups
+              <OptionGroups
                 ids={ids}
                 selected={view.arch}
-                vendors={view.brands}
+                unfolded={view.brands}
                 change={(arch) => change({ arch })}
                 count={(id) => totals.get(id) ?? 0}
                 labels={Object.fromEntries(
                   Object.entries(gameVendorLabels).map(([id, label]) => [id, t(label)]),
                 )}
-                vendorOf={gameVendorOf}
+                groupOf={gameVendorOf}
                 render={(id) => {
                   const props = {
                     checked: view.arch.includes(id),

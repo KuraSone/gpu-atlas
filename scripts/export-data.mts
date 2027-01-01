@@ -1,3 +1,4 @@
+import { at } from '../src/lib/at.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { catalogRows, csvText } from './catalogCsv.mts'
 import { read } from './data.mts'
@@ -9,7 +10,8 @@ await withModules(async (load) => {
   const { gpus } = await load('/src/catalog/assemble.ts')
   const { metrics, attributes } = await load('/src/catalog/data.ts')
   const { inspectField } = await load('/src/catalog/audit.ts')
-  const { headings, options, hardwareForm } = await load('/src/catalog/filters.ts')
+  const { headings, options } = await load('/src/catalog/filters.ts')
+  const { kindOf } = await load('/src/catalog/hardware.ts')
   const display = read('catalog/display')
   const fields = Object.entries({ ...metrics, ...attributes })
   const rows = [
@@ -35,7 +37,7 @@ await withModules(async (load) => {
       summary[label] = (summary[label] ?? 0) + 1
       rows.push([
         g.name,
-        options.scope[hardwareForm(g)] ?? g.form,
+        at(options.scope, kindOf(g)),
         g.mem,
         g.arch,
         g.codenames.join('/'),

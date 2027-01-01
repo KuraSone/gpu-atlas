@@ -1,4 +1,3 @@
-import filters from '../../data/catalog/filters.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { vendorOf } from './vendors'
 import modelData from '../../data/sources/game-models.json'
@@ -22,8 +21,7 @@ export const charts = Object.values(
 
 export const tests = benchmarks.tests
 export type Test = keyof typeof tests
-const { desktop, laptop } = filters.singleForms
-export const devices = { desktop, laptop, ...benchmarks.devices }
+export const devices = benchmarks.devices
 export type Device = keyof typeof devices
 export const brands = benchmarks.brands
 export type Brand = keyof typeof brands

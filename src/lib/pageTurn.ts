@@ -2,7 +2,7 @@
 import { Component, type RefObject } from 'react'
 
 // Over a whole window, a spring would leap away. This one sets off gently, and never covers a tenth of the way in a frame.
-const timing = { duration: 520, easing: 'cubic-bezier(0.37, 0.1, 0.4, 1)' }
+const timing = { duration: 470, easing: 'cubic-bezier(0.37, 0.1, 0.4, 1)' }
 const shiftOf = (e: Element) => new DOMMatrix(getComputedStyle(e).transform).e
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')

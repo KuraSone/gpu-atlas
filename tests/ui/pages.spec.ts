@@ -1290,6 +1290,18 @@ test('leaving fullscreen before the browser is in it leaves nothing behind', asy
   await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true)
 })
 
+test('copying comes first when sharing, and no button appears later', async ({ page }) => {
+  await page.evaluate(() => {
+    navigator.canShare = () => true
+    // The image is never finished, so the buttons are those of the first moment.
+    HTMLCanvasElement.prototype.toBlob = () => {}
+  })
+  await page.locator('.tool.share').click()
+  const buttons = page.locator('.share-buttons button')
+  await expect(buttons).toHaveText(['复制图片', '分享', '保存图片'])
+  await expect(buttons.first()).toHaveClass(/primary/)
+})
+
 test('a copied image does not mark the next one as copied', async ({ page }) => {
   await page.evaluate(() => {
     navigator.clipboard.write = () =>

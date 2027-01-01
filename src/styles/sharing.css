@@ -122,10 +122,6 @@
   border-color: transparent;
   color: white;
 }
-.app .share-buttons .done,
-.share-buttons .done {
-  color: var(--green);
-}
 .picker-actions {
   display: flex;
   align-items: center;

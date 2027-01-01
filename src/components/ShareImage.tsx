@@ -10,6 +10,9 @@ import { firstSection, renderImage, type ShareData } from '../lib/shareImage'
 const { defaultSize, pageSizes } = display.share
 
 const isDark = () => document.documentElement.classList.contains('dark')
+// Asked with an empty image, so the button is there before the real one is drawn.
+const canShareImages = () =>
+  !!navigator.canShare?.({ files: [new File([], 'image.png', { type: 'image/png' })] })
 type Prepared = { data: ShareData; image: Promise<Blob> }
 function startImage(data: ShareData): Prepared {
   // Let the pointer event finish before drawing.
@@ -132,8 +135,22 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
       fail('复制失败，请保存图片后分享')
     }
   }
+  function save(file: File) {
+    const link = document.createElement('a')
+    link.href = shot!.url
+    link.download = file.name
+    link.click()
+  }
   const canCopy = 'clipboard' in navigator && typeof ClipboardItem !== 'undefined'
-  const canShare = !!shot && !!navigator.canShare?.({ files: [shot.file] })
+  const actions = [
+    canCopy && {
+      icon: copied ? <Check /> : <Copy />,
+      label: copied ? '已复制' : '复制图片',
+      run: copy,
+    },
+    canShareImages() && { icon: <Share2 />, label: '分享', run: share },
+    { icon: <Download />, label: '保存图片', run: save },
+  ].filter((action) => !!action)
   const sizes = [...pageSizes.filter((n) => n < total), Infinity]
   const settings = (
     <div className="share-settings">
@@ -248,38 +265,18 @@ function Preview({ prepared, t, close }: { prepared: Prepared; t: Props['t']; cl
             {settings}
             <div className="share-buttons">
               {error && <p role="alert">{t(error)}</p>}
-              {canShare && (
-                <Button className="primary" disabled={!ready} onClick={() => ready && share(ready.file)}>
-                  <Share2 />
-                  {t('分享')}
-                </Button>
-              )}
-              <Button
-                variant="outline"
-                className={canShare ? 'tool' : 'primary'}
-                disabled={!ready}
-                onClick={() => {
-                  if (!ready) return
-                  const link = document.createElement('a')
-                  link.href = ready.url
-                  link.download = ready.file.name
-                  link.click()
-                }}
-              >
-                <Download />
-                {t('保存图片')}
-              </Button>
-              {canCopy && (
+              {actions.map(({ icon, label, run }, i) => (
                 <Button
-                  variant="outline"
-                  className={'tool' + (copied ? ' done' : '')}
+                  key={i}
+                  variant={i ? 'outline' : 'default'}
+                  className={i ? 'tool' : 'primary'}
                   disabled={!ready}
-                  onClick={() => ready && copy(ready.file)}
+                  onClick={() => ready && void run(ready.file)}
                 >
-                  {copied ? <Check /> : <Copy />}
-                  {t(copied ? '已复制' : '复制图片')}
+                  {icon}
+                  {t(label)}
                 </Button>
-              )}
+              ))}
             </div>
           </div>
         )}

@@ -159,6 +159,20 @@ for (const rule of formats.accumulation) {
   assert.equal(rule.reason != null, rule.unit === null || rule.accumulator === null, where)
 }
 
+for (const [k, metric] of Object.entries(formats.metrics))
+  if ('operands' in metric) assert(/^W\d+A\d+$/.test(metric.operands), k)
+for (const rule of formats.encodings) {
+  const where = rule.vendor + ' ' + rule.fields.join(',')
+  assert(Object.hasOwn(vendors, rule.vendor), where)
+  for (const arch of rule.architectures ?? [])
+    assert.equal(architectures[arch]?.vendor, rule.vendor, where + ' ' + arch)
+  for (const k of rule.fields) assert(Object.hasOwn(formats.metrics, k), where)
+  assert(rule.sources.length, where)
+  rule.sources.forEach(source)
+  // An empty list says that the vendor leaves it open, and why.
+  assert.equal(!rule.encodings.length, 'reason' in rule, where)
+}
+
 const { patterns } = read('catalog/modelRules')
 const { vendorAliases } = read('catalog/search')
 for (const pattern of Object.values(patterns)) assert(new RegExp(pattern).source)

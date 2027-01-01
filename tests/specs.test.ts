@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
-import { formatMetrics, formatOf } from '../src/catalog/formats'
+import { encodingOf, formatMetrics, formatOf } from '../src/catalog/formats'
 import { metrics, attributes } from '../src/catalog/data'
 import { resolveSource } from '../src/catalog/links'
 import { classifySource, classifyUrl } from '../src/catalog/sourceCategories'
@@ -40,6 +40,20 @@ test('every figure of computing power says what it counts', () => {
     sources: formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32')!.sources,
     reason: undefined,
   })
+})
+
+test('every FP8 and FP4 figure names its operands and its encoding, or why not', () => {
+  for (const g of gpus)
+    for (const k of ['fp8_acc32', 'fp4_acc32']) {
+      if (g.values[k] == null) continue
+      const { operands, encodings, reason, sources } = encodingOf(g, k)
+      assert.equal(operands, k === 'fp8_acc32' ? 'W8A8' : 'W4A4', g.id)
+      assert(encodings.length ? sources.length : reason, g.arch + ' ' + k)
+    }
+  const of = (id: string, k: string) => encodingOf(card(id), k).encodings
+  assert.deepEqual(of('geforce-rtx-4090-desktop-24gb-gddr6x', 'fp8_acc32'), ['E4M3', 'E5M2'])
+  assert.deepEqual(of('geforce-rtx-5090-desktop-32gb-gddr7', 'fp4_acc32'), ['NVFP4', 'MXFP4'])
+  assert.deepEqual(of('instinct-mi300x-oam-192gb-hbm3', 'fp8_acc32'), ['E4M3FNUZ', 'E5M2FNUZ'])
 })
 
 test('every field has a source or a reason', () => {

@@ -928,6 +928,31 @@ for (const width of [390, 1280])
     expect(covered).toBe(false)
   })
 
+test('the dialog of a card tells its FP8 and FP4 figures, in which format, or why there are none', async ({
+  page,
+}) => {
+  await openPage(page, 'library')
+  const row = page.locator('.dialog .comparison tr', { hasText: /^FP8 TFLOPS/ })
+  for (const [name, text] of [
+    ['RTX 4090', /FP8 TFLOPS\s*[\d,.]+.*W8A8.*E4M3 \/ E5M2/],
+    ['RTX 3090', /FP8 TFLOPS\s*不适用\s*该代早于 FP8/],
+    ['RX 9070 XT', /FP8 TFLOPS\s*[\d,.]+/],
+    ['RX 7900 XTX', /FP8 TFLOPS\s*不适用\s*该架构的 AI 加速器不支持 FP8/],
+  ] as const) {
+    await page.locator('aside [data-slot=input]').fill(name)
+    await page.locator('tbody .name', { hasText: name }).first().click()
+    await expect(row).toHaveCount(1)
+    await expect(row).toHaveText(text)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+  await page.locator('aside [data-slot=input]').fill('RTX 5090')
+  await page.locator('tbody .name', { hasText: 'RTX 5090' }).first().click()
+  await expect(page.locator('.dialog .comparison tr', { hasText: /^FP4 TFLOPS/ })).toHaveText(
+    /W4A4.*NVFP4 \/ MXFP4/,
+  )
+})
+
 test('hints look like the rest of the site', async ({ page }) => {
   const name = page.locator('.ranking-row .name').first()
   const hint = page.locator('.hint')

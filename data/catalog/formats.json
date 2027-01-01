@@ -22,23 +22,28 @@
     },
     "int8": {
       "input": "INT8",
-      "sparsity": "dense"
+      "sparsity": "dense",
+      "operands": "W8A8"
     },
     "fp8_acc32": {
       "input": "FP8",
-      "sparsity": "dense"
+      "sparsity": "dense",
+      "operands": "W8A8"
     },
     "fp6_acc32": {
       "input": "FP6",
-      "sparsity": "dense"
+      "sparsity": "dense",
+      "operands": "W6A6"
     },
     "int4": {
       "input": "INT4",
-      "sparsity": "dense"
+      "sparsity": "dense",
+      "operands": "W4A4"
     },
     "fp4_acc32": {
       "input": "FP4",
-      "sparsity": "dense"
+      "sparsity": "dense",
+      "operands": "W4A4"
     },
     "int8_dp4a": {
       "input": "INT8",
@@ -70,19 +75,23 @@
     },
     "fp8_sparse": {
       "input": "FP8",
-      "sparsity": "2:4"
+      "sparsity": "2:4",
+      "operands": "W8A8"
     },
     "fp4_sparse": {
       "input": "FP4",
-      "sparsity": "2:4"
+      "sparsity": "2:4",
+      "operands": "W4A4"
     },
     "int8_sparse": {
       "input": "INT8",
-      "sparsity": "2:4"
+      "sparsity": "2:4",
+      "operands": "W8A8"
     },
     "int4_sparse": {
       "input": "INT4",
-      "sparsity": "2:4"
+      "sparsity": "2:4",
+      "operands": "W4A4"
     }
   },
   "units": {
@@ -825,5 +834,195 @@
       "vector": "TPC",
       "matrix": "MME"
     }
-  }
+  },
+  "encodings": [
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Ada Lovelace",
+        "Hopper",
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [
+        "E4M3",
+        "E5M2"
+      ],
+      "sources": [
+        "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "https://docs.nvidia.com/cuda/archive/12.9.0/cuda-c-programming-guide/index.html#element-types-and-matrix-sizes"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "fields": [
+        "fp4_acc32",
+        "fp4_sparse"
+      ],
+      "encodings": [
+        "NVFP4",
+        "MXFP4"
+      ],
+      "sources": [
+        "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/",
+        "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 3"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [
+        "E4M3FNUZ",
+        "E5M2FNUZ"
+      ],
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 4",
+        "RDNA 4"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [
+        "E4M3",
+        "E5M2"
+      ],
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 4"
+      ],
+      "fields": [
+        "fp4_acc32",
+        "fp4_sparse"
+      ],
+      "encodings": [
+        "E2M1"
+      ],
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ]
+    },
+    {
+      "vendor": "amd",
+      "architectures": [
+        "CDNA 5"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse",
+        "fp4_acc32",
+        "fp4_sparse"
+      ],
+      "encodings": [],
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+      ],
+      "reason": "{formats.amdCdna5Encoding}"
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Gaudi 3"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [
+        "E4M3",
+        "E5M2"
+      ],
+      "sources": [
+        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      ]
+    },
+    {
+      "vendor": "intel",
+      "architectures": [
+        "Gaudi 2"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [],
+      "sources": [
+        "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+      ],
+      "reason": "{formats.gaudi2Encoding}"
+    },
+    {
+      "vendor": "huawei",
+      "architectures": [
+        "Ascend 950"
+      ],
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse"
+      ],
+      "encodings": [
+        "FP8",
+        "MXFP8",
+        "HiF8"
+      ],
+      "sources": [
+        "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+      ]
+    },
+    {
+      "vendor": "huawei",
+      "architectures": [
+        "Ascend 950"
+      ],
+      "fields": [
+        "fp4_acc32",
+        "fp4_sparse"
+      ],
+      "encodings": [
+        "MXFP4"
+      ],
+      "sources": [
+        "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+      ]
+    },
+    {
+      "vendor": "moorethreads",
+      "fields": [
+        "fp8_acc32",
+        "fp8_sparse",
+        "fp4_acc32",
+        "fp4_sparse"
+      ],
+      "encodings": [],
+      "sources": [
+        "https://www.mthreads.com/product/S80"
+      ],
+      "reason": "{formats.mtEncoding}"
+    }
+  ]
 }

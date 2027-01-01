@@ -11,7 +11,7 @@ type Rule = {
   sources: string[]
   reason?: string
 }
-const metrics: Record<string, { input: string; sparsity: string }> = config.metrics
+const metrics: Record<string, { input: string; sparsity: string; operands?: string }> = config.metrics
 const units: Record<string, Record<Unit, string>> = config.units
 // Some architectures name their units apart from the rest of the vendor.
 const architectureUnits: Record<string, Record<Unit, string>> = config.architectureUnits
@@ -55,5 +55,35 @@ export function formatOf(g: { arch: string }, k: string) {
     unit: unit && (architectureUnits[g.arch] ?? units[vendorOf(g)]!)[unit],
     sources,
     reason,
+  }
+}
+
+type Encoding = {
+  vendor: string
+  architectures?: string[]
+  fields: string[]
+  encodings: string[]
+  sources: string[]
+  reason?: string
+}
+const encodings = config.encodings as Encoding[]
+
+/** Which formats the two inputs of a low precision figure are in, as W8A8 names weights and activations. */
+export function encodingOf(g: { arch: string }, k: string) {
+  const { input, operands } = metrics[k] ?? {}
+  const vendor = vendorOf(g)
+  const [rule, ...others] = encodings.filter(
+    (rule) =>
+      rule.vendor === vendor &&
+      rule.fields.includes(k) &&
+      (!rule.architectures || rule.architectures.includes(g.arch)),
+  )
+  if (others.length) throw Error(`${others.length + 1} 条编码规则对应 ${g.arch} ${k}`)
+  return {
+    input,
+    operands,
+    encodings: rule?.encodings ?? [],
+    sources: rule?.sources ?? [],
+    reason: rule?.reason,
   }
 }

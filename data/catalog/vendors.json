@@ -58,8 +58,6 @@
       "fp32_matrix",
       "fp64",
       "fp64_matrix",
-      "fp8_acc32",
-      "fp4_acc32",
       "int8",
       "int4",
       "stream_processors",
@@ -133,8 +131,6 @@
       "npu_link"
     ],
     "detailKeys": [
-      "fp8_acc32",
-      "fp4_acc32",
       "int8",
       "ai_cores",
       "l2",
@@ -159,8 +155,6 @@
       "mtlink"
     ],
     "detailKeys": [
-      "fp8_acc32",
-      "fp4_acc32",
       "int8",
       "musa_cores",
       "boost_mhz",
@@ -180,7 +174,6 @@
     "userHosts": [],
     "fields": [],
     "detailKeys": [
-      "fp8_acc32",
       "int8",
       "int4",
       "bus_bits",
@@ -198,7 +191,6 @@
     "userHosts": [],
     "fields": [],
     "detailKeys": [
-      "fp8_acc32",
       "int8",
       "int4",
       "bus_bits",
@@ -217,7 +209,6 @@
     "userHosts": [],
     "fields": [],
     "detailKeys": [
-      "fp8_acc32",
       "int8",
       "int4",
       "bus_bits",
@@ -235,7 +226,6 @@
     "userHosts": [],
     "fields": [],
     "detailKeys": [
-      "fp8_acc32",
       "int8",
       "int4",
       "bus_bits",
@@ -253,7 +243,6 @@
     "userHosts": [],
     "fields": [],
     "detailKeys": [
-      "fp8_acc32",
       "int8",
       "int4",
       "bus_bits",

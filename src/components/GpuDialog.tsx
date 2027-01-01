@@ -22,32 +22,48 @@ import { inspectField, isVendorListing } from '../catalog/audit'
 import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { visibleKeys, chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
+import { encodingOf } from '../catalog/formats'
+import { chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
 
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
 function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
-  const value = t(fmt(g, k))
-  if (g.values[k] == null)
+  if (g.values[k] == null) {
+    const { kind, reason } = inspectField(g, k)
     return (
       <span>
-        {value}
-        <small className="block">{t(inspectField(g, k).reason)}</small>
+        {t(kind)}
+        <small className="block">{t(reason)}</small>
       </span>
     )
-  if (hideEstimateMarker(g, k)) return value
+  }
+  const value = t(fmt(g, k))
+  const marked = hideEstimateMarker(g, k)
   return (
     <>
       {value}
-      {g.state[k] === 'derived' && <sup title={t(g.calculations?.[k] ?? '按规格推算')}>*</sup>}
-      {g.state[k] === 'reference' && <sup title={t('第三方参考')}>†</sup>}
-      {g.state[k] === 'measured' && <sup title={t('用户实测')}>‡</sup>}
+      {!marked && g.state[k] === 'derived' && <sup title={t(g.calculations?.[k] ?? '按规格推算')}>*</sup>}
+      {!marked && g.state[k] === 'reference' && <sup title={t('第三方参考')}>†</sup>}
+      {!marked && g.state[k] === 'measured' && <sup title={t('用户实测')}>‡</sup>}
     </>
   )
 }
+// Low precision figures count both inputs in that format, in one of the encodings the vendor names.
+function encodingLine(g: GPU, k: string, t: (text: string) => string) {
+  const { input, operands, encodings, reason } = encodingOf(g, k)
+  if (!input || !operands || !display.cardKeys.includes(k)) return null
+  return (
+    <small className="block">
+      {t('权重和激活都用 <1>（<2>）').replace('<1>', input).replace('<2>', operands)}
+      {' · '}
+      {encodings.length ? t('编码 <1>').replace('<1>', encodings.join(' / ')) : t(reason ?? '')}
+    </small>
+  )
+}
 const titles: Record<string, string> = { ...catalogAttributes, ...catalogMetrics }
+const { cardKeys } = display
 // Shared metrics first, then the vendor's own terms wherever this card has a value.
 const rowKeys = (g: GPU) => [
-  ...visibleKeys,
+  ...cardKeys,
   ...vendors[vendorOf(g)].detailKeys.filter((k) => (g.attrs?.[k] ?? g.values[k]) != null),
 ]
 
@@ -172,6 +188,7 @@ export default function GpuDialog({
               <TableCell>
                 {k in catalogMetrics ? metricValue(g, k, t, fmt) : t(fmt(g, k))}
                 {refs(g, k)}
+                {g.values[k] != null && encodingLine(g, k, t)}
               </TableCell>
             </TableRow>
           ))}
@@ -256,7 +273,7 @@ export default function GpuDialog({
             {() => (
               <>
                 {Object.entries({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
-                  if (visibleKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
+                  if (cardKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
                   const { value, kind, reason } = inspectField(modal, k)
                   if (value != null) return null
                   return (

@@ -17,7 +17,7 @@
 
 ## 算力
 
-- 记稠密理论峰值。每种算力的输入、累加类型、稀疏与否和计算单元写在 [formats.json](./catalog/formats.json)，文档没写累加类型的留空并写明原因。
+- 记稠密理论峰值。每种算力的输入、累加类型、稀疏与否、计算单元，以及 FP8 和 FP4 的 W8A8 这类输入组合和编码，都写在 [formats.json](./catalog/formats.json)，文档没写累加类型的留空并写明原因。
 - 只公布稀疏峰值的，按一半换算成稠密值。
 - `ai_tops` 优先用型号单列值，否则换算：Turing 用稠密 INT8，Ampere 用稀疏 INT8，Ada 和 Hopper 用稀疏 FP8，Blackwell 用稀疏 FP4。
 - 部分 RTX 50 系和 RTX 4090 笔记本的 AI TOPS 用了高于官方 Boost 的频率，它们的其他精度改按加速频率的 FP32 换算。

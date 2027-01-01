@@ -34,5 +34,17 @@
   "chinaMatrix": {
     "zh": "资料只给出峰值，没有写明累加类型和计算单元。",
     "en": "The sources give only peaks, without the accumulator or the compute unit."
+  },
+  "amdCdna5Encoding": {
+    "zh": "AMD 只公布了 MI400 系列的 FP8 和 FP4 峰值，还没写明具体编码。",
+    "en": "AMD lists FP8 and FP4 peaks for the MI400 series but not yet their encodings."
+  },
+  "gaudi2Encoding": {
+    "zh": "Intel 写明了 Gaudi 3 的 FP8 编码，没有写 Gaudi 2 的。",
+    "en": "Intel names the FP8 encodings of Gaudi 3, but not those of Gaudi 2."
+  },
+  "mtEncoding": {
+    "zh": "摩尔线程只公布峰值，没有写明 FP8 和 FP4 用哪种编码。",
+    "en": "Moore Threads publishes only peaks, without the FP8 and FP4 encodings."
   }
 }

@@ -25,6 +25,15 @@ export const test = base.extend({
   page: async ({ page }, use) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
+    // The page moves its filters between a column and a sheet a moment after the window has changed.
+    const resize = page.setViewportSize.bind(page)
+    page.setViewportSize = async (size) => {
+      await resize(size)
+      await page.evaluate(
+        () =>
+          new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done)))),
+      )
+    }
     await page.goto('/')
     await page.locator('.toolbar').waitFor()
     await use(page)

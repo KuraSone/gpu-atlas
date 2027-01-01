@@ -295,8 +295,6 @@ test('the units fit beside every title', async ({ page }) => {
       await openPage(page, name)
       for (const width of [320, 360, 390, 502, 768, 1000, 1300]) {
         await page.setViewportSize({ width, height: 800 })
-        // The filters move between a column and a sheet a moment after the window has changed.
-        await expect(page.locator('aside')).toHaveCount(width > 760 && name !== 'compare' ? 1 : 0)
         const [bar, title, units] = [
           await boxOf(page.locator('.toolbar')),
           await boxOf(page.locator('.toolbar h2')),

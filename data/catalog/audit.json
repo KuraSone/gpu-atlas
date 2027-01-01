@@ -1023,7 +1023,9 @@
       "fields": "^nvlink$",
       "category": "consumer",
       "modded": false,
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "name": "^(RTX 30(50|60|70|80)|RTX 2060|RTX 2070$)",
       "reason": "{audit.noConnector}"
     }

@@ -1,5 +1,6 @@
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
+import { fitsCard, ruleReason, type CardMatch } from './cardRules'
 import { inGroup } from './modelPatterns'
 import rules from '../../data/catalog/legacy.json'
 import { chips } from './chipSpecs'
@@ -8,15 +9,7 @@ import type { GPU } from './data'
 
 // Kepler, Fermi and Tesla. Tesla and Fermi run their shaders on a clock of their own.
 type Peak = { clock: string; perClock: number; fallbackClock?: string; noL2?: boolean; formula: string }
-type Rate = {
-  chips: string[]
-  category?: string
-  form?: string
-  productIds?: string[]
-  divisor?: number
-  source?: string
-  reason?: string
-}
+type Rate = CardMatch & { divisor?: number; source?: string; reason?: string }
 const peaks: Record<string, Peak> = rules.peaks
 const rates: Rate[] = rules.fp64
 const reasons: Record<string, string> = rules.reasons
@@ -45,15 +38,7 @@ function partitionedCache(g: GPU) {
 export const isLegacy = (g: Pick<GPU, 'arch'>) => Object.hasOwn(peaks, g.arch)
 const splitClock = (g: Pick<GPU, 'arch'>) => peaks[g.arch]?.clock === 'shader_mhz'
 
-function doubleRate(g: GPU) {
-  return rates.find(
-    (row) =>
-      g.codenames.every((code) => row.chips.includes(code)) &&
-      (!row.category || row.category === g.category) &&
-      (!row.form || row.form === g.form) &&
-      (!row.productIds || row.productIds.includes(g.id)),
-  )
-}
+const doubleRate = (g: GPU) => rates.find((row) => fitsCard(row, g))
 
 export function legacySpecs(g: GPU) {
   if (!isLegacy(g) || g.modded) return g
@@ -113,17 +98,13 @@ export function legacyChecked(g: GPU) {
 
 // Findings that replace the generic text for a missing or third-party value.
 export function legacyFinding(g: GPU, k: string) {
-  const entry = configurations.find((row) => row.productIds.includes(g.id) && row.fields.includes(k))
-  if (entry) return entry.reason
+  const reason = ruleReason(configurations, g, k)
+  if (reason) return reason
   if (g.values[k] != null || g.attrs?.[k] != null) return ''
   if (k === 'fp64') return doubleRate(g)?.reason ?? ''
   if (k === 'boost_mhz')
     return rules.mobileBoostIds.includes(g.id) ? rules.gaps.mobileBoost : rules.gaps.boost_mhz
-  if (k === 'die' || k === 'transistors')
-    return (
-      rules.findings.find((row) => row.field === k && g.codenames.some((c) => row.chips.includes(c)))
-        ?.reason ?? ''
-    )
+  if (k === 'die' || k === 'transistors') return ruleReason(rules.findings, g, k)
   if (k === 'l2') {
     if (!g.values.bus_bits) return rules.gaps.l2NoBus
     if (g.codenames.length > 1) return rules.gaps.l2Multiple

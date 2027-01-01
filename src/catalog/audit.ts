@@ -44,7 +44,7 @@ function irrelevant(g: GPU, k: string) {
   const vendor = vendorOf(g)
   const owner = fieldOwner(k)
   if (owner && owner !== vendor) return say('audit.vendorOnly', vendorLabels[owner])
-  if (isIntegrated(g)) return handheldUnsupported(k) || vendorUnsupported(g, k)
+  if (isIntegrated(g)) return handheldUnsupported(g, k) || vendorUnsupported(g, k)
   if (vendor !== 'nvidia') {
     if (k === 'system_power') return say('shared.entry-covers-graphics-card-or')
     if (k === 'msrp' && g.form === 'laptop') return say('audit.laptopPrice')
@@ -86,8 +86,8 @@ function requirement(g: GPU, k: string): string {
       : vendorGap(g, k)
   const legacy = legacyFinding(g, k)
   if (legacy) return legacy
-  const exception = text.exceptions.find((row) => row.productIds.includes(g.id) && row.fields.includes(k))
-  if (exception) return exception.reason
+  const exception = ruleReason(text.exceptions, g, k)
+  if (exception) return exception
   if (inGroup(g, 'mx570') && g.evidence[k]?.[0]?.includes(text.mx570Source)) return say('audit.mx570')
   if (chips[g.codenames[0] ?? '']?.conflictingDie && ['die', 'transistors'].includes(k))
     return say('audit.gm108')

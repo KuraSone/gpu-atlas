@@ -6,70 +6,132 @@
     "unknown": "未核实"
   },
   "graphicsApiGuide": "https://docs.nvidia.com/vgpu/latest/grid-vgpu-user-guide/grid-vgpu-introduction.html",
-  "legacy": [
-    "Maxwell",
-    "Pascal",
-    "Volta"
-  ],
-  "modified": {
-    "status": "unknown",
-    "reason": "{rendering.firmware-drivers-can-vary-check}"
-  },
-  "compute": {
-    "status": "unsupported",
-    "reason": "{rendering.nvidia-states-gpu-not-support}",
-    "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/solutions/resources/documents1/Tech-Brief-Virtual-GPU-Positioning.pdf#page=10"
-  },
-  "vgpu": {
-    "status": "conditional",
-    "reason": "{rendering.rendering-requires-compatible-graphics-vgpu}",
-    "source": "https://docs.nvidia.com/vgpu/gpus-supported-by-vgpu.html"
-  },
-  "consumer": {
-    "status": "supported",
-    "reason": "{rendering.based-geforce-or-titan-graphics}",
-    "source": "https://www.nvidia.com/en-us/drivers/details/252938/"
-  },
-  "console": {
-    "status": "supported",
-    "reason": "{rendering.dedicated-console-graphics-hardware-native}"
-  },
-  "amdConsumer": {
-    "status": "supported",
-    "reason": "{rendering.classified-amd-radeon-graphics-driver}",
-    "source": "https://www.amd.com/en/products/graphics/desktops/radeon.html"
-  },
-  "workstation": {
-    "status": "supported",
-    "reason": "{shared.professional-graphics-drivers-support-3d}",
-    "source": "https://developer.nvidia.com/vulkan-driver"
-  },
-  "legacySource": "https://www.nvidia.com/en-us/drivers/details/194240/",
-  "unknown": {
-    "status": "unknown",
-    "reason": "{rendering.compatible-graphics-driver-or-virtual}"
-  },
-  "patterns": {
-    "consumer": "^(RTX |GTX |GT |TITAN |MX\\d|\\d{3}M)",
-    "workstation": "^(Quadro |RTX |T\\d|NVS |DGX Spark)"
-  },
-  "early": {
-    "status": "supported",
-    "reason": "{rendering.classified-geforce-quadro-nvs-families}",
-    "source": "https://developer.nvidia.com/cuda/gpus/legacy"
-  },
-  "earlyArchitectures": [
-    "Kepler",
-    "Fermi",
-    "Tesla"
-  ],
-  "grid": {
-    "status": "conditional",
-    "reason": "{rendering.board-made-graphics-virtualization-needs}",
-    "source": "https://www.nvidia.com/content/cloud-computing/pdf/nvidia-grid-datasheet-k1-k2.pdf"
-  },
-  "handheld": {
-    "status": "supported",
-    "reason": "{rendering.processors-integrated-gpu-runs-pc}"
-  }
+  "rules": [
+    {
+      "modded": true,
+      "status": "unknown",
+      "reason": "{rendering.firmware-drivers-can-vary-check}"
+    },
+    {
+      "forms": [
+        "console"
+      ],
+      "status": "supported",
+      "reason": "{rendering.dedicated-console-graphics-hardware-native}",
+      "evidence": [
+        "fp32",
+        "codename"
+      ]
+    },
+    {
+      "forms": [
+        "handheld",
+        "apu"
+      ],
+      "status": "supported",
+      "reason": "{rendering.processors-integrated-gpu-runs-pc}",
+      "evidence": [
+        "codename"
+      ]
+    },
+    {
+      "productIds": [
+        "grid-k1-x4-multi-16gb-ddr3",
+        "grid-k2-x2-multi-8gb-gddr5"
+      ],
+      "status": "conditional",
+      "reason": "{rendering.board-made-graphics-virtualization-needs}",
+      "source": "https://www.nvidia.com/content/cloud-computing/pdf/nvidia-grid-datasheet-k1-k2.pdf"
+    },
+    {
+      "architectures": [
+        "Kepler",
+        "Fermi",
+        "Tesla"
+      ],
+      "exceptCategory": "datacenter",
+      "status": "supported",
+      "reason": "{rendering.classified-geforce-quadro-nvs-families}",
+      "source": "https://developer.nvidia.com/cuda/gpus/legacy"
+    },
+    {
+      "productIds": [
+        "a100-pcie-80gb-hbm2e",
+        "a100-sxm-80gb-hbm2e",
+        "a100-pcie-40gb-hbm2",
+        "a100-sxm-40gb-hbm2",
+        "a30-pcie-24gb-hbm2"
+      ],
+      "status": "unsupported",
+      "reason": "{rendering.nvidia-states-gpu-not-support}",
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/solutions/resources/documents1/Tech-Brief-Virtual-GPU-Positioning.pdf#page=10"
+    },
+    {
+      "productIds": [
+        "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7",
+        "rtx-pro-4500-server-pcie-32gb-gddr7",
+        "l40s-pcie-48gb-gddr6",
+        "l40-pcie-48gb-gddr6",
+        "l20-pcie-48gb-gddr6",
+        "l4-pcie-24gb-gddr6",
+        "l2-pcie-24gb-gddr6",
+        "a40-pcie-48gb-gddr6",
+        "a16-x4-multi-64gb-gddr6",
+        "a10-pcie-24gb-gddr6",
+        "a2-pcie-16gb-gddr6",
+        "t4-pcie-16gb-gddr6",
+        "tesla-v100-pcie-16gb-hbm2",
+        "tesla-v100-sxm-16gb-hbm2",
+        "tesla-v100-pcie-32gb-hbm2",
+        "tesla-v100-sxm-32gb-hbm2",
+        "tesla-v100-fhhl-pcie-16gb-hbm2",
+        "tesla-p100-sxm-16gb-hbm2",
+        "tesla-p100-pcie-12gb-hbm2",
+        "tesla-p100-pcie-16gb-hbm2",
+        "tesla-p40-pcie-24gb-gddr5",
+        "tesla-p6-mxm-16gb-gddr5",
+        "tesla-p4-pcie-8gb-gddr5",
+        "tesla-m60-x2-multi-16gb-gddr5",
+        "tesla-m10-x4-multi-32gb-gddr5",
+        "tesla-m6-mxm-8gb-gddr5"
+      ],
+      "status": "conditional",
+      "reason": "{rendering.rendering-requires-compatible-graphics-vgpu}",
+      "source": "https://docs.nvidia.com/vgpu/gpus-supported-by-vgpu.html"
+    },
+    {
+      "vendor": "nvidia",
+      "category": "consumer",
+      "name": "^(RTX |GTX |GT |TITAN |MX\\d|\\d{3}M)",
+      "status": "supported",
+      "reason": "{rendering.based-geforce-or-titan-graphics}",
+      "source": "https://www.nvidia.com/en-us/drivers/details/252938/"
+    },
+    {
+      "vendor": "nvidia",
+      "architectures": [
+        "Maxwell",
+        "Pascal",
+        "Volta"
+      ],
+      "category": "workstation",
+      "name": "^(Quadro |RTX |T\\d|NVS |DGX Spark)",
+      "status": "supported",
+      "reason": "{shared.professional-graphics-drivers-support-3d}",
+      "source": "https://www.nvidia.com/en-us/drivers/details/194240/"
+    },
+    {
+      "vendor": "nvidia",
+      "category": "workstation",
+      "name": "^(Quadro |RTX |T\\d|NVS |DGX Spark)",
+      "status": "supported",
+      "reason": "{shared.professional-graphics-drivers-support-3d}",
+      "source": "https://developer.nvidia.com/vulkan-driver"
+    },
+    {
+      "vendor": "nvidia",
+      "status": "unknown",
+      "reason": "{rendering.compatible-graphics-driver-or-virtual}"
+    }
+  ]
 }

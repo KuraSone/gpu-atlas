@@ -12,8 +12,8 @@ const processFields = ['process', 'die', 'transistors']
 // Findings that apply to one configuration and field.
 function finding(g: GPU, k: string) {
   if (k === 'release') {
-    const note = notes.officialDateGaps.find((row) => row.productIds.includes(g.id))
-    if (note) return note.reason
+    const note = ruleReason(notes.officialDateGaps, g, k)
+    if (note) return note
   }
   if (k === 'codename' && g.codenames.length > 1) return say('official.multipleCodes')
   if (processFields.includes(k)) {

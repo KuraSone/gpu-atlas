@@ -1,42 +1,54 @@
 {
   "handheldFindings": [
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.only-price-chinese-yuan-was}",
       "productIds": [
         "onexplayer-mini-1260p-handheld-16gb-lpddr5"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.msi-did-not-publish-us}",
       "productIds": [
         "msi-claw-a8-handheld-24gb-lpddr5x"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.sources-disagree-msi-us-store}",
       "productIds": [
         "msi-claw-8-ex-ai-plus-handheld-32gb-lpddr5x"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.acer-said-only-prices-vary}",
       "productIds": [
         "acer-nitro-blaze-7-handheld-16gb-lpddr5x"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.report-gives-two-starting-prices}",
       "productIds": [
         "onexplayer-x1-mini-hx-370-handheld-32gb-lpddr5x"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.only-starting-price-whole-range}",
       "productIds": [
         "aokzoe-a2-handheld-32gb-lpddr5x",
@@ -44,7 +56,9 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.retail-prices-were-found-only}",
       "productIds": [
         "ayaneo-2s-handheld-16gb-lpddr5x",
@@ -53,7 +67,9 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.only-crowdfunding-or-pre-order}",
       "productIds": [
         "onexplayer-g1-8840u-handheld-32gb-lpddr5x",
@@ -65,7 +81,9 @@
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{products.maker-not-publish-power-limit}",
       "productIds": [
         "msi-claw-a1m-ultra-5-handheld-16gb-lpddr5",
@@ -74,7 +92,9 @@
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{products.no-power-limit-was-found}",
       "productIds": [
         "ayaneo-flip-1s-kb-handheld-32gb-lpddr5x",
@@ -87,7 +107,9 @@
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{products.acer-not-publish-power-limit}",
       "productIds": [
         "acer-nitro-blaze-7-handheld-16gb-lpddr5x",
@@ -96,14 +118,18 @@
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{products.no-power-limit-was-found-handheld}",
       "productIds": [
         "ayaneo-next-handheld-16gb-lpddr4x"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{products.ryzen-ai-max-not-sold-separately}",
       "productIds": [
         "ryzen-ai-max-plus-pro-495-apu-192gb-lpddr5x",

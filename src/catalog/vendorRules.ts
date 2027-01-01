@@ -8,39 +8,23 @@ import kunlunxin from '../../data/catalog/kunlunxin.json'
 import hygon from '../../data/catalog/hygon.json'
 import biren from '../../data/catalog/biren.json'
 import metax from '../../data/catalog/metax.json'
+import { ruleReason, type CardRule } from './cardRules'
+import type { RenderingRule } from './rendering'
 import { isOfficial, vendorOf, type Vendor } from './vendors'
 import type { GPU } from './data'
 
-type Unsupported = {
-  architectures: string[]
-  fields: string
-  reason: string
-  category?: string
-  chips?: string[]
-  productIds?: string[]
-}
-type Finding = { productIds?: string[]; chips?: string[]; field: string; reason: string }
-type Group = { form?: string; category?: string; field: string; reason: string }
-type Rendering = {
-  architecturePrefix?: string
-  category?: string
-  status: string
-  reason: string
-  source: string
-}
 type Rules = {
-  unsupported: Unsupported[]
+  unsupported: CardRule[]
   dotProduct: string
   gaps: Record<string, string>
-  groups: Group[]
-  findings: Finding[]
+  findings: CardRule[]
   published: string
   reference: string
   // Shown for vendor documents that are only reachable on another site.
   mirrored?: string
   agreed?: string
   agreedPeak?: string
-  rendering: Rendering[]
+  rendering: RenderingRule[]
 }
 // NVIDIA has more kinds of rules, in audit.json and officialGaps.json.
 const byVendor: Partial<Record<Vendor, Rules>> = {
@@ -63,32 +47,12 @@ function rulesFor(g: GPU) {
 export function vendorUnsupported(g: GPU, k: string) {
   const rules = rulesFor(g)
   if (k === 'int8_dp4a') return rules.dotProduct
-  return (
-    rules.unsupported.find(
-      (row) =>
-        row.architectures.includes(g.arch) &&
-        new RegExp(row.fields).test(k) &&
-        (!row.category || row.category === g.category) &&
-        (!row.productIds || row.productIds.includes(g.id)) &&
-        (!row.chips || g.codenames.some((code) => row.chips!.includes(code))),
-    )?.reason ?? ''
-  )
+  return ruleReason(rules.unsupported, g, k)
 }
 
 export function vendorGap(g: GPU, k: string) {
-  const { findings, groups, gaps } = rulesFor(g)
-  const finding = findings.find(
-    (row) =>
-      row.field === k &&
-      (!row.productIds || row.productIds.includes(g.id)) &&
-      (!row.chips || g.codenames.some((code) => row.chips!.includes(code))),
-  )
-  if (finding) return finding.reason
-  const group = groups.find(
-    (row) =>
-      row.field === k && (!row.form || row.form === g.form) && (!row.category || row.category === g.category),
-  )
-  return group?.reason ?? gaps[k] ?? at(gaps, 'default')
+  const { findings, gaps } = rulesFor(g)
+  return ruleReason(findings, g, k) || (gaps[k] ?? at(gaps, 'default'))
 }
 
 export function vendorSource(g: GPU, k: string) {
@@ -103,9 +67,4 @@ export function vendorSource(g: GPU, k: string) {
 
 export const vendorMirror = (g: GPU) => rulesFor(g).mirrored
 
-export const vendorRendering = (g: GPU) =>
-  rulesFor(g).rendering.find(
-    (row) =>
-      (!row.architecturePrefix || g.arch.startsWith(row.architecturePrefix)) &&
-      (!row.category || row.category === g.category),
-  )
+export const vendorRendering = (g: GPU) => rulesFor(g).rendering

@@ -5,7 +5,7 @@
         "tesla-v100-pcie-16gb-hbm2",
         "tesla-v100-pcie-32gb-hbm2"
       ],
-      "match": {
+      "having": {
         "bus_bits": 4096
       },
       "source": "nvidia-com-03a28ef88c",
@@ -20,7 +20,7 @@
         "geforce-gtx-1650-desktop-4gb-gddr5",
         "geforce-gtx-1650-desktop-4gb-gddr6"
       ],
-      "match": {
+      "having": {
         "boost_mhz": 1665
       },
       "source": "nvidia-com-95955d5dca",
@@ -33,7 +33,7 @@
         "geforce-gtx-1650-desktop-4gb-gddr5",
         "geforce-gtx-1650-desktop-4gb-gddr6"
       ],
-      "match": {
+      "having": {
         "boost_mhz": 1590
       },
       "source": "nvidia-com-95955d5dca",
@@ -42,11 +42,11 @@
       }
     },
     {
-      "match": {
-        "form": "desktop",
-        "prefix": "GTX 1660",
-        "chipCount": 1
-      },
+      "name": "^GTX 1660",
+      "forms": [
+        "desktop"
+      ],
+      "chipCount": 1,
       "source": "wikipedia-geforce-16-series",
       "values": {
         "l2": 1.5
@@ -54,11 +54,11 @@
       "reference": true
     },
     {
-      "match": {
-        "form": "desktop",
-        "prefix": "GTX 16",
-        "chipCount": 1
-      },
+      "name": "^GTX 16",
+      "forms": [
+        "desktop"
+      ],
+      "chipCount": 1,
       "source": "wikipedia-geforce-16-series",
       "values": {
         "l2": 1
@@ -69,9 +69,9 @@
       "productIds": [
         "geforce-rtx-2080-ti-desktop-11gb-gddr6"
       ],
-      "match": {
-        "chip": "TU102"
-      },
+      "chips": [
+        "TU102"
+      ],
       "source": "nvidia-com-5001941ecf",
       "values": {
         "nvlink": 100
@@ -85,9 +85,9 @@
       "productIds": [
         "geforce-rtx-2080-desktop-8gb-gddr6"
       ],
-      "match": {
-        "chip": "TU102"
-      },
+      "chips": [
+        "TU102"
+      ],
       "source": "nvidia-com-5001941ecf",
       "values": {
         "nvlink": 100
@@ -101,9 +101,9 @@
       "productIds": [
         "geforce-rtx-2080-super-desktop-8gb-gddr6"
       ],
-      "match": {
-        "chip": "TU102"
-      },
+      "chips": [
+        "TU102"
+      ],
       "source": "nvidia-com-5001941ecf",
       "values": {
         "nvlink": 100
@@ -117,9 +117,9 @@
       "productIds": [
         "geforce-rtx-2070-super-desktop-8gb-gddr6"
       ],
-      "match": {
-        "chip": "TU102"
-      },
+      "chips": [
+        "TU102"
+      ],
       "source": "nvidia-com-5001941ecf",
       "values": {
         "nvlink": 100
@@ -134,7 +134,7 @@
         "gtx-860m-laptop-2gb-gddr5",
         "gtx-860m-laptop-4gb-gddr5"
       ],
-      "match": {
+      "having": {
         "base_mhz": 1029,
         "cuda_cores": 640
       },
@@ -148,7 +148,7 @@
       "productIds": [
         "930m-laptop-2gb-ddr3"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 384
       },
       "source": "notebookcheck-net-c97f8fa53e",
@@ -162,7 +162,7 @@
       "productIds": [
         "940m-laptop-2gb-ddr3"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 384
       },
       "source": "notebookcheck-net-838b96e8e1",
@@ -176,7 +176,7 @@
       "productIds": [
         "quadro-rtx-3000-laptop-6gb-gddr6"
       ],
-      "match": {
+      "having": {
         "power_w": 80,
         "cuda_cores": 1920
       },
@@ -193,7 +193,7 @@
         "rtx-a2000-laptop-4gb-gddr6",
         "rtx-a2000-laptop-8gb-gddr6"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 2560
       },
       "source": "notebookcheck-net-2adbcab752",
@@ -207,7 +207,7 @@
         "mx350-laptop-2gb-gddr5",
         "mx350-laptop-4gb-gddr5"
       ],
-      "match": {
+      "having": {
         "power_w": 25,
         "cuda_cores": 640
       },
@@ -222,7 +222,7 @@
       "productIds": [
         "920mx-laptop-2gb-ddr3"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 256
       },
       "source": "notebookcheck-net-e84ca9d658",
@@ -237,7 +237,7 @@
       "productIds": [
         "930mx-laptop-2gb-ddr3"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 384
       },
       "source": "notebookcheck-net-a60fb0c9aa",
@@ -250,7 +250,7 @@
       "productIds": [
         "quadro-k620m-laptop-2gb-ddr3"
       ],
-      "match": {
+      "having": {
         "power_w": 30,
         "cuda_cores": 384
       },
@@ -267,9 +267,9 @@
         "840m-laptop-2gb-ddr3",
         "840m-laptop-4gb-ddr3"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "en-wikipedia-org-916276b2a0",
       "values": {
         "base_mhz": 1029
@@ -283,8 +283,10 @@
         "gtx-850m-laptop-2gb-ddr3",
         "gtx-850m-laptop-4gb-ddr3"
       ],
-      "match": {
-        "arch": "Maxwell",
+      "architectures": [
+        "Maxwell"
+      ],
+      "having": {
         "memory_type": "DDR3"
       },
       "source": "en-wikipedia-org-916276b2a0",
@@ -300,9 +302,9 @@
         "gtx-850m-laptop-2gb-ddr3",
         "gtx-850m-laptop-4gb-ddr3"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "en-wikipedia-org-916276b2a0",
       "values": {
         "base_mhz": 876
@@ -314,8 +316,10 @@
         "gtx-860m-laptop-2gb-gddr5",
         "gtx-860m-laptop-4gb-gddr5"
       ],
-      "match": {
-        "arch": "Maxwell",
+      "architectures": [
+        "Maxwell"
+      ],
+      "having": {
         "cuda_cores": 640
       },
       "source": "en-wikipedia-org-916276b2a0",
@@ -328,9 +332,9 @@
       "productIds": [
         "930mx-laptop-2gb-ddr3"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "wikipedia-geforce-900-series",
       "values": {
         "base_mhz": 952,
@@ -345,8 +349,10 @@
         "gtx-950m-laptop-2gb-ddr3",
         "gtx-950m-laptop-4gb-ddr3"
       ],
-      "match": {
-        "arch": "Maxwell",
+      "architectures": [
+        "Maxwell"
+      ],
+      "having": {
         "power_w": 75
       },
       "source": "wikipedia-geforce-900-series",
@@ -361,9 +367,9 @@
         "gtx-960m-laptop-2gb-gddr5",
         "gtx-960m-laptop-4gb-gddr5"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "wikipedia-geforce-900-series",
       "values": {
         "base_mhz": 1029
@@ -375,10 +381,12 @@
         "gtx-965m-laptop-2gb-gddr5",
         "gtx-965m-laptop-4gb-gddr5"
       ],
-      "match": {
-        "arch": "Maxwell",
-        "chip": "GM204"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
+      "chips": [
+        "GM204"
+      ],
       "source": "wikipedia-geforce-900-series",
       "values": {
         "base_mhz": 924
@@ -390,9 +398,9 @@
         "gtx-970m-laptop-3gb-gddr5",
         "gtx-970m-laptop-6gb-gddr5"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "wikipedia-geforce-900-series",
       "values": {
         "base_mhz": 924,
@@ -405,9 +413,9 @@
         "gtx-980m-laptop-4gb-gddr5",
         "gtx-980m-laptop-8gb-gddr5"
       ],
-      "match": {
-        "arch": "Maxwell"
-      },
+      "architectures": [
+        "Maxwell"
+      ],
       "source": "wikipedia-geforce-900-series",
       "values": {
         "base_mhz": 1038,
@@ -421,7 +429,7 @@
       "productIds": [
         "gtx-960-oem-desktop-4gb-gddr5"
       ],
-      "match": {
+      "having": {
         "cuda_cores": 1024,
         "boost_mhz": 1201
       },
@@ -431,10 +439,12 @@
       "reference": true
     },
     {
-      "match": {
-        "prefix": "GTX 16",
-        "cc": "7.5",
-        "form": "desktop"
+      "name": "^GTX 16",
+      "forms": [
+        "desktop"
+      ],
+      "having": {
+        "cc": "7.5"
       },
       "source": "wikipedia-geforce-16-series",
       "pcie": "3.0",
@@ -442,10 +452,12 @@
       "reference": true
     },
     {
-      "match": {
-        "prefix": "RTX 20",
-        "cc": "7.5",
-        "form": "desktop"
+      "name": "^RTX 20",
+      "forms": [
+        "desktop"
+      ],
+      "having": {
+        "cc": "7.5"
       },
       "source": "wikipedia-geforce-20-series",
       "pcie": "3.0",

@@ -51,7 +51,6 @@ function checkProductRules(ids: Set<string>) {
     'catalog/biren',
     'catalog/metax',
     'catalog/handheld',
-    'sources/rendering-overrides',
     'sources/tensor-overrides',
     'sources/product-notes',
   ] as const)

@@ -1,4 +1,5 @@
 import rules from '../../data/catalog/amd.json'
+import { fitsCard } from './cardRules'
 import { writeSpec, inputSources } from './specWriter'
 import { vendorOf } from './vendors'
 import type { GPU } from './data'
@@ -18,9 +19,9 @@ export function amdSpecs(g: GPU) {
       formula,
     })
   }
-  for (const { architectures, excludeChips, divisor, source, formula } of derive.fp64) {
-    if (!architectures.includes(g.arch) || g.codenames.some((code) => excludeChips.includes(code))) continue
-    if (v.fp32) put('fp64', v.fp32 / divisor, ['fp32'], formula, source)
+  for (const row of derive.fp64) {
+    const { divisor, source, formula } = row
+    if (v.fp32 && fitsCard(row, g)) put('fp64', v.fp32 / divisor, ['fp32'], formula, source)
   }
   for (const { architectures, from, to, factor, source, formula } of derive.ratios) {
     if (architectures.includes(g.arch) && v[from]) put(to, v[from] * factor, [from], formula, source)

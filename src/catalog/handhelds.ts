@@ -1,6 +1,7 @@
 import { at } from '../lib/at'
 import rules from '../../data/catalog/handheld.json'
 import notes from '../../data/sources/product-notes.json'
+import { ruleReason } from './cardRules'
 import type { GPU } from './data'
 import { within } from './vendors'
 
@@ -8,15 +9,11 @@ import { within } from './vendors'
 export const isIntegrated = (g: GPU) => ['handheld', 'apu'].includes(g.form)
 
 const gaps: Record<string, string> = rules.gaps
-const unsupported = rules.unsupported.map(({ fields, reason }) => ({ pattern: new RegExp(fields), reason }))
 
-export const handheldUnsupported = (k: string) =>
-  unsupported.find(({ pattern }) => pattern.test(k))?.reason ?? ''
+export const handheldUnsupported = (g: GPU, k: string) => ruleReason(rules.unsupported, g, k)
 
 export const handheldGap = (g: GPU, k: string) =>
-  notes.handheldFindings.find((row) => row.field === k && row.productIds.includes(g.id))?.reason ??
-  gaps[k] ??
-  at(gaps, 'default')
+  ruleReason(notes.handheldFindings, g, k) || (gaps[k] ?? at(gaps, 'default'))
 
 const madeBy = (url: string) => {
   const { hostname } = new URL(url)

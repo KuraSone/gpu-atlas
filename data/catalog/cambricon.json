@@ -6,7 +6,6 @@
     "msrp": "{cambricon.gaps.msrp}",
     "release": "{shared.no-official-release-date-was}"
   },
-  "groups": [],
   "findings": [],
   "published": "{cambricon.published}",
   "reference": "{cambricon.reference}",

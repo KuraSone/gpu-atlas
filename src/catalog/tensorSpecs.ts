@@ -1,5 +1,6 @@
 import { at } from '../lib/at'
 import { architecture } from './architectures'
+import { fitsCard, type CardMatch } from './cardRules'
 import { lacksTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
 import { chips } from './chipSpecs'
@@ -15,15 +16,13 @@ const sources: Record<string, string> = data.sources
 const noLink: Record<string, string> = Object.fromEntries(
   Object.entries(overrides.noBridge).map(([id, link]) => [id, resolveSource(link)]),
 )
+type BridgeRule = CardMatch & { source?: string; input?: string; chipSource?: boolean }
+const bridgeRules: BridgeRule[] = data.bridgeRules
 function noBridge(g: GPU): string | undefined {
   if (noLink[g.id]) return noLink[g.id]
   const chip = g.codenames[0]
-  for (const rule of data.bridgeRules) {
-    if (rule.architectures && !rule.architectures.includes(g.arch)) continue
-    if (rule.productIds && !rule.productIds.includes(g.id)) continue
-    if (rule.excludedIds?.includes(g.id) || rule.exceptForm === g.form || rule.exceptChip === chip) continue
-    if (rule.category && rule.category !== g.category) continue
-    if (rule.form && rule.form !== g.form) continue
+  for (const rule of bridgeRules) {
+    if (!fitsCard(rule, g)) continue
     if (rule.chipSource) {
       const source = chip && chips[chip]?.noLinkSource
       if (source) return source
@@ -36,7 +35,7 @@ function noBridge(g: GPU): string | undefined {
 
 export function tensorSpecs(g: GPU) {
   if (g.modded || g.form === 'console' || !isNvidia(g)) return g
-  const { values: v, state, evidence, arch, form, category } = g
+  const { values: v, state, evidence, arch, category } = g
   function rate(k: string, n: number, url: string | undefined, why?: string, refs: string[] = []) {
     if (n > 0 && url)
       writeSpec(g, k, {
@@ -80,9 +79,7 @@ export function tensorSpecs(g: GPU) {
   if (skipHeadline)
     evidence.vendor_tensor = evidence.ai_tops = [data.sources.adaException, ...at(evidence, 'fp8_sparse')]
   for (const rule of data.derivedTops) {
-    if (!rule.architectures.includes(arch) || (rule.excludeHeadline && skipHeadline)) continue
-    if (rule.form && form !== rule.form) continue
-    if (rule.category && category !== rule.category && form !== rule.alternateForm) continue
+    if (!fitsCard(rule, g) || (rule.excludeHeadline && skipHeadline)) continue
     if (rule.requireTensor && (!v.tensor || data.excludedTensorPeakIds.includes(g.id))) continue
     const value = v[rule.input]
     if (!value) continue

@@ -1,10 +1,9 @@
 import config from '../../data/catalog/formats.json'
-import { vendorOf, type Vendor } from './vendors'
+import { aboutField, fitsCard, type CardMatch } from './cardRules'
+import { vendorOf } from './vendors'
 
 type Unit = 'vector' | 'matrix'
-type Rule = {
-  vendor: string
-  architectures?: string[]
+type Rule = CardMatch & {
   fields: string[]
   unit: Unit | null
   accumulator: string | null
@@ -18,14 +17,8 @@ const architectureUnits: Record<string, Record<Unit, string>> = config.architect
 export const accumulation = config.accumulation as Rule[]
 export const formatMetrics = Object.keys(metrics)
 
-const matches = (rule: Rule, vendor: Vendor, arch: string, k: string) =>
-  rule.vendor === vendor &&
-  rule.fields.includes(k) &&
-  (!rule.architectures || rule.architectures.includes(arch))
-
 function ruleOf(g: { arch: string }, k: string) {
-  const vendor = vendorOf(g)
-  const [rule, ...others] = accumulation.filter((rule) => matches(rule, vendor, g.arch, k))
+  const [rule, ...others] = accumulation.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
   if (!rule || others.length) throw Error(`${rule ? others.length + 1 : 0} 条累加规则对应 ${g.arch} ${k}`)
   return rule
 }
@@ -58,9 +51,7 @@ export function formatOf(g: { arch: string }, k: string) {
   }
 }
 
-type Encoding = {
-  vendor: string
-  architectures?: string[]
+type Encoding = CardMatch & {
   fields: string[]
   encodings: string[]
   sources: string[]
@@ -73,13 +64,7 @@ export const encodingInfo: Record<string, { text: string; sources: string[] }> =
 /** Which formats the two inputs of a low precision figure are in, as W8A8 names weights and activations. */
 export function encodingOf(g: { arch: string }, k: string) {
   const { input, operands } = metrics[k] ?? {}
-  const vendor = vendorOf(g)
-  const [rule, ...others] = encodings.filter(
-    (rule) =>
-      rule.vendor === vendor &&
-      rule.fields.includes(k) &&
-      (!rule.architectures || rule.architectures.includes(g.arch)),
-  )
+  const [rule, ...others] = encodings.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
   if (others.length) throw Error(`${others.length + 1} 条编码规则对应 ${g.arch} ${k}`)
   return {
     input,

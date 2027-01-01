@@ -49,24 +49,60 @@ for (const [name, profile] of Object.entries(architectures)) {
 }
 for (const { staffPosts = [] } of Object.values(vendors)) staffPosts.forEach(linkId)
 // Rows that are read from the top, see src/catalog/cardRules.ts.
-const { capabilities, unsupported, references } = read('catalog/audit')
+const { capabilities } = read('catalog/audit')
 const { checked, findings } = read('catalog/officialGaps')
 const lacking = new Set<string>(Object.values(architectures).flatMap(({ lacks = [] }) => lacks))
 assert.deepEqual([...lacking].toSorted(), Object.keys(capabilities).toSorted(), 'capabilities in audit.json')
 const allFields = ['codename', ...Object.keys(metrics), ...Object.keys(attributes)]
 const { groups } = read('catalog/modelRules')
-const cardRules: CardRule[][] = [...Object.values(capabilities), unsupported, references, checked, findings]
-for (const row of cardRules.flat()) {
-  const where = JSON.stringify(row)
-  if (row.fields)
+const products = read('sources/products')
+const known = {
+  architectures: Object.keys(architectures),
+  chips: Object.keys(read('sources/chips')),
+  exceptChips: Object.keys(read('sources/chips')),
+  forms: [...new Set(products.map((p) => p.form))],
+  exceptForms: [...new Set(products.map((p) => p.form))],
+  category: [...new Set(products.map((p) => p.category))],
+  exceptCategory: [...new Set(products.map((p) => p.category))],
+  vendor: Object.keys(vendors),
+  group: Object.keys(groups),
+}
+// Every table of rules names its conditions alike, so that fitsCard can read all of them.
+const ownNames = [
+  'arch',
+  'chip',
+  'chipCodes',
+  'field',
+  'form',
+  'match',
+  'prefix',
+  'excludedForm',
+  'exceptForm',
+]
+function checkRules(value: unknown, where: string) {
+  if (!value || typeof value !== 'object') return
+  for (const [key, child] of Object.entries(value)) checkRules(child, where + '.' + key)
+  if (!where.match(/\.\d+$/) || Array.isArray(value)) return
+  const row = value as CardRule & Record<string, unknown>
+  for (const key of ownNames) assert(!Object.hasOwn(row, key), where + ' has its own name ' + key)
+  for (const [key, options] of Object.entries(known))
+    for (const name of [(row[key] ?? []) as string | string[]].flat())
+      assert(options.includes(name), where + ' unknown ' + key + ' ' + name)
+  for (const text of [row.name, row.url]) assert(text == null || new RegExp(text).source, where)
+  for (const key of Object.keys(row.having ?? {})) assert(allFields.includes(key), where + ' ' + key)
+  const { fields } = row
+  if (typeof fields === 'string')
     assert(
-      allFields.some((k) => new RegExp(row.fields!).test(k)),
+      allFields.some((k) => new RegExp(fields).test(k)),
       where,
     )
-  if (row.group) assert(Object.hasOwn(groups, row.group), where)
-  for (const arch of row.architectures ?? []) assert(Object.hasOwn(architectures, arch), where)
-  for (const text of [row.name, row.url]) assert(text == null || new RegExp(text).source, where)
+  else for (const field of fields ?? []) assert(allFields.includes(field), where + ' ' + field)
 }
+for (const file of readdirSync('data/catalog'))
+  if (!['filters.json', 'display.json'].includes(file))
+    checkRules(JSON.parse(readFileSync('data/catalog/' + file, 'utf8')), file)
+checkRules(read('sources/product-notes'), 'product-notes.json')
+checkRules(read('sources/video-outputs').rules, 'video-outputs.json')
 // The last row takes every card that is left.
 for (const rows of [checked, findings]) assert.deepEqual(Object.keys(rows.at(-1)!), ['reason'])
 for (const chip of Object.values(read('sources/chips')))
@@ -76,20 +112,9 @@ assert.equal(new Set(exclusive).size, exclusive.length)
 for (const { fields, detailKeys, aiKeys } of Object.values(vendors))
   for (const field of [...fields, ...detailKeys, ...aiKeys])
     assert(Object.hasOwn(metrics, field) || Object.hasOwn(attributes, field), field)
-const selectors = new Set([
-  'prefix',
-  'form',
-  'arch',
-  'chip',
-  'chipCount',
-  ...Object.keys(metrics),
-  ...Object.keys(attributes),
-])
 for (const [stage, rows] of Object.entries(boardRules)) {
   assert(['priority', 'fallback', 'final'].includes(stage), stage)
   for (const row of rows) {
-    assert(row.match && Object.keys(row.match).length, 'Missing board rule selector')
-    for (const key of Object.keys(row.match)) assert(selectors.has(key), key)
     if (row.divisor != null) assert(row.divisor > 0 && row.formula)
   }
 }
@@ -98,7 +123,7 @@ for (const [stage, map] of Object.entries(boardSpecs)) {
   for (const rows of Object.values(map)) {
     assert(Array.isArray(rows) && rows.length, 'Invalid board-specs rows')
     for (const row of rows) {
-      assert(!row.match && !row.productIds, 'Per-product board spec must not use match/productIds')
+      assert(!row.having && !row.productIds, 'Per-product board spec must not have conditions')
       if (row.divisor != null) assert(row.divisor > 0 && row.formula)
     }
   }

@@ -66,7 +66,6 @@ type Files = {
   'sources/modded-gpus': typeof import('../data/sources/modded-gpus.json')
   'sources/product-notes': typeof import('../data/sources/product-notes.json')
   'sources/products': typeof import('../data/sources/products.json')
-  'sources/rendering-overrides': typeof import('../data/sources/rendering-overrides.json')
   'sources/tensor-overrides': typeof import('../data/sources/tensor-overrides.json')
   'sources/unlocked-gpus': typeof import('../data/sources/unlocked-gpus.json')
   'sources/unlocked-cores': typeof import('../data/sources/unlocked-cores.json')

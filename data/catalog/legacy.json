@@ -42,7 +42,9 @@
         "GF100",
         "GF110"
       ],
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "reason": "{legacy.professional-desktop-cards-chip-run}"
     },
     {
@@ -147,7 +149,9 @@
       "chips": [
         "GK210"
       ],
-      "field": "transistors",
+      "fields": [
+        "transistors"
+      ],
       "reason": "{legacy.gk210-used-only-tesla-k80}"
     }
   ],

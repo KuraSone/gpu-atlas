@@ -91,7 +91,9 @@
         "Ada Lovelace"
       ],
       "category": "workstation",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "input": "fp8_sparse",
       "source": "adaWorkstation",
       "excludeHeadline": true,
@@ -130,9 +132,19 @@
         "Blackwell Ultra"
       ],
       "category": "datacenter",
-      "alternateForm": "superchip",
       "input": "fp4_sparse",
       "formula": "{formula.estimated-sparse-fp4-tensor-throughput}"
+    },
+    {
+      "architectures": [
+        "Blackwell",
+        "Blackwell Ultra"
+      ],
+      "input": "fp4_sparse",
+      "formula": "{formula.estimated-sparse-fp4-tensor-throughput}",
+      "forms": [
+        "superchip"
+      ]
     }
   ],
   "excludedTensorPeakIds": [
@@ -143,7 +155,9 @@
       "architectures": [
         "Ada Lovelace"
       ],
-      "exceptForm": "desktop",
+      "exceptForms": [
+        "desktop"
+      ],
       "source": "ada"
     },
     {
@@ -160,7 +174,9 @@
       "architectures": [
         "Pascal"
       ],
-      "exceptChip": "GP100",
+      "exceptChips": [
+        "GP100"
+      ],
       "source": "pascal"
     },
     {
@@ -169,7 +185,9 @@
         "tesla-p100-pcie-12gb-hbm2",
         "tesla-p100-pcie-16gb-hbm2"
       ],
-      "form": "PCIe",
+      "forms": [
+        "PCIe"
+      ],
       "source": "pascal"
     },
     {
@@ -177,18 +195,22 @@
     },
     {
       "category": "workstation",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "architectures": [
         "Ada Lovelace"
       ],
-      "excludedIds": [
+      "exceptIds": [
         "rtx-2000-ada-generation-desktop-16gb-gddr6"
       ],
       "input": "fp8_sparse"
     },
     {
       "category": "workstation",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "architectures": [
         "Turing",
         "Ampere"
@@ -197,7 +219,9 @@
     },
     {
       "category": "workstation",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Turing",
         "Ampere"
@@ -215,7 +239,9 @@
     },
     {
       "category": "consumer",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "architectures": [
         "Ada Lovelace",
         "Blackwell",

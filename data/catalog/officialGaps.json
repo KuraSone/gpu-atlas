@@ -22,7 +22,9 @@
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Maxwell"
       ],
@@ -30,7 +32,9 @@
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Pascal"
       ],
@@ -38,13 +42,17 @@
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "name": "^GTX 16",
       "reason": "{official.mobile16}"
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Turing"
       ],
@@ -52,13 +60,17 @@
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "group": "mobile2050",
       "reason": "{official.mobile2050}"
     },
     {
       "category": "consumer",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "reason": "{official.mobile}"
     },
     {
@@ -121,12 +133,16 @@
       "reason": "{official.blackwell}"
     },
     {
-      "form": "superchip",
+      "forms": [
+        "superchip"
+      ],
       "reason": "{official.superchip}"
     },
     {
       "category": "workstation",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Maxwell",
         "Pascal"
@@ -135,7 +151,9 @@
     },
     {
       "category": "workstation",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "reason": "{official.proMobile}"
     },
     {
@@ -203,7 +221,9 @@
     {
       "fields": "^release$",
       "category": "workstation",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "architectures": [
         "Blackwell"
       ],
@@ -225,7 +245,9 @@
     },
     {
       "fields": "^msrp$",
-      "form": "superchip",
+      "forms": [
+        "superchip"
+      ],
       "reason": "{official.dataCenterPrice}"
     },
     {
@@ -262,7 +284,9 @@
     },
     {
       "fields": "^l2$",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "name": "^RTX (40|50|30)",
       "reason": "{official.desktopCache}"
     },
@@ -282,7 +306,9 @@
     {
       "fields": "^lanes$",
       "category": "consumer",
-      "form": "desktop",
+      "forms": [
+        "desktop"
+      ],
       "reason": "{official.consumerLanes}"
     },
     {
@@ -295,7 +321,9 @@
     },
     {
       "fields": "^base_mhz$",
-      "form": "laptop",
+      "forms": [
+        "laptop"
+      ],
       "name": "^RTX 50",
       "reason": "{official.laptopBase}"
     },

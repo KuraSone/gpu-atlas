@@ -9,7 +9,7 @@
         "xve",
         "graphics_mhz"
       ],
-      "factor": 0.000016,
+      "factor": 1.6e-05,
       "sources": [
         "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
       ],
@@ -26,7 +26,7 @@
         "xve",
         "boost_mhz"
       ],
-      "factor": 0.000016,
+      "factor": 1.6e-05,
       "sources": [
         "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
       ],
@@ -41,7 +41,7 @@
         "xve",
         "graphics_mhz"
       ],
-      "factor": 0.000032,
+      "factor": 3.2e-05,
       "sources": [
         "https://download.intel.com/newsroom/2024/client-computing/Intel-Arc-B580-B570-Media-Deck.pdf"
       ],
@@ -57,7 +57,7 @@
         "xve",
         "boost_mhz"
       ],
-      "factor": 0.000032,
+      "factor": 3.2e-05,
       "sources": [
         "https://download.intel.com/newsroom/2024/client-computing/Intel-Arc-B580-B570-Media-Deck.pdf"
       ],
@@ -72,7 +72,7 @@
         "xve",
         "boost_mhz"
       ],
-      "factor": 0.000064,
+      "factor": 6.4e-05,
       "sources": [
         "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
       ],
@@ -295,7 +295,7 @@
         "xve",
         "boost_mhz"
       ],
-      "factor": 0.000032,
+      "factor": 3.2e-05,
       "sources": [
         "https://www.tomshardware.com/pc-components/gpus/intels-xe3-graphics-architecture-breaks-cover-panther-lakes-12-xe-core-igpu-promises-50-percent-better-performance-than-lunar-lake"
       ],
@@ -460,147 +460,173 @@
     "release": "{intel.gaps.release}",
     "system_power": "{shared.entry-covers-graphics-card-or}"
   },
-  "groups": [
-    {
-      "category": "datacenter",
-      "field": "msrp",
-      "reason": "{intel.intel-not-publish-retail-prices}"
-    },
-    {
-      "form": "laptop",
-      "field": "release",
-      "reason": "{intel.gaps.release}"
-    }
-  ],
   "findings": [
     {
       "chips": [
         "Ponte Vecchio"
       ],
-      "field": "die",
+      "fields": [
+        "die"
+      ],
       "reason": "{intel.die-size-die-page-full}"
     },
     {
       "chips": [
         "Ponte Vecchio"
       ],
-      "field": "transistors",
+      "fields": [
+        "transistors"
+      ],
       "reason": "{intel.transistor-count-die-page-full}"
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{intel.max-1450-appears-only-intels}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{intel.max-1450-appears-only-intel}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "bandwidth_GBps",
+      "fields": [
+        "bandwidth_GBps"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "bus_bits",
+      "fields": [
+        "bus_bits"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "mem_rate",
+      "fields": [
+        "mem_rate"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "fp32",
+      "fields": [
+        "fp32"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "fp64",
+      "fields": [
+        "fp64"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "tf32",
+      "fields": [
+        "tf32"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "fp16_acc32",
+      "fields": [
+        "fp16_acc32"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "bf16_acc32",
+      "fields": [
+        "bf16_acc32"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "int8",
+      "fields": [
+        "int8"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "int4",
+      "fields": [
+        "int4"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "lanes",
+      "fields": [
+        "lanes"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list-pcie}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "rt_units",
+      "fields": [
+        "rt_units"
+      ],
       "reason": "{intel.max-1450-appears-only-intel-product-brief-which-not-list-ray}",
       "productIds": [
         "intel-data-center-gpu-max-1450-oam-128gb-hbm2e"
       ]
     },
     {
-      "field": "l2",
+      "fields": [
+        "l2"
+      ],
       "reason": "{intel.not-published-intel-third-party}",
       "productIds": [
         "intel-arc-pro-b50-desktop-16gb-gddr6"
       ]
     },
     {
-      "field": "l2",
+      "fields": [
+        "l2"
+      ],
       "reason": "{intel.reviews-give-24-mb-only}",
       "productIds": [
         "intel-arc-pro-b65-desktop-32gb-gddr6",
@@ -608,21 +634,27 @@
       ]
     },
     {
-      "field": "l2",
+      "fields": [
+        "l2"
+      ],
       "reason": "{intel.intels-specification-page-lists-no}",
       "productIds": [
         "intel-iris-xe-dedicated-desktop-4gb-lpddr4x"
       ]
     },
     {
-      "field": "graphics_mhz",
+      "fields": [
+        "graphics_mhz"
+      ],
       "reason": "{intel.intels-launch-article-gives-only}",
       "productIds": [
         "intel-arc-pro-b65-super-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{intel.intel-declined-give-price-launch}",
       "productIds": [
         "intel-arc-pro-a40-desktop-6gb-gddr6",
@@ -630,14 +662,18 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{intel.not-published-intel-only-report}",
       "productIds": [
         "intel-arc-pro-a60-desktop-12gb-gddr6"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{intel.intel-published-no-list-price}",
       "productIds": [
         "intel-arc-pro-b65-desktop-32gb-gddr6",
@@ -645,14 +681,18 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{intel.sold-only-complete-systems-no}",
       "productIds": [
         "intel-iris-xe-dedicated-desktop-4gb-lpddr4x"
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{intel.intel-announced-model-march-30}",
       "productIds": [
         "intel-arc-a770m-laptop-16gb-gddr6",
@@ -660,31 +700,57 @@
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{intel.intels-specification-page-says-only}",
       "productIds": [
         "intel-data-center-gpu-flex-170v-pcie-16gb-gddr6"
       ]
+    },
+    {
+      "category": "datacenter",
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{intel.intel-not-publish-retail-prices}"
+    },
+    {
+      "forms": [
+        "laptop"
+      ],
+      "fields": [
+        "release"
+      ],
+      "reason": "{intel.gaps.release}"
     }
   ],
   "published": "{intel.published}",
   "reference": "{intel.reference}",
   "rendering": [
     {
-      "architecturePrefix": "Gaudi",
+      "architectures": [
+        "Gaudi 3",
+        "Gaudi 2"
+      ],
       "status": "unsupported",
       "reason": "{intel.gaudi-no-graphics}",
       "source": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
     },
     {
-      "architecturePrefix": "Xe HPC",
+      "architectures": [
+        "Xe HPC"
+      ],
       "status": "unknown",
       "reason": "{intel.intel-page-lists-no-directx}",
       "source": "https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html"
     },
     {
+      "architectures": [
+        "Xe LPG",
+        "Xe LP"
+      ],
       "category": "datacenter",
-      "architecturePrefix": "Xe LP",
       "status": "conditional",
       "reason": "{intel.server-gpu-android-cloud-gaming}",
       "source": "https://www.intel.co.uk/content/www/uk/en/products/discrete-gpus/server-graphics-card.html"

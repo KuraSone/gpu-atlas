@@ -1,5 +1,6 @@
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
+import { fitsCard, type CardMatch } from './cardRules'
 import { inGroup, modelRules, names } from './modelPatterns'
 import { writeSpec, inputSources } from './specWriter'
 import { chips as chipCatalog } from './chipSpecs'
@@ -14,9 +15,7 @@ import type { GPU } from './data'
 import { isNvidia } from './vendors'
 
 const { blackwell, ada, smTable, turing, gaPaper, ampere } = docs
-export type BoardSpec = {
-  productIds?: string[]
-  match?: Record<string, string | number | undefined>
+export type BoardSpec = CardMatch & {
   source: string
   values?: Record<string, number | undefined>
   formula?: string
@@ -32,26 +31,6 @@ const boardSpecs: Record<
   'priority' | 'reference' | 'fallback' | 'final',
   Record<string, BoardSpec[]>
 > = perProductSpecs
-function matches(g: GPU, match: BoardSpec['match']) {
-  if (!match) return true
-  return Object.entries(match).every(([key, value]) => {
-    switch (key) {
-      case 'prefix':
-        return g.name.startsWith(String(value))
-      case 'form':
-        return g.form === value
-      case 'arch':
-        return g.arch === value
-      case 'chip':
-        return g.codenames[0] === value
-      case 'chipCount':
-        return g.codenames.length === value
-      default:
-        return (g.values[key] ?? g.attrs?.[key]) === value
-    }
-  })
-}
-
 export type Profile = {
   cores: number
   smSource?: string
@@ -103,8 +82,7 @@ export function completeSpecs(g: GPU) {
     })
   }
   function apply(row: BoardSpec) {
-    if (row.productIds && !row.productIds.includes(g.id)) return
-    if (!matches(g, row.match)) return
+    if (!fitsCard(row, g)) return
     const { source: sourceId, values, formula, inputs, scale = 1, divisor = 1, reference } = row
     const source = resolveSource(sourceId)
     for (const [key, value] of Object.entries(values ?? {})) {

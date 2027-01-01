@@ -8,7 +8,7 @@
           "RDNA 1",
           "RDNA 2"
         ],
-        "excludeChips": [
+        "exceptChips": [
           "Vega 20"
         ],
         "divisor": 16,
@@ -19,7 +19,6 @@
         "architectures": [
           "RDNA 4"
         ],
-        "excludeChips": [],
         "divisor": 64,
         "source": "https://catalog.almalinux.org/results/runs/98d6d87d-9afe-4830-a916-91d5dce1009f/",
         "formula": "{amd.public-rx-9070-xt-test}"
@@ -348,40 +347,15 @@
     "msrp": "{amd.gaps.msrp}",
     "system_power": "{shared.entry-covers-graphics-card-or}"
   },
-  "groups": [
-    {
-      "form": "laptop",
-      "field": "boost_mhz",
-      "reason": "{amd.laptop-gpus-amd-lists-game}"
-    },
-    {
-      "form": "laptop",
-      "field": "base_mhz",
-      "reason": "{amd.laptop-gpus-amd-lists-game-clock}"
-    },
-    {
-      "category": "datacenter",
-      "field": "msrp",
-      "reason": "{amd.amd-not-publish-retail-prices}"
-    },
-    {
-      "category": "workstation",
-      "field": "boost_mhz",
-      "reason": "{amd.amd-table-professional-cards-lists}"
-    },
-    {
-      "category": "workstation",
-      "field": "base_mhz",
-      "reason": "{amd.amd-table-professional-cards-lists}"
-    }
-  ],
   "findings": [
     {
       "chips": [
         "Navi 31",
         "Navi 32"
       ],
-      "field": "die",
+      "fields": [
+        "die"
+      ],
       "reason": "{amd.die-page-total-covers-every}"
     },
     {
@@ -392,60 +366,78 @@
         "gfx950",
         "gfx1250"
       ],
-      "field": "die",
+      "fields": [
+        "die"
+      ],
       "reason": "{amd.gpu-packages-several-dies-sources}"
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{amd.amd-product-page-not-state}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "stream_processors",
+      "fields": [
+        "stream_processors"
+      ],
       "reason": "{amd.amd-product-page-lists-only}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "compute_units",
+      "fields": [
+        "compute_units"
+      ],
       "reason": "{amd.amd-product-page-lists-only-256}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "bus_bits",
+      "fields": [
+        "bus_bits"
+      ],
       "reason": "{amd.amd-product-page-states-12}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "infinity_fabric",
+      "fields": [
+        "infinity_fabric"
+      ],
       "reason": "{amd.model-connects-over-ualoe-amd}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "infinity_fabric",
+      "fields": [
+        "infinity_fabric"
+      ],
       "reason": "{amd.amd-product-page-lists-no}",
       "productIds": [
         "instinct-mi350p-pcie-144gb-hbm3e"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{amd.amd-not-announced-separate-price}",
       "productIds": [
         "radeon-rx-9060-xt-lp-desktop-16gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1000 MHz}",
       "productIds": [
         "instinct-mi250-oam-128gb-hbm2e",
@@ -457,35 +449,45 @@
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1452 MHz}",
       "productIds": [
         "radeon-rx-7400-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1500 MHz|Technical City 1280 MHz}",
       "productIds": [
         "radeon-rx-7600m-xt-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1900 MHz}",
       "productIds": [
         "radeon-rx-7700-desktop-16gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1295 MHz}",
       "productIds": [
         "radeon-rx-7800m-laptop-12gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.neither-amd-nor-third-party}",
       "productIds": [
         "radeon-rx-9050-desktop-8gb-gddr6",
@@ -498,112 +500,144 @@
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.no-third-party-boost-clock|2018}",
       "productIds": [
         "radeon-ai-pro-r9600-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1080 MHz}",
       "productIds": [
         "radeon-ai-pro-r9600d-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1660 MHz}",
       "productIds": [
         "radeon-ai-pro-r9700-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1660 MHz}",
       "productIds": [
         "radeon-ai-pro-r9700s-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 330 MHz}",
       "productIds": [
         "radeon-pro-w7400-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.no-third-party-boost-clock|2414}",
       "productIds": [
         "radeon-pro-w7500m-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree-so|Wikipedia 1900 MHz|TechPowerUp 1900 MHz|Technical City 1617 MHz}",
       "productIds": [
         "radeon-pro-w7700-desktop-16gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not|Wikipedia 2600 MHz|TechPowerUp 2600 MHz|Technical City 2153 MHz|2303}",
       "productIds": [
         "radeon-pro-w7700-desktop-16gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1855 MHz|Technical City 1895 MHz}",
       "productIds": [
         "radeon-pro-w7800-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1855 MHz|TechPowerUp 1895 MHz}",
       "productIds": [
         "radeon-pro-w7800-48gb-desktop-48gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1855 MHz}",
       "productIds": [
         "radeon-pro-w7900-dual-slot-desktop-48gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-sources-list-single}",
       "productIds": [
         "radeon-pro-duo-polaris-multi-32gb-gddr5"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1440 MHz}",
       "productIds": [
         "radeon-pro-ssg-desktop-16gb-hbm2"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1188 MHz}",
       "productIds": [
         "radeon-pro-wx-7100-mobile-laptop-8gb-gddr5"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1382 MHz}",
       "productIds": [
         "radeon-vega-frontier-edition-liquid-cooled-desktop-16gb-hbm2"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-gpu-clocks-disagree|Wikipedia 1050 MHz|TechPowerUp 920 MHz}",
       "productIds": [
         "firepro-s7150-x2-multi-16gb-gddr5",
@@ -611,14 +645,18 @@
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source-lists|Wikipedia 723 MHz}",
       "productIds": [
         "firepro-s7100x-mxm-8gb-gddr5"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1512 MHz}",
       "productIds": [
         "radeon-pro-w6300m-laptop-2gb-gddr6",
@@ -626,49 +664,63 @@
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clocks-disagree|Wikipedia 2214 MHz|Technical City 2040 MHz}",
       "productIds": [
         "radeon-pro-w6300m-laptop-2gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 2039 MHz|Technical City 2331 MHz}",
       "productIds": [
         "radeon-pro-w6400-desktop-4gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clocks-disagree|Wikipedia 2588 MHz|Technical City 2040 MHz}",
       "productIds": [
         "radeon-pro-w6500m-laptop-4gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1744 MHz|Technical City 1187 MHz}",
       "productIds": [
         "radeon-pro-w5500-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match|Wikipedia 1855 MHz|Technical City 1400 MHz|1900}",
       "productIds": [
         "radeon-pro-w5500-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match|Wikipedia 1880 MHz|Technical City 1880 MHz|1929}",
       "productIds": [
         "radeon-pro-w5700-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 2000 MHz}",
       "productIds": [
         "radeon-rx-6300m-laptop-2gb-gddr6",
@@ -678,140 +730,180 @@
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2400 MHz|2038}",
       "productIds": [
         "radeon-rx-6300m-laptop-2gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2440 MHz|2832}",
       "productIds": [
         "radeon-rx-6550m-laptop-4gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2416 MHz|2447}",
       "productIds": [
         "radeon-rx-6600m-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1100 MHz}",
       "productIds": [
         "radeon-rx-6600s-laptop-4gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2034 MHz|2179}",
       "productIds": [
         "radeon-rx-6600s-laptop-4gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1700 MHz}",
       "productIds": [
         "radeon-rx-6650m-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2012 MHz|2469}",
       "productIds": [
         "radeon-rx-6650m-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 2068 MHz}",
       "productIds": [
         "radeon-rx-6650m-xt-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2416 MHz|2434}",
       "productIds": [
         "radeon-rx-6650m-xt-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1489 MHz}",
       "productIds": [
         "radeon-rx-6700m-laptop-10gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2400 MHz|2300}",
       "productIds": [
         "radeon-rx-6700m-laptop-10gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Technical City 1890 MHz|Notebookcheck 1700 MHz}",
       "productIds": [
         "radeon-rx-6700s-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match-mhz|Technical City 2390 MHz|2301}",
       "productIds": [
         "radeon-rx-6800m-laptop-12gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1975 MHz}",
       "productIds": [
         "radeon-rx-6800s-laptop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 2321 MHz}",
       "productIds": [
         "radeon-rx-6850m-xt-laptop-12gb-gddr6"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.third-party-boost-clock-not-match|Wikipedia 2580 MHz|Technical City 2581 MHz|2598}",
       "productIds": [
         "radeon-rx-6850m-xt-laptop-12gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 925 MHz}",
       "productIds": [
         "radeon-pro-wx-2100-mobile-laptop-2gb-gddr5"
       ]
     },
     {
-      "field": "boost_mhz",
+      "fields": [
+        "boost_mhz"
+      ],
       "reason": "{amd.no-third-party-boost-clock|1221}",
       "productIds": [
         "radeon-pro-wx-3100-mobile-laptop-4gb-gddr5"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Technical City 1082 MHz}",
       "productIds": [
         "radeon-pro-wx-3200-desktop-4gb-gddr5"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1002 MHz}",
       "productIds": [
         "radeon-pro-wx-4130-mobile-laptop-4gb-gddr5",
@@ -819,35 +911,45 @@
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1670 MHz}",
       "productIds": [
         "radeon-rx-5500-desktop-4gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1717 MHz|Technical City 1607 MHz}",
       "productIds": [
         "radeon-rx-5500-xt-desktop-8gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.only-one-third-party-source|Wikipedia 1375 MHz}",
       "productIds": [
         "radeon-rx-5600-desktop-6gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1375 MHz|Technical City 1130 MHz}",
       "productIds": [
         "radeon-rx-5600-xt-desktop-6gb-gddr6"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1450 MHz|Technical City 1200 MHz}",
       "productIds": [
         "instinct-mi50-pcie-32gb-hbm2",
@@ -855,14 +957,18 @@
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.third-party-base-clocks-disagree|Wikipedia 1500 MHz|Technical City 1200 MHz}",
       "productIds": [
         "instinct-mi60-pcie-32gb-hbm2"
       ]
     },
     {
-      "field": "l2",
+      "fields": [
+        "l2"
+      ],
       "reason": "{amd.sources-checked-not-list-enabled}",
       "productIds": [
         "radeon-pro-wx-2100-mobile-laptop-2gb-gddr5",
@@ -870,21 +976,27 @@
       ]
     },
     {
-      "field": "l2",
+      "fields": [
+        "l2"
+      ],
       "reason": "{amd.technical-city-gives-512-kb}",
       "productIds": [
         "radeon-rx-550x-desktop-4gb-gddr5"
       ]
     },
     {
-      "field": "ai_accelerators",
+      "fields": [
+        "ai_accelerators"
+      ],
       "reason": "{amd.cdna-whitepaper-says-each-compute}",
       "productIds": [
         "instinct-mi100-pcie-32gb-hbm2"
       ]
     },
     {
-      "field": "fp16_vector",
+      "fields": [
+        "fp16_vector"
+      ],
       "reason": "{amd.amd-whitepapers-rocm-tables-list}",
       "productIds": [
         "instinct-mi100-pcie-32gb-hbm2",
@@ -897,7 +1009,9 @@
       ]
     },
     {
-      "field": "fp4_sparse",
+      "fields": [
+        "fp4_sparse"
+      ],
       "reason": "{amd.amd-lists-sparse-peaks-fp8}",
       "productIds": [
         "instinct-mi350x-oam-288gb-hbm3e",
@@ -906,63 +1020,81 @@
       ]
     },
     {
-      "field": "fp4_sparse",
+      "fields": [
+        "fp4_sparse"
+      ],
       "reason": "{amd.amd-product-page-lists-only-dense}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "fp8_sparse",
+      "fields": [
+        "fp8_sparse"
+      ],
       "reason": "{amd.amd-product-page-lists-only-dense-fp8}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "ai_accelerators",
+      "fields": [
+        "ai_accelerators"
+      ],
       "reason": "{amd.amd-product-page-not-list}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "infinity_cache",
+      "fields": [
+        "infinity_cache"
+      ],
       "reason": "{amd.amd-product-page-not-list-mi455x}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "mem_rate",
+      "fields": [
+        "mem_rate"
+      ],
       "reason": "{amd.amd-product-page-not-list-mi455x-memory}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "lanes",
+      "fields": [
+        "lanes"
+      ],
       "reason": "{amd.amd-product-page-not-list-mi455x-pcie}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "pcie",
+      "fields": [
+        "pcie"
+      ],
       "reason": "{amd.amd-product-page-not-list-mi455x-pcie-version}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "base_mhz",
+      "fields": [
+        "base_mhz"
+      ],
       "reason": "{amd.amd-product-page-not-list-mi455x-base}",
       "productIds": [
         "instinct-mi455x-oam-432gb-hbm4"
       ]
     },
     {
-      "field": "game_mhz",
+      "fields": [
+        "game_mhz"
+      ],
       "reason": "{amd.global-amd-specification-table-omits}",
       "productIds": [
         "radeon-rx-6750-gre-desktop-10gb-gddr6",
@@ -970,21 +1102,27 @@
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{amd.third-party-launch-dates-disagree}",
       "productIds": [
         "radeon-pro-wx-3200-mobile-laptop-4gb-gddr5"
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{amd.third-party-sources-give-only}",
       "productIds": [
         "radeon-ai-pro-r9600-desktop-32gb-gddr6"
       ]
     },
     {
-      "field": "release",
+      "fields": [
+        "release"
+      ],
       "reason": "{amd.amd-table-lists-model-without}",
       "productIds": [
         "radeon-pro-w7500m-laptop-8gb-gddr6",
@@ -992,21 +1130,27 @@
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{amd.third-party-power-figures-disagree}",
       "productIds": [
         "radeon-pro-wx-2100-mobile-laptop-2gb-gddr5"
       ]
     },
     {
-      "field": "power_w",
+      "fields": [
+        "power_w"
+      ],
       "reason": "{amd.third-party-sources-give-only-50}",
       "productIds": [
         "radeon-rx-540-laptop-4gb-gddr5"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{amd.sold-mainly-system-builders-amd}",
       "productIds": [
         "radeon-rx-7400-desktop-8gb-gddr6",
@@ -1019,7 +1163,9 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{amd.amd-announced-no-suggested-price}",
       "productIds": [
         "radeon-ai-pro-r9600-desktop-32gb-gddr6",
@@ -1030,34 +1176,85 @@
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{amd.techpowerup-gives-2-499-same}",
       "productIds": [
         "radeon-pro-w7800-48gb-desktop-48gb-gddr6"
       ]
     },
     {
-      "field": "msrp",
+      "fields": [
+        "msrp"
+      ],
       "reason": "{amd.wikipedia-gives-79-same-rx}",
       "productIds": [
         "radeon-rx-550x-desktop-4gb-gddr5"
       ]
     },
     {
-      "field": "game_mhz",
+      "fields": [
+        "game_mhz"
+      ],
       "reason": "{amd.amd-table-lists-model-without-gpu}",
       "productIds": [
         "radeon-rx-7400-desktop-8gb-gddr6",
         "radeon-rx-7700-desktop-16gb-gddr6",
         "radeon-rx-9060-xt-lp-desktop-16gb-gddr6"
       ]
+    },
+    {
+      "forms": [
+        "laptop"
+      ],
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{amd.laptop-gpus-amd-lists-game}"
+    },
+    {
+      "forms": [
+        "laptop"
+      ],
+      "fields": [
+        "base_mhz"
+      ],
+      "reason": "{amd.laptop-gpus-amd-lists-game-clock}"
+    },
+    {
+      "category": "datacenter",
+      "fields": [
+        "msrp"
+      ],
+      "reason": "{amd.amd-not-publish-retail-prices}"
+    },
+    {
+      "category": "workstation",
+      "fields": [
+        "boost_mhz"
+      ],
+      "reason": "{amd.amd-table-professional-cards-lists}"
+    },
+    {
+      "category": "workstation",
+      "fields": [
+        "base_mhz"
+      ],
+      "reason": "{amd.amd-table-professional-cards-lists}"
     }
   ],
   "published": "{amd.published}",
   "reference": "{amd.reference}",
   "rendering": [
     {
-      "architecturePrefix": "CDNA",
+      "architectures": [
+        "CDNA 5",
+        "CDNA 4",
+        "CDNA 3",
+        "CDNA 2",
+        "CDNA 1"
+      ],
       "status": "unsupported",
       "reason": "{amd.cdna-compute-only-architecture-without}",
       "source": "https://www.amd.com/content/dam/amd/en/documents/instinct-business-docs/white-papers/amd-cdna2-white-paper.pdf"
@@ -1073,6 +1270,11 @@
       "status": "supported",
       "reason": "{shared.professional-graphics-drivers-support-3d}",
       "source": "https://www.amd.com/en/products/specifications/professional-graphics.html"
+    },
+    {
+      "status": "supported",
+      "reason": "{rendering.classified-amd-radeon-graphics-driver}",
+      "source": "https://www.amd.com/en/products/graphics/desktops/radeon.html"
     }
   ],
   "agreed": "{amd.agreed}",

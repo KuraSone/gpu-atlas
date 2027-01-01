@@ -24,83 +24,104 @@
     "release": "{shared.no-official-release-date-was}",
     "codename": "{moorethreads.gaps.codename}"
   },
-  "groups": [],
   "findings": [
     {
       "chips": [
         "PH100"
       ],
-      "field": "fp32",
+      "fields": [
+        "fp32"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "chips": [
         "PH100"
       ],
-      "field": "fp64",
+      "fields": [
+        "fp64"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "chips": [
         "PH100"
       ],
-      "field": "tf32",
+      "fields": [
+        "tf32"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "chips": [
         "PH100"
       ],
-      "field": "fp16_acc32",
+      "fields": [
+        "fp16_acc32"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "chips": [
         "PH100"
       ],
-      "field": "bf16_acc32",
+      "fields": [
+        "bf16_acc32"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "chips": [
         "PH100"
       ],
-      "field": "int8",
+      "fields": [
+        "int8"
+      ],
       "reason": "{moorethreads.product-page-lists-support-format}"
     },
     {
       "productIds": [
         "mtt-s6000-oam-144gb-hbm3e"
       ],
-      "field": "fp32",
+      "fields": [
+        "fp32"
+      ],
       "reason": "{moorethreads.fp4-fp64-supported-but-only}"
     },
     {
       "productIds": [
         "mtt-s6000-oam-144gb-hbm3e"
       ],
-      "field": "fp64",
+      "fields": [
+        "fp64"
+      ],
       "reason": "{moorethreads.fp4-fp64-supported-but-only}"
     },
     {
       "productIds": [
         "mtt-s6000-oam-144gb-hbm3e"
       ],
-      "field": "tf32",
+      "fields": [
+        "tf32"
+      ],
       "reason": "{moorethreads.fp4-fp64-supported-but-only}"
     },
     {
       "productIds": [
         "mtt-s6000-oam-144gb-hbm3e"
       ],
-      "field": "fp8_acc32",
+      "fields": [
+        "fp8_acc32"
+      ],
       "reason": "{moorethreads.fp4-fp64-supported-but-only}"
     },
     {
       "productIds": [
         "mtt-s6000-oam-144gb-hbm3e"
       ],
-      "field": "fp4_acc32",
+      "fields": [
+        "fp4_acc32"
+      ],
       "reason": "{moorethreads.fp4-fp64-supported-but-only}"
     }
   ],
@@ -108,7 +129,9 @@
   "reference": "{moorethreads.reference}",
   "rendering": [
     {
-      "architecturePrefix": "苏堤",
+      "architectures": [
+        "苏堤"
+      ],
       "category": "consumer",
       "status": "conditional",
       "reason": "{moorethreads.office-graphics-card-product-page}",

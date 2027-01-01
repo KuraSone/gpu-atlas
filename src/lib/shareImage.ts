@@ -172,7 +172,7 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
     const fill = ctx.createLinearGradient(x, 0, x + w, 0)
     fill.addColorStop(0, tone + '9e')
     fill.addColorStop(1, tone)
-    rect(x, y - 5, w, 10, fill, 5)
+    rect(x, y - 6, w, 13, fill, 5)
   }
 
   rect(0, 0, width, height, page)

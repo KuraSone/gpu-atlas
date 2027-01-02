@@ -353,6 +353,6 @@ for (const file of ['README.md', 'AGENTS.md', 'data/NOTES.md']) {
     assert(link && existsSync(new URL(link, url)), file + ' links to a missing file: ' + link)
 }
 const { engines } = JSON.parse(readFileSync('package.json', 'utf8')) as { engines: { node: string } }
-const needed = `Node.js ${engines.node.replace('>=', '')} `
+const needed = `Node.js ${engines.node.replace('^', '')} `
 assert(readFileSync('README.md', 'utf8').includes(needed), 'README.md must ask for ' + needed)
 console.log('Catalog data checks passed.')

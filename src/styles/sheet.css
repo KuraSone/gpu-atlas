@@ -73,6 +73,13 @@
 .filter-sheet :is(.reported, .facet > div > .option).active small {
   color: inherit;
 }
+/* Without results a chip keeps the ground that says whether it is picked, paler, and its name steps back. */
+.filter-sheet :is(.reported, .facet > div > .option).none {
+  color: var(--muted);
+}
+.filter-sheet :is(.reported, .facet > div > .option).none.active {
+  background: color-mix(in srgb, var(--pale) 55%, var(--card));
+}
 .filter-sheet :is(.reported, .facet > div > .option):has(:focus-visible) {
   outline: 2px solid var(--green);
   outline-offset: 2px;

@@ -147,13 +147,14 @@ input {
   width: 0.5rem;
   border-top: 1px solid var(--line);
 }
-/* An option without results is grey, and still easy to read. */
+/* An option without results keeps its place, so that nothing moves, and steps back. Its name stays easy to read. */
 .option.none:not(:hover, :focus-within) {
   color: var(--muted);
 }
-.option.none [role='checkbox'][data-state='checked'] {
-  border-color: var(--muted);
-  background: var(--muted);
+.option.none [role='checkbox']:is([data-state='checked'], [data-state='indeterminate']) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--muted) 20%, transparent);
+  color: var(--muted);
 }
 .capacity-list {
   display: grid;

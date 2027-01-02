@@ -129,6 +129,10 @@ test('on a phone the filters are even chips, two in a row', async ({ page }) => 
   expect(Math.abs(left.x - title.x)).toBeLessThan(2)
   await expect(first).toHaveClass(/active/)
   await expect(second).toHaveClass(/active/)
+  // A vendor without results steps back behind one with results, also when both are picked.
+  const ink = (chip: typeof first) => chip.evaluate((e) => getComputedStyle(e).color)
+  await expect(second).toHaveClass(/none/)
+  expect(await ink(second)).not.toBe(await ink(first))
   await second.click()
   await expect(second).not.toHaveClass(/active/)
 })

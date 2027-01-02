@@ -40,7 +40,7 @@ export function ArchitectureOption({
             onCheckedChange={pick}
           />
           <span>{t(listedName(arch))}</span>
-          <small>{count}</small>
+          <small>{count || null}</small>
         </label>
         <Popover.Trigger type="button" className="series-info" aria-label={name + ' · ' + caption}>
           <Info />

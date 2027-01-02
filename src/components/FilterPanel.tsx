@@ -185,7 +185,7 @@ export function FilterOption({
       <Checkbox aria-label={label} checked={checked} onCheckedChange={pick} />
       {dot && <Dot id={dot} />}
       <span>{label}</span>
-      {count != null && <small>{count}</small>}
+      {count != null && <small>{count || null}</small>}
     </label>
   )
 }

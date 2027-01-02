@@ -82,14 +82,10 @@
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-/* Select all, and any video output, lead a row of their own. */
+/* Select all, and the vendors under a heading, take a row of their own. */
 .filter-sheet .facet > div > .every-option,
-.filter-sheet .scope-list .option:has(+ .single-form):not(.single-form) {
+.filter-sheet .facet > div > .option ~ div {
   flex-basis: 100%;
-}
-.filter-sheet .scope-list .single-form::before,
-.filter-sheet .scope-list .single-form::after {
-  content: none;
 }
 .filter-sheet .arch-parent {
   padding-inline: 0.75rem;

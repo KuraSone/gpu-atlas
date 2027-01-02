@@ -12,7 +12,8 @@ export async function catalogRows(load: Load) {
   const { inspectField } = await load('/src/catalog/audit.ts')
   const { sourceCategoryLabels } = await load('/src/catalog/sourceCategories.ts')
   const { vendorLabels, vendorOf } = await load('/src/catalog/vendors.ts')
-  const { headings, isDisplayMode, options } = await load('/src/catalog/filters.ts')
+  const { headings, options } = await load('/src/catalog/filters.ts')
+  const { videoText } = await load('/src/catalog/cardDetail.ts')
   const { kindOf } = await load('/src/catalog/hardware.ts')
   const display = read('catalog/display')
   const fields = entriesOf({ ...attributes, ...metrics })
@@ -50,11 +51,11 @@ export async function catalogRows(load: Load) {
       g.evidence.codename?.join(' ') ?? '',
       g.mem,
       at(options.scope, kindOf(g)),
-      at(options.rendering, g.gameRendering ?? 'unknown'),
+      read('catalog/rendering').labels[g.gameRendering ?? 'unknown'],
       g.gameRenderingReason ?? '',
       g.gameRenderingSource ?? '',
-      at(options.video, isDisplayMode(g.videoOutput) ? 'supported' : (g.videoOutput ?? '')),
-      isDisplayMode(g.videoOutput) ? at(options.video, g.videoOutput ?? '') : '',
+      videoText(g.videoOutput).output,
+      videoText(g.videoOutput).mode,
       g.videoOutputSource ?? '',
       g.edition?.kind === 'modded' ? (g.notes ?? '') : '',
       ...fields.flatMap(([k]) => {

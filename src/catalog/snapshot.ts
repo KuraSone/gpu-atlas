@@ -15,8 +15,6 @@ const listed = [
   'mem',
   'detail',
   'values',
-  'gameRendering',
-  'videoOutput',
   'edition',
   'versionOf',
   'missing',

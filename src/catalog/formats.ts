@@ -32,6 +32,17 @@ export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[
   return { ...metric, vector, accumulators: [...accumulators] }
 }
 
+/** The figures of a card by the format their products are added up in, which is empty where the vendor leaves it open. */
+export function accumulatorsOf(g: { arch: Arch; values: ByField<number | null> }, keys: Field[]) {
+  const counted = new Map<string, Field[]>()
+  for (const k of keys) {
+    if (!metrics[k] || g.values[k] == null) continue
+    const format = ruleOf(g, k).accumulator ?? ''
+    counted.set(format, [...(counted.get(format) ?? []), k])
+  }
+  return [...counted]
+}
+
 type Encoding = CardMatch & { fields: string[]; encodings: string[] }
 const encodings = config.encodings as Encoding[]
 

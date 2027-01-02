@@ -35,6 +35,21 @@ test('the table of a card holds values, not explanations', async ({ page }) => {
   await expect(table.locator('td:last-child small')).toHaveCount(0)
 })
 
+test('the notes of a card say in which format its figures add up', async ({ page }) => {
+  await openPage(page, 'library')
+  const notes = page.locator('.dialog .dialog-body > .legend')
+  for (const [name, ...lines] of [
+    ['L40S', 'TF32 / BF16 / FP16 / FP32 / FP8：FP32 累加'],
+    ['MTT S4000', 'FP32：FP32 累加', /BF16.*：累加精度未公布/],
+  ] as const) {
+    await page.locator('aside [data-slot=input]').fill(name)
+    await page.locator('tbody .name', { hasText: name }).first().click()
+    for (const line of lines) await expect(notes.filter({ hasText: line })).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+})
+
 test('hints look like the rest of the site', async ({ page }) => {
   const name = page.locator('.ranking-row .name').first()
   const hint = page.locator('.hint')

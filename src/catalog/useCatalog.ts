@@ -10,7 +10,6 @@ import {
   groups,
   options,
   optionsOf,
-  isDisplayMode,
   emptyFilters,
   matchesOption,
   type Group,
@@ -30,6 +29,7 @@ import { routeOf } from '../lib/navigation'
 import { load, save } from '../lib/stored'
 import { useChoice } from '../lib/useChoice'
 import { useFilters } from '../lib/useFilters'
+import { flip } from '../lib/utils'
 
 const initialScope = new URLSearchParams(globalThis.location?.search).get('scope') ?? ''
 const libraryScope = Object.hasOwn(options.scope, initialScope) ? [initialScope as KindId] : []
@@ -216,17 +216,9 @@ export function useCatalog(page: Page, compact: boolean) {
   const filterCount = groups.reduce((n, k) => n + filters[k].length, Number(!!q.trim()))
   function select(group: Group, id: OptionId) {
     if (group === 'version') return setOwn((prev) => ({ ...prev, version: id as Version }))
-    const toggleOption = (prev: OptionId[]) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id)
-      if (group !== 'video') return [...prev, id]
-      // Any video output stands for all of its kinds.
-      const fits = (x: OptionId) =>
-        id === 'supported' ? !isDisplayMode(x) : !isDisplayMode(id) || x !== 'supported'
-      return [...prev.filter(fits), id]
-    }
     if (group === 'scope' || group === 'vendor')
-      return setOwn((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
-    update((prev) => ({ ...prev, [group]: toggleOption(prev[group]) }))
+      return setOwn((prev) => ({ ...prev, [group]: flip<OptionId>(prev[group], id) }))
+    update((prev) => ({ ...prev, [group]: flip<OptionId>(prev[group], id) }))
   }
   /** Takes out one picked option of a group, or all of them. */
   function clear(group: Group, index?: number) {

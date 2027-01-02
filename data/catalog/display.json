@@ -1,71 +1,109 @@
 {
   "model": "显卡型号",
   "legend": "* 本站推算　† 第三方参考　‡ 用户实测",
+  "videoOutputs": {
+    "supported": "支持视频输出",
+    "none": "不支持视频输出",
+    "system": "视整机而定",
+    "mod": "视改装而定"
+  },
+  "displayModes": {
+    "on": "默认开启",
+    "off": "默认关闭",
+    "unspecified": "默认状态未核实"
+  },
   "notes": [
     {
       "title": "这些数字是什么",
       "text": "算力是理论峰值，实际跑起来会低一些。点开型号，可以看到每个数字的出处。",
-      "pages": ["compute"]
+      "pages": [
+        "compute"
+      ]
     },
     {
       "title": "该看哪个指标",
       "text": "跑大模型看 BF16 和 FP16。能装下多大的模型，看显存容量。生成得快不快，还要看显存带宽。",
-      "pages": ["compute"]
+      "pages": [
+        "compute"
+      ]
     },
     {
       "title": "分数是什么",
       "text": "这是 3DMark 跑分，不是游戏帧率，也不是本站测的。同一款卡的功耗不同，分数也会不同。",
-      "pages": ["games"]
+      "pages": [
+        "games"
+      ]
     },
     {
       "title": "不同测试能比吗",
       "text": "不能。每项测试的计分方式不同，只能在同一项测试里比高低。",
-      "pages": ["games"]
+      "pages": [
+        "games"
+      ]
     },
     {
       "title": "空着的格子",
       "text": "表示没找到可靠来源。宁可空着，也不猜一个数。",
-      "pages": ["library"]
+      "pages": [
+        "library"
+      ]
     },
     {
       "title": "数字后面的符号",
       "text": "点开型号后会看到：* 本站推算，† 第三方数据，‡ 用户实测。",
-      "pages": ["library"]
+      "pages": [
+        "library"
+      ]
     },
     {
       "title": "改装版和解锁版",
       "text": "改装版换过显存等硬件，解锁版用软件解除了限制。两种都不是原厂规格。",
-      "pages": ["library"]
+      "pages": [
+        "library"
+      ]
     },
     {
       "title": "核心和显卡的关系",
       "text": "核心是显卡里的那颗芯片，同一颗核心常常做成好几款显卡。点开核心，可以看到用它的显卡。",
-      "pages": ["dies"]
+      "pages": [
+        "dies"
+      ]
     },
     {
       "title": "为什么和显卡规格不一样",
       "text": "这里写的是完整核心。做成显卡时常会关掉一部分单元，所以显卡的数字会小一些。",
-      "pages": ["dies"]
+      "pages": [
+        "dies"
+      ]
     },
     {
       "title": "怎么看相对差距",
       "text": "点开一张卡，选“设为基准”，其他卡就会换算成它的百分比。",
-      "pages": ["compare"]
+      "pages": [
+        "compare"
+      ]
     },
     {
       "title": "能不能跨厂商比",
       "text": "可以粗略比。各家的计算方式不完全一样，差距不大时别太当真。核心数量不能跨厂商比。",
-      "pages": ["compute", "compare"]
+      "pages": [
+        "compute",
+        "compare"
+      ]
     },
     {
       "title": "有些卡为什么找不到",
       "text": "算力天梯只列有当前指标数据的卡。全部型号都在规格库里。",
-      "pages": ["compute"]
+      "pages": [
+        "compute"
+      ]
     },
     {
       "title": "有些显卡为什么没有分数",
       "text": "每项测试收录的卡不同，可以换一项看看。多数测试一开始只列桌面显卡，笔记本和核显要在筛选里勾选。",
-      "pages": ["games"]
+      "pages": [
+        "games"
+      ]
     }
   ],
   "about": {
@@ -76,17 +114,60 @@
     "fp16_acc32": "同样看计算密集型任务，适合 SDXL 等用 FP16 跑的模型，以及不支持 BF16 的老显卡。PyTorch 在显卡上开混合精度，不指定类型时用的就是它，范围和 BF16 一样。"
   },
   "defaultMetric": "tf32",
-  "visibleKeys": ["tf32", "bf16_acc32", "fp16_acc32", "fp32", "bandwidth_GBps", "memory_gb"],
-  "cardKeys": ["tf32", "bf16_acc32", "fp16_acc32", "fp32", "fp8_acc32", "fp4_acc32", "bandwidth_GBps", "memory_gb"],
-  "names": ["算力天梯", "规格库", "显卡对比", "游戏天梯", "GPU 核心"],
-  "titles": ["显卡算力天梯", "显卡规格库", "显卡对比", "游戏显卡天梯", "GPU 核心规格"],
-  "tabs": [0, 3, 1, 4, 2],
-  "hidden": ["compare"],
-  "specColumns": ["memory_gb", "bandwidth_GBps"],
+  "visibleKeys": [
+    "tf32",
+    "bf16_acc32",
+    "fp16_acc32",
+    "fp32",
+    "bandwidth_GBps",
+    "memory_gb"
+  ],
+  "cardKeys": [
+    "tf32",
+    "bf16_acc32",
+    "fp16_acc32",
+    "fp32",
+    "fp8_acc32",
+    "fp4_acc32",
+    "bandwidth_GBps",
+    "memory_gb"
+  ],
+  "names": [
+    "算力天梯",
+    "规格库",
+    "显卡对比",
+    "游戏天梯",
+    "GPU 核心"
+  ],
+  "titles": [
+    "显卡算力天梯",
+    "显卡规格库",
+    "显卡对比",
+    "游戏显卡天梯",
+    "GPU 核心规格"
+  ],
+  "tabs": [
+    0,
+    3,
+    1,
+    4,
+    2
+  ],
+  "hidden": [
+    "compare"
+  ],
+  "specColumns": [
+    "memory_gb",
+    "bandwidth_GBps"
+  ],
   "ladders": {
     "compute": {
       "start": {
-        "scope": ["desktop", "workstation-desktop", "workstation-superchip"],
+        "scope": [
+          "desktop",
+          "workstation-desktop",
+          "workstation-superchip"
+        ],
         "version": "standard"
       },
       "architectures": [
@@ -133,12 +214,34 @@
         "Gaudi 3",
         "Gaudi 2"
       ],
-      "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "apu", "NPU"],
-      "excludeChips": ["GM20B", "GP10B", "GV10B", "GA10B", "GA10F"]
+      "forms": [
+        "desktop",
+        "laptop",
+        "PCIe",
+        "MXM",
+        "SXM",
+        "OAM",
+        "HGX",
+        "multi",
+        "superchip",
+        "apu",
+        "NPU"
+      ],
+      "excludeChips": [
+        "GM20B",
+        "GP10B",
+        "GV10B",
+        "GA10B",
+        "GA10F"
+      ]
     }
   },
   "share": {
-    "pageSizes": [10, 20, 50],
+    "pageSizes": [
+      10,
+      20,
+      50
+    ],
     "defaultSize": 20,
     "dense": {
       "belowScale": 0.6,

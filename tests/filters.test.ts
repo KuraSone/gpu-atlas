@@ -285,17 +285,16 @@ test('facet counts match an independent count', () => {
   const cases: Partial<Ticked>[] = [
     {},
     { scope: ['desktop', 'laptop', 'apu'], version: ['standard'] },
-    { scope: ['PCIe'], video: ['supported'] },
-    { rendering: ['conditional'], video: ['off'] },
+    { scope: ['PCIe'], memory: ['8 GB 以下'] },
     { scope: ['desktop', 'laptop'] },
-    { version: ['mod'], video: ['off'] },
+    { version: ['mod'] },
     { scope: ['handheld'], vendor: ['intel'] },
     { vendor: ['xbox', 'nintendo'] },
     { vendor: ['amd', 'playstation'], scope: ['console'] },
     { vendor: ['amd'], scope: ['OAM', 'superchip'] },
     { vendor: ['huawei', 'intel'], scope: ['NPU'] },
     { vendor: ['intel', 'amd', 'nvidia'], scope: ['laptop'] },
-    { arch: ['Ampere'], scope: ['PCIe', 'SXM'], video: ['off', 'on'] },
+    { arch: ['Ampere'], scope: ['PCIe', 'SXM'] },
   ]
   // Independent reference: count each option with its own group removed.
   for (const ranking of [false, true])

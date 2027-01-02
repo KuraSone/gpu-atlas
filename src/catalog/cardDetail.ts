@@ -1,7 +1,17 @@
 import { scopeInDetail } from '../../data/catalog/filters.json'
+import { displayModes, videoOutputs } from '../../data/catalog/display.json'
 import type { GPU } from './baseCards'
 
 const scopes: Record<string, string> = scopeInDetail
+/** Display outputs as the card ships. Cards that have them differ in whether they start switched on. */
+export type VideoStatus = keyof typeof displayModes | Exclude<keyof typeof videoOutputs, 'supported'>
+const modes: Partial<Record<string, string>> = displayModes
+const outputs: Partial<Record<string, string>> = videoOutputs
+/** Whether a card has display outputs, and in which mode they start. */
+export function videoText(status: VideoStatus | undefined) {
+  const mode = modes[status ?? '']
+  return { output: mode ? videoOutputs.supported : (outputs[status ?? ''] ?? ''), mode: mode ?? '' }
+}
 type Card = Pick<GPU, 'form' | 'category'>
 export const scopeOf = ({ form, category }: Card) => scopes[form] ?? (category === 'datacenter' ? form : '')
 

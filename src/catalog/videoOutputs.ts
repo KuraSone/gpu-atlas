@@ -1,4 +1,4 @@
-import type { displayModes } from '../../data/catalog/filters.json'
+import type { VideoStatus } from './cardDetail'
 import data from '../../data/sources/video-outputs.json'
 import { fitsCard, ruleRows, type CardMatch } from './cardRules'
 import type { Edition } from './editions'
@@ -6,8 +6,6 @@ import type { Form } from './forms'
 import type { Category } from './fields'
 import { resolveSource } from './links'
 
-/** Display outputs as the card ships. Cards that have them differ in whether they start switched on. */
-export type VideoStatus = keyof typeof displayModes | 'none' | 'system' | 'mod'
 export type Output = { output: VideoStatus; source: string }
 const overrides: Record<string, Output> = Object.fromEntries(
   Object.entries(data.overrides).map(([id, entry]) => [

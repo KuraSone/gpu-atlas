@@ -6,6 +6,8 @@ import { resolveSources } from './links'
 export type Vendor = keyof typeof config
 type Profile = {
   label: string
+  /** Whether the vendor is from China. */
+  domestic: boolean
   // Domains that publish the vendor's own documents, and their user-written areas.
   hosts: string[]
   userHosts: string[]
@@ -31,6 +33,9 @@ const byField = new Map(entries.flatMap(([id, v]) => v.fields.map((field) => [fi
 export function vendorOf(g: { arch: Arch }): Vendor {
   return architecture(g.arch).vendor
 }
+const domestic = new Set<string>(entries.filter(([, v]) => v.domestic).map(([id]) => id))
+/** Also takes the brands of the gaming ladder, which share the ids. */
+export const isDomestic = (id: string) => domestic.has(id)
 export const isNvidia = (g: { arch: Arch }) => vendorOf(g) === 'nvidia'
 // The vendor a metric belongs to, when it is exclusive to one.
 export const fieldOwner = (k: Field) => byField.get(k)

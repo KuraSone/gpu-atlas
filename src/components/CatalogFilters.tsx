@@ -1,23 +1,15 @@
-import {
-  groups,
-  headings,
-  isDisplayMode,
-  type Group,
-  type OptionId,
-  type OptionIds,
-} from '../catalog/filters'
+import { groups, headings, type Group, type OptionId, type OptionIds } from '../catalog/filters'
 import { vendorOfArch, type Arch } from '../catalog/architectures'
 import type { useCatalog } from '../catalog/useCatalog'
+import { at } from '../lib/at'
 import { categories } from '../catalog/data'
 import { kinds } from '../catalog/hardware'
 import { ArchitectureOption } from './ArchitectureFilter'
 import OptionGroups from './OptionGroups'
+import VendorOptions from './VendorOptions'
 import Choices from './Choices'
-import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
+import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import { outsideComputeLadder } from '../catalog/ladders'
-
-// The groups most readers need. The others start folded.
-const shownFirst: Group[] = ['vendor', 'scope']
 
 export default function CatalogFilters({
   catalog,
@@ -135,33 +127,36 @@ export default function CatalogFilters({
             </Facet>
           )
         }
-        return (
-          <Facet
-            t={t}
-            key={group}
-            title={t(headings[group])}
-            picked={names}
-            folded={!shownFirst.includes(group)}
-            className={group === 'memory' ? 'capacity-list' : group === 'video' ? 'scope-list' : undefined}
-          >
-            {group === 'vendor' && (
-              <SelectAll
-                t={t}
-                ids={items.map(({ id }) => id)}
-                selected={selected}
-                change={(all) => catalog.pick(group, all ? itemsOf(group).map(({ id }) => id) : [])}
-              />
-            )}
-            {items.map(({ id, title, count }) => (
-              <FilterOption
-                key={id}
-                label={title}
-                count={count}
-                checked={selected.includes(id)}
-                pick={() => select(group, id)}
-                className={group === 'video' && isDisplayMode(id) ? 'single-form' : undefined}
-              />
-            ))}
+        const option = (id: OptionId) => {
+          const { title, count } = at(
+            items,
+            items.findIndex((item) => item.id === id),
+          )
+          return (
+            <FilterOption
+              key={id}
+              label={title}
+              count={count}
+              checked={selected.includes(id)}
+              pick={() => select(group, id)}
+            />
+          )
+        }
+        const ids = items.map(({ id }) => id)
+        return group === 'vendor' ? (
+          <Facet t={t} key={group} title={t(headings[group])} picked={names}>
+            <VendorOptions
+              t={t}
+              ids={ids as OptionIds['vendor'][]}
+              selected={filters.vendor}
+              change={(ids) => catalog.pick('vendor', ids)}
+              count={(id) => items.find((item) => item.id === id)!.count}
+              render={option}
+            />
+          </Facet>
+        ) : (
+          <Facet t={t} key={group} title={t(headings[group])} picked={names} folded className="capacity-list">
+            {ids.map(option)}
           </Facet>
         )
       })}

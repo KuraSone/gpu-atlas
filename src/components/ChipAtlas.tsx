@@ -6,7 +6,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { vendorOfArch } from '../catalog/architectures'
 import type { Category } from '../catalog/fields'
 import OptionGroups from './OptionGroups'
-import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
+import VendorOptions from './VendorOptions'
+import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 import FilterBar from './FilterBar'
 import Toolbar from './Toolbar'
 import Choices from './Choices'
@@ -173,7 +174,16 @@ export default function ChipAtlas({
               picked={selected.map((id) => t(labels[group][id] ?? id))}
               folded={group === 'arch'}
             >
-              {group === 'arch' ? (
+              {group === 'vendor' ? (
+                <VendorOptions
+                  t={t}
+                  ids={optionsOf.vendor}
+                  selected={view.vendor}
+                  change={(vendor) => change({ vendor })}
+                  count={total}
+                  render={option}
+                />
+              ) : group === 'arch' ? (
                 <OptionGroups
                   ids={optionsOf.arch}
                   selected={view.arch}
@@ -184,17 +194,7 @@ export default function ChipAtlas({
                   render={option}
                 />
               ) : (
-                <>
-                  {group === 'vendor' && (
-                    <SelectAll
-                      t={t}
-                      ids={ids}
-                      selected={selected}
-                      change={(all) => change({ vendor: all ? optionsOf.vendor : [] })}
-                    />
-                  )}
-                  {ids.map(option)}
-                </>
+                ids.map(option)
               )}
             </Facet>
           )

@@ -1,7 +1,6 @@
 import { Status } from '../catalog/status'
 import { cardKeys, isMetric, type Field } from '../catalog/fields'
 import { entriesOf } from '../lib/keys'
-import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -12,7 +11,7 @@ import CardActions from './CardActions'
 import type { CardAction } from '../lib/dialog'
 import { Badge } from './ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
-import { graphicsApiGuide } from '../catalog/rendering'
+import { graphicsApiGuide, renderingLabels } from '../catalog/rendering'
 import {
   metrics as catalogMetrics,
   attributes as catalogAttributes,
@@ -20,13 +19,13 @@ import {
   type GPU,
   type ListedGPU,
 } from '../catalog/data'
-import { scopeOf } from '../catalog/cardDetail'
-import { headings, isDisplayMode, options } from '../catalog/filters'
+import { scopeOf, videoText } from '../catalog/cardDetail'
+import { headings } from '../catalog/filters'
 import { inspectField } from '../catalog/audit'
 import { sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { encodingsOf } from '../catalog/formats'
+import { accumulatorsOf, encodingsOf } from '../catalog/formats'
 import { chipName, useMeasure } from './gpuDisplay'
 
 export const blankReason = (g: ListedGPU, k: Field) => inspectField(detailed(g), k).reason
@@ -125,7 +124,7 @@ export default function GpuDialog({
           <TableRow>
             <TableCell>{t(headings.rendering)}</TableCell>
             <TableCell>
-              {t(at(options.rendering, g.gameRendering ?? 'unknown'))}
+              {t(renderingLabels[g.gameRendering ?? 'unknown'])}
               {g.gameRenderingSource && (
                 <a className="ref" href={g.gameRenderingSource} target="_blank" rel="noreferrer">
                   {t('来源')}
@@ -141,8 +140,7 @@ export default function GpuDialog({
           <TableRow>
             <TableCell>{t(headings.video)}</TableCell>
             <TableCell>
-              {isDisplayMode(g.videoOutput) && t(at(options.video, 'supported')) + ' · '}
-              {t(at(options.video, g.videoOutput ?? ''))}
+              {Object.values(videoText(g.videoOutput)).filter(Boolean).map(t).join(' · ')}
               {g.videoOutputSource?.startsWith('https://') && (
                 <a className="ref" href={g.videoOutputSource} target="_blank" rel="noreferrer">
                   {t('来源')}
@@ -264,6 +262,13 @@ export default function GpuDialog({
             )}
           </Section>
           {modal.notes && <p>{t(modal.notes)}</p>}
+          {accumulatorsOf(modal, rowKeys(modal).filter(isMetric)).map(([format, keys]) => (
+            <p className="legend" key={format}>
+              {keys.map((k) => t(titles[k])).join(' / ')}
+              {t('：')}
+              {format ? t('<1> 累加').replace('<1>', format) : t('累加精度未公布')}
+            </p>
+          ))}
           <p className="legend">
             {t(display.legend)}
             {'\u3000'}

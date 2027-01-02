@@ -71,10 +71,7 @@ for (const width of [800, 1000, 1280])
             .map((e) => `${side} ${e.textContent} ${edges(e)[side] - field[side]}`)
         return [
           ...wrong(seen('summary > span:first-child'), 'left'),
-          ...wrong(
-            seen('.facet > div > .option:not(.single-form) [role=checkbox], .arch-head [role=checkbox]'),
-            'left',
-          ),
+          ...wrong(seen('.facet > div > .option [role=checkbox], .arch-head [role=checkbox]'), 'left'),
           ...wrong(seen('.facet > div > .option small:not(:empty), .reset span'), 'right'),
         ]
       })
@@ -229,6 +226,25 @@ test.describe('on a phone', () => {
     await page.locator('.tool.expand').click()
     await expect(page.locator('.fs-entry')).toHaveCount(2)
   })
+})
+
+test('the Chinese vendors share a heading, which ticks all of them', async ({ page }) => {
+  for (const [name, some, other] of [
+    ['compute', 'Huawei', 'NVIDIA'],
+    ['library', 'Cambricon', 'PlayStation'],
+    ['dies', 'Moore Threads', 'AMD'],
+  ] as const) {
+    await openPage(page, name)
+    const box = (label: string) => page.locator('aside').getByRole('checkbox', { name: label, exact: true })
+    await box('全选').click()
+    if (name === 'compute') await expect(box('国产')).not.toBeChecked()
+    else await box('全选').click()
+    await box('国产').click()
+    await expect(box(some)).toBeChecked()
+    await expect(box(other)).not.toBeChecked()
+    await box(some).click()
+    await expect(box('国产')).toHaveAttribute('aria-checked', 'mixed')
+  }
 })
 
 test('one box ticks every vendor, also for the next metric, and clears them again', async ({ page }) => {

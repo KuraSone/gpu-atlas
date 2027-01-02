@@ -13,6 +13,8 @@ import {
   unverifiedArchitecture,
   gameVendorLabels,
 } from '../src/catalog/gameArchitecture'
+import { videoText } from '../src/catalog/cardDetail'
+import { renderingLabels } from '../src/catalog/rendering'
 import { kinds } from '../src/catalog/hardware'
 import { gameValues, seriesOf } from '../src/catalog/gameFilters'
 import { scores, devices, brands } from '../src/catalog/games'
@@ -38,7 +40,7 @@ test('labels have English texts', () => {
     check(translate(label))
   }
   for (const label of [
-    ...Object.values(options.rendering),
+    ...Object.values(renderingLabels),
     ...Object.values(headings),
     ...Object.values(options.scope),
     ...Object.values(options.version),
@@ -49,7 +51,8 @@ test('labels have English texts', () => {
     ...display.notes.flatMap(({ title, text }) => [title, text]),
     display.model,
     display.legend,
-    ...Object.values(options.video),
+    ...Object.values(display.videoOutputs),
+    ...Object.values(display.displayModes),
     ...Object.values(kinds).flatMap(({ hint }) => hint ?? []),
     ...Object.values(sourceCategoryLabels),
     headings.video,
@@ -61,18 +64,10 @@ test('every card is explained in English', () => {
   for (const gpu of gpus) {
     if (['L40S', 'L40', 'A40', 'L20', 'RTX PRO 6000 Server'].includes(gpu.name)) {
       assert(matchesOption(gpu, 'scope', 'PCIe') && !matchesOption(gpu, 'scope', 'desktop'))
-      assert(matchesOption(gpu, 'video', 'off') && matchesOption(gpu, 'video', 'supported'))
+      assert.equal(gpu.videoOutput, 'off')
     }
-    assert.equal(
-      keysOf(options.video).filter((id) => id !== 'supported' && matchesOption(gpu, 'video', id)).length,
-      1,
-      gpu.id,
-    )
-    assert.equal(
-      keysOf(options.rendering).filter((id) => matchesOption(gpu, 'rendering', id)).length,
-      1,
-      gpu.id,
-    )
+    assert(videoText(gpu.videoOutput).output, gpu.id)
+    assert(renderingLabels[gpu.gameRendering ?? 'unknown'], gpu.id)
     check(translate(gpu.gameRenderingReason ?? ''))
     check(translate(gpu.videoOutputSource ?? ''))
     check(modelName(gpu.name))

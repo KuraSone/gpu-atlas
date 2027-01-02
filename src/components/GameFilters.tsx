@@ -7,7 +7,8 @@ import type { Filtered, GameView } from '../catalog/gameView'
 import { flip } from '../lib/utils'
 import { ArchitectureOption } from './ArchitectureFilter'
 import OptionGroups from './OptionGroups'
-import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
+import VendorOptions from './VendorOptions'
+import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 
 export default function GameFilters({
   view,
@@ -50,22 +51,35 @@ export default function GameFilters({
     total: (id: T) => number,
     dots = false,
     folded = false,
-    pickAll?: (ids: T[]) => void,
-  ) => (
-    <Facet t={t} title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
-      {pickAll && <SelectAll t={t} ids={ids} selected={selected} change={(all) => pickAll(all ? ids : [])} />}
-      {ids.map((id) => (
-        <FilterOption
-          key={id}
-          label={t(labels[id])}
-          count={total(id)}
-          checked={selected.includes(id)}
-          pick={() => pick(id)}
-          dot={dots ? id : undefined}
-        />
-      ))}
-    </Facet>
-  )
+    pickMany?: (ids: T[]) => void,
+  ) => {
+    const option = (id: T) => (
+      <FilterOption
+        key={id}
+        label={t(labels[id])}
+        count={total(id)}
+        checked={selected.includes(id)}
+        pick={() => pick(id)}
+        dot={dots ? id : undefined}
+      />
+    )
+    return (
+      <Facet t={t} title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
+        {pickMany ? (
+          <VendorOptions
+            t={t}
+            ids={ids}
+            selected={selected}
+            change={pickMany}
+            count={total}
+            render={option}
+          />
+        ) : (
+          ids.map(option)
+        )}
+      </Facet>
+    )
+  }
   return (
     <FilterPanel
       id="game-filters"

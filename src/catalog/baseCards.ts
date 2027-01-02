@@ -14,7 +14,7 @@ import { productSpecs } from './productSpecs'
 import type { RenderingStatus } from './rendering'
 import type { Edition } from './editions'
 import { classifySource, type SourceCategory } from './sourceCategories'
-import type { VideoStatus } from './videoOutputs'
+import type { VideoStatus } from './cardDetail'
 import { writeSpec, Policy } from './specWriter'
 
 export type Supplement = {

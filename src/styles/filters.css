@@ -191,29 +191,6 @@ input {
   font-size: var(--t-text);
   line-height: 1.25rem;
 }
-.scope-list .option.single-form {
-  position: relative;
-  padding-left: 2.1875rem;
-}
-.scope-list .single-form:before {
-  content: '';
-  position: absolute;
-  left: 1.0625rem;
-  top: -2px;
-  bottom: 0;
-  border-left: 1px solid var(--line);
-}
-.scope-list .single-form:after {
-  content: '';
-  position: absolute;
-  left: 1.0625rem;
-  width: 0.625rem;
-  top: 50%;
-  border-top: 1px solid var(--line);
-}
-.scope-list .single-form:not(:has(+ .single-form)):before {
-  bottom: 50%;
-}
 .filter svg,
 .reset svg {
   flex: none;

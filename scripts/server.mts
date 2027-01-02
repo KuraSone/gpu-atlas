@@ -4,6 +4,7 @@ import { messagesPlugin } from './messages.mts'
 type Modules = {
   '/src/catalog/assemble.ts': typeof import('../src/catalog/assemble')
   '/src/catalog/audit.ts': typeof import('../src/catalog/audit')
+  '/src/catalog/cardDetail.ts': typeof import('../src/catalog/cardDetail')
   '/src/catalog/data.ts': typeof import('../src/catalog/data')
   '/src/catalog/filters.ts': typeof import('../src/catalog/filters')
   '/src/catalog/games.ts': typeof import('../src/catalog/games')

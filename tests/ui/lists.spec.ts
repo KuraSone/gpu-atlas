@@ -89,11 +89,13 @@ test('the units fit beside every title', async ({ page }) => {
 test('the chosen units apply everywhere and lasts', async ({ page }) => {
   const pick = (unit: string) => page.locator('.units').getByRole('button', { name: unit }).click()
   const value = page.locator('.ranking-row .chart strong').first()
+  // Only the page rounds, to three digits for figures this small.
+  const shown = (n: number) => String(Number(n.toPrecision(3)))
   const teraflops = Number((await value.innerText()).replace(',', ''))
   await pick('GFLOPS')
   await expect(value).toHaveText((teraflops * 1000).toLocaleString('en-US'))
   await pick('PFLOPS')
-  await expect(value).toHaveText(String(teraflops / 1000))
+  await expect(value).toHaveText(shown(teraflops / 1000))
   await page.reload()
   await expect(page.locator('.headings')).toContainText('PFLOPS')
   await page.locator('.ranking-row .name').first().click()
@@ -110,7 +112,7 @@ test('the chosen units apply everywhere and lasts', async ({ page }) => {
   await expect(page.locator('.units button')).toHaveText(['GB/s', 'TB/s'])
   const gigabytes = Number((await value.innerText()).replace(',', ''))
   await pick('TB/s')
-  await expect(value).toHaveText(String(gigabytes / 1000))
+  await expect(value).toHaveText(shown(gigabytes / 1000))
   await expect(page.locator('.headings')).toContainText('TB/s')
   // Memory has no unit to choose.
   await page.locator('.metrics button').last().click()

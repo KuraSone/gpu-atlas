@@ -165,8 +165,7 @@
       "start": {
         "scope": [
           "desktop",
-          "workstation-desktop",
-          "workstation-superchip"
+          "workstation-desktop"
         ],
         "version": "standard"
       },

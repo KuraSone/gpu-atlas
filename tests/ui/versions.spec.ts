@@ -15,6 +15,7 @@ test('the ladder opens with every vendor and the cards for a desk', async ({ pag
     ['APU', false],
     ['桌面工作站显卡', true],
     ['移动工作站显卡', false],
+    ['APU / 超级芯片', false],
     ['PCIe 加速卡', false],
   ] as const)
     await expect(page.getByRole('checkbox', { name, exact: true })).toBeChecked({ checked: on })

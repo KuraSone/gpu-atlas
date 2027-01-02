@@ -34,11 +34,11 @@ test('the ladder opens with every vendor and the cards for a desk', async ({ pag
       }
     })
   const grey = await look(empty)
-  const green = await look(page.locator('.facet .option.active:not(.none)').first())
+  const ticked = await look(page.locator('.facet .option.active:not(.none)').first())
   expect(grey.opacity).toBe('1,1')
   expect(grey.mark).toBe(grey.name)
   expect(grey.box).not.toBe(grey.mark)
-  expect(grey.box).not.toBe(green.box)
+  expect(grey.box).not.toBe(ticked.box)
 })
 
 test('cards of one figure share a row, and its dialog turns between them', async ({ page }) => {

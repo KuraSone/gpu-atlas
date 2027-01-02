@@ -49,7 +49,8 @@
   margin: 0;
   padding: 0 0.875rem;
   gap: 0.5rem;
-  background: var(--rail);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
   font-weight: 550;
 }
 .filter-sheet :is(.reported, .facet > div > .option) small {
@@ -58,7 +59,7 @@
   text-align: right;
   font-weight: 400;
 }
-/* The colour of the chip tells what is picked. The box keeps the whole chip for fingers and screen readers. */
+/* The ground of the chip tells what is picked. The box keeps the whole chip for fingers and screen readers. */
 .filter-sheet :is(.reported, .facet > div > .option) [role='checkbox'] {
   position: absolute;
   inset: 0;
@@ -67,18 +68,15 @@
   opacity: 0;
 }
 .filter-sheet :is(.reported, .facet > div > .option).active {
-  background: var(--pale);
-  color: var(--green);
+  background: var(--rail);
+  box-shadow: none;
 }
 .filter-sheet :is(.reported, .facet > div > .option).active small {
   color: inherit;
 }
-/* Without results a chip keeps the ground that says whether it is picked, paler, and its name steps back. */
+/* Without results a chip keeps the ground that says whether it is picked, and its name steps back. */
 .filter-sheet :is(.reported, .facet > div > .option).none {
   color: var(--muted);
-}
-.filter-sheet :is(.reported, .facet > div > .option).none.active {
-  background: color-mix(in srgb, var(--pale) 55%, var(--card));
 }
 .filter-sheet :is(.reported, .facet > div > .option):has(:focus-visible) {
   outline: 2px solid var(--green);

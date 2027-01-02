@@ -104,6 +104,31 @@ for (const width of [780, 1000, 1280])
     }
   })
 
+for (const width of [390, 1280])
+  test('green marks what matters, and ticked filters are grey, at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await openPage(page, 'compute')
+    if (width === 390) await page.locator('.filter-open').click()
+    const green = await page.locator('.options .option.active').evaluateAll((all) => {
+      const pen = document.createElement('canvas').getContext('2d')!
+      // Green stands out by more than the cool tint of the greys here.
+      const isGreen = (colour: string) => {
+        pen.clearRect(0, 0, 1, 1)
+        pen.fillStyle = colour
+        pen.fillRect(0, 0, 1, 1)
+        const [red, green, blue, alpha] = pen.getImageData(0, 0, 1, 1).data
+        return alpha! > 0 && green! > red! + 10 && green! > blue! + 5
+      }
+      return all.flatMap((option) =>
+        [option, option.querySelector('[role=checkbox]')!].flatMap((e) => {
+          const { backgroundColor, color, borderColor } = getComputedStyle(e)
+          return [backgroundColor, color, borderColor].filter(isGreen)
+        }),
+      )
+    })
+    expect(green).toEqual([])
+  })
+
 test('on a phone the filters are even chips, two in a row', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   // The status bar has the colour of the page, and so has the header below it.

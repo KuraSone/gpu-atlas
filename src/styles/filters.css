@@ -147,13 +147,18 @@ input {
   width: 0.5rem;
   border-top: 1px solid var(--line);
 }
+/* Green marks what matters most on a page. A dozen ticks are not that, so they are grey like the other lesser choices. */
+.options [role='checkbox']:is([data-state='checked'], [data-state='indeterminate']) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+}
 /* An option without results keeps its place, so that nothing moves, and steps back. Its name stays easy to read. */
 .option.none:not(:hover, :focus-within) {
   color: var(--muted);
 }
-.option.none [role='checkbox']:is([data-state='checked'], [data-state='indeterminate']) {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--muted) 20%, transparent);
+.options .none [role='checkbox']:is([data-state='checked'], [data-state='indeterminate']) {
+  background: var(--rail);
   color: var(--muted);
 }
 .capacity-list {

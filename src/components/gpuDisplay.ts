@@ -89,11 +89,16 @@ const english = texts(translate, (g) => modelName(g.name))
 export const textsFor = (inEnglish: boolean) => (inEnglish ? english : chinese)
 // A bar reads its length, from 0 to 1, in CSS.
 export const barStyle = (ratio: number) => ({ '--ratio': ratio }) as CSSProperties
-/** Room behind the longest bars for their values, in digits. Set on a list, so that its bars reach as far as they can. */
+const digitsIn = (value: string) =>
+  [...value].reduce((n, c) => n + (c === '%' ? 1.5 : /[.,]/.test(c) ? 0.5 : 1), 0)
+/** How long the longest bar of a list can be, when every bar has its value behind it. */
 export function valueRoom(rows: { value: string; ratio: number }[]) {
-  // A shorter bar leaves enough room by itself.
-  const beside = rows.filter(({ ratio }) => ratio > 0.8)
-  const digits = ({ value }: { value: string }) =>
-    [...value].reduce((n, c) => n + (c === '%' ? 1.5 : /[.,]/.test(c) ? 0.5 : 1), 0)
-  return { '--digits': Math.max(1, ...beside.map(digits)) } as CSSProperties
+  // The longest bar for each length of a value. A shorter one has more room behind it.
+  const longest = new Map<number, number>()
+  for (const { value, ratio } of rows) {
+    const digits = digitsIn(value)
+    longest.set(digits, Math.max(longest.get(digits) ?? 0.5, Math.min(1, ratio)))
+  }
+  const ends = [...longest].map(([digits, ratio]) => `(100% - 0.625rem - ${digits}ch) / ${ratio}`)
+  return { '--end': `min(${ends.join() || '100%'})` } as CSSProperties
 }

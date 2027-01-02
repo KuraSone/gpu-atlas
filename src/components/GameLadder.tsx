@@ -1,3 +1,4 @@
+import { scaleEnd } from '../lib/scale'
 import { cn, wrapAfterDots } from '../lib/utils'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
@@ -28,7 +29,8 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
+import Bar from './Bar'
+import { formatCount, formatPercent, valueRoom } from './gpuDisplay'
 import ScoreSources from './ScoreSources'
 import ScoreDialog from './ScoreDialog'
 
@@ -88,7 +90,7 @@ export default function GameLadder({
   const sources = [...new Set((ranked.length ? ranked : pool).map((s) => s.source))].sort((a, b) =>
     b.charts.localeCompare(a.charts),
   )
-  const top = ranked[0]?.score ?? 1
+  const top = scaleEnd(ranked.map(({ score }) => score)) || 1
   const rankOf = ranksOf(ranked)
   const rows = view.asc ? ranked.toReversed() : ranked
   // The memory, or the architecture of a chip without its own. A power limit or the GPU cores are added, because one chip is ranked once for each.
@@ -144,7 +146,7 @@ export default function GameLadder({
     return gameImage({
       rows: view.asc ? cards.toReversed() : cards,
       rankOf: ranksOf(cards),
-      top: cards[0]?.score ?? 1,
+      top: scaleEnd(cards.map(({ score }) => score)) || 1,
       test: view.test,
       measure: baseLabel || measure,
       nameOf,
@@ -263,7 +265,7 @@ export default function GameLadder({
                   {detail && <small>{wrapAfterDots(detail)}</small>}
                 </button>
                 <div className="chart">
-                  <i className={s.brand} style={barStyle(s.score / top)} />
+                  <Bar tone={s.brand} ratio={s.score / top} />
                   <strong>{fmt(s)}</strong>
                 </div>
               </div>

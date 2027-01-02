@@ -125,8 +125,8 @@
   align-self: stretch;
   position: relative;
   /* The bar measures its room in these digits. */
-  font-size: var(--t-strong);
-  font-weight: 700;
+  font-size: var(--t-text);
+  font-weight: 600;
   line-height: 1rem;
   font-variant-numeric: tabular-nums;
   display: flex;
@@ -137,7 +137,7 @@
 .fs-rows .fs-bar i {
   flex: none;
   margin-bottom: 0.25rem;
-  width: max(0.1875rem, (100% - 0.625rem - 1ch * var(--digits)) * var(--ratio));
+  width: max(0.1875rem, var(--end) * var(--ratio));
   height: 0.5rem;
   border-radius: var(--r-dot);
   background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 62%, var(--card)), var(--tone));
@@ -146,6 +146,18 @@
 .fs-rows .fs-bar strong {
   font-weight: inherit;
   white-space: nowrap;
+}
+/* Two slanted cuts near its end: this bar would be longer on the scale of the others. */
+.chart .broken,
+.fs-rows .fs-bar .broken {
+  mask: linear-gradient(
+    110deg,
+    #000 calc(100% - 3rem),
+    transparent 0 calc(100% - 3rem + 4px),
+    #000 0 calc(100% - 3rem + 11px),
+    transparent 0 calc(100% - 3rem + 15px),
+    #000 0
+  );
 }
 sup {
   color: var(--green);

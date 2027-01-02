@@ -12,15 +12,27 @@ test('the ladder opens with every vendor and the cards for a desk', async ({ pag
   for (const [name, on] of [
     ['桌面独立显卡', true],
     ['笔记本显卡', false],
+    ['APU', false],
     ['桌面工作站显卡', true],
     ['移动工作站显卡', false],
     ['PCIe 加速卡', false],
   ] as const)
-    await expect(page.getByRole('checkbox', { name })).toBeChecked({ checked: on })
-  // What is ticked without any result is as pale as what is not ticked.
+    await expect(page.getByRole('checkbox', { name, exact: true })).toBeChecked({ checked: on })
+  // What is ticked without any result is grey, but not faded.
   const empty = page.locator('.facet .option.none.active').first()
   await expect(empty.locator('small')).toHaveText('0')
-  await expect(empty.locator('small')).toHaveCSS('opacity', '0.38')
+  const look = (option: typeof empty) =>
+    option.evaluate((e) => {
+      const [box, name] = [e.querySelector('[role=checkbox]')!, e.querySelector(':scope > span')!].map((x) =>
+        getComputedStyle(x),
+      )
+      return { box: box!.backgroundColor, name: name!.color, opacity: [box!.opacity, name!.opacity].join() }
+    })
+  const grey = await look(empty)
+  const green = await look(page.locator('.facet .option.active:not(.none)').first())
+  expect(grey.opacity).toBe('1,1')
+  expect(grey.box).toBe(grey.name)
+  expect(grey.box).not.toBe(green.box)
 })
 
 test('cards of one figure share a row, and its dialog turns between them', async ({ page }) => {

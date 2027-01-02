@@ -5,7 +5,8 @@ import { Tick } from './ui/checkbox'
 import { TableCell, TableRow } from './ui/table'
 import { openGpuDialog } from '../lib/pages'
 import type { ListedGPU } from '../catalog/data'
-import { barStyle, chipName, textsFor, useMeasure } from './gpuDisplay'
+import Bar from './Bar'
+import { chipName, textsFor, useMeasure } from './gpuDisplay'
 
 // Rows are memoized, so a dialog, the theme or one picked card does not redraw a long list.
 // `show` has to be stable.
@@ -59,7 +60,7 @@ export function MetricBar({ g, english, show, metric, top }: Common & { metric: 
       aria-label={nameOf(g) + ' ' + metricTitle(t, metric) + ' ' + t(fmt(g, metric))}
     >
       {/* Each metric has a bar of its own, which grows when it appears. */}
-      {value != null && <i key={metric} className={g.category} style={barStyle(value / top)} />}
+      {value != null && <Bar key={metric} tone={g.category} ratio={value / top} />}
       <strong>
         <Value g={g} metric={metric} t={t} />
       </strong>

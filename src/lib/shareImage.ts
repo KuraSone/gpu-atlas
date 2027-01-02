@@ -168,11 +168,21 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
     rect(28, 0, 10, 37, '#087c61')
     ctx.restore()
   }
-  function bar(x: number, y: number, w: number, tone: string) {
+  function bar(x: number, y: number, w: number, tone: string, broken: boolean) {
     const fill = ctx.createLinearGradient(x, 0, x + w, 0)
     fill.addColorStop(0, tone + '9e')
     fill.addColorStop(1, tone)
     rect(x, y - 6, w, 13, fill, 5)
+    if (!broken) return
+    ctx.fillStyle = page
+    for (const back of [64, 50]) {
+      ctx.beginPath()
+      ctx.moveTo(x + w - back, y + 8)
+      ctx.lineTo(x + w - back + 6, y - 7)
+      ctx.lineTo(x + w - back + 11, y - 7)
+      ctx.lineTo(x + w - back + 5, y + 8)
+      ctx.fill()
+    }
   }
 
   rect(0, 0, width, height, page)
@@ -225,7 +235,7 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
         const line = top + rowHeight - 5 * k
         rect(left, line, column - rankWidth, isTable ? 1 : 4 * k, soft, 2 * k)
         if (row.ratio) {
-          const length = Math.max(4 * k, (column - rankWidth) * row.ratio)
+          const length = Math.max(4 * k, (column - rankWidth) * Math.min(1, row.ratio))
           rect(left, line, length, 4 * k, colors[row.color ?? ''] ?? '#12b28b', 2 * k)
         }
       })
@@ -246,10 +256,14 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
         } else text(at(labels, 1), pad, y + 24, 900, 28, ink, true)
         y += headingHeight
       }
-      // Room for the values behind the longest bars. A shorter bar leaves enough by itself.
+      // The longest bars leave room for their values.
       ctx.font = font(27, true)
-      const longest = rows.filter(({ ratio }) => (ratio ?? 0) > 0.8)
-      const behind = 16 + Math.max(0, ...longest.map(({ cells }) => ctx.measureText(at(cells, 0)).width))
+      const start = pad + (rows[0]?.rank ? 62 : 0)
+      const scale = Math.min(
+        ...rows.map(({ ratio, cells }) =>
+          ratio ? (right - start - 16 - ctx.measureText(at(cells, 0)).width) / Math.min(1, ratio) : Infinity,
+        ),
+      )
       for (const row of rows) {
         const middle = y + rowHeight / 2
         const left = row.rank ? pad + 62 : pad
@@ -262,8 +276,9 @@ export async function paint(ctx: Context, { data, start, size, dark, site: addre
         } else {
           const used = text(row.name, left, middle - 14, room, 28, ink, true) + 16
           text(row.detail, left + used, middle - 13, room - used, 20, muted)
-          const length = row.ratio == null ? 0 : Math.max(5, (room - behind) * row.ratio)
-          if (length) bar(left, middle + 18, length, colors[row.color ?? ''] ?? '#12b28b')
+          const length = row.ratio == null ? 0 : Math.max(5, scale * Math.min(1, row.ratio))
+          if (length)
+            bar(left, middle + 18, length, colors[row.color ?? ''] ?? '#12b28b', (row.ratio ?? 0) > 1)
           text(at(row.cells, 0), left + (length ? length + 16 : 0), middle + 18, 300, 27, ink, true)
         }
         y += rowHeight

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BarChart3, Rows3, X } from 'lucide-react'
 import { load, save } from '../lib/stored'
+import Bar from './Bar'
 import Choices from './Choices'
 import { Button } from './ui/button'
 import GradualRows from './GradualRows'
@@ -12,7 +13,7 @@ type Item = {
   name: string
   detail: string
   value: string
-  // The bar length, from 0 to 1.
+  // The bar length, from 0 to 1. Beyond the end of the scale it is more.
   ratio: number
   // A category or brand. It names the colour class and an entry of `groups`.
   group: string
@@ -29,8 +30,8 @@ function ticksUpTo(top: number) {
 function Entry({ item, horizontal }: { item: Item; horizontal: boolean }) {
   const { rank, name, detail, value, ratio, group, onClick } = item
   const bar = (
-    <span className="fs-bar" style={barStyle(ratio)}>
-      <i className={group} />
+    <span className="fs-bar">
+      <Bar tone={group} ratio={ratio} />
       <strong>{value}</strong>
     </span>
   )
@@ -106,7 +107,7 @@ export default function FullscreenLadder({
   title: string
   unit: string
   items: Item[]
-  /** The figure of the longest bar, as it is shown. */
+  /** The figure at the end of the scale, as it is shown. */
   top: number
   percent: boolean
   view: string

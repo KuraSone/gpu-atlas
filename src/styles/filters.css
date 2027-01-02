@@ -147,9 +147,13 @@ input {
   width: 0.5rem;
   border-top: 1px solid var(--line);
 }
-/* Fade everything but the tree line, so an option without results reads as empty at a glance. */
-.option.none:not(:hover, :focus-within) :is(span, small, svg, [role='checkbox']) {
-  opacity: 0.38;
+/* An option without results is grey, and still easy to read. */
+.option.none:not(:hover, :focus-within) {
+  color: var(--muted);
+}
+.option.none [role='checkbox'][data-state='checked'] {
+  border-color: var(--muted);
+  background: var(--muted);
 }
 .filter .mob {
   display: block;

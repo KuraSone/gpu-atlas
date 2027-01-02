@@ -38,7 +38,7 @@ function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base
       g,
       k,
       {
-        value: +(peak * 2).toFixed(3),
+        value: peak * 2,
         status: Status.derived,
         sources: [
           ...at(base.evidence, k),
@@ -100,7 +100,7 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
       g,
       k,
       {
-        value: +value.toFixed(3),
+        value: value,
         status: Status.derived,
         sources: [...reports, ...at(source.evidence, field)],
         formula: formula + test(k) + (faster ? say('unlocked.coresClock') : ''),

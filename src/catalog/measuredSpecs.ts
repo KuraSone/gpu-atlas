@@ -37,7 +37,7 @@ export function measuredSpecs(g: GPU) {
         g,
         m,
         {
-          value: Number(((g.values[m]! * Number(value)) / old).toPrecision(5)),
+          value: (g.values[m]! * Number(value)) / old,
           status: Status.derived,
           sources: [...at(g.evidence, m), ...entry.urls],
           formula: g.calculations?.[m],

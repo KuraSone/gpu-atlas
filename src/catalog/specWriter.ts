@@ -81,7 +81,8 @@ export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = Pol
     attrs[key] = value
   } else if (value !== null) {
     const values: Writable<GPU['values']> = g.values
-    values[key] = value
+    // Only what floating point adds to a sum goes. The page rounds what it shows.
+    values[key] = Number(value.toPrecision(12))
   }
   // Recomputed fields follow the original listings in the JSON export.
   if (policy === Policy.recompute) delete state[key]

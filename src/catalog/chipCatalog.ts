@@ -100,7 +100,7 @@ function densityCell(row: ChipConfig, die: ChipCell, transistors: ChipCell): Chi
   if (!die.value || !transistors.value) return missing(config.missingDensity, 'density')
   const sources = [...new Set([...transistors.sources, ...die.sources])]
   return {
-    value: +((transistors.value * 1000) / die.value).toFixed(1),
+    value: (transistors.value * 1000) / die.value,
     status: Status.derived,
     sources,
     sourceCategory: 'estimated',

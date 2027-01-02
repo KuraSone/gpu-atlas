@@ -49,7 +49,9 @@ function enrich(g: GPU) {
     })
   for (const [k, [v, status, sourceIds, formula]] of entriesOf(entries)) {
     let value: string | number
-    if (isAttribute(k)) value = k === 'cc' || k === 'pcie' ? Number(v).toFixed(1) : String(v)
+    // A version such as 4.0 is a number in the JSON, which drops its zero.
+    if (isAttribute(k))
+      value = (k === 'cc' || k === 'pcie') && Number.isInteger(Number(v)) ? v + '.0' : String(v)
     else if (isMetric(k) && typeof v === 'number') value = v
     else throw Error('未知规格 ' + k)
     writeSpec(
@@ -91,7 +93,7 @@ function addLimitedTf32(g: GPU) {
     g,
     'tf32',
     {
-      value: +(base.values.ai_tops / divisor).toFixed(1),
+      value: base.values.ai_tops / divisor,
       status: Status.derived,
       sources: [
         ...at(base.evidence, 'ai_tops'),
@@ -138,7 +140,7 @@ function recalculate(g: GPU, key: Metric, input: Metric, factor: number, link: '
     g,
     key,
     {
-      value: +(g.values[input]! * factor).toFixed(6),
+      value: g.values[input]! * factor,
       status: Status.derived,
       sources: inputSources(g, [input, 'cc'], source),
       formula,

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { keysOf } from '../src/lib/keys'
-import { defaultUnits, formatPercent, formatRounded, measureIn } from '../src/components/gpuDisplay'
+import { defaultUnits, formatPercent, measureIn } from '../src/components/gpuDisplay'
+import { formatRounded } from '../src/lib/round'
 
 test('a list rounds its figures half up, and the details keep them in full', () => {
   for (const [n, text] of [

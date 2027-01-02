@@ -178,5 +178,20 @@
         "console"
       ]
     }
-  ]
+  ],
+  "forms": {
+    "desktop": "插卡",
+    "PCIe": "插卡",
+    "multi": "插卡",
+    "laptop": "笔记本内置",
+    "MXM": "MXM",
+    "SXM": "SXM",
+    "HGX": "SXM",
+    "OAM": "OAM",
+    "NPU": "NPU 模组",
+    "superchip": "超级芯片",
+    "apu": "处理器内置",
+    "console": "主机内置",
+    "handheld": "掌机内置"
+  }
 }

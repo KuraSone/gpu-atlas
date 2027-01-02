@@ -3,6 +3,7 @@ import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { visibleKeys, type Metric } from '../src/catalog/fields'
 import { inComputeLadder } from '../src/catalog/ladders'
+import { formatRounded } from '../src/lib/round'
 import { mergeRows, sameFigure } from '../src/catalog/sameFigure'
 
 const ranked = (metric: Metric) => gpus.filter((g) => inComputeLadder(g) && g.values[metric] != null)
@@ -17,8 +18,9 @@ test('cards that only differ in something else than the metric share a row', () 
   assert.deepEqual(rowsOf('RTX 4060 Ti', 'tf32'), ['8 / 16 GB'])
   assert.equal(rowsOf('RTX 3060 Ti', 'bandwidth_GBps').length, 2)
   assert.equal(rowsOf('RTX 3060', 'memory_gb').length, 2)
-  // The same peak, but not the power to hold it.
-  assert.deepEqual(rowsOf('A100', 'tf32'), ['80 GB · PCIe', '40 / 80 GB · SXM', '40 GB · PCIe'])
+  // The same peak in every form. The dialog tells them apart.
+  assert.deepEqual(rowsOf('A100', 'tf32'), ['40 / 80 GB'])
+  assert.deepEqual(rowsOf('RTX 4070', 'bf16_acc32'), ['12 GB'])
 })
 
 test('a shared row holds every card once, and no two rows look the same', () => {
@@ -31,7 +33,11 @@ test('a shared row holds every card once, and no two rows look the same', () => 
       const label = g.name + ' · ' + detail
       assert(!seen.has(label), metric + ': ' + label)
       seen.add(label)
-      assert(cards.every((x) => x.name === g.name && x.values[metric] === g.values[metric]))
+      assert(
+        cards.every(
+          (x) => x.name === g.name && formatRounded(x.values[metric]!) === formatRounded(g.values[metric]!),
+        ),
+      )
     }
   }
 })

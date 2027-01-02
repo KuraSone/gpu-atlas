@@ -1,6 +1,8 @@
 import { scopeInDetail } from '../../data/catalog/filters.json'
 import { displayModes, videoOutputs } from '../../data/catalog/display.json'
+import { forms } from '../../data/catalog/hardware.json'
 import type { GPU } from './baseCards'
+import type { Form } from './forms'
 
 const scopes: Record<string, string> = scopeInDetail
 /** Display outputs as the card ships. Cards that have them differ in whether they start switched on. */
@@ -12,6 +14,13 @@ export function videoText(status: VideoStatus | undefined) {
   const mode = modes[status ?? '']
   return { output: mode ? videoOutputs.supported : (outputs[status ?? ''] ?? ''), mode: mode ?? '' }
 }
+const shapes: Record<Form, string> = forms
+/** How a card connects: its build, and its PCIe link where one is known. */
+export const connectionOf = ({ form, attrs }: Pick<GPU, 'form' | 'attrs'>) => [
+  shapes[form],
+  ...(attrs?.pcie ? ['PCIe ' + attrs.pcie] : []),
+  ...(attrs?.lanes ? ['×' + attrs.lanes] : []),
+]
 type Card = Pick<GPU, 'form' | 'category'>
 export const scopeOf = ({ form, category }: Card) => scopes[form] ?? (category === 'datacenter' ? form : '')
 

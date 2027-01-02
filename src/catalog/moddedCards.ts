@@ -60,7 +60,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       if (value != null) writeSpec(card, k, { value, status: Status.reference, sources: [modSource] })
     } else if ((computeMetrics.has(k) || k.endsWith('_sparse')) && base.values[k] != null) {
       const scale = m.referenceFP32 ? m.referenceFP32 / base.values.fp32! : 1
-      const value = scale === 1 ? base.values[k] : Number((base.values[k] * scale).toFixed(3))
+      const value = base.values[k] * scale
       writeSpec(card, k, {
         value,
         status: Status.derived,
@@ -90,12 +90,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     }
   }
   function estimate(k: Field, v: number, refs: string[]) {
-    writeSpec(
-      card,
-      k,
-      { value: Number(v.toFixed(3)), status: Status.derived, sources: [...refs, modSource] },
-      Policy.override,
-    )
+    writeSpec(card, k, { value: v, status: Status.derived, sources: [...refs, modSource] }, Policy.override)
   }
   // Board ratings take precedence over module or laptop reference limits.
   if (origin !== Form.desktop) {

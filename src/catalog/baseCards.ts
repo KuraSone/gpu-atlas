@@ -120,7 +120,7 @@ function supplement(g: GPU) {
     const { dense, source } = ratesOf(g)
     for (const [k, r] of entriesOf(dense)) {
       if (values[k] != null) continue
-      add(source(k), { [k]: +(peak * r).toFixed(1) }, true, evidence.fp32)
+      add(source(k), { [k]: peak * r }, true, evidence.fp32)
     }
   }
   return g

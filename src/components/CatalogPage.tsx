@@ -72,7 +72,10 @@ export default function CatalogPage({
   const about = { metric, name: metricName, hint, t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const figure = (g: ListedGPU) => g.values[metric] ?? 0
-  const rankOf = ranksOf(rows.map(({ g }) => figure(g)))
+  const rankOf = ranksOf(
+    rows.map(({ g }) => figure(g)),
+    (n) => measure.shown(metric, n),
+  )
   const ranked = rows.map((row) => ({ ...row, rank: rankOf(figure(row.g)) }))
   const specs = Array.from(new Set([metric, ...specColumns, defaultMetric])).slice(0, 3)
   const listed = new Set((shown.mode === 'only' ? rows : chosen).map(({ g }) => rowId(g)))

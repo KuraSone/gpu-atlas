@@ -79,7 +79,7 @@ export function legacySpecs(g: GPU) {
   const clock = v[peak.clock] ? peak.clock : peak.fallbackClock
   if (v.cuda_cores && clock && v[clock])
     writeSpec(g, 'fp32', {
-      value: +((v.cuda_cores * v[clock]! * peak.perClock) / 1e6).toPrecision(4),
+      value: (v.cuda_cores * v[clock]! * peak.perClock) / 1e6,
       status: Status.derived,
       sources: inputSources(g, ['cuda_cores', clock]),
       formula: clock === peak.clock ? peak.formula : rules.baseFormula,
@@ -88,7 +88,7 @@ export function legacySpecs(g: GPU) {
   const rate = doubleRate(g)
   if (v.fp32 && rate?.divisor)
     writeSpec(g, 'fp64', {
-      value: +(v.fp32 / rate.divisor).toPrecision(4),
+      value: v.fp32 / rate.divisor,
       status: Status.derived,
       sources: inputSources(g, ['fp32'], resolveSource(rate.source ?? '')),
       formula: say('formula.fp64Ratio', rate.divisor),

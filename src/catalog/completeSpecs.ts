@@ -35,7 +35,7 @@ export function completeSpecs(g: GPU) {
   const { values: v, state, name, form } = g
   function put(k: Field, n: number, url: string, formula?: string, inputs: Field[] = [], reference = false) {
     writeSpec(g, k, {
-      value: +n.toFixed(6),
+      value: n,
       status: formula ? Status.derived : reference ? Status.reference : 'published',
       sources: inputSources(g, inputs, url),
       formula,

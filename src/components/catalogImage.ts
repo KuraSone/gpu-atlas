@@ -16,7 +16,7 @@ export function catalogImage({
   baseLabel,
   specs,
   english,
-  measure: { fmt, metricTitle },
+  measure: { fmt, metricTitle, shown },
 }: {
   rows: Row[]
   max: number
@@ -44,7 +44,10 @@ export function catalogImage({
         },
       ],
     }
-  const rankOf = ranksOf(rows.map(({ g }) => g.values[metric] ?? 0))
+  const rankOf = ranksOf(
+    rows.map(({ g }) => g.values[metric] ?? 0),
+    (n) => shown(metric, n),
+  )
   return {
     title,
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),

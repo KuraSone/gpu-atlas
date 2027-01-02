@@ -16,22 +16,14 @@ export function preferOfficial(g: GPU) {
   if (isModded(g) || g.form === Form.superchip || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, evidence, form } = g
   const known = (k: Field) => valueIsOfficial(g, k)
-  function derive(
-    k: Field,
-    n: number,
-    formula: string,
-    inputs: Field[],
-    paper?: string,
-    digits = 3,
-    recompute = false,
-  ) {
+  function derive(k: Field, n: number, formula: string, inputs: Field[], paper?: string, recompute = false) {
     if (!Number.isFinite(n) || n <= 0) return
     if (!inputs.every(known)) return
     writeSpec(
       g,
       k,
       {
-        value: +n.toFixed(digits),
+        value: n,
         status: Status.derived,
         sources: inputSources(g, inputs, paper),
         formula,
@@ -54,7 +46,7 @@ export function preferOfficial(g: GPU) {
         g,
         k,
         {
-          value: +(v.fp32! * ratio).toFixed(1),
+          value: v.fp32! * ratio,
           status: Status.derived,
           sources: [...at(evidence, k).filter((u) => !stale.has(u)), ...at(evidence, 'fp32')],
           formula: say('formula.whitepaperRatio', ratio),
@@ -82,7 +74,7 @@ export function preferOfficial(g: GPU) {
     for (const k of peaks) {
       if (k === top) continue
       if (atBoost) {
-        derive(k, v.fp32! * ratio(k), say('formula.boostClockRatio', ratio(k)), ['fp32'], paper, 1, true)
+        derive(k, v.fp32! * ratio(k), say('formula.boostClockRatio', ratio(k)), ['fp32'], paper, true)
         continue
       }
       const step = ratio(top) / ratio(k)
@@ -96,25 +88,18 @@ export function preferOfficial(g: GPU) {
             : say('formula.aiTopsRatio', label, '÷', step),
         [top],
         paper,
-        1,
         true,
       )
     }
   }
-  derive(
-    'bandwidth_GBps',
-    (v.mem_rate! * v.bus_bits!) / 8,
-    say('formula.officialBandwidth'),
-    ['mem_rate', 'bus_bits'],
-    undefined,
-    1,
-  )
+  derive('bandwidth_GBps', (v.mem_rate! * v.bus_bits!) / 8, say('formula.officialBandwidth'), [
+    'mem_rate',
+    'bus_bits',
+  ])
   derive('mem_rate', (v.bandwidth_GBps! * 8) / v.bus_bits!, say('formula.officialMemRate'), [
     'bandwidth_GBps',
     'bus_bits',
   ])
-  unitSpecs(g, 'listed', (k, n, formula, inputs, source) =>
-    derive(k, n, formula, inputs, source, k === 'fp64' ? 4 : 3),
-  )
+  unitSpecs(g, 'listed', (k, n, formula, inputs, source) => derive(k, n, formula, inputs, source))
   return g
 }

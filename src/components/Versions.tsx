@@ -19,7 +19,7 @@ export default function Versions({
   return (
     <Choices
       className="variants versions"
-      label={t('显存版本')}
+      label={t('版本')}
       options={cards
         .toSorted((a, b) => parseFloat(a.detail) - parseFloat(b.detail))
         .map((g) => ({ id: g.id, label: subtitle(g) }))}

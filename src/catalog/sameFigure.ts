@@ -1,12 +1,10 @@
 import type { Field } from './fields'
 import type { ListedGPU } from './data'
 import { unit } from './fields'
+import { formatRounded } from '../lib/round'
 
 /** One row of a list: the cards that share its figure. The first one stands for all of them. */
 export type Row = { g: ListedGPU; cards: ListedGPU[]; detail: string }
-
-// A card with this much more power also runs faster. Less than that is lost in the spread of measurements.
-const samePower = 1.1
 
 const sizeOf = (detail: string) => detail.split(' GB')[0]!
 const restOf = (detail: string) => detail.slice(sizeOf(detail).length + ' GB'.length)
@@ -20,36 +18,20 @@ export function sharedDetail(cards: ListedGPU[]) {
 }
 
 /**
- * The cards of one name that do the same work in a compute metric, on paper and in use: the same peak and the
- * power to hold it. The key is every such card, the value all of them in the order of the catalog.
+ * The cards of one name with the same peak, as the ladder shows it. The key is every such card, the value all of
+ * them in the order of the catalog.
  */
 export function sameFigure(gpus: ListedGPU[], metric: Field) {
   const alike = new Map<ListedGPU, ListedGPU[]>()
   if (unit(metric) !== 'TFLOPS') return alike
   const named = new Map<string, ListedGPU[]>()
   for (const g of gpus) {
-    if (g.values[metric] == null) continue
-    const key = g.name + ' ' + g.values[metric]
-    const cards = named.get(key)
-    if (cards) cards.push(g)
-    else named.set(key, [g])
+    const figure = g.values[metric]
+    if (figure == null) continue
+    const key = g.name + ' ' + formatRounded(figure)
+    named.set(key, [...(named.get(key) ?? []), g])
   }
-  for (const cards of named.values()) {
-    if (cards.length < 2) continue
-    const groups: ListedGPU[][] = []
-    for (const g of cards.toSorted((a, b) => (a.values.power_w ?? 0) - (b.values.power_w ?? 0))) {
-      const last = groups.at(-1)
-      const least = last?.[0]!.values.power_w
-      const power = g.values.power_w
-      if (last && (least && power ? power <= least * samePower : least === power)) last.push(g)
-      else groups.push([g])
-    }
-    for (const group of groups) {
-      if (group.length < 2) continue
-      const inOrder = cards.filter((g) => group.includes(g))
-      for (const g of group) alike.set(g, inOrder)
-    }
-  }
+  for (const cards of named.values()) if (cards.length > 1) for (const g of cards) alike.set(g, cards)
   return alike
 }
 

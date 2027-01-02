@@ -18,17 +18,16 @@ export function fillDerived(
   g: GPU,
   { to, inputs, formula, sources = [] }: Omit<DeriveRule, 'factor'>,
   value: number,
-  digits: number,
 ) {
   writeSpec(g, to, {
-    value: +value.toFixed(digits),
+    value: value,
     status: Status.derived,
     sources: [...sources, ...inputSources(g, inputs)],
     formula,
   })
 }
 
-export function applyDeriveRules(g: GPU, rules: DeriveRule[], digits: number) {
+export function applyDeriveRules(g: GPU, rules: DeriveRule[]) {
   for (const rule of rules) {
     const values = rule.inputs.map((k) => g.values[k])
     if (!fitsCard(rule, g) || values.some((value) => value == null)) continue
@@ -36,15 +35,14 @@ export function applyDeriveRules(g: GPU, rules: DeriveRule[], digits: number) {
       g,
       rule,
       values.reduce<number>((n, value) => n * value!, rule.factor),
-      digits,
     )
   }
 }
 
 /** The data rate of a memory pin follows from the bandwidth and the bus width. */
-export function deriveMemoryRate(g: GPU, formula: string, digits: number) {
+export function deriveMemoryRate(g: GPU, formula: string) {
   const { bandwidth_GBps: bandwidth, bus_bits: bits } = g.values
   if (!bandwidth || !bits) return
   const inputs: Field[] = ['bandwidth_GBps', 'bus_bits']
-  fillDerived(g, { to: 'mem_rate', inputs, formula }, (bandwidth * 8) / bits, digits)
+  fillDerived(g, { to: 'mem_rate', inputs, formula }, (bandwidth * 8) / bits)
 }

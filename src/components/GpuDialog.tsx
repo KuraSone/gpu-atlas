@@ -19,7 +19,7 @@ import {
   type GPU,
   type ListedGPU,
 } from '../catalog/data'
-import { scopeOf, videoText } from '../catalog/cardDetail'
+import { connectionOf, scopeOf, videoText } from '../catalog/cardDetail'
 import { headings } from '../catalog/filters'
 import { inspectField } from '../catalog/audit'
 import { sourceCategoryLabels } from '../catalog/sourceCategories'
@@ -119,6 +119,20 @@ export default function GpuDialog({
               <b>{chipName(g)}</b>
               {g.state.codename === Status.measured && <sup title={t('用户实测')}>‡</sup>}
               {refs(g, 'codename')}
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>{t('接口形态')}</TableCell>
+            <TableCell>
+              <span className="tags">
+                {connectionOf(g).map((label) => (
+                  <Badge key={label}>{t(label)}</Badge>
+                ))}
+              </span>
+              <SourceRefs
+                urls={g.sources.filter((url) => [g.evidence.pcie, g.evidence.lanes].flat().includes(url))}
+                among={g.sources}
+              />
             </TableCell>
           </TableRow>
           <TableRow>

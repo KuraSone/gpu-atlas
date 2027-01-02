@@ -1,6 +1,7 @@
 import { defaultMetric, visibleKeys, type Field, type Metric } from '../catalog/fields'
 import { createContext, use, type CSSProperties } from 'react'
 import { at } from '../lib/at'
+import { formatRounded } from '../lib/round'
 import { chineseText, modelName, translate } from '../i18n'
 import { metrics as catalogMetrics, unit, type ListedGPU } from '../catalog/data'
 
@@ -32,12 +33,6 @@ export function quantityOf(k: Field): Quantity | undefined {
   if (!Object.hasOwn(catalogMetrics, k)) return undefined
   return k === 'bandwidth_GBps' ? 'bandwidth' : unit(k) === 'TFLOPS' ? 'flops' : undefined
 }
-const upTo = (digits: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
-const [whole, oneDigit, hundredths] = [upTo(0), upTo(1), upTo(2)] as const
-const threeDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 })
-/** A figure of a list, rounded to what tells cards apart. */
-export const formatRounded = (n: number) =>
-  (n >= 1000 ? whole : n >= 10 ? oneDigit : n >= 1 ? hundredths : threeDigits).format(n)
 const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 const twoDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 })
 export const formatPercent = (n: number) => (n < 1 ? twoDigits : tenths).format(n) + '%'
@@ -75,6 +70,8 @@ export function measureIn(units: Units, base?: ListedGPU) {
     amount,
     unitOf,
     fmt: (g: ListedGPU, k: Field) => fmt(g, k, () => formatRounded),
+    /** A figure of a list as it is shown. Those that look the same share a rank. */
+    shown: (k: Field, n: number) => (isRelative(k) ? formatPercent : formatRounded)(amount(k, n)),
     /** In full, for the details of a card. */
     fmtExact: (g: ListedGPU, k: Field) => fmt(g, k, (k) => formats[quantityOf(k) ?? ''] ?? formatCount),
     metricTitle: (t: Translate, k: Metric) => t(metrics[k]) + ' (' + unitOf(k) + ')',

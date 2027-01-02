@@ -6,7 +6,7 @@ import { vendorOf } from './vendors'
 // Fill gaps from engine counts, clocks and Intel's per-clock rates.
 export function intelSpecs(g: GPU) {
   if (vendorOf(g) !== 'intel') return g
-  applyDeriveRules(g, rules.derive as DeriveRule[], 3)
-  deriveMemoryRate(g, rules.memRate, 3)
+  applyDeriveRules(g, rules.derive as DeriveRule[])
+  deriveMemoryRate(g, rules.memRate)
   return g
 }

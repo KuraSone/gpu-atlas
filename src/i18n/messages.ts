@@ -13,6 +13,9 @@ type MessageId = { [T in keyof Topics]: `${T}.${keyof Topics[T] & string}` }[key
 export const say = (id: MessageId, ...args: (string | number)[]) => `{${[id, ...args].join('|')}}`
 
 export type Table = Record<string, string>
+/** Calculated numbers keep all of their digits until they are shown. */
+const rounded = (value: string) =>
+  /^\d+\.\d{4,}$/.test(value) ? String(Number(Number(value).toFixed(3))) : value
 export function render(text: string, table: Table, argument = (value: string) => value) {
   while (text.includes('{')) {
     const before = text
@@ -20,7 +23,7 @@ export function render(text: string, table: Table, argument = (value: string) =>
       const [id = '', ...args] = reference.split('|')
       const text = Object.hasOwn(table, id) ? table[id] : undefined
       if (text === undefined) throw Error('Unknown message ' + id)
-      return text.replace(/<(\d)>/g, (_, n) => argument(args[n - 1] ?? ''))
+      return text.replace(/<(\d)>/g, (_, n) => argument(rounded(args[n - 1] ?? '')))
     })
     if (text === before) throw Error('Unknown reference in ' + text)
   }

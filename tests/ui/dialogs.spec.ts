@@ -50,6 +50,26 @@ test('the notes of a card say in which format its figures add up', async ({ page
   }
 })
 
+test('a card that comes in two forms has one row, and its dialog tells how each connects', async ({
+  page,
+}) => {
+  await page.locator('.filter-bar').getByRole('button', { name: '桌面独立显卡' }).click()
+  await page.locator('.filter-bar').getByRole('button', { name: '桌面工作站显卡' }).click()
+  await page.locator('aside [data-slot=input]').fill('A100')
+  const row = page.locator('.ranking-row').filter({ has: page.locator('.name', { hasText: /^A100/ }) })
+  await expect(row).toHaveCount(1)
+  await expect(row.locator('.name')).toContainText('40 / 80 GB')
+  await row.locator('.name').click()
+  const tags = page.locator('.dialog .comparison tr', { hasText: /^接口形态/ }).locator('.tags > *')
+  for (const [version, shape] of [
+    ['40 GB · SXM', 'SXM'],
+    ['80 GB · PCIe', '插卡'],
+  ] as const) {
+    await page.locator('.versions button', { hasText: version }).click()
+    await expect(tags).toHaveText([shape, 'PCIe 4.0', '×16'])
+  }
+})
+
 test('hints look like the rest of the site', async ({ page }) => {
   const name = page.locator('.ranking-row .name').first()
   const hint = page.locator('.hint')

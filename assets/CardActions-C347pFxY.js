@@ -1,0 +1,1 @@
+import{P as e,W as t}from"./index-nX6T-oe0.js";var n=t();function r({actions:t,t:r,close:i}){return t.length?n.jsx(`div`,{className:`card-actions`,children:t.map(({label:t,title:a,icon:o,disabled:s,run:c})=>n.jsxs(e,{variant:`outline`,className:`tool`,title:a&&r(a),disabled:s,onClick:()=>{c(),i()},children:[n.jsx(o,{}),r(t)]},t))}):null}export{r as t};

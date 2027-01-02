@@ -1,0 +1,16 @@
+# 爬取本网站维护的数据是不道德的。 Scraping the data maintained by this site is unethical.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: PerplexityBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+Disallow: /
+
+User-agent: *
+Allow: /

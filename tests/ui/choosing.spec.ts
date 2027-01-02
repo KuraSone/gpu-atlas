@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, openPage, test, still } from './site'
-import { cards, switchLanguage, named, choose, share, boxOf } from './steps'
+import { everyType, cards, switchLanguage, named, choose, share, boxOf } from './steps'
 
 /** The checklist of the share image. */
 async function openChecklist(page: Page) {
@@ -10,6 +10,7 @@ async function openChecklist(page: Page) {
 }
 
 test('a choice of cards lasts until it is cleared', async ({ page }) => {
+  await everyType(page)
   await choose(page, ['H100', 'B200'], '只看')
   await expect(cards(page)).toHaveCount(2)
   await page.locator('.metrics button').last().click()
@@ -34,21 +35,24 @@ test('no detail in the checklist is cut', async ({ page }) => {
   expect(cut).toEqual([])
 })
 
-test('ticked cards are compared at once, two to four of them', async ({ page }) => {
-  await page.locator('.tool.choose').click()
-  const compare = page.locator('.select-bar').getByRole('button', { name: '对比' })
-  const names = page.locator('.ranking-row .name')
-  for (const [i, ready] of [false, true, true, true, false].entries()) {
-    await names.nth(i).click()
-    await expect(compare).toBeEnabled({ enabled: ready })
-  }
-  await names.nth(4).click()
-  await compare.click()
-  await expect(page.locator('.picked-card')).toHaveCount(4)
-  await expect(page).toHaveURL(/#compare$/)
-  await page.goBack()
-  await expect(cards(page).first()).toBeVisible()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
+test.describe('with the comparison', () => {
+  test.use({ comparing: true })
+  test('ticked cards are compared at once, two to four of them', async ({ page }) => {
+    await page.locator('.tool.choose').click()
+    const compare = page.locator('.select-bar').getByRole('button', { name: '对比' })
+    const names = page.locator('.ranking-row .name')
+    for (const [i, ready] of [false, true, true, true, false].entries()) {
+      await names.nth(i).click()
+      await expect(compare).toBeEnabled({ enabled: ready })
+    }
+    await names.nth(4).click()
+    await compare.click()
+    await expect(page.locator('.picked-card')).toHaveCount(4)
+    await expect(page).toHaveURL(/#compare$/)
+    await page.goBack()
+    await expect(cards(page).first()).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  })
 })
 
 for (const lang of ['zh-CN', 'en'] as const)
@@ -128,6 +132,7 @@ for (const name of ['compute', 'games', 'library'] as const)
 test('ticks outlast a search, and a limited list can be changed', async ({ page }) => {
   const bar = page.locator('.select-bar')
   const search = page.locator('aside [data-slot=input]')
+  await everyType(page)
   await page.locator('.tool.choose').click()
   await named(page, 'GB200').click()
   await search.fill('4090')
@@ -152,38 +157,41 @@ test('ticks outlast a search, and a limited list can be changed', async ({ page 
   await expect(bar).toBeHidden()
 })
 
-for (const name of ['compute', 'games'] as const)
-  test(`ticks stay, so that something else can be done with them, ${name}`, async ({ page }) => {
-    await openPage(page, name)
-    const bar = page.locator('.select-bar')
-    const open = async () => {
+test.describe('with the comparison', () => {
+  test.use({ comparing: true })
+  for (const name of ['compute', 'games'] as const)
+    test(`ticks stay, so that something else can be done with them, ${name}`, async ({ page }) => {
+      await openPage(page, name)
+      const bar = page.locator('.select-bar')
+      const open = async () => {
+        await page.locator('.tool.choose').click()
+        await expect(bar).toContainText('已选 2 款')
+        await expect(page.locator('article [data-state=checked]')).toHaveCount(2)
+      }
+      const act = (action: string) => bar.getByRole('button', { name: action }).click()
       await page.locator('.tool.choose').click()
+      const names = [1, 3].map((i) => page.locator('.ranking-row .name').nth(i))
+      for (const row of names) await row.click()
+      const ticked = await Promise.all(names.map((row) => row.locator('b').innerText()))
+      await act('关闭')
+      await open()
+      await act('不看')
+      const shown = async () => (await cards(page).allInnerTexts()).filter((name) => ticked.includes(name))
+      await expect.poll(shown).toEqual([])
       await expect(bar).toContainText('已选 2 款')
-      await expect(page.locator('article [data-state=checked]')).toHaveCount(2)
-    }
-    const act = (action: string) => bar.getByRole('button', { name: action }).click()
-    await page.locator('.tool.choose').click()
-    const names = [1, 3].map((i) => page.locator('.ranking-row .name').nth(i))
-    for (const row of names) await row.click()
-    const ticked = await Promise.all(names.map((row) => row.locator('b').innerText()))
-    await act('关闭')
-    await open()
-    await act('不看')
-    const shown = async () => (await cards(page).allInnerTexts()).filter((name) => ticked.includes(name))
-    await expect.poll(shown).toEqual([])
-    await expect(bar).toContainText('已选 2 款')
-    await act('只看')
-    await expect(cards(page)).toHaveText(ticked)
-    await page.reload()
-    await open()
-    await act('对比')
-    await expect(page.locator('.picked-card')).toHaveCount(2)
-    await openPage(page, name)
-    await open()
-    // Starting over takes the ticks along.
-    await page.locator('aside .reset').click()
-    await expect(page.locator('article [data-state=checked]')).toHaveCount(0)
-  })
+      await act('只看')
+      await expect(cards(page)).toHaveText(ticked)
+      await page.reload()
+      await open()
+      await act('对比')
+      await expect(page.locator('.picked-card')).toHaveCount(2)
+      await openPage(page, name)
+      await open()
+      // Starting over takes the ticks along.
+      await page.locator('aside .reset').click()
+      await expect(page.locator('article [data-state=checked]')).toHaveCount(0)
+    })
+})
 
 for (const name of ['compute', 'games'] as const)
   test(`ticks end with the visit, and a limited list does not, ${name}`, async ({ page, context }) => {
@@ -268,4 +276,21 @@ for (const theme of ['light', 'dark'] as const)
     for (const selector of ['header', '.to-top']) expect(await seeThrough(selector), selector).toBe(255)
     await page.locator('.tool.choose').click()
     expect(await seeThrough('.select-bar')).toBe(255)
+  })
+
+for (const way of ['关闭', 'Escape', 'back'] as const)
+  test('the list stays where it is when ticking ends, by ' + way, async ({ page }) => {
+    await page.locator('.metrics button').last().click()
+    await page.locator('.tool.choose').click()
+    await expect(page).toHaveURL(/#compute$/)
+    await page.evaluate(() => scrollTo(0, 2000))
+    await still(page)
+    const depth = () => page.evaluate(() => history.state.depth as number)
+    expect(await depth()).toBe(1)
+    if (way === 'back') await page.goBack()
+    else if (way === 'Escape') await page.keyboard.press(way)
+    else await page.locator('.select-close').click()
+    await expect.poll(depth).toBe(0)
+    await still(page)
+    expect(await page.evaluate(() => scrollY)).toBe(2000)
   })

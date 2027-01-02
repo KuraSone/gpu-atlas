@@ -53,7 +53,9 @@
   font-weight: 550;
 }
 .filter-sheet :is(.reported, .facet > div > .option) small {
-  min-width: 0;
+  /* The room a name needs must not follow its count, or chips would change rows. */
+  min-width: 3ch;
+  text-align: right;
   font-weight: 400;
 }
 /* The colour of the chip tells what is picked. The box keeps the whole chip for fingers and screen readers. */

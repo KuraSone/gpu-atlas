@@ -6,7 +6,8 @@ import { modelName, translate } from '../i18n'
 import { groups, options, isDisplayMode, emptyFilters, matchesOption, type Group } from './filters'
 import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
-import { sections } from './sections'
+import { mergeRows, sameFigure } from './sameFigure'
+import { sections, tabs } from './sections'
 import { everything, keepShown, restoreShown, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
@@ -21,7 +22,7 @@ const savedPage = load('tab', 'page')
 export const initialPage =
   linkedPage ??
   routeOf()?.page ??
-  (typeof savedPage === 'number' && Object.hasOwn(display.names, savedPage) ? savedPage : sections.compute)
+  (typeof savedPage === 'number' && tabs.includes(savedPage) ? savedPage : sections.compute)
 function searchText(g: ListedGPU) {
   const mod = g.name.includes(modifiedSearch.desktop)
     ? modifiedSearch.mobileAliases
@@ -62,7 +63,13 @@ type OwnFilters = { scope: string[]; vendor: string[]; version: string }
 type SharedFilters = Omit<Record<Group, string[]>, keyof OwnFilters> & { query: string }
 type Filters = Record<Group, string[]> & { query: string }
 
-export function filterCatalog(filters: Filters, key: string, ranking: boolean) {
+/** With `alike`, a facet counts the rows that cards share. */
+export function filterCatalog(
+  filters: Filters,
+  key: string,
+  ranking: boolean,
+  alike?: ReturnType<typeof sameFigure>,
+) {
   const query = compactText(filters.query)
   const rows: ListedGPU[] = []
   const pools = new Map<Group, ListedGPU[]>(groups.map((group) => [group, []]))
@@ -79,13 +86,15 @@ export function filterCatalog(filters: Filters, key: string, ranking: boolean) {
       for (const pool of pools.values()) pool.push(g)
     } else if (!another) pools.get(miss)!.push(g)
   }
+  const countRows = (cards: ListedGPU[]) =>
+    alike?.size ? new Set(cards.map((g) => alike.get(g)?.[0] ?? g)).size : cards.length
   const counts = new Map(
     groups.map((group) => [
       group,
       Object.entries(options[group]).map(([id, title]) => ({
         id,
         title,
-        count: pools.get(group)!.filter((g) => matchesOption(g, group, id)).length,
+        count: countRows(pools.get(group)!.filter((g) => matchesOption(g, group, id))),
       })),
     ]),
   )
@@ -106,16 +115,21 @@ function savedChoices(): Record<number, Shown> {
   )
 }
 const everyCard: OwnFilters = { scope: [], vendor: [], version: 'all' }
-const ladderStart: OwnFilters = display.ladders.compute.start
+/** The ladder starts with every vendor it ranks. */
+const ladderStart = (key: string): OwnFilters => ({
+  ...display.ladders.compute.start,
+  vendor: [...vendorsRankedBy(key)],
+})
 // Widen the start of the ladder when a saved choice needs more.
-function firstFilters({ only, ids }: Shown): OwnFilters {
+function firstFilters({ only, ids }: Shown, key: string): OwnFilters {
   const cards = only ? cardsOf(ids) : []
-  const fits = (group: Group, id: string) => cards.every((g) => matchesOption(g, group, id))
-  const { scope, vendor, version } = ladderStart
+  const fits = (group: Group, ids: string[]) =>
+    cards.every((g) => ids.some((id) => matchesOption(g, group, id)))
+  const { scope, vendor, version } = ladderStart(key)
   return {
-    scope: scope.every((id) => fits('scope', id)) ? scope : [],
-    vendor: vendor.every((id) => fits('vendor', id)) ? vendor : [],
-    version: fits('version', version) ? version : 'all',
+    scope: fits('scope', scope) ? scope : [],
+    vendor: fits('vendor', vendor) ? vendor : [],
+    version: fits('version', [version]) ? version : 'all',
   }
 }
 
@@ -136,7 +150,7 @@ export function useCatalog(page: number, compact: boolean) {
   // The ladder and the library each keep their own choice of cards.
   const [shownBy, setShownBy] = useState(savedChoices)
   useEffect(() => save('visits', 'shown', shownBy), [shownBy])
-  const [ladder, setLadder] = useState(() => firstFilters(shownBy[sections.compute] ?? everything))
+  const [ladder, setLadder] = useState(() => firstFilters(shownBy[sections.compute] ?? everything, key))
   const [library, setLibrary] = useState<OwnFilters>({
     ...everyCard,
     scope: libraryScope,
@@ -158,10 +172,15 @@ export function useCatalog(page: number, compact: boolean) {
   const q = filters.query
   const ranked = useMemo(() => (ranking ? vendorsRankedBy(key) : undefined), [ranking, key])
   const search = (query: string) => update((prev) => ({ ...prev, query }))
-  const choice = useChoice('ticks', page, shown, setShown, (id) => byId.has(id))
+  const alike = useMemo(() => sameFigure(ranking ? gpus : [], key), [ranking, key])
+  const alikeIds = useCallback(
+    (id: string) => (alike.get(byId.get(id)!) ?? [{ id }]).map((g) => g.id),
+    [alike],
+  )
+  const choice = useChoice('ticks', page, shown, setShown, (id) => byId.has(id), alikeIds)
   const resetFilters = () => {
     update(emptyFilters)
-    setOwn(ranking ? ladderStart : everyCard)
+    setOwn(ranking ? ladderStart(key) : everyCard)
   }
   const reset = () => {
     resetFilters()
@@ -176,6 +195,7 @@ export function useCatalog(page: number, compact: boolean) {
   }
   const resetRanking = () => {
     setMetric(defaultMetric)
+    setLadder(ladderStart(defaultMetric))
     sort(false)
   }
   const filterCount = groups.reduce((n, k) => n + filters[k].length, Number(!!q.trim()))
@@ -201,8 +221,8 @@ export function useCatalog(page: number, compact: boolean) {
     else update((prev) => ({ ...prev, [group]: rest }))
   }
   const result = useMemo(
-    () => (catalogPages.includes(page) ? filterCatalog(filters, key, ranking) : null),
-    [filters, key, page, ranking],
+    () => (catalogPages.includes(page) ? filterCatalog(filters, key, ranking, alike) : null),
+    [filters, key, page, ranking, alike],
   )
   /** The ladder leaves out what has no figure. The library puts it last. */
   const inOrder = useCallback(
@@ -217,9 +237,26 @@ export function useCatalog(page: number, compact: boolean) {
     [ranking, key, asc],
   )
   const allRows = useMemo(() => inOrder(result?.rows ?? []), [result, inOrder])
-  const rows = useMemo(() => keepShown(allRows, shown, (g) => g.id), [allRows, shown])
-  const chosen = useMemo(() => cardsOf(shown.ids), [shown])
-  const max = ranking ? (rows[asc ? rows.length - 1 : 0]?.values[key] ?? 0) : 0
+  const rows = useMemo(
+    () =>
+      mergeRows(
+        keepShown(allRows, shown, (g) => g.id),
+        alike,
+      ),
+    [allRows, shown, alike],
+  )
+  const chosen = useMemo(() => mergeRows(cardsOf(shown.ids), alike), [shown, alike])
+  const max = ranking ? (rows[asc ? rows.length - 1 : 0]?.g.values[key] ?? 0) : 0
+  /** The rows of the list, or those of ticked cards, which a filter may leave out now. */
+  const rowsOf = (ids: string[]) => {
+    const listed = new Set(rows.flatMap((row) => row.cards.map((g) => g.id)))
+    const cards = ids.flatMap((id) => {
+      const all = alikeIds(id)
+      const ticked = all.filter((x) => choice.ticked?.has(x))
+      return ticked.length ? ticked : all.filter((x) => listed.has(x))
+    })
+    return mergeRows(inOrder(cardsOf(cards)), alike)
+  }
   return {
     metric: key,
     setMetric: pickMetric,
@@ -239,7 +276,8 @@ export function useCatalog(page: number, compact: boolean) {
     pick: (group: 'scope' | 'vendor', ids: string[]) => setOwn((prev) => ({ ...prev, [group]: ids })),
     rows,
     allRows,
-    inOrder,
+    rowsOf,
+    rowId: (g: ListedGPU) => alikeIds(g.id)[0]!,
     choice,
     chosen,
     max,
@@ -249,7 +287,7 @@ export function useCatalog(page: number, compact: boolean) {
     resetHome: () => {
       resetRanking()
       resetFilters()
-      setLadder(firstFilters(shownBy[sections.compute] ?? everything))
+      setLadder(firstFilters(shownBy[sections.compute] ?? everything, defaultMetric))
     },
   }
 }

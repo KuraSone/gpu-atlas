@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
 import { SourceList, SourceRefs } from './Sources'
+import Versions from './Versions'
 import CardActions from './CardActions'
 import type { CardAction } from '../lib/dialog'
 import { Badge } from './ui/badge'
@@ -92,6 +93,8 @@ function Section({ title, children }: { title: string; children: () => ReactNode
 
 export default function GpuDialog({
   modal: selected,
+  versions,
+  pick,
   actions,
   t,
   nameOf,
@@ -99,6 +102,8 @@ export default function GpuDialog({
   close,
 }: {
   modal: ListedGPU
+  versions: ListedGPU[]
+  pick: (g: ListedGPU) => void
   actions: CardAction[]
   t: (text: string) => string
   nameOf: (g: ListedGPU) => string
@@ -210,6 +215,7 @@ export default function GpuDialog({
               .filter(Boolean)
               .join(' · ')}
           </DialogDescription>
+          <Versions cards={versions} value={modal} pick={pick} t={t} subtitle={subtitle} />
         </DialogHeader>
         <div className="dialog-body">
           {details(modal)}

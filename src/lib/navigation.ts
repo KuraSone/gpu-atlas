@@ -1,4 +1,4 @@
-import { sections } from '../catalog/sections'
+import { sections, tabs } from '../catalog/sections'
 
 // Pages, and whatever opens above them, are steps in the browser's history. So the back button closes what is on top,
 // then returns to the page before, and every page and card has an address: `#games`, `#library/<card>`.
@@ -16,7 +16,9 @@ export function routeOf(hash = globalThis.location?.hash ?? ''): Route | undefin
   const page: Page | undefined = Object.hasOwn(sections, slug!)
     ? sections[slug as keyof typeof sections]
     : undefined
-  return page === undefined ? undefined : { page, detail: detail.join('/') || undefined }
+  return page === undefined || !tabs.includes(page)
+    ? undefined
+    : { page, detail: detail.join('/') || undefined }
 }
 
 const layers: Layer[] = []
@@ -28,8 +30,10 @@ let state: 'resting' | 'scheduled' | 'returning' = 'resting'
 
 function push(next: Step, route?: string) {
   step = next
-  history.pushState(next, '', '#' + slugOf(next.page) + (route ? '/' + encodeURIComponent(route) : ''))
+  history.pushState(next, '', addressOf(next.page, route))
 }
+const addressOf = (page: number, route?: string) =>
+  '#' + slugOf(page) + (route ? '/' + encodeURIComponent(route) : '')
 function settle() {
   state = 'resting'
   const depth = page === step.page ? layers.length : 0
@@ -38,10 +42,17 @@ function settle() {
     return history.go(depth - step.depth)
   }
   if (page !== step.page) push({ page, depth: 0 })
-  while (step.depth < layers.length) push({ page, depth: step.depth + 1 }, layers[step.depth]!.route)
+  while (step.depth < layers.length) {
+    // The list may scroll below a layer. Without this, closing it would bring back the place from before.
+    history.scrollRestoration = 'manual'
+    push({ page, depth: step.depth + 1 }, layers[step.depth]!.route)
+  }
+  // A dialog can turn to another card.
+  const address = addressOf(page, layers.at(-1)?.route)
+  if (layers.length && location.hash !== address) history.replaceState(step, '', address)
 }
 // One dialog may replace another in the same step.
-function schedule() {
+export function schedule() {
   // On the way back, everything is settled on arrival.
   if (state !== 'resting') return
   state = 'scheduled'

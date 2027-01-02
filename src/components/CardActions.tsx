@@ -11,6 +11,7 @@ export default function CardActions({
   t: (text: string) => string
   close: () => void
 }) {
+  if (!actions.length) return null
   return (
     <div className="card-actions">
       {actions.map(({ label, title, icon: Icon, disabled, run }) => (

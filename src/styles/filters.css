@@ -148,7 +148,7 @@ input {
   border-top: 1px solid var(--line);
 }
 /* Fade everything but the tree line, so an option without results reads as empty at a glance. */
-.option.none:not(.active, :hover, :focus-within) :is(span, small, svg, [role='checkbox']) {
+.option.none:not(:hover, :focus-within) :is(span, small, svg, [role='checkbox']) {
   opacity: 0.38;
 }
 .filter .mob {

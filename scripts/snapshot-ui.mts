@@ -55,7 +55,11 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
     colorScheme,
     reducedMotion: 'reduce',
   })
-  await context.addInitScript((l) => localStorage.setItem('gpu-atlas.language', l), lang)
+  await context.addInitScript((l) => {
+    localStorage.setItem('gpu-atlas.language', l)
+    // It covers hidden pages too.
+    localStorage.setItem('gpu-atlas.hidden', 'true')
+  }, lang)
   const page = await context.newPage()
   page.setDefaultTimeout(8000)
   const save = async (state: string) => {

@@ -81,12 +81,12 @@
   "names": ["算力天梯", "规格库", "显卡对比", "游戏天梯", "GPU 核心"],
   "titles": ["显卡算力天梯", "显卡规格库", "显卡对比", "游戏显卡天梯", "GPU 核心规格"],
   "tabs": [0, 3, 1, 4, 2],
+  "hidden": ["compare"],
   "specColumns": ["memory_gb", "bandwidth_GBps"],
   "ladders": {
     "compute": {
       "start": {
-        "scope": [],
-        "vendor": ["nvidia"],
+        "scope": ["desktop", "workstation-desktop", "workstation-superchip"],
         "version": "standard"
       },
       "architectures": [

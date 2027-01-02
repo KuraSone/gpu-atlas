@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test'
 import { expect, openPage, test } from './site'
 import { cards, onCard, boxOf, figure } from './steps'
 
+test.use({ comparing: true })
+
 const cardNames = (page: Page) => page.locator('article :is(.ranking-row, tbody tr) .name b')
 
 for (const width of [320, 390, 1280])

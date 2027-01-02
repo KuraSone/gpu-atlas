@@ -128,8 +128,9 @@ test('on a phone the filters are even chips, two in a row', async ({ page }) => 
   expect(Math.abs(left.width - right.width)).toBeLessThan(1)
   expect(Math.abs(left.x - title.x)).toBeLessThan(2)
   await expect(first).toHaveClass(/active/)
-  await second.click()
   await expect(second).toHaveClass(/active/)
+  await second.click()
+  await expect(second).not.toHaveClass(/active/)
 })
 
 for (const width of [320, 360, 390])
@@ -210,7 +211,11 @@ test('one box ticks every vendor, also for the next metric, and clears them agai
       facet
         .locator('.option:not(.every-option) [role=checkbox]')
         .evaluateAll((boxes) => [...new Set(boxes.map((e) => e.getAttribute('aria-checked')))])
-    if (name === 'compute') await expect(all).toHaveAttribute('aria-checked', 'mixed')
+    if (name === 'compute') {
+      await expect(all).toBeChecked()
+      await facet.locator('.option', { hasText: 'AMD' }).click()
+      await expect(all).toHaveAttribute('aria-checked', 'mixed')
+    }
     // Its whole row takes the click, like the others.
     await facet.locator('.every-option').click()
     expect(await ticked(), name).toEqual(['true'])

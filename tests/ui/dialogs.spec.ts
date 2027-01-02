@@ -294,29 +294,32 @@ test('the data notes do not wait for the sources of every card', async ({ page }
   await expect(page.locator('.dialog .note').first()).toBeVisible()
 })
 
-test('every page has data notes of its own, short enough to read', async ({ page }) => {
-  const own = {
-    compute: '理论峰值',
-    games: '3DMark 跑分',
-    library: '改装版和解锁版',
-    dies: '完整核心',
-    compare: '设为基准',
-  }
-  for (const name of pageNames) {
-    await openPage(page, name)
-    const tab = await page.locator('nav button').nth(pages[name]).innerText()
-    await page.locator('header .info').click()
-    const dialog = page.getByRole('dialog')
-    await expect(dialog.getByRole('heading').first()).toHaveText(tab + ' · 数据说明')
-    for (const [other, text] of Object.entries(own))
-      await expect(dialog.locator('.note', { hasText: text })).toHaveCount(other === name ? 1 : 0)
-    const notes = await dialog.locator('.note p').allInnerTexts()
-    expect(notes.length, name).toBeGreaterThan(1)
-    expect(notes.length, name).toBeLessThan(5)
-    for (const note of notes) expect(note.length, note).toBeLessThan(80)
-    await page.keyboard.press('Escape')
-    await expect(dialog).toHaveCount(0)
-  }
+test.describe('with the comparison', () => {
+  test.use({ comparing: true })
+  test('every page has data notes of its own, short enough to read', async ({ page }) => {
+    const own = {
+      compute: '理论峰值',
+      games: '3DMark 跑分',
+      library: '改装版和解锁版',
+      dies: '完整核心',
+      compare: '设为基准',
+    }
+    for (const name of [...pageNames, 'compare'] as const) {
+      await openPage(page, name)
+      const tab = await page.locator('nav button').nth(pages[name]).innerText()
+      await page.locator('header .info').click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.getByRole('heading').first()).toHaveText(tab + ' · 数据说明')
+      for (const [other, text] of Object.entries(own))
+        await expect(dialog.locator('.note', { hasText: text })).toHaveCount(other === name ? 1 : 0)
+      const notes = await dialog.locator('.note p').allInnerTexts()
+      expect(notes.length, name).toBeGreaterThan(1)
+      expect(notes.length, name).toBeLessThan(5)
+      for (const note of notes) expect(note.length, note).toBeLessThan(80)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toHaveCount(0)
+    }
+  })
 })
 
 test('the page behind a dialog is not drawn again', async ({ page }) => {

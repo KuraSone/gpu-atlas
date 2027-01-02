@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Shown } from '../catalog/shown'
 import { load, save } from './stored'
-import { flip } from './utils'
 
 /** Ticking cards in the list itself. Without `ids` the list is as usual, and a click opens a card. */
 export type Selection = {
@@ -32,6 +31,7 @@ export function useSelection(
   place: number,
   shown: Shown,
   exists: (id: string) => boolean,
+  alike: (id: string) => string[],
 ): Selection {
   const [on, setOn] = useState<number>()
   const [ticks, setTicks] = useState(() => restore(key, exists))
@@ -53,8 +53,14 @@ export function useSelection(
     stop: useCallback(() => setOn(undefined), []),
     set: (ids) => setTicks((prev) => ({ ...prev, [place]: ids })),
     toggle: useCallback(
-      (id) => setTicks((prev) => ({ ...prev, [place]: flip(prev[place] ?? [], id) })),
-      [place],
+      (id) =>
+        setTicks((prev) => {
+          const ids = prev[place] ?? []
+          const row = alike(id)
+          const rest = ids.filter((x) => !row.includes(x))
+          return { ...prev, [place]: rest.length < ids.length ? rest : [...ids, ...row] }
+        }),
+      [place, alike],
     ),
   }
 }

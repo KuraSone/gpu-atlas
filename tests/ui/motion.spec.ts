@@ -1,5 +1,7 @@
 import { expect, openPage, pageNames, pages, test, still } from './site'
 
+test.use({ comparing: true })
+
 for (const reducedMotion of ['no-preference', 'reduce'] as const)
   test.describe('motion, ' + reducedMotion, () => {
     test.use({ contextOptions: { reducedMotion } })
@@ -122,7 +124,7 @@ for (const width of [390, 1280])
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width, height: 844 })
     // Every page is loaded before it counts.
-    for (const name of pageNames) await openPage(page, name)
+    for (const name of [...pageNames, 'compare'] as const) await openPage(page, name)
     for (const name of ['compute', 'games', 'library', 'dies', 'library', 'compute', 'compare'] as const) {
       await page.evaluate(() => scrollTo(0, 600))
       const seen = await page.evaluate(async (index) => {
@@ -151,7 +153,7 @@ for (const width of [390, 1280])
     }
   })
 
-for (const name of pageNames)
+for (const name of [...pageNames, 'compare'] as const)
   test('nothing plays its entrance when the page is loaded, ' + name, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     for (const i of [0, 1]) {

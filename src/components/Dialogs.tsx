@@ -19,15 +19,28 @@ const close = () => show(null)
 export default function Dialogs({
   page,
   actionsOf,
+  versionsOf,
   ...texts
-}: ReturnType<typeof textsFor> & { page: number; actionsOf: (g: ListedGPU) => CardAction[] }) {
+}: ReturnType<typeof textsFor> & {
+  page: number
+  actionsOf: (g: ListedGPU) => CardAction[]
+  /** The cards that share a row with this one. */
+  versionsOf: (g: ListedGPU) => ListedGPU[]
+}) {
   const shown = useShown()
   if (!shown) return null
   const { target, actions } = shown
   if (target === 'info') return <NotesDialog page={page} t={texts.t} close={close} />
   return (
     <DialogLoader title={texts.nameOf(target)} t={texts.t} route={target.id} close={close}>
-      <GpuDialog modal={target} actions={[...actions, ...actionsOf(target)]} {...texts} close={close} />
+      <GpuDialog
+        modal={target}
+        versions={versionsOf(target)}
+        pick={(g) => show(g, actions)}
+        actions={[...actions, ...actionsOf(target)]}
+        {...texts}
+        close={close}
+      />
     </DialogLoader>
   )
 }

@@ -7,6 +7,9 @@ export async function switchLanguage(page: Page, lang: 'zh-CN' | 'en') {
   await page.locator('.language').click()
   await expect(page.locator('html')).toHaveAttribute('lang', lang)
 }
+/** Takes the limit to some types of cards off the ladder. */
+export const everyType = (page: Page) =>
+  page.locator('.filter-bar').getByRole('button', { name: '产品类型' }).click()
 /** Opens a row of the list and presses a button of its dialog. */
 export async function onCard(page: Page, index: number, action: string) {
   await page.locator('.item .name, tbody .name').nth(index).click()

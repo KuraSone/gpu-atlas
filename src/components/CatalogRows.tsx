@@ -19,20 +19,17 @@ export const openRow = (open: () => void) => (e: MouseEvent) => {
 }
 
 type Common = { g: ListedGPU; english: boolean; show: (g: ListedGPU) => void }
-function Name({ g, english, show, picked, ticked }: Common & Picked) {
+type Named = Common & Picked & { detail: string }
+function Name({ g, detail, english, show, picked, ticked }: Named) {
   const { t, nameOf, subtitle } = textsFor(english)
+  const about = subtitle({ detail })
   return (
-    <button
-      className="name"
-      title={nameOf(g) + ' · ' + subtitle(g)}
-      aria-pressed={ticked}
-      onClick={() => show(g)}
-    >
+    <button className="name" title={nameOf(g) + ' · ' + about} aria-pressed={ticked} onClick={() => show(g)}>
       <b>
         {nameOf(g)}
         {picked && <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />}
       </b>
-      <small>{wrapAfterDots(subtitle(g))}</small>
+      <small>{wrapAfterDots(about)}</small>
     </button>
   )
 }
@@ -80,7 +77,7 @@ export const RankingRow = memo(function RankingRow({
   metric,
   top,
   ...common
-}: Common & Picked & { rank: string; metric: string; top: number }) {
+}: Named & { rank: string; metric: string; top: number }) {
   const { g, show, ticked } = common
   return (
     <div className={cn('row item ranking-row opens', ticked && 'ticked')} onClick={openRow(() => show(g))}>
@@ -92,7 +89,7 @@ export const RankingRow = memo(function RankingRow({
 })
 
 // `specs` is a comma-separated list, because a new array would defeat the memo.
-export const SpecRow = memo(function SpecRow({ specs, ...common }: Common & Picked & { specs: string }) {
+export const SpecRow = memo(function SpecRow({ specs, ...common }: Named & { specs: string }) {
   const { g, english, show, ticked } = common
   const { t } = textsFor(english)
   const { metricTitle } = useMeasure()

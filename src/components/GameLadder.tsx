@@ -28,7 +28,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import { barStyle, formatCount, formatPercent } from './gpuDisplay'
+import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
 import ScoreSources from './ScoreSources'
 import ScoreDialog from './ScoreDialog'
 
@@ -224,6 +224,7 @@ export default function GameLadder({
         comparable={(ids) => [...new Set(ids.flatMap((id) => cardOf(id)?.gpu ?? []))]}
         compare={compareCards}
         share={shareTicked}
+        style={valueRoom(rows.map((s) => ({ value: fmt(s), ratio: s.score / top })))}
       >
         <div className="row headings game-row">
           <span>{t('排名')}</span>

@@ -5,7 +5,8 @@ import { categories, gpus, type ListedGPU } from '../catalog/data'
 import { groups, headings, matchesOption, options } from '../catalog/filters'
 import { countedIn } from '../catalog/formats'
 import { sections } from '../catalog/sections'
-import { cardsOf, type useCatalog } from '../catalog/useCatalog'
+import type { Row } from '../catalog/sameFigure'
+import type { useCatalog } from '../catalog/useCatalog'
 import CatalogFilters from './CatalogFilters'
 import { catalogImage } from './catalogImage'
 import { RankingRow, SpecRow } from './CatalogRows'
@@ -15,7 +16,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
-import { defaultMetric, metrics, textsFor, useMeasure } from './gpuDisplay'
+import { defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
@@ -54,7 +55,7 @@ export default function CatalogPage({
   setBase: (g?: ListedGPU) => void
 }) {
   const ranking = page === sections.compute
-  const { rows, allRows, choice, chosen, max, metric, setMetric, asc } = catalog
+  const { rows, rowId, allRows, choice, chosen, max, metric, setMetric, asc } = catalog
   const { shown, selection, tick } = choice
   const { t, nameOf, subtitle } = textsFor(english)
   const measure = useMeasure()
@@ -75,10 +76,14 @@ export default function CatalogPage({
   const metricName = t(at(metrics, metric))
   const about = { metric, name: metricName, hint, t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
-  const ranked = rows.map((g, i) => ({ g, rank: String(i + 1).padStart(2, '0') }))
+  const ranked = rows.map((row, i) => ({ ...row, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
-  const listed = new Set(shown.only ? rows : chosen)
-  const chosenItems = chosen.map((g) => ({ id: g.id, label: nameOf(g), absent: !listed.has(g) }))
+  const listed = new Set((shown.only ? rows : chosen).map(({ g }) => rowId(g)))
+  const chosenItems = chosen.map(({ g }) => ({
+    id: rowId(g),
+    label: nameOf(g),
+    absent: !listed.has(rowId(g)),
+  }))
   const baseChip = base && {
     name: nameOf(base),
     detail: subtitle(base),
@@ -87,17 +92,18 @@ export default function CatalogPage({
   }
   const { ids } = selection
   const tickCard = useCallback((g: ListedGPU) => tick(g.id), [tick])
-  const rowProps = (g: ListedGPU, index: number) => ({
+  const rowProps = ({ g, cards, detail }: Row, index: number) => ({
     g,
+    detail,
     english: englishRow(index),
     show: ids ? tickCard : show,
-    ticked: ids?.has(g.id),
-    picked: picked.includes(g),
+    ticked: ids?.has(rowId(g)),
+    picked: cards.some((g) => picked.includes(g)),
   })
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
-    const rows = catalog.inOrder(cardsOf(ids))
-    const max = Math.max(0, ...rows.map((g) => g.values[metric] ?? 0))
+    const rows = catalog.rowsOf(ids)
+    const max = Math.max(0, ...rows.map(({ g }) => g.values[metric] ?? 0))
     const title = t(at(display.titles, page))
     return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   }
@@ -108,11 +114,11 @@ export default function CatalogPage({
         title={t(at(metrics, metric))}
         unit={baseLabel || unitOf(metric)}
         explain={<MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')} />}
-        items={ranked.map(({ g, rank }) => ({
+        items={ranked.map(({ g, detail, rank }) => ({
           id: g.id,
           rank,
           name: nameOf(g),
-          detail: subtitle(g),
+          detail: subtitle({ detail }),
           value: t(fmt(g, metric)),
           ratio: max > 0 ? (g.values[metric] ?? 0) / max : 0,
           group: g.category,
@@ -144,8 +150,8 @@ export default function CatalogPage({
             rest="tr"
             rows={rows}
             view={view}
-            rowKey={(g) => g.id}
-            render={(g, index) => <SpecRow {...rowProps(g, index)} specs={specs.join()} />}
+            rowKey={({ g }) => g.id}
+            render={(row, index) => <SpecRow {...rowProps(row, index)} specs={specs.join()} />}
           />
         </TableBody>
       </Table>
@@ -165,8 +171,8 @@ export default function CatalogPage({
         rows={ranked}
         view={view}
         rowKey={({ g }) => g.id}
-        render={({ g, rank }, index) => (
-          <RankingRow {...rowProps(g, index)} rank={rank} metric={metric} top={max} />
+        render={(row, index) => (
+          <RankingRow {...rowProps(row, index)} rank={row.rank} metric={metric} top={max} />
         )}
       />
     </>
@@ -204,10 +210,17 @@ export default function CatalogPage({
           pick={setMetric}
         />
       }
+      style={
+        ranking
+          ? valueRoom(
+              rows.map(({ g }) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })),
+            )
+          : undefined
+      }
       conditions={conditions}
       base={ranking ? baseChip : undefined}
       rows={rows}
-      listed={rows.map((g) => g.id)}
+      listed={rows.map(({ g }) => rowId(g))}
       choice={choice}
       chosen={chosenItems}
       found={allRows.length > 0}
@@ -219,7 +232,7 @@ export default function CatalogPage({
           if (ranking) catalog.resetRanking()
         },
       }}
-      comparable={cardsOf}
+      comparable={(ids) => catalog.rowsOf(ids).map(({ g }) => g)}
       compare={compareCards}
       share={shareTicked}
     >

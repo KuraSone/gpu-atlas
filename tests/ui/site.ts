@@ -2,7 +2,7 @@ import { expect, test as base, type Page } from '@playwright/test'
 
 export const pages = { compute: 0, games: 1, library: 2, dies: 3, compare: 4 }
 export type PageName = keyof typeof pages
-export const pageNames = Object.keys(pages) as PageName[]
+export const pageNames = ['compute', 'games', 'library', 'dies'] as const
 
 export async function openPage(page: Page, name: PageName) {
   const tab = page.locator('nav button').nth(pages[name])
@@ -44,8 +44,11 @@ export const still = (page: Page) =>
 export const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 /** Opens the site before every test, and fails the test on any error of the page. */
-export const test = base.extend({
-  page: async ({ page }, use) => {
+export const test = base.extend<{ comparing: boolean }>({
+  /** Shows the comparison, which readers do not see for now. */
+  comparing: [false, { option: true }],
+  page: async ({ page, comparing }, use) => {
+    if (comparing) await page.addInitScript(() => localStorage.setItem('gpu-atlas.hidden', 'true'))
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     // The page moves its filters between a column and a sheet a moment after the window has changed.

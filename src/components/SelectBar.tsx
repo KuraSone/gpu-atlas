@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Eye, EyeOff, Scale, X } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
+import { comparing } from '../catalog/sections'
 import { everything, type Shown } from '../catalog/shown'
 import { maxPicked } from '../catalog/usePicked'
 import { addLayer } from '../lib/navigation'
@@ -71,16 +72,20 @@ export default function SelectBar({
   const actions: Action[] = [
     { label: '只看', icon: <Eye />, ...view(true) },
     { label: '不看', icon: <EyeOff />, ...view(false) },
-    {
-      label: '对比',
-      icon: <Scale />,
-      run: () => {
-        stop()
-        compare(cards)
-      },
-      disabled: !fits,
-      title: '选 2 到 4 款有规格资料的显卡来对比',
-    },
+    ...(comparing
+      ? [
+          {
+            label: '对比',
+            icon: <Scale />,
+            run: () => {
+              stop()
+              compare(cards)
+            },
+            disabled: !fits,
+            title: '选 2 到 4 款有规格资料的显卡来对比',
+          },
+        ]
+      : []),
   ]
   // What is left of the list when cards are left out or none is ticked. Otherwise the ticked ones.
   const rest = !chosen.length || (limited && !shown.only)

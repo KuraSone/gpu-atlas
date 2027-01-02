@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import { everything, hideFrom, unchoose, type Shown } from '../catalog/shown'
 import { useSelection, type Selection } from './useSelection'
 
@@ -15,6 +15,10 @@ export type Choice = {
   showAll: () => void
 }
 
+/** The ids that one row stands for. Its first id names it. It has to be stable. */
+type Alike = (id: string) => string[]
+const alone: Alike = (id) => [id]
+
 /** `setShown` has to be stable. `key` and `place` name the list whose ticks are kept. */
 export function useChoice(
   key: string,
@@ -22,18 +26,29 @@ export function useChoice(
   shown: Shown,
   setShown: (next: (prev: Shown) => Shown) => void,
   exists: (id: string) => boolean,
-): Choice {
-  const selection = useSelection(key, place, shown, exists)
-  const { toggle } = selection
-  const hide = useCallback((id: string) => setShown((prev) => hideFrom(prev, id)), [setShown])
+  alike = alone,
+): Choice & { ticked: Set<string> | undefined } {
+  const ticks = useSelection(key, place, shown, exists, alike)
+  const { ids, set, toggle } = ticks
+  const hide = useCallback(
+    (id: string) => setShown((prev) => alike(id).reduce(hideFrom, prev)),
+    [setShown, alike],
+  )
+  // Every card of a row is kept, as another list may show them apart. The list itself only knows its rows.
+  const rowsOf = (ids: Iterable<string>) => new Set([...ids].map((id) => alike(id)[0]!))
+  const cardsOf = (ids: string[]) => [...new Set(ids.flatMap(alike))]
   return {
-    shown,
-    selection,
+    shown: useMemo(
+      () => ({ ...shown, ids: [...new Set(shown.ids.map((id) => alike(id)[0]!))] }),
+      [shown, alike],
+    ),
+    selection: { ...ticks, ids: ids && rowsOf(ids), set: (ids) => set(cardsOf(ids)) },
+    ticked: ids,
     hide,
     // A limited list follows every tick at once.
     tick: shown.ids.length ? hide : toggle,
-    remove: (id) => setShown((prev) => unchoose(prev, id)),
-    apply: (next) => setShown(() => next),
+    remove: (id) => setShown((prev) => alike(id).reduce(unchoose, prev)),
+    apply: (next) => setShown(() => ({ ...next, ids: cardsOf(next.ids) })),
     showAll: () => setShown(() => everything),
   }
 }

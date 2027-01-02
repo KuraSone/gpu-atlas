@@ -340,7 +340,9 @@ export async function prepareCatalog() {
           assert((g.values[metric] ?? 0) <= full, g.id + ' exceeds ' + g.codenames[0] + ' ' + key)
       }
     }
-    const columns = [...new Set([...read('catalog/display').visibleKeys, ...at(cardFields, 'shaders')])]
+    const columns = [
+      ...new Set([...read('catalog/display').visibleKeys, 'power_w', ...at(cardFields, 'shaders')]),
+    ]
     const listed = JSON.stringify(snapshot.packListed(gpus, columns))
     const details = JSON.stringify(snapshot.packDetails(gpus, columns))
     const restored = snapshot.restoreListed(JSON.parse(listed))

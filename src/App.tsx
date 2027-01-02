@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import display from '../data/catalog/display.json'
 import { gpus, type ListedGPU } from './catalog/data'
-import { sections } from './catalog/sections'
+import { comparing, sections, tabs } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
 import { maxPicked, usePicked } from './catalog/usePicked'
 import BackToTop from './components/BackToTop'
@@ -47,6 +47,8 @@ function savedUnits() {
   return units
 }
 
+const none: ListedGPU[] = []
+
 // Holds the state that outlives a page change. Each page lives in its own component.
 export default function App({ language }: { language: Language }) {
   const [page, setPage] = useState<number>(initialPage)
@@ -89,7 +91,8 @@ export default function App({ language }: { language: Language }) {
     document.title = 'GPU Atlas · ' + title
   }, [title])
 
-  const { picked, toggle, clear, compare } = usePicked()
+  const { picked: kept, toggle, clear, compare } = usePicked()
+  const picked = comparing ? kept : none
   const catalog = useCatalog(page, compact)
   const [fullscreenOn, toggleFullscreen] = useFullscreen(compact)
   const fullscreen =
@@ -118,21 +121,26 @@ export default function App({ language }: { language: Language }) {
     compare(cards)
     go(sections.compare)
   }
+  const rowOf = (g: ListedGPU) => catalog.rows.find(({ cards }) => cards.includes(g))
   const actionsOf = (g: ListedGPU): CardAction[] => {
     const inComparison = picked.includes(g)
     const full = !inComparison && picked.length >= maxPicked
     return [
-      ...((page === sections.compute || page === sections.library) && catalog.rows.includes(g)
+      ...((page === sections.compute || page === sections.library) && rowOf(g)
         ? [{ label: '隐藏', icon: EyeOff, run: () => catalog.choice.hide(g.id) }]
         : []),
       ...(ranks ? [baseAction(g === base, () => setBase(g === base ? undefined : g))] : []),
-      {
-        label: inComparison ? '取消对比' : full ? '对比已满' : '加入对比',
-        ...(full && { title: '最多对比 4 款显卡' }),
-        icon: inComparison ? Minus : Plus,
-        disabled: full,
-        run: () => toggle(g),
-      },
+      ...(comparing
+        ? [
+            {
+              label: inComparison ? '取消对比' : full ? '对比已满' : '加入对比',
+              ...(full && { title: '最多对比 4 款显卡' }),
+              icon: inComparison ? Minus : Plus,
+              disabled: full,
+              run: () => toggle(g),
+            },
+          ]
+        : []),
     ]
   }
   const shared = { english, compact, show, picked, compareCards, fullscreen, toggleFullscreen }
@@ -194,14 +202,21 @@ export default function App({ language }: { language: Language }) {
         </Measure>
         <PageTurn
           main={main}
-          tab={display.tabs.indexOf(page)}
-          tabs={display.tabs.length}
+          tab={tabs.indexOf(page)}
+          tabs={tabs.length}
           slides={slides}
-          open={(tab) => turnTo(at(display.tabs, tab))}
-          settled={(tab) => openPage(at(display.tabs, tab))}
+          open={(tab) => turnTo(at(tabs, tab))}
+          settled={(tab) => openPage(at(tabs, tab))}
         />
         {!fullscreen && <BackToTop t={t} />}
-        <Dialogs page={page} actionsOf={actionsOf} t={t} nameOf={nameOf} subtitle={subtitle} />
+        <Dialogs
+          page={page}
+          actionsOf={actionsOf}
+          versionsOf={(g) => (page === sections.compute && rowOf(g)?.cards) || [g]}
+          t={t}
+          nameOf={nameOf}
+          subtitle={subtitle}
+        />
       </div>
     </Measure>
   )

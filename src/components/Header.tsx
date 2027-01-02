@@ -4,12 +4,12 @@ import { useSlidingMark } from '../lib/motion'
 import { useTheme, type Theme } from '../lib/theme'
 import { GalleryHorizontal, Info, ListX, Moon, Sun, SunMoon } from 'lucide-react'
 import display from '../../data/catalog/display.json'
-import { sections } from '../catalog/sections'
+import { comparing, sections, tabs } from '../catalog/sections'
 import { maxPicked } from '../catalog/usePicked'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 
-const { names, tabs } = display
+const { names } = display
 const themes: Record<Theme, { label: string; Icon: typeof Sun }> = {
   system: { label: '主题：跟随系统', Icon: SunMoon },
   light: { label: '主题：浅色', Icon: Sun },
@@ -89,16 +89,18 @@ export default function Header({
         </nav>
         <div className="header-tools ml-auto flex items-center gap-1">
           {/* Keeps its place while there is nothing to clear, so the first card picked moves nothing. */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className={'clear-picked' + (pickedCount ? '' : ' invisible')}
-            aria-label={t('清空对比')}
-            onClick={clearPicked}
-          >
-            <ListX />
-            <span>{t('清空对比')}</span>
-          </Button>
+          {comparing && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className={'clear-picked' + (pickedCount ? '' : ' invisible')}
+              aria-label={t('清空对比')}
+              onClick={clearPicked}
+            >
+              <ListX />
+              <span>{t('清空对比')}</span>
+            </Button>
+          )}
           <Button variant="ghost" size="sm" className="info" aria-label={t('数据说明')} onClick={showInfo}>
             <Info />
             <span>{t('数据说明')}</span>

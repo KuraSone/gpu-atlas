@@ -1,5 +1,6 @@
 import display from '../../data/catalog/display.json'
-import { categories, type ListedGPU } from '../catalog/data'
+import { categories } from '../catalog/data'
+import type { Row } from '../catalog/sameFigure'
 import { at } from '../lib/at'
 import type { ShareData } from '../lib/shareImage'
 import { chipName, metrics, textsFor, type useMeasure } from './gpuDisplay'
@@ -16,7 +17,7 @@ export function catalogImage({
   english,
   measure: { fmt, metricTitle },
 }: {
-  rows: ListedGPU[]
+  rows: Row[]
   max: number
   ranking: boolean
   title: string
@@ -33,7 +34,7 @@ export function catalogImage({
       sections: [
         {
           labels: [t(display.model), ...specs.map((k) => metricTitle(t, k))],
-          rows: rows.map((g) => ({
+          rows: rows.map(({ g }) => ({
             id: g.id,
             name: nameOf(g),
             detail: chipName(g) + ' · ' + subtitle(g),
@@ -51,10 +52,10 @@ export function catalogImage({
           t(display.model),
           baseLabel ? `${t(at(metrics, metric))} (${baseLabel})` : metricTitle(t, metric),
         ],
-        rows: rows.map((g, i) => ({
+        rows: rows.map(({ g, detail }, i) => ({
           id: g.id,
           name: nameOf(g),
-          detail: subtitle(g),
+          detail: subtitle({ detail }),
           cells: [t(fmt(g, metric))],
           color: g.category,
           rank: String(i + 1).padStart(2, '0'),

@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { X } from 'lucide-react'
 import { dialogMotion } from '@/lib/dialogMotion'
+import { schedule as settleAddress } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 const Dialog = DialogPrimitive.Root
@@ -30,6 +31,7 @@ function DialogContent({
   /** The end of the address while the dialog is open, for one that can be linked to. */
   route?: string
 }) {
+  React.useEffect(settleAddress, [route])
   return (
     <DialogPortal container={container}>
       <DialogOverlay />

@@ -1,13 +1,15 @@
 import type { Page } from '@playwright/test'
 import { expect, openPage, pageNames, pages, test, type PageName, pause, still } from './site'
 
+test.use({ comparing: true })
+
 for (const width of [390, 1280])
   test('a new page pushes the last one out from the side of its tab, at ' + width, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width, height: 844 })
     // Every page is loaded before it counts.
     await page.locator('.slides').click()
-    for (const name of pageNames) await openPage(page, name)
+    for (const name of [...pageNames, 'compare'] as const) await openPage(page, name)
     const turn = (name: PageName) =>
       page.evaluate(async (index) => {
         document.querySelectorAll<HTMLElement>('nav button')[index]!.click()
@@ -85,7 +87,7 @@ for (const width of [390, 1280])
 test('nothing is added or drawn anew while a page slides, and the rest follows', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('.slides').click()
-  for (const name of pageNames) await openPage(page, name)
+  for (const name of [...pageNames, 'compare'] as const) await openPage(page, name)
   for (const name of ['library', 'compute', 'games', 'dies'] as const) {
     const seen = await page.evaluate(async (index) => {
       const rows = () => document.querySelectorAll('main :is(.item, tbody tr)').length
@@ -226,7 +228,7 @@ test.describe('a finger', () => {
   })
 
   test('catches a page on its way, and can send it back', async ({ page }) => {
-    for (const name of pageNames) await openPage(page, name)
+    for (const name of [...pageNames, 'compare'] as const) await openPage(page, name)
     await page.evaluate(async (i) => {
       document.querySelectorAll<HTMLElement>('nav button')[i]!.click()
       while (document.querySelector('main')!.getBoundingClientRect().left < -200)
@@ -255,7 +257,7 @@ test('a page that is sent elsewhere on its way keeps its speed', async ({ page }
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 844 })
   await page.locator('.slides').click()
-  for (const name of pageNames) await openPage(page, name)
+  for (const name of [...pageNames, 'compare'] as const) await openPage(page, name)
   await openPage(page, 'compute')
   const speeds = await page.evaluate(async () => {
     const main = document.querySelector('main')!

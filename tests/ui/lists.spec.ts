@@ -1,19 +1,11 @@
 import { expect, openPage, test, still } from './site'
-import { cards, switchLanguage, onCard, boxOf } from './steps'
+import { everyType, cards, switchLanguage, onCard, boxOf } from './steps'
 
-test('the compute ladder opens on NVIDIA cards, the library on all', async ({ page }) => {
-  const checked = page.locator('aside').getByRole('checkbox', { checked: true })
-  const vendor = page.locator('.facet .option', { hasText: 'NVIDIA' }).first()
-  const count = async () => Number(await page.locator('.toolbar h2 > :last-child').innerText())
-  await expect(checked).toHaveCount(1)
-  await expect(checked).toHaveAccessibleName('NVIDIA')
-  const nvidia = await count()
-  await vendor.click()
-  await expect.poll(count).toBeGreaterThan(nvidia)
-  await vendor.click()
-  await expect.poll(count).toBe(nvidia)
+test.use({ comparing: true })
+
+test('the library opens on all cards', async ({ page }) => {
   await openPage(page, 'library')
-  await expect(checked).toHaveCount(0)
+  await expect(page.locator('aside').getByRole('checkbox', { checked: true })).toHaveCount(0)
 })
 
 test('the ladder lists only vendors with figures for the metric', async ({ page }) => {
@@ -22,7 +14,9 @@ test('the ladder lists only vendors with figures for the metric', async ({ page 
   await expect(vendor('AMD')).toBeVisible()
   await expect(vendor('Cambricon')).toHaveCount(0)
   await expect(vendor('PlayStation')).toHaveCount(0)
+  await everyType(page)
   await metric('BF16')
+  await vendor('全选').click()
   await vendor('Cambricon').click()
   const search = page.locator('.search-field input')
   await search.fill('MLU370')
@@ -305,9 +299,6 @@ for (const width of [320, 390, 780, 1000, 1280])
             .filter(
               (e) =>
                 e.getBoundingClientRect().top < e.closest('.row')!.getBoundingClientRect().top + 1 ||
-                // No name runs into its value.
-                e.getBoundingClientRect().right >
-                  e.closest('.row')!.querySelector('.chart strong')!.getBoundingClientRect().left ||
                 [...e.querySelectorAll('b, small')].some(
                   (text) =>
                     text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 2,
@@ -323,33 +314,43 @@ for (const width of [320, 390, 780, 1000, 1280])
   })
 
 for (const width of [390, 1280])
-  test('the name, its details and the value share a line above a slim bar, at ' + width, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 })
-    for (const name of ['compute', 'games'] as const) {
-      await openPage(page, name)
-      const row = page.locator('.ranking-row').first()
-      const box = async (part: string) => (await row.locator(part).boundingBox())!
-      const [title, detail, bar, value, metric] = [
-        await box('.name b'),
-        await box('.name small'),
-        await box('.chart i'),
-        await box('.chart strong'),
-        (await page.locator('.headings > :nth-child(3)').boundingBox())!,
-      ]
-      const middle = ({ y, height }: typeof title) => y + height / 2
-      expect(detail.x).toBeGreaterThan(title.x + title.width)
-      for (const other of [detail, value]) expect(Math.abs(middle(other) - middle(title))).toBeLessThan(3)
-      // The values stand below the name of the metric.
-      expect(Math.abs(value.x + value.width - metric.x - metric.width)).toBeLessThan(2)
-      expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
-      expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
-      // Close to its own bar, clearly apart from the next card.
-      const next = (await page.locator('.ranking-row .name b').nth(1).boundingBox())!
-      const within = bar.y - title.y - title.height
-      expect(next.y - bar.y - bar.height).toBeGreaterThan(1.5 * within)
-      expect((await row.boundingBox())!.height).toBeLessThanOrEqual(52)
-    }
-  })
+  test(
+    'the name and its details stand above a slim bar with its value right behind it, at ' + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const name of ['compute', 'games'] as const) {
+        await openPage(page, name)
+        const row = page.locator('.ranking-row').first()
+        const box = async (part: string) => (await row.locator(part).boundingBox())!
+        const [title, detail, bar, value] = [
+          await box('.name b'),
+          await box('.name small'),
+          await box('.chart i'),
+          await box('.chart strong'),
+        ]
+        const middle = ({ y, height }: typeof title) => y + height / 2
+        expect(detail.x).toBeGreaterThan(title.x + title.width)
+        expect(Math.abs(middle(detail) - middle(title))).toBeLessThan(3)
+        expect(Math.abs(middle(value) - middle(bar))).toBeLessThan(2)
+        expect(value.y).toBeGreaterThan(title.y + title.height - 1)
+        for (const other of await page
+          .locator('.ranking-row .chart')
+          .all()
+          .then((all) => all.slice(0, 12))) {
+          const end = (await other.locator('i').boundingBox())!
+          const figure = (await other.locator('strong').boundingBox())!
+          expect(Math.abs(figure.x - end.x - end.width - 10)).toBeLessThan(1)
+        }
+        expect(Math.abs(bar.x - title.x)).toBeLessThan(1)
+        expect(bar.y).toBeGreaterThan(title.y + title.height - 1)
+        // Close to its own bar, clearly apart from the next card.
+        const next = (await page.locator('.ranking-row .name b').nth(1).boundingBox())!
+        const within = bar.y - title.y - title.height
+        expect(next.y - bar.y - bar.height).toBeGreaterThan(1.5 * within)
+        expect((await row.boundingBox())!.height).toBeLessThanOrEqual(52)
+      }
+    },
+  )
 
 test('a long list draws only the rows near the screen, and the others in time', async ({ page }) => {
   await openPage(page, 'library')

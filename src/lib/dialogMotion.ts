@@ -108,7 +108,12 @@ export function dialogMotion(dialog: HTMLElement | null) {
   // By the time the dialog leaves, its overlay is gone.
   const overlay = dialog.previousElementSibling
   const close = () => dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.click()
-  const removeLayer = addLayer({ close, route: dialog.dataset.route })
+  const removeLayer = addLayer({
+    close,
+    get route() {
+      return dialog.dataset.route
+    },
+  })
   const listeners = new AbortController()
   pull(dialog, listeners.signal)
   if (!reduced.matches && !replaced) {

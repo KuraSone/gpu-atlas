@@ -1,6 +1,8 @@
 import type { CDPSession, Page } from '@playwright/test'
 import { expect, openPage, test, type PageName } from './site'
 
+test.use({ comparing: true })
+
 // Clicks one button of every kind, on every page and in whatever opens, on a processor four times slower than this one.
 // Nobody has to list a new button here. The time runs until the next picture is on the screen.
 const budget = 350

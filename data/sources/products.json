@@ -361,7 +361,7 @@
   },
   {
     "id": "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7",
-    "name": "RTX PRO 6000 Max-Q Workstation Edition",
+    "name": "RTX PRO 6000 Max-Q",
     "category": "workstation",
     "form": "desktop"
   },
@@ -397,7 +397,7 @@
   },
   {
     "id": "rtx-pro-4000-blackwell-sff-edition-desktop-24gb-gddr7",
-    "name": "RTX PRO 4000 SFF Edition",
+    "name": "RTX PRO 4000 SFF",
     "category": "workstation",
     "form": "desktop"
   },
@@ -3040,13 +3040,13 @@
   },
   {
     "id": "radeon-vega-frontier-edition-liquid-cooled-desktop-16gb-hbm2",
-    "name": "Radeon Vega Frontier Edition (Liquid Cooled)",
+    "name": "Vega Frontier Liquid Cooled",
     "category": "workstation",
     "form": "desktop"
   },
   {
     "id": "radeon-vega-frontier-edition-air-cooled-desktop-16gb-hbm2",
-    "name": "Radeon Vega Frontier Edition (Air Cooled)",
+    "name": "Vega Frontier Air Cooled",
     "category": "workstation",
     "form": "desktop"
   },
@@ -5838,13 +5838,13 @@
   },
   {
     "id": "quadro-fx-3600m-64-sp-laptop-0-5gb-gddr3",
-    "name": "Quadro FX 3600M (64 SP) 笔记本",
+    "name": "Quadro FX 3600M 64SP 笔记本",
     "category": "workstation",
     "form": "laptop"
   },
   {
     "id": "quadro-fx-3600m-96-sp-laptop-0-5gb-gddr3",
-    "name": "Quadro FX 3600M (96 SP) 笔记本",
+    "name": "Quadro FX 3600M 96SP 笔记本",
     "category": "workstation",
     "form": "laptop"
   },

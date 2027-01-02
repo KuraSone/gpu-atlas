@@ -5,9 +5,19 @@
     "adapter": "转接卡",
     "memory": "显存扩容",
     "legacy": "魔改版",
-    "alias": "魔改卡"
+    "alias": "魔改卡 Modified",
+    "unlocked": "Unlocked"
   },
   "searchAliases": {
+    "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": [
+      "RTX PRO 6000 Max-Q Workstation Edition"
+    ],
+    "radeon-vega-frontier-edition-liquid-cooled-desktop-16gb-hbm2": [
+      "Radeon Vega Frontier Edition Liquid Cooled"
+    ],
+    "radeon-vega-frontier-edition-air-cooled-desktop-16gb-hbm2": [
+      "Radeon Vega Frontier Edition Air Cooled"
+    ],
     "nintendo-switch-console-4gb-lpddr4": [
       "Switch 1",
       "Switch1",

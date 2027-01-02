@@ -121,11 +121,11 @@ function entry(
   const brand = gpu ? vendorOf(gpu) : model.brand
   if (!brand) throw Error('未登记品牌 ' + label)
   const note = repeated
-    ? '原图有多条同名成绩'
+    ? '有多条成绩'
     : (test === benchmarks.anomalyTest && device === 'laptop' && model.starved) ||
         // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
         (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6)
-      ? '显存不足，成绩异常'
+      ? '显存不足'
       : test === benchmarks.anomalyTest && model.nonRayTracing
         ? '非光追显卡，仅供参考'
         : model.average

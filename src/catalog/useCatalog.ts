@@ -1,4 +1,4 @@
-import { isModded } from './editions'
+import { isModded, unlockedFrom } from './editions'
 import { Form } from './forms'
 import { scopeOf } from './cardDetail'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -63,6 +63,7 @@ function searchText(g: ListedGPU) {
           ' ' +
           mod
         : '',
+      unlockedFrom(g) ? modifiedSearch.unlocked : '',
     ].join(' '),
   )
 }

@@ -1,6 +1,38 @@
 import { devices, type Locator } from '@playwright/test'
+import { withModules } from '../../scripts/server.mts'
 import { expect, openPage, pageNames, still, test } from './site'
 import { boxOf, switchLanguage } from './steps'
+
+test('the name and memory of every card share one line on a phone', async ({ page }) => {
+  await page.setViewportSize(devices['iPhone X'].viewport)
+  const { cards, scored } = await withModules(async (load) => {
+    const { gpus } = await load('/src/catalog/assemble.ts')
+    const { scores } = await load('/src/catalog/games.ts')
+    const { modelName } = await load('/src/i18n/index.ts')
+    const both = (name: string) => [name, modelName(name)]
+    return {
+      cards: gpus.flatMap((g) => both(g.name).map((name) => ({ name, detail: g.detail }))),
+      scored: scores.flatMap((s) => both(s.name).map((name) => ({ name, detail: '' }))),
+    }
+  })
+  expect(cards.length).toBeGreaterThan(0)
+  const name = page.locator('.ranking-row .name').first()
+  const wrapped = await name.evaluate(
+    (row, rows) => {
+      const [title, detail] = [row.querySelector('b')!, row.querySelector('small')!]
+      const oneLine = parseFloat(getComputedStyle(row).lineHeight) * 1.5
+      return rows
+        .filter((card) => {
+          title.textContent = card.name
+          detail.textContent = card.detail
+          return row.getBoundingClientRect().height > oneLine
+        })
+        .map((card) => card.name + ' ' + card.detail)
+    },
+    [...cards, ...scored],
+  )
+  expect(wrapped).toEqual([])
+})
 
 for (const model of ['iPhone X', 'iPhone X landscape'] as const)
   test.describe(model, () => {

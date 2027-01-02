@@ -183,6 +183,17 @@ test('modified cards are found by any of their names', () => {
     )
   }
 })
+
+test('unlocked cards are found by either word for them', () => {
+  const unlocked = gpus.filter(unlockedFrom).map((g) => g.id)
+  assert(unlocked.length > 0)
+  for (const query of ['解锁版', 'Unlocked'])
+    assert.deepEqual(
+      search(query).map((g) => g.id),
+      unlocked,
+      query,
+    )
+})
 // Naming the maker narrows the list, and full product names find the short catalog name.
 const search = (query: string) =>
   filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'fp32', false).rows

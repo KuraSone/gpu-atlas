@@ -1,9 +1,9 @@
 import type { GPU } from './baseCards'
 
-// A larger memory also takes some power and money.
+// A larger memory also takes some power and money, and can come out on another day.
 const free = new Set<string>(['memory_gb', 'power_w', 'msrp'])
 
-/** Everything recorded of a card but the size of its memory. What is missing on one side only tells two cards apart. */
+/** Every figure of a card but the size of its memory, with its name, form and chips. What is missing on one side only tells two cards apart. */
 const restOf = (g: GPU) =>
   JSON.stringify([
     g.name,

@@ -1,5 +1,5 @@
 import { isModded } from './editions'
-import type { Field } from './fields'
+import { isMetric, type Field } from './fields'
 import { Status } from './status'
 import type { GPU } from './data'
 import { classifySource, type SourceCategory } from './sourceCategories'
@@ -57,13 +57,21 @@ type Entry = {
   sources: string[]
   formula?: string
 }
+/** What no entry may say, whoever writes it. The rest of the site relies on that. */
+function contradiction(key: Field, { value, status, formula }: Entry) {
+  const blank = status === Status.not_applicable || status === Status.unpublished
+  if ((value === null) !== blank) return '无效空值'
+  if (value !== null && isMetric(key) !== (typeof value === 'number')) return '规格类型不符'
+  if (typeof value === 'number' && !(Number.isFinite(value) && value > 0)) return '无效规格'
+  if (formula && status !== Status.derived) return '公式只能用于计算值'
+}
 type Writable<T> = { -readonly [K in keyof T]: T[K] }
 
 export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = Policy.fill) {
   const { value, status, sources, formula } = entry
   if (!mayWrite[policy](g, key)) return false
-  if (value === null && (status !== Status.not_applicable || currentValue(g, key) != null))
-    throw Error('无效空值 ' + g.id + ' ' + key)
+  const wrong = contradiction(key, entry) ?? (value === null && currentValue(g, key) != null && '无效空值')
+  if (wrong) throw Error(wrong + ' ' + g.id + ' ' + key)
   const state: Writable<GPU['state']> = g.state
   const evidence: Writable<GPU['evidence']> = g.evidence
   if (key === 'codename') {
@@ -72,7 +80,6 @@ export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = Pol
     const attrs: Writable<NonNullable<GPU['attrs']>> = (g.attrs ??= {})
     attrs[key] = value
   } else if (value !== null) {
-    if (!Number.isFinite(value)) throw Error('无效规格 ' + g.id + ' ' + key)
     const values: Writable<GPU['values']> = g.values
     values[key] = value
   }

@@ -11,7 +11,7 @@ import { nameMemoryVersions } from './memoryVersions'
 import { applyChipSpecs } from './chipSpecs'
 import { completeSpecs } from './completeSpecs'
 import { dSeriesTf32Ids, sharedFp32Ids } from './derivedPeaks'
-import { isAttribute, isMetric, visibleKeys, type ByField } from './fields'
+import { isAttribute, isMetric, visibleKeys, type ByField, type Metric } from './fields'
 import { entriesOf } from '../lib/keys'
 import { intelSpecs } from './intelSpecs'
 import { legacySpecs } from './legacySpecs'
@@ -19,11 +19,11 @@ import { resolveSource, resolveSources } from './links'
 import { measuredSpecs } from './measuredSpecs'
 import { moddedCards, originalByMod } from './moddedCards'
 import { inGroup } from './modelPatterns'
-import { nvidiaRules, ratesOf } from './nvidia'
+import { capabilityOf, nvidiaRules, ratesOf } from './nvidia'
 import { preferOfficial } from './officialSpecs'
 import { boardOverrides } from './productSpecs'
 import { renderingEvidence } from './rendering'
-import { setCategory, writeSpec, Policy } from './specWriter'
+import { inputSources, setCategory, writeSpec, Policy } from './specWriter'
 import { tensorSpecs } from './tensorSpecs'
 import { unlockedCards } from './unlockedCards'
 import { videoOutputFor } from './videoOutputs'
@@ -153,6 +153,26 @@ function matchSameClock(g: GPU) {
     if (written && category) setCategory(g, 'fp32', category)
   }
 }
+/** Repeats a calculation whose input has changed since, with the sources that the input has now. */
+function recalculate(g: GPU, key: Metric, input: Metric, factor: number, link: 'sparse' | 'paper') {
+  const formula = at(g.calculations!, key)
+  const source = resolveSource(at(capabilityOf(g)!.sources, link))
+  writeSpec(
+    g,
+    key,
+    {
+      value: +(g.values[input]! * factor).toFixed(6),
+      status: Status.derived,
+      sources: inputSources(g, [input, 'cc'], source),
+      formula,
+    },
+    Policy.override,
+  )
+}
+function refreshSparseTf32(g: GPU) {
+  if (g.calculations?.tf32_sparse === say('formula.sparse'))
+    recalculate(g, 'tf32_sparse', 'tf32', 2, 'sparse')
+}
 // Equal BF16 and FP16 peaks share the official category of either one.
 function shareOfficialCategory(g: GPU) {
   const { values, sourceCategories } = g
@@ -176,6 +196,9 @@ function inheritFp32(g: GPU) {
     },
     Policy.override,
   )
+  const { fp64 } = capabilityOf(g)!
+  if (fp64 && g.calculations?.fp64 === say('formula.officialFp64', fp64))
+    recalculate(g, 'fp64', 'fp32', 1 / fp64, 'paper')
 }
 // Runs after the last correction, so replaced evidence cannot leak into exports.
 function collectSources(g: GPU) {
@@ -195,7 +218,14 @@ export const gpus: GPU[] = [...standard.map(enrich), ...moddedCards().map(enrich
   .map(tensorSpecs)
   .map(measuredSpecs)
 // Each step reads what the earlier ones wrote on every card.
-for (const step of [addOutputs, addLimitedTf32, matchSameClock, shareOfficialCategory, inheritFp32])
+for (const step of [
+  addOutputs,
+  addLimitedTf32,
+  matchSameClock,
+  refreshSparseTf32,
+  shareOfficialCategory,
+  inheritFp32,
+])
   gpus.forEach(step)
 gpus.push(...unlockedCards(gpus))
 for (const step of [collectSources, labelBlanks]) gpus.forEach(step)

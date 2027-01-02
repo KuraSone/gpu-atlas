@@ -18,7 +18,7 @@ const extras: ((g: GPU) => string)[] = [
 const sizeOf = (g: GPU) => g.mem.replace(/ GB.*/, 'GB')
 /** The size of the memory stands beside the name, which need not repeat it. */
 export function shortenNames(cards: GPU[]) {
-  for (const g of cards) g.name = g.name.replace(new RegExp(' ' + sizeOf(g) + '\\b'), '')
+  for (const g of cards) if (g.mem) g.name = g.name.replace(new RegExp(' ' + sizeOf(g) + '\\b'), '')
 }
 
 /** The line beside a name: the size of the memory, and no more than it takes to tell the cards of one name apart. */

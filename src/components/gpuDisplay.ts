@@ -105,7 +105,7 @@ export function valueRoom(rows: { value: string; ratio: number }[]) {
   const longest = new Map<number, number>()
   for (const { value, ratio } of rows) {
     const digits = digitsIn(value)
-    longest.set(digits, Math.max(longest.get(digits) ?? 0.5, Math.min(1, ratio)))
+    longest.set(digits, Math.max(longest.get(digits) ?? 0.5, ratio))
   }
   const ends = [...longest].map(([digits, ratio]) => `(100% - 0.625rem - ${digits}ch) / ${ratio}`)
   return { '--end': `min(${ends.join() || '100%'})` } as CSSProperties

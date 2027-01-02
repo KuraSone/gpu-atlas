@@ -147,18 +147,6 @@
   font-weight: inherit;
   white-space: nowrap;
 }
-/* Two slanted cuts near its end: this bar would be longer on the scale of the others. */
-.chart .broken,
-.fs-rows .fs-bar .broken {
-  mask: linear-gradient(
-    110deg,
-    #000 calc(100% - 3rem),
-    transparent 0 calc(100% - 3rem + 4px),
-    #000 0 calc(100% - 3rem + 11px),
-    transparent 0 calc(100% - 3rem + 15px),
-    #000 0
-  );
-}
 sup {
   color: var(--green);
   margin-left: 2px;

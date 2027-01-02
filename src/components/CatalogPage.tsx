@@ -1,5 +1,4 @@
 import { at } from '../lib/at'
-import { scaleEnd } from '../lib/scale'
 import { useCallback, useMemo } from 'react'
 import display from '../../data/catalog/display.json'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
@@ -104,7 +103,7 @@ export default function CatalogPage({
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
     const rows = catalog.rowsOf(ids)
-    const max = scaleEnd(rows.map(({ g }) => g.values[metric] ?? 0).sort((a, b) => b - a))
+    const max = Math.max(0, ...rows.map(({ g }) => g.values[metric] ?? 0))
     const title = t(at(display.titles, page))
     return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   }

@@ -3,11 +3,10 @@ import { boxOf, figure } from './steps'
 
 test('the scale of the fullscreen columns follows the unit', async ({ page }) => {
   await page.locator('.units').getByRole('button', { name: 'GFLOPS' }).click()
-  const value = await page.locator('.ranking-row .chart strong').nth(1).innerText()
+  const value = await page.locator('.ranking-row .chart strong').first().innerText()
   await page.locator('.tool.expand').click()
   await page.getByRole('button', { name: '横向展示' }).click()
   const last = figure(await page.locator('.fs-grid span').last().innerText())
-  // The first one reaches beyond the scale.
   expect(last).toBeGreaterThan(figure(value) / 2)
   expect(last).toBeLessThanOrEqual(figure(value))
 })

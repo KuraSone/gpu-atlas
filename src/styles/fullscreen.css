@@ -230,16 +230,6 @@ button.fs-entry:hover b {
   border-radius: var(--r-end) var(--r-end) 0 0;
   background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 45%, var(--card)));
 }
-.fs-columns .fs-bar .broken {
-  mask: linear-gradient(
-    160deg,
-    #000 2rem,
-    transparent 0 calc(2rem + 4px),
-    #000 0 calc(2rem + 11px),
-    transparent 0 calc(2rem + 15px),
-    #000 0
-  );
-}
 .fs-meta {
   flex: none;
   height: var(--meta);

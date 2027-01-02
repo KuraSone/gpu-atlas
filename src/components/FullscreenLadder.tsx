@@ -13,7 +13,7 @@ type Item = {
   name: string
   detail: string
   value: string
-  // The bar length, from 0 to 1. Beyond the end of the scale it is more.
+  // The bar length, from 0 to 1.
   ratio: number
   // A category or brand. It names the colour class and an entry of `groups`.
   group: string
@@ -107,7 +107,7 @@ export default function FullscreenLadder({
   title: string
   unit: string
   items: Item[]
-  /** The figure at the end of the scale, as it is shown. */
+  /** The figure of the longest bar, as it is shown. */
   top: number
   percent: boolean
   view: string

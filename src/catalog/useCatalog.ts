@@ -11,7 +11,6 @@ import { sections, tabs } from './sections'
 import { everything, keepShown, restoreShown, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
-import { scaleEnd } from '../lib/scale'
 import { load, save } from '../lib/stored'
 import { useChoice } from '../lib/useChoice'
 import { useFilters } from '../lib/useFilters'
@@ -247,10 +246,7 @@ export function useCatalog(page: number, compact: boolean) {
     [allRows, shown, alike],
   )
   const chosen = useMemo(() => mergeRows(cardsOf(shown.ids), alike), [shown, alike])
-  const max = useMemo(() => {
-    const figures = ranking ? rows.map(({ g }) => g.values[key] ?? 0) : []
-    return scaleEnd(asc ? figures.reverse() : figures)
-  }, [ranking, rows, key, asc])
+  const max = ranking ? (rows[asc ? rows.length - 1 : 0]?.g.values[key] ?? 0) : 0
   /** The rows of the list, or those of ticked cards, which a filter may leave out now. */
   const rowsOf = (ids: string[]) => {
     const listed = new Set(rows.flatMap((row) => row.cards.map((g) => g.id)))

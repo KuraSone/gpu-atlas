@@ -1,5 +1,5 @@
 import { expect, openPage, test, still } from './site'
-import { everyType, cards, switchLanguage, onCard, boxOf } from './steps'
+import { everyType, cards, switchLanguage, onCard, boxOf, figure } from './steps'
 
 test.use({ comparing: true })
 
@@ -401,14 +401,14 @@ for (const lang of ['zh-CN', 'en'] as const)
     await explained()
   })
 
-test('the first bar is broken when its figure is far above the others', async ({ page }) => {
-  const bars = page.locator('.ranking-row .chart i')
-  await expect(page.locator('.chart .broken')).toHaveCount(1)
-  await expect(bars.first()).toHaveClass(/broken/)
-  const [first, second] = [await boxOf(bars.first()), await boxOf(bars.nth(1))]
-  expect(second.width / first.width).toBeGreaterThan(0.85)
-  expect(second.width / first.width).toBeLessThan(1)
-  await page.locator('.metrics button', { hasText: 'TF32' }).click()
-  await page.locator('aside [data-slot=input]').fill('RTX 50')
-  await expect(page.locator('.chart .broken')).toHaveCount(0)
+test('every bar is as long as its figure says', async ({ page }) => {
+  const rows = (await page.locator('.ranking-row .chart').all()).slice(0, 8)
+  const lengths = await Promise.all(
+    rows.map(async (row) => [
+      (await boxOf(row.locator('i'))).width,
+      figure(await row.locator('strong').innerText()),
+    ]),
+  )
+  const [longest, highest] = lengths[0]!
+  for (const [length, value] of lengths) expect(length! / longest!).toBeCloseTo(value! / highest!, 2)
 })

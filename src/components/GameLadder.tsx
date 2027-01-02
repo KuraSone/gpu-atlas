@@ -1,4 +1,3 @@
-import { scaleEnd } from '../lib/scale'
 import { cn, wrapAfterDots } from '../lib/utils'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
@@ -90,7 +89,7 @@ export default function GameLadder({
   const sources = [...new Set((ranked.length ? ranked : pool).map((s) => s.source))].sort((a, b) =>
     b.charts.localeCompare(a.charts),
   )
-  const top = scaleEnd(ranked.map(({ score }) => score)) || 1
+  const top = ranked[0]?.score ?? 1
   const rankOf = ranksOf(ranked)
   const rows = view.asc ? ranked.toReversed() : ranked
   // The memory, or the architecture of a chip without its own. A power limit or the GPU cores are added, because one chip is ranked once for each.
@@ -146,7 +145,7 @@ export default function GameLadder({
     return gameImage({
       rows: view.asc ? cards.toReversed() : cards,
       rankOf: ranksOf(cards),
-      top: scaleEnd(cards.map(({ score }) => score)) || 1,
+      top: cards[0]?.score ?? 1,
       test: view.test,
       measure: baseLabel || measure,
       nameOf,

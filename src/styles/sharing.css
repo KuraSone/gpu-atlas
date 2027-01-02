@@ -1,5 +1,4 @@
 /* The preview on the left, what to show and what to do with it on the right. A phone stacks them. */
-.app .share-preview,
 .share-preview {
   width: min(56.25rem, 94vw);
 }
@@ -24,7 +23,6 @@
   --across: min(39rem, 94vw);
 }
 @media (width > 47.5rem) {
-  .app .share-preview.plain,
   .share-preview.plain {
     width: var(--across);
   }

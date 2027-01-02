@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/*.mts", "tests/**/*.ts"],
-  "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.mts", "tests/**/*.ts"],
+  "entry": ["src/main.tsx!", "vite.config.ts!", "scripts/*.mts!", "tests/**/*.ts"],
+  "project": ["src/**/*.{ts,tsx,css}!", "scripts/**/*.mts!", "tests/**/*.ts"],
   "ignoreExportsUsedInFile": true
 }

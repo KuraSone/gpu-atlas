@@ -47,9 +47,7 @@ export default function ChipDialog({
           {field.value}
           {field.status === Status.reference && <sup title={t('第三方参考')}>†</sup>}
           {category && (
-            <Badge variant="secondary" className={'source-tag ' + category}>
-              {t(sourceCategoryLabels[category])}
-            </Badge>
+            <Badge className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</Badge>
           )}
           {refs(field.sources)}
         </TableCell>
@@ -80,7 +78,7 @@ export default function ChipDialog({
                     <TableCell>
                       <ChipValue field={k} cell={cells[k]} t={t} withReason>
                         {cells[k].sourceCategory && (
-                          <Badge variant="secondary" className={'source-tag ' + cells[k].sourceCategory}>
+                          <Badge className={'source-tag ' + cells[k].sourceCategory}>
                             {t(sourceCategoryLabels[cells[k].sourceCategory])}
                           </Badge>
                         )}

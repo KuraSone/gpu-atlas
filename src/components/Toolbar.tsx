@@ -45,9 +45,7 @@ export default function Toolbar({
     <div className="toolbar flex items-center justify-between">
       <h2>
         <span className="toolbar-title">{title}</span>
-        <Badge variant="secondary" style={{ minWidth: `calc(${digits}ch + 14px)` }}>
-          {count}
-        </Badge>
+        <Badge style={{ minWidth: `calc(${digits}ch + 14px)` }}>{count}</Badge>
       </h2>
       {children}
       <div className="toolbar-actions flex gap-2">
@@ -55,7 +53,7 @@ export default function Toolbar({
           <Button variant="outline" className="tool filter-open" onClick={filter.open}>
             <SlidersHorizontal />
             {t('筛选条件')}
-            {filter.count > 0 && <Badge variant="secondary">{filter.count}</Badge>}
+            {filter.count > 0 && <Badge>{filter.count}</Badge>}
           </Button>
         )}
         {sort && (

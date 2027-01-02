@@ -19,11 +19,9 @@ export type Architecture = {
   ratioSource?: Record<RateClass, Sources>
   /** The peak that AI TOPS counts, with its link. */
   aiTops?: Record<RateClass, { field: Metric; source: string }>
-  sameClock?: boolean
   /** Links for the peaks of modified cards, by category. */
   modifiedSource?: { default: string } & Partial<Record<Category, string>>
   modifiedSparse?: boolean
-  modifiedFP64?: number
 }
 
 export type Arch = keyof typeof data

@@ -6,35 +6,22 @@ import { schedule as settleAddress } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 const Dialog = DialogPrimitive.Root
-const DialogPortal = DialogPrimitive.Portal
-
-function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return (
-    <DialogPrimitive.Overlay
-      data-slot="dialog-overlay"
-      className={cn('dialog-shade fixed inset-0 z-50', className)}
-      {...props}
-    />
-  )
-}
 
 function DialogContent({
   className,
   children,
-  closeLabel = 'Close',
-  container,
+  closeLabel,
   route,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  closeLabel?: string
-  container?: HTMLElement | null
+  closeLabel: string
   /** The end of the address while the dialog is open, for one that can be linked to. */
   route?: string
 }) {
   React.useEffect(settleAddress, [route])
   return (
-    <DialogPortal container={container}>
-      <DialogOverlay />
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay data-slot="dialog-overlay" className="dialog-shade fixed inset-0 z-50" />
       <DialogPrimitive.Content
         ref={dialogMotion}
         data-slot="dialog-content"
@@ -54,7 +41,7 @@ function DialogContent({
           <X className="size-4" />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
-    </DialogPortal>
+    </DialogPrimitive.Portal>
   )
 }
 
@@ -91,4 +78,4 @@ function DialogDescription({
   )
 }
 
-export { Dialog, DialogPortal, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription }
+export { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription }

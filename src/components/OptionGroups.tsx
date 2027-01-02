@@ -38,7 +38,7 @@ export default function OptionGroups<Id extends string>({
     const all = picked === list.length
     const others = selected.filter((id) => !list.includes(id))
     return (
-      <div className="arch-group" key={group}>
+      <div key={group}>
         <div className={cn('arch-head', all && 'active')}>
           <FilterOption
             className="arch-parent"
@@ -65,7 +65,7 @@ export default function OptionGroups<Id extends string>({
   return (
     <>
       {groups}
-      {rest.length > 0 && <div className="arch-group">{rest.map(render)}</div>}
+      {rest.length > 0 && <div>{rest.map(render)}</div>}
     </>
   )
 }

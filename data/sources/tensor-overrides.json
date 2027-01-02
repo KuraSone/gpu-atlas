@@ -10,18 +10,6 @@
     },
     {
       "productIds": [
-        "geforce-rtx-3090-ti-desktop-24gb-gddr6x"
-      ],
-      "field": "nvlink",
-      "value": 112.5,
-      "source": "nvidia-com-bc08373db0",
-      "reason": "{formula.estimated-combined-bidirectional-limit-four}",
-      "refs": [
-        "gcp-cdnx-nvidia-com-b851efe27c"
-      ]
-    },
-    {
-      "productIds": [
         "gh200-superchip-96gb-hbm3"
       ],
       "field": "nvlink",

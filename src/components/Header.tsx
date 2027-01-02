@@ -73,8 +73,7 @@ export default function Header({
                 <Badge
                   // A new count is a new element, so it plays its animation.
                   key={pickedCount}
-                  variant="default"
-                  className="h-5 min-w-5 px-1.5"
+                  className="bg-primary text-primary-foreground h-5 min-w-5 px-1.5"
                   aria-label={
                     english
                       ? pickedCount + ' of ' + maxPicked + ' selected'

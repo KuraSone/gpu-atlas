@@ -24,8 +24,7 @@ export default function ScoreSources({
             rel="noreferrer"
           >
             <span>
-              <span className="score-author">{source.author} · </span>
-              {source.charts.slice(0, 7)}
+              {source.author} · {source.charts.slice(0, 7)}
             </span>
             <ExternalLink />
           </a>

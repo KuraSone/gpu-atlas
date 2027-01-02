@@ -1,8 +1,4 @@
 {
-  "estimated-50-gb-s-bidirectional": {
-    "zh": "按 TU102 两条或 TU104 一条 NVLink 链路估算，每条双向 50 GB/s。",
-    "en": "Estimated at 50 GB/s bidirectional per NVLink, with two links on TU102 or one on TU104."
-  },
   "estimated-using-2-1-dense": {
     "zh": "参考 Quadro RTX 6000 的稠密 INT8 与 FP16 峰值比例 2:1，按当前配置估算。",
     "en": "Estimated using the 2:1 dense INT8 to FP16 peak ratio of the Quadro RTX 6000."
@@ -50,10 +46,6 @@
   "nvidia-sparse-int8-peak-1247": {
     "zh": "按 NVIDIA 标称稀疏 INT8 峰值 1247 ÷ 2。",
     "en": "NVIDIA sparse INT8 peak of 1247 ÷ 2."
-  },
-  "estimated-combined-bidirectional-limit-four": {
-    "zh": "按 GA102 四条链路的双向合计上限估算，型号支持情况见 GeForce 对照表。",
-    "en": "Estimated from the combined bidirectional limit of four GA102 links. See the GeForce comparison for model support."
   },
   "two-gpus-1-8-tb": {
     "zh": "双 GPU 模组按每颗 1.8 TB/s × 2 合计，不含 CPU 的 NVLink-C2C。",

@@ -11,9 +11,6 @@
     "h800": [
       "h800-nvl-pcie-94gb-hbm3"
     ],
-    "pro5500": [
-      "rtx-pro-5500-blackwell-workstation-edition-desktop-84gb-gddr7"
-    ],
     "server": [
       "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7",
       "rtx-pro-4500-server-pcie-32gb-gddr7"
@@ -200,17 +197,6 @@
     ],
     "superPrice": [
       "geforce-gtx-1650-super-desktop-4gb-gddr6"
-    ],
-    "quadroM": [
-      "quadro-m3000m-laptop-4gb-gddr5",
-      "quadro-m4000m-laptop-4gb-gddr5",
-      "quadro-m5000m-laptop-8gb-gddr5"
-    ],
-    "quadroM620": [
-      "quadro-m620-laptop-2gb-gddr5"
-    ],
-    "quadroK": [
-      "quadro-k2200m-laptop-2gb-gddr5"
     ],
     "rtx4060": [
       "geforce-rtx-4060-ti-desktop-16gb-gddr6",

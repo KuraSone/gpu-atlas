@@ -11,10 +11,6 @@
     "zh": "没有找到厂商公布的完整核心规格，数值以第三方资料为主。",
     "en": "No vendor figures for the full die were found. Most values come from third-party sources."
   },
-  "full-die-specifications-gpu-not": {
-    "zh": "尚未整理这颗核心的完整规格。",
-    "en": "The full-die specifications of this GPU have not been compiled yet."
-  },
   "die-size-or-transistor-count": {
     "zh": "缺少面积或晶体管数，无法计算。",
     "en": "The die size or transistor count is missing, so density cannot be calculated."

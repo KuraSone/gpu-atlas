@@ -73,11 +73,6 @@
           "l2": 6
         },
         "reference": true
-      },
-      {
-        "source": "lenovopress-lenovo-com-1d55eb51bf",
-        "pcie": "4.0",
-        "lanes": 16
       }
     ],
     "a30-pcie-24gb-hbm2": [
@@ -259,18 +254,6 @@
     "a100-pcie-40gb-hbm2": [
       {
         "source": "nvidia-com-e1fe7752cb",
-        "pcie": "4.0",
-        "lanes": 16
-      },
-      {
-        "source": "lenovopress-lenovo-com-1116a6ec31",
-        "pcie": "4.0",
-        "lanes": 16
-      }
-    ],
-    "a100-pcie-80gb-hbm2e": [
-      {
-        "source": "lenovopress-lenovo-com-1116a6ec31",
         "pcie": "4.0",
         "lanes": 16
       }
@@ -745,15 +728,6 @@
         "reference": true
       }
     ],
-    "gtx-1050-ti-desktop-4gb-gddr5": [
-      {
-        "source": "technical-city-66bebdcd82",
-        "values": {
-          "l2": 1
-        },
-        "reference": true
-      }
-    ],
     "gtx-1050-ti-laptop-4gb-gddr5": [
       {
         "source": "technical-city-66bebdcd82",
@@ -844,15 +818,6 @@
         "reference": true
       }
     ],
-    "quadro-rtx-5000-desktop-16gb-gddr6": [
-      {
-        "source": "technical-city-dedbe8e587",
-        "values": {},
-        "pcie": "3.0",
-        "lanes": 16,
-        "reference": true
-      }
-    ],
     "quadro-rtx-5000-laptop-16gb-gddr6": [
       {
         "source": "technical-city-dedbe8e587",
@@ -865,15 +830,6 @@
     "quadro-rtx-5000-max-q-laptop-16gb-gddr6": [
       {
         "source": "technical-city-b16887f75b",
-        "values": {},
-        "pcie": "3.0",
-        "lanes": 16,
-        "reference": true
-      }
-    ],
-    "quadro-rtx-6000-desktop-24gb-gddr6": [
-      {
-        "source": "technical-city-9ef651d7b3",
         "values": {},
         "pcie": "3.0",
         "lanes": 16,
@@ -1087,15 +1043,6 @@
         }
       }
     ],
-    "geforce-rtx-2060-desktop-6gb-gddr6": [
-      {
-        "source": "wikipedia-geforce-20-series",
-        "values": {
-          "base_mhz": 1365
-        },
-        "reference": true
-      }
-    ],
     "titan-v-desktop-12gb-hbm2": [
       {
         "source": "nvidia-com-c70e391b69",
@@ -1117,54 +1064,6 @@
         "values": {
           "nvlink": 112.5
         }
-      }
-    ],
-    "geforce-rtx-2080-ti-desktop-11gb-gddr6": [
-      {
-        "source": "nvidia-com-5001941ecf",
-        "values": {
-          "nvlink": 50
-        },
-        "formula": "{formula.estimated-50-gb-s-bidirectional}",
-        "inputs": [
-          "codename"
-        ]
-      }
-    ],
-    "geforce-rtx-2080-desktop-8gb-gddr6": [
-      {
-        "source": "nvidia-com-5001941ecf",
-        "values": {
-          "nvlink": 50
-        },
-        "formula": "{formula.estimated-50-gb-s-bidirectional}",
-        "inputs": [
-          "codename"
-        ]
-      }
-    ],
-    "geforce-rtx-2080-super-desktop-8gb-gddr6": [
-      {
-        "source": "nvidia-com-5001941ecf",
-        "values": {
-          "nvlink": 50
-        },
-        "formula": "{formula.estimated-50-gb-s-bidirectional}",
-        "inputs": [
-          "codename"
-        ]
-      }
-    ],
-    "geforce-rtx-2070-super-desktop-8gb-gddr6": [
-      {
-        "source": "nvidia-com-5001941ecf",
-        "values": {
-          "nvlink": 50
-        },
-        "formula": "{formula.estimated-50-gb-s-bidirectional}",
-        "inputs": [
-          "codename"
-        ]
       }
     ]
   },
@@ -1230,27 +1129,6 @@
           "int8_sparse": 2015.2,
           "fp4_acc32": 2015.2,
           "fp4_sparse": 4030.4
-        }
-      }
-    ],
-    "rtx-pro-6000-blackwell-max-q-workstation-edition-desktop-96gb-gddr7": [
-      {
-        "source": "nvidia-com-9843a906d6",
-        "values": {
-          "boost_mhz": 2280,
-          "mem_rate": 28,
-          "tf32": 219.5,
-          "tf32_sparse": 438.9,
-          "fp16_acc32": 438.9,
-          "bf16_acc32": 438.9,
-          "fp16_sparse": 877.9,
-          "bf16_sparse": 877.9,
-          "fp8_acc32": 877.9,
-          "int8": 877.9,
-          "fp8_sparse": 1755.7,
-          "int8_sparse": 1755.7,
-          "fp4_acc32": 1755.7,
-          "fp4_sparse": 3511.4
         }
       }
     ],

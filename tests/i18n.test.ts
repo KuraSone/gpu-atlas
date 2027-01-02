@@ -1,9 +1,9 @@
-import { keysOf } from '../src/lib/keys'
+import { entriesOf, keysOf } from '../src/lib/keys'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
-import { chipList, cellKeys, configFields, sortKeys, fieldLabel, chipUnit } from '../src/catalog/chipCatalog'
+import { chipList, configFields, sortKeys, fieldLabel, chipUnit } from '../src/catalog/chipCatalog'
 import { attributes, metrics, categories, unit } from '../src/catalog/data'
 import { options, headings, matchesOption, archRelease } from '../src/catalog/filters'
 import {
@@ -148,8 +148,7 @@ test('dies have English texts', () => {
   for (const label of [...Object.values(configFields), ...Object.values(sortKeys)]) check(translate(label))
   for (const chip of chipList) {
     for (const text of [chip.arch, chip.basis, chip.note]) check(translate(text ?? ''))
-    for (const key of cellKeys) {
-      const cell = chip.cells[key]
+    for (const [key, cell] of entriesOf(chip.cells)) {
       check(translate(fieldLabel(chip, key)))
       check(translate(chipUnit(key)))
       check(translate(cell.reason ?? ''))

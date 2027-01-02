@@ -3,7 +3,6 @@ import { Status } from './status'
 import { say } from '../i18n/messages'
 import { at } from '../lib/at'
 import { amdSpecs } from './amdSpecs'
-import { architecture } from './architectures'
 import { inspectField } from './audit'
 import { memoryTypes, originals, standard, type GPU } from './baseCards'
 import { describeCards, shortenNames } from './cardDetail'
@@ -50,14 +49,7 @@ function enrich(g: GPU) {
     })
   for (const [k, [v, status, sourceIds, formula]] of entriesOf(entries)) {
     let value: string | number
-    if (k === 'codename') value = String(v)
-    else if (isAttribute(k))
-      value =
-        k === 'cc' || k === 'pcie'
-          ? Number(v).toFixed(1)
-          : k === 'process' && /^\d+$/.test(String(v))
-            ? v + ' nm'
-            : String(v)
+    if (isAttribute(k)) value = k === 'cc' || k === 'pcie' ? Number(v).toFixed(1) : String(v)
     else if (isMetric(k) && typeof v === 'number') value = v
     else throw Error('未知规格 ' + k)
     writeSpec(
@@ -118,39 +110,24 @@ function addLimitedTf32(g: GPU) {
 // Both peaks share one source category, because these GeForce cards run them at the same rate.
 function matchSameClock(g: GPU) {
   if (g.category !== 'consumer' || !sameClockNames.test(g.name) || inGroup(g, 'restricted')) return
-  if (!architecture(g.arch).sameClock) return
-  if (g.values.fp32 != null) {
-    const category =
-      g.sourceCategories.fp32 === 'official' || g.sourceCategories.tf32 === 'official'
-        ? 'official'
-        : g.sourceCategories.fp32
-    writeSpec(
-      g,
-      'tf32',
-      {
-        value: g.values.fp32,
-        status: Status.same_clock,
-        sources: [...at(g.evidence, 'fp32'), sameClockSource],
-      },
-      Policy.replaceEstimate,
-    )
-    if (g.values.tf32 === g.values.fp32 && category) {
-      setCategory(g, 'tf32', category)
-      setCategory(g, 'fp32', category)
-    }
-  } else if (g.values.tf32 != null) {
-    const category = g.sourceCategories.tf32
-    const written = writeSpec(
-      g,
-      'fp32',
-      {
-        value: g.values.tf32,
-        status: Status.same_clock,
-        sources: [...at(g.evidence, 'tf32'), sameClockSource],
-      },
-      Policy.replaceEstimate,
-    )
-    if (written && category) setCategory(g, 'fp32', category)
+  if (g.values.fp32 == null) return
+  const category =
+    g.sourceCategories.fp32 === 'official' || g.sourceCategories.tf32 === 'official'
+      ? 'official'
+      : g.sourceCategories.fp32
+  writeSpec(
+    g,
+    'tf32',
+    {
+      value: g.values.fp32,
+      status: Status.same_clock,
+      sources: [...at(g.evidence, 'fp32'), sameClockSource],
+    },
+    Policy.replaceEstimate,
+  )
+  if (g.values.tf32 === g.values.fp32 && category) {
+    setCategory(g, 'tf32', category)
+    setCategory(g, 'fp32', category)
   }
 }
 /** Repeats a calculation whose input has changed since, with the sources that the input has now. */

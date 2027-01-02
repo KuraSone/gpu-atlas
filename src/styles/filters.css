@@ -155,12 +155,6 @@ input {
   border-color: var(--muted);
   background: var(--muted);
 }
-.filter .mob {
-  display: block;
-}
-.open .mob {
-  transform: rotate(180deg);
-}
 .capacity-list {
   display: grid;
   gap: 2px;

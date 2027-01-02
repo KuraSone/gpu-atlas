@@ -94,10 +94,7 @@
     "card": "{chips.vendor-not-document-full-die}",
     "reference": "{chips.no-vendor-figures-full-die}"
   },
-  "missing": {
-    "config": "{chips.full-die-specifications-gpu-not}",
-    "density": "{chips.die-size-or-transistor-count}"
-  },
+  "missingDensity": "{chips.die-size-or-transistor-count}",
   "missingLabels": {
     "unpublished": "未公布",
     "conflict": "资料矛盾",

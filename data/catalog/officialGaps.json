@@ -260,25 +260,6 @@
       "reason": "{official.noPrice}"
     },
     {
-      "fields": "^cc$",
-      "group": "quadroM",
-      "reason": "{official.quadroM}"
-    },
-    {
-      "fields": "^cc$",
-      "group": "quadroM620",
-      "reason": "{official.quadroM620}"
-    },
-    {
-      "fields": "^cc$",
-      "group": "quadroK",
-      "reason": "{official.quadroK}"
-    },
-    {
-      "fields": "^cc$",
-      "reason": "{official.cc}"
-    },
-    {
       "fields": "^codename$",
       "reason": "{official.noCode}"
     },

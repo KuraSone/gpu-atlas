@@ -14,9 +14,8 @@ const socSeries = new RegExp(benchmarks.socSeries, 'i')
 export function seriesOf({ name, chip, device, brand }: Score): string {
   if (device === 'soc') return chip.match(socSeries)?.[1] ?? '其他'
   if (device === 'integrated') {
-    const { iris, amd, other } = benchmarks.integrated
-    if (name.startsWith(iris)) return iris
-    return brand === 'amd' ? amd : name.includes(benchmarks.integrated.irisAlias) ? iris : other
+    const { iris, irisAlias, amd, other } = benchmarks.integrated
+    return brand === 'amd' ? amd : name.includes(irisAlias) ? iris : other
   }
   for (const { pattern, label } of families) {
     const match = name.match(pattern)

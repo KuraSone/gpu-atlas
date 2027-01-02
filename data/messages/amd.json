@@ -215,21 +215,9 @@
     "zh": "AMD 没有公布该型号的零售建议价，也没有找到明确的第三方记录。",
     "en": "AMD has not published a retail price for this model, and no clear third-party record was found."
   },
-  "laptop-gpus-amd-lists-game": {
-    "zh": "AMD 对笔记本显卡只列游戏频率，不列加速频率。",
-    "en": "For laptop GPUs AMD lists the game clock but no boost clock."
-  },
-  "laptop-gpus-amd-lists-game-clock": {
-    "zh": "AMD 对笔记本显卡只列游戏频率，不列基础频率。",
-    "en": "For laptop GPUs AMD lists the game clock but no base clock."
-  },
   "amd-not-publish-retail-prices": {
     "zh": "AMD 不公布数据中心加速器的零售建议价。",
     "en": "AMD does not publish retail prices for data center accelerators."
-  },
-  "amd-table-professional-cards-lists": {
-    "zh": "AMD 的专业显卡规格表没有列出核心频率。",
-    "en": "The AMD table for professional cards lists no core clocks."
   },
   "die-page-total-covers-every": {
     "zh": "核心页的合计面积包含全部缓存裸片。这款卡只启用其中一部分，不能套用，也没有查到单独的数值。",

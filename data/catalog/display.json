@@ -133,13 +133,8 @@
         "Gaudi 3",
         "Gaudi 2"
       ],
-      "categories": ["consumer", "workstation", "datacenter"],
       "forms": ["desktop", "laptop", "PCIe", "MXM", "SXM", "OAM", "HGX", "multi", "superchip", "apu", "NPU"],
       "excludeChips": ["GM20B", "GP10B", "GV10B", "GA10B", "GA10F"]
-    },
-    "game": {
-      "devices": ["desktop", "laptop", "integrated", "soc"],
-      "excludeArchitectures": ["Tesla", "TeraScale"]
     }
   },
   "share": {

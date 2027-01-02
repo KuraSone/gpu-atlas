@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { inspectField } from '../src/catalog/audit'
-import { encodingInfo, encodingOf, formatMetrics, formatOf } from '../src/catalog/formats'
+import { encodingInfo, countedIn, encodingOf } from '../src/catalog/formats'
 import { metrics, attributes } from '../src/catalog/data'
 import { resolveSource } from '../src/catalog/links'
 import { classifySource, classifyUrl } from '../src/catalog/sourceCategories'
@@ -28,21 +28,15 @@ const card = (id: string) => {
 
 test('every figure of computing power says what it counts', () => {
   for (const g of gpus)
-    for (const k of formatMetrics) {
-      if (g.values[k] == null) continue
-      const format = formatOf(g, k)
-      assert(format, g.id + ' ' + k)
-      // A blank is allowed only with the reason the vendor leaves it open.
-      if (!format.unit || !format.accumulator) assert(format.reason, g.arch + ' ' + k)
-    }
+    for (const k of keysOf(read('catalog/formats').metrics))
+      if (g.values[k] != null) assert(countedIn([g], k), g.id + ' ' + k)
   // The dense TF32 peak of every NVIDIA card is a Tensor Core figure with FP32 accumulation.
-  assert.deepEqual(formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32'), {
+  assert.deepEqual(countedIn([card('geforce-rtx-4090-desktop-24gb-gddr6x')], 'tf32'), {
     input: 'TF32',
     sparsity: 'dense',
-    accumulator: 'FP32',
-    unit: 'Tensor Core',
-    sources: formatOf(card('geforce-rtx-4090-desktop-24gb-gddr6x'), 'tf32')!.sources,
-    reason: undefined,
+    vector: false,
+    accumulators: ['FP32'],
+    open: false,
   })
 })
 

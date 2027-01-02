@@ -714,15 +714,6 @@
         "msrp"
       ],
       "reason": "{intel.intel-not-publish-retail-prices}"
-    },
-    {
-      "forms": [
-        "laptop"
-      ],
-      "fields": [
-        "release"
-      ],
-      "reason": "{intel.gaps.release}"
     }
   ],
   "published": "{intel.published}",

@@ -108,7 +108,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       )
     }
   }
-  const { modifiedFP64, modifiedSparse, modifiedSource } = architecture(base.arch)
+  const { modifiedSparse, modifiedSource } = architecture(base.arch)
   const paper = () => resolveSource(modifiedSource?.[base.category] ?? modifiedSource?.default ?? '')
   const mod = modded[m.baseId]
   if (mod) {
@@ -121,12 +121,6 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     }
     for (const [k, r] of entriesOf(ratesOf(base).dense)) estimate(k, peak * r, [paper(), ...refs])
     if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, at(evidence, 'fp16_acc32'))
-  }
-  if (values.fp64 == null && values.fp32 != null && modifiedFP64) {
-    estimate('fp64', values.fp32 / modifiedFP64, [
-      resolveSource(nvidiaRules.modifiedFp64Source),
-      ...at(evidence, 'fp32'),
-    ])
   }
   if (modifiedSparse) {
     for (const [k, dense] of sparsePairs) {

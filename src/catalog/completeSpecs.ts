@@ -34,7 +34,6 @@ export function completeSpecs(g: GPU) {
   if (isModded(g) || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, name, form } = g
   function put(k: Field, n: number, url: string, formula?: string, inputs: Field[] = [], reference = false) {
-    if (!Number.isFinite(n) || n <= 0) return
     writeSpec(g, k, {
       value: +n.toFixed(6),
       status: formula ? Status.derived : reference ? Status.reference : 'published',
@@ -50,7 +49,6 @@ export function completeSpecs(g: GPU) {
       if (value == null || v[key] != null) continue
       put(key, (value * scale) / divisor, source, formula, inputs, reference)
     }
-    if (!g.attrs) return
     for (const [key, value] of entriesOf({ pcie: row.pcie, lanes: row.lanes, release: row.release })) {
       if (value)
         writeSpec(g, key, {

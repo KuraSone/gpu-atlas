@@ -9,6 +9,7 @@ const checks: Record<string, [file: string, ...args: string[]]> = {
   data: ['scripts/check-data.mts'],
   tests: ['vitest', 'run', '--reporter', 'agent'],
   unused: ['knip', '--no-progress'],
+  'used by tests only': ['knip', '--no-progress', '--production', '--include', 'files,exports,types'],
   styles: ['scripts/check-styles.mts'],
 }
 const bins: Record<string, string> = {

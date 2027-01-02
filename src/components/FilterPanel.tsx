@@ -41,7 +41,7 @@ export function FilterPanel({
   const title = (
     <>
       <span className="filter-title">{t('筛选条件')}</span>
-      {count > 0 && <Badge variant="secondary">{count}</Badge>}
+      {count > 0 && <Badge>{count}</Badge>}
     </>
   )
   const clear = (
@@ -140,7 +140,7 @@ export function Facet({
     <details className="facet" ref={details} open={!folded}>
       <summary onClick={() => !details.current?.open && setVisit(visit + 1)}>
         <span>{title}</span>
-        {picked.length > 0 && <Badge variant="secondary">{picked.length}</Badge>}
+        {picked.length > 0 && <Badge>{picked.length}</Badge>}
         {/* Without a tick a group leaves nothing out, which the empty boxes alone would not tell. */}
         <small className={picked.length ? undefined : 'all'}>{picked.join(' · ') || t('全部')}</small>
         <ChevronDown aria-hidden="true" />

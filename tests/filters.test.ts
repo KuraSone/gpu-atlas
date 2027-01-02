@@ -8,7 +8,7 @@ import { groups, options, optionsOf, emptyFilters, matchesOption } from '../src/
 import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
 import { kindOf, kinds } from '../src/catalog/hardware'
-import { inComputeLadder, inGameLadder, outsideComputeLadder } from '../src/catalog/ladders'
+import { inComputeLadder } from '../src/catalog/ladders'
 import { everything, hideFrom, keepShown, limitTo, restoreShown, unchoose } from '../src/catalog/shown'
 import { filterCatalog } from '../src/catalog/useCatalog'
 import { vendorOf, vendors } from '../src/catalog/vendors'
@@ -17,7 +17,6 @@ import type { ListedGPU } from '../src/catalog/data'
 import type { Group, OptionId, OptionIds, Ticked } from '../src/catalog/filters'
 import type { Metric } from '../src/catalog/fields'
 import { entriesOf, keysOf } from '../src/lib/keys'
-import type { Test } from '../src/catalog/games'
 import type { Shown } from '../src/catalog/shown'
 
 test('hiding and choosing cards combine', () => {
@@ -44,24 +43,14 @@ test('a choice from an earlier visit still counts', () => {
 })
 
 test('the compute ladder lists only its architectures', () => {
-  assert(!inComputeLadder({ arch: 'Kepler', category: 'consumer', form: 'desktop', codenames: ['GK104'] }))
-  assert(!inComputeLadder({ arch: 'Fermi', category: 'consumer', form: 'desktop', codenames: ['GF100'] }))
-  assert(!inComputeLadder({ arch: 'Ampere', category: 'consumer', form: 'desktop', codenames: ['GA10F'] }))
-  assert(inComputeLadder({ arch: 'Blackwell', category: 'consumer', form: 'desktop', codenames: ['GB202'] }))
-  assert(inComputeLadder({ arch: 'RDNA 4', category: 'consumer', form: 'desktop', codenames: ['Navi 48'] }))
-  assert(inComputeLadder({ arch: 'CDNA 4', category: 'datacenter', form: 'OAM', codenames: ['MI350'] }))
-  assert(inComputeLadder({ arch: 'Xe HPC', category: 'datacenter', form: 'OAM', codenames: ['PVC'] }))
-  assert(!inComputeLadder({ arch: 'RDNA 2', category: 'consumer', form: 'desktop', codenames: ['Navi 21'] }))
-  assert(
-    !outsideComputeLadder('vendor', 'amd') &&
-      !outsideComputeLadder('vendor', 'intel') &&
-      !outsideComputeLadder('vendor', 'nvidia'),
-  )
-})
-
-test('the gaming ladder skips unknown tests', () => {
-  const [score] = scores
-  assert(score && inGameLadder(score) && !inGameLadder({ ...score, test: 'unknown_test' as Test }))
+  assert(!inComputeLadder({ arch: 'Kepler', form: 'desktop', codenames: ['GK104'] }))
+  assert(!inComputeLadder({ arch: 'Fermi', form: 'desktop', codenames: ['GF100'] }))
+  assert(!inComputeLadder({ arch: 'Ampere', form: 'desktop', codenames: ['GA10F'] }))
+  assert(inComputeLadder({ arch: 'Blackwell', form: 'desktop', codenames: ['GB202'] }))
+  assert(inComputeLadder({ arch: 'RDNA 4', form: 'desktop', codenames: ['Navi 48'] }))
+  assert(inComputeLadder({ arch: 'CDNA 4', form: 'OAM', codenames: ['MI350'] }))
+  assert(inComputeLadder({ arch: 'Xe HPC', form: 'OAM', codenames: ['PVC'] }))
+  assert(!inComputeLadder({ arch: 'RDNA 2', form: 'desktop', codenames: ['Navi 21'] }))
 })
 
 test('memory and models do not depend on names', () => {
@@ -268,7 +257,7 @@ test('every console has one brand and stays under its chip vendor', () => {
     consoles.length,
   )
   assert.equal(byVendor(...keysOf(vendors)).length, gpus.length)
-  for (const id of brands) assert(byVendor(id).length > 0 && outsideComputeLadder('vendor', id), id)
+  for (const id of brands) assert(byVendor(id).length > 0, id)
 })
 
 test('handhelds stay out of the compute ladder', () => {

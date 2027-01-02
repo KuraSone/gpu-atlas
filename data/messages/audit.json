@@ -147,10 +147,6 @@
     "zh": "该代 GeForce 未提供 NVLink 显卡互连。",
     "en": "This GeForce generation lacks NVLink."
   },
-  "maxwellNoLink": {
-    "zh": "Maxwell 早于首批支持 NVLink 的 Pascal GPU。",
-    "en": "Maxwell predates the first Pascal GPUs with NVLink."
-  },
   "noConnector": {
     "zh": "该型号没有 NVLink 接口，传统 SLI 带宽不能填入此栏。",
     "en": "This model has no NVLink interface. Legacy SLI bandwidth does not apply."
@@ -215,17 +211,9 @@
     "zh": "联想 LP1814 的 94 GB NVL 列将核心数和主要算力标为 TBD，不能套用 80 GB PCIe 版。",
     "en": "Lenovo LP1814 marks core counts and key peaks TBD for the 94 GB NVL. The 80 GB PCIe figures do not apply."
   },
-  "pro5500": {
-    "zh": "该版的 2376 AI TOPS 是稀疏 FP4 峰值，无法据此确定其他精度或累加方式下的吞吐。",
-    "en": "The 2376 AI TOPS rating covers sparse FP4 only. Other precisions and accumulation modes cannot be inferred."
-  },
   "restrictedAI": {
     "zh": "D 系列的 AI 吞吐限制与标准版不同，现有资料不足以确认该精度的独立峰值。",
     "en": "D models have different AI throughput limits. This precision lacks a verified peak."
-  },
-  "oemTensor": {
-    "zh": "该 OEM 版的启用核心或频率与零售版不同，缺少对应配置的 Tensor 分项规格。",
-    "en": "This OEM variant differs in active cores or clocks from retail cards and lacks matching Tensor specifications."
   },
   "combinedFP64": {
     "zh": "现有平台资料合并列出 FP64 与 FP64 Tensor Core，无法确认该配置的常规 FP64 峰值。",
@@ -238,10 +226,6 @@
   "derivedBandwidth": {
     "zh": "带宽本身是推算值，不能作为独立证据反推显存速率。",
     "en": "Estimated bandwidth cannot independently establish memory speed."
-  },
-  "noCores": {
-    "zh": "该配置缺少启用的 CUDA 核心总数及 SM 数量，不能使用完整芯片的上限。",
-    "en": "Active CUDA core and SM counts are missing. Full chip limits may differ."
   },
   "chipConflict": {
     "zh": "该条目标为 GA106，面积及晶体管数却与 GA104 资料相同。现有记录相互冲突，不能确认为该 OEM 版参数。",
@@ -298,10 +282,6 @@
   "modifiedSparse": {
     "zh": "参考原型的结构化稀疏峰值，缺少直接列值时按稠密峰值的两倍估算。",
     "en": "Based on the original sparse peak or twice the dense peak when no sparse figure is available."
-  },
-  "modified": {
-    "zh": "参考原卡峰值，改装卡未实测。",
-    "en": "Original card peak. The modified card has not been tested."
   },
   "multiBoard": {
     "zh": "由单颗 GPU 的规格合计，厂商没有在所引资料中直接列出此整板值。",
@@ -491,10 +471,6 @@
     "zh": "第三方的 1830 MHz 按核心数只有 69 TFLOPS，与官方 75 TFLOPS 不符，列出的 120 MHz 是最低频率，不是基础频率。",
     "en": "The third-party 1830 MHz gives only 69 TFLOPS with this core count, short of the official 75 TFLOPS, and the listed 120 MHz is the minimum clock, not the base clock."
   },
-  "third-party-table-lists-126": {
-    "zh": "第三方写 126 MB，GB200 的设备读数是 136 MB，两者不一致。",
-    "en": "A third-party table lists 126 MB while a device reading on the GB200 shows 136 MB."
-  },
   "nvidia-architecture-article-lists-neither": {
     "zh": "NVIDIA 的架构文章没有列频率和 L2，也没有公开的设备读数。",
     "en": "The NVIDIA architecture article lists neither clocks nor L2, and no public device readings were found."
@@ -539,10 +515,6 @@
     "zh": "按公布的 24.1 TFLOPS 和现有核心数反推需要 3.4 GHz，核心数或算力有一项存疑，没有可靠频率。",
     "en": "The listed 24.1 TFLOPS would need 3.4 GHz with the recorded core count, so one of them is doubtful and no reliable clock exists."
   },
-  "third-party-1755-mhz-gives": {
-    "zh": "第三方的 1755 MHz 只有 59.3 TFLOPS，与官方 67 TFLOPS 不符。",
-    "en": "The third-party 1755 MHz gives only 59.3 TFLOPS, not the official 67 TFLOPS."
-  },
   "lenovo-material-says-only-product": {
     "zh": "联想资料只写已停售，没有上市日期。",
     "en": "Lenovo material says only that the product is withdrawn, with no launch date."
@@ -575,33 +547,13 @@
     "zh": "第三方只有 GDDR5 版的频率。按 FP32 反推，本版约为 863 MHz，没有资料可以印证。",
     "en": "Third-party tables cover only the GDDR5 version. The FP32 figure implies about 863 MHz here, with nothing to confirm it."
   },
-  "third-party-tables-cover-only-gm108": {
-    "zh": "第三方表格只对应 GM108 的 GDDR5 版。",
-    "en": "Third-party tables cover only the GM108 version with GDDR5."
-  },
-  "every-device-reading-shows-902": {
-    "zh": "设备读数都是 902 MHz，其中写明带宽的确认为 DDR3。它比资料里 DDR3 版 936 MHz 的基础频率还低，两者矛盾。",
-    "en": "Every device reading shows 902 MHz, and those with bandwidth confirm DDR3. This is below the 936 MHz base clock listed for the DDR3 version, so the sources conflict."
-  },
   "device-readings-top-out-1020": {
     "zh": "设备读数最高 1020 MHz，比资料里 1029 MHz 的基础频率还低，两者矛盾。",
     "en": "Device readings top out at 1020 MHz, below the listed 1029 MHz base clock, so the sources conflict."
   },
-  "device-readings-2-gb-version": {
-    "zh": "2 GB 版的设备读数有 1176 和 1098 MHz 两组，各有多份记录，不能确定默认值。",
-    "en": "Device readings of the 2 GB version fall into two groups, 1176 and 1098 MHz, each with several records, so the default is unclear."
-  },
-  "1-mb-third-party-tables": {
-    "zh": "第三方的 1 MB 对应 GM206 版，没有 GM204 版的数据。",
-    "en": "The 1 MB in third-party tables belongs to the GM206 version. No figure exists for the GM204 version."
-  },
   "sources-give-1064-or-1126": {
     "zh": "基础频率有 1064 和 1126 MHz 两种，Boost 读数有 1178、1216、1266 MHz，来源互相矛盾。",
     "en": "Sources give 1064 or 1126 MHz for the base clock, and 1178, 1216 or 1266 MHz for boost."
-  },
-  "neither-notebookcheck-nor-other-tables": {
-    "zh": "Notebookcheck 和其他规格表都没有写加速频率。",
-    "en": "Neither Notebookcheck nor other tables list a boost clock."
   },
   "third-party-667-mhz-gives": {
     "zh": "第三方的 667 MHz 只有 0.85 TFLOPS，与官方 1.4 TFLOPS 不符。",
@@ -655,14 +607,6 @@
     "zh": "没有这颗芯片的双精度资料。",
     "en": "No double-precision data exists for this chip."
   },
-  "l2-figures-third-party-tables": {
-    "zh": "第三方表格的 L2 只对应 GM107 版，没有 GM206 版的数据。",
-    "en": "L2 figures in third-party tables cover only the GM107 version, not the GM206 version."
-  },
-  "third-party-table-lists-4": {
-    "zh": "第三方写 4 MB，但同一页把位宽也写成完整核心的 256 bit，本型号只有 192 bit，不能采用。",
-    "en": "A third-party table lists 4 MB, but the same page also gives the 256-bit bus of the full die. This model has 192 bits, so the figure is not used."
-  },
   "no-nvidia-specification-sheet-was": {
     "zh": "没有查到这款半高卡的 NVIDIA 规格表。",
     "en": "No NVIDIA specification sheet was found for this half-height card."
@@ -714,10 +658,6 @@
   "noTensor": {
     "zh": "<1> 的该系列没有 Tensor Core。普通指令吞吐量不计入此项。",
     "en": "<1> models in this series lack Tensor Cores. Standard instruction throughput is excluded."
-  },
-  "serverRating": {
-    "zh": "服务器版规格页列出 <1>，未明确区分稠密与稀疏口径，不能沿用工作站版的比例。",
-    "en": "The server specification lists <1> without distinguishing dense and sparse throughput. Workstation ratios may differ."
   },
   "dieEvidence": {
     "zh": "需要 <1> 的芯片资料，不能套用同架构另一颗裸片的数据。",

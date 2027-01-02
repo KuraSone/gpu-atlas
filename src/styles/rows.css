@@ -162,11 +162,6 @@ sup {
 .item:last-child {
   border-bottom: 0;
 }
-.chart strong sup {
-  position: absolute;
-  top: auto;
-  transform: translateY(0.25rem);
-}
 /* Rows off screen skip layout and paint. Find-in-page still reaches them. */
 .ranking-row {
   content-visibility: auto;

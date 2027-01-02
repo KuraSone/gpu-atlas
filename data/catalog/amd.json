@@ -1241,43 +1241,11 @@
       ]
     },
     {
-      "forms": [
-        "laptop"
-      ],
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{amd.laptop-gpus-amd-lists-game}"
-    },
-    {
-      "forms": [
-        "laptop"
-      ],
-      "fields": [
-        "base_mhz"
-      ],
-      "reason": "{amd.laptop-gpus-amd-lists-game-clock}"
-    },
-    {
       "category": "datacenter",
       "fields": [
         "msrp"
       ],
       "reason": "{amd.amd-not-publish-retail-prices}"
-    },
-    {
-      "category": "workstation",
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{amd.amd-table-professional-cards-lists}"
-    },
-    {
-      "category": "workstation",
-      "fields": [
-        "base_mhz"
-      ],
-      "reason": "{amd.amd-table-professional-cards-lists}"
     }
   ],
   "published": "{amd.published}",

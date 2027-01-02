@@ -103,16 +103,10 @@ function requirement(g: GPU, k: Field): string {
   if (k === 'die' && chips[g.codenames[0] ?? '']?.multiDie) return say('audit.multiDie')
   if (text.conflictingIds.includes(g.id) && k === 'process') return say('audit.rtx3060Process')
   if (inGroup(g, 'h800') && /^(cuda_cores|sm$|tensor$|fp|tf|bf|int)/.test(k)) return say('audit.h800')
-  if (/^(tf32|bf16|fp\d+_|int[48])/.test(k)) {
-    if (inGroup(g, 'pro5500')) return say('audit.pro5500')
-    if (inGroup(g, 'server')) return say('audit.serverRating', g.attrs?.vendor_tensor ?? '')
-    if (inGroup(g, 'restricted')) return say('audit.restrictedAI')
-    if (inGroup(g, 'oem')) return say('audit.oemTensor')
-  }
+  if (/^(tf32|bf16|fp\d+_|int[48])/.test(k) && inGroup(g, 'restricted')) return say('audit.restrictedAI')
   if (k === 'fp64' && inGroup(g, 'combinedFP64')) return say('audit.combinedFP64')
   if (k === 'mem_rate' && !g.values.bus_bits) return say('audit.noBus')
   if (k === 'mem_rate' && g.state.bandwidth_GBps === Status.derived) return say('audit.derivedBandwidth')
-  if (k === 'sm' && !g.values.cuda_cores) return say('audit.noCores')
   if (text.conflictingIds.includes(g.id) && ['codename', 'die', 'transistors'].includes(k))
     return say('audit.chipConflict')
   if (k === 'codename') return g.codenames.length > 1 ? say('audit.multipleChips') : say('audit.unknownChip')
@@ -140,7 +134,7 @@ function calculation(g: GPU, k: Field) {
           ? say('audit.a2000Bandwidth')
           : say('audit.mobileBandwidth')
     if (k.endsWith('_sparse')) return say('audit.modifiedSparse')
-    return g.notes ?? say('audit.modified')
+    return g.notes!
   }
   if (g.form === Form.multi) return say('audit.multiBoard')
   if (inGroup(g, 'rack')) return say('audit.rack')

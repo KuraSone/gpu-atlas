@@ -5571,14 +5571,10 @@
     "b300-hgx-288gb-hbm3e": {
       "codename": "{readings.public-github-issues-linux-forums}"
     },
-    "b200-hgx-180gb-hbm3e": {
-      "lanes": "{readings.public-github-issues-linux-forums}"
-    },
     "rtx-pro-6000-blackwell-server-edition-pcie-96gb-gddr7": {
       "codename": "{readings.public-github-issues-linux-forums}"
     },
     "h200-sxm-141gb-hbm3e": {
-      "lanes": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}",
       "boost_mhz": "{readings.public-github-issues-linux-forums}"
     },
@@ -5721,7 +5717,6 @@
     "gtx-960-oem-desktop-3gb-gddr5": {
       "codename": "{readings.public-user-readings-usually-show}",
       "l2": "{readings.public-user-readings-usually-show}",
-      "lanes": "{readings.public-user-readings-usually-show}",
       "base_mhz": "{readings.public-user-readings-usually-show}",
       "boost_mhz": "{readings.public-user-readings-usually-show}"
     },
@@ -5861,16 +5856,13 @@
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-980m-laptop-4gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-980m-laptop-8gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-980-laptop-8gb-gddr5": {
       "codename": "{readings.public-github-issues-linux-forums}",
-      "l2": "{readings.public-github-issues-linux-forums}",
       "lanes": "{readings.public-github-issues-linux-forums}"
     },
     "gtx-1050-laptop-4gb-gddr5": {
@@ -5882,16 +5874,13 @@
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1060-laptop-6gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1060-max-q-laptop-6gb-gddr5": {
       "codename": "{readings.public-github-issues-linux-forums}",
-      "l2": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1070-laptop-8gb-gddr5": {
-      "l2": "{readings.desktop-laptop-versions-share-one}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1070-max-q-laptop-8gb-gddr5": {
@@ -5900,13 +5889,11 @@
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1080-laptop-8gb-gddr5x": {
-      "l2": "{readings.desktop-laptop-versions-share-one}",
       "lanes": "{readings.desktop-laptop-versions-share-one-name}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "gtx-1080-max-q-laptop-8gb-gddr5x": {
       "codename": "{readings.public-github-issues-linux-forums}",
-      "l2": "{readings.public-github-issues-linux-forums}",
       "lanes": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}",
       "boost_mhz": "{readings.user-readings-disagree-including-mhz|1366、1468}"
@@ -6234,18 +6221,15 @@
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "quadro-m3000m-laptop-4gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}",
       "lanes": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "quadro-m4000m-laptop-4gb-gddr5": {
       "codename": "{readings.public-github-issues-linux-forums}",
-      "l2": "{readings.public-github-issues-linux-forums}",
       "lanes": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.nvidia-smi-cuda-tools-common-public}"
     },
     "quadro-m5000m-laptop-8gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}",
       "base_mhz": "{readings.one-user-source-only-nvidia|962}"
     },
     "quadro-m520-laptop-1gb-gddr5": {
@@ -6627,18 +6611,11 @@
     "tesla-m4-pcie-4gb-gddr5": {
       "lanes": "{readings.public-github-issues-linux-forums}"
     },
-    "tesla-m6-mxm-8gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}"
-    },
     "tesla-m10-x4-multi-32gb-gddr5": {
       "codename": "{readings.public-github-issues-linux-forums}"
     },
     "tesla-m60-x2-multi-16gb-gddr5": {
-      "codename": "{readings.public-github-issues-linux-forums}",
-      "l2": "{readings.public-github-issues-linux-forums}"
-    },
-    "tesla-p6-mxm-16gb-gddr5": {
-      "l2": "{readings.public-github-issues-linux-forums}"
+      "codename": "{readings.public-github-issues-linux-forums}"
     },
     "tesla-v100s-pcie-32gb-hbm2": {
       "codename": "{readings.public-github-issues-linux-forums}",
@@ -6699,11 +6676,7 @@
       "lanes": "{readings.public-github-issues-linux-forums}"
     },
     "gh200-superchip-96gb-hbm3": {
-      "l2": "{readings.public-github-issues-linux-forums}",
-      "lanes": "{readings.public-github-issues-linux-forums}"
-    },
-    "gh200-superchip-144gb-hbm3e": {
-      "lanes": "{readings.public-github-issues-linux-forums}"
+      "l2": "{readings.public-github-issues-linux-forums}"
     },
     "gb300-superchip-558gb-hbm3e": {
       "codename": "{readings.public-github-issues-linux-forums}"
@@ -6735,8 +6708,7 @@
       "codename": "{readings.public-github-issues-linux-forums}"
     },
     "gb300-dgx-station-superchip-252gb-hbm3e": {
-      "codename": "{readings.public-github-issues-linux-forums}",
-      "lanes": "{readings.public-github-issues-linux-forums}"
+      "codename": "{readings.public-github-issues-linux-forums}"
     },
     "nvs-810-x2-multi-4gb-ddr3": {
       "codename": "{readings.public-github-issues-linux-forums}"

@@ -76,7 +76,6 @@ nav .on {
 .brand strong {
   transform: translateY(1px);
 }
-nav button svg,
 .info svg {
   flex: none;
 }

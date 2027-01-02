@@ -6,11 +6,6 @@
 .specs tr:last-child td {
   border-bottom: 0;
 }
-.specs td[data-label] sup {
-  position: absolute;
-  top: auto;
-  transform: translateY(0.25rem);
-}
 /* Grid rows instead of table rows, because only boxes can skip layout while they are off screen. */
 .specs :is(table, thead, tbody) {
   display: block;

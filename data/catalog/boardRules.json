@@ -67,85 +67,6 @@
     },
     {
       "productIds": [
-        "geforce-rtx-2080-ti-desktop-11gb-gddr6"
-      ],
-      "chips": [
-        "TU102"
-      ],
-      "source": "nvidia-com-5001941ecf",
-      "values": {
-        "nvlink": 100
-      },
-      "formula": "{formula.estimated-50-gb-s-bidirectional}",
-      "inputs": [
-        "codename"
-      ]
-    },
-    {
-      "productIds": [
-        "geforce-rtx-2080-desktop-8gb-gddr6"
-      ],
-      "chips": [
-        "TU102"
-      ],
-      "source": "nvidia-com-5001941ecf",
-      "values": {
-        "nvlink": 100
-      },
-      "formula": "{formula.estimated-50-gb-s-bidirectional}",
-      "inputs": [
-        "codename"
-      ]
-    },
-    {
-      "productIds": [
-        "geforce-rtx-2080-super-desktop-8gb-gddr6"
-      ],
-      "chips": [
-        "TU102"
-      ],
-      "source": "nvidia-com-5001941ecf",
-      "values": {
-        "nvlink": 100
-      },
-      "formula": "{formula.estimated-50-gb-s-bidirectional}",
-      "inputs": [
-        "codename"
-      ]
-    },
-    {
-      "productIds": [
-        "geforce-rtx-2070-super-desktop-8gb-gddr6"
-      ],
-      "chips": [
-        "TU102"
-      ],
-      "source": "nvidia-com-5001941ecf",
-      "values": {
-        "nvlink": 100
-      },
-      "formula": "{formula.estimated-50-gb-s-bidirectional}",
-      "inputs": [
-        "codename"
-      ]
-    },
-    {
-      "productIds": [
-        "gtx-860m-laptop-2gb-gddr5",
-        "gtx-860m-laptop-4gb-gddr5"
-      ],
-      "having": {
-        "base_mhz": 1029,
-        "cuda_cores": 640
-      },
-      "source": "notebookcheck-net-d9ff634956",
-      "values": {
-        "boost_mhz": 1097
-      },
-      "reference": true
-    },
-    {
-      "productIds": [
         "930m-laptop-2gb-ddr3"
       ],
       "having": {
@@ -185,20 +106,6 @@
         "bus_bits": 192,
         "base_mhz": 945,
         "boost_mhz": 1380
-      },
-      "reference": true
-    },
-    {
-      "productIds": [
-        "rtx-a2000-laptop-4gb-gddr6",
-        "rtx-a2000-laptop-8gb-gddr6"
-      ],
-      "having": {
-        "cuda_cores": 2560
-      },
-      "source": "notebookcheck-net-2adbcab752",
-      "values": {
-        "bus_bits": 128
       },
       "reference": true
     },

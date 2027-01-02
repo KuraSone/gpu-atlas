@@ -31,7 +31,6 @@
         "fp4_acc32": 16
       }
     },
-    "sameClock": true,
     "ratioSource": {
       "consumer": {
         "default": "images-nvidia-cn-ff49fcd4af"
@@ -84,9 +83,7 @@
         "int4": 16
       }
     },
-    "sameClock": true,
     "modifiedSparse": true,
-    "modifiedFP64": 64,
     "defaults": {
       "cc": {
         "value": "8.9",
@@ -142,9 +139,7 @@
         "int4": 16
       }
     },
-    "sameClock": true,
     "modifiedSparse": true,
-    "modifiedFP64": 64,
     "ratioSource": {
       "consumer": {
         "default": "images-nvidia-cn-ff49fcd4af",
@@ -179,7 +174,6 @@
         "int4": 32
       }
     },
-    "modifiedFP64": 32,
     "ratioSource": {
       "consumer": {
         "default": "nvidia-com-2db1235569"
@@ -220,15 +214,13 @@
   "Pascal": {
     "vendor": "nvidia",
     "lacks": [
-      "tensor",
-      "nvlinkConnector"
+      "tensor"
     ]
   },
   "Maxwell": {
     "vendor": "nvidia",
     "lacks": [
       "tensor",
-      "nvlink",
       "dp4a"
     ]
   },

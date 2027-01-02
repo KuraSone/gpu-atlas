@@ -1,6 +1,5 @@
 {
   "sameClockSource": "images-nvidia-cn-ff49fcd4af",
-  "modifiedFp64Source": "docs-nvidia-com-4a7b345c32",
   "noTensorSource": "nvidia-com-03a28ef88c",
   "sparse": {
     "tf32_sparse": "tf32",

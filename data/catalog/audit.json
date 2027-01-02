@@ -304,15 +304,6 @@
     },
     {
       "productIds": [
-        "b200-hgx-180gb-hbm3e"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.third-party-table-lists-126}"
-    },
-    {
-      "productIds": [
         "b300-hgx-288gb-hbm3e"
       ],
       "fields": [
@@ -454,15 +445,6 @@
     },
     {
       "productIds": [
-        "h800-sxm-80gb-hbm3"
-      ],
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{audit.third-party-1755-mhz-gives}"
-    },
-    {
-      "productIds": [
         "h800-nvl-pcie-94gb-hbm3"
       ],
       "fields": [
@@ -540,28 +522,6 @@
     },
     {
       "productIds": [
-        "845m-laptop-2gb-gddr5",
-        "845m-laptop-2gb-ddr3"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.third-party-tables-cover-only-gm108}"
-    },
-    {
-      "productIds": [
-        "gtx-850m-laptop-2gb-gddr5",
-        "gtx-850m-laptop-4gb-gddr5",
-        "gtx-850m-laptop-2gb-ddr3",
-        "gtx-850m-laptop-4gb-ddr3"
-      ],
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{audit.every-device-reading-shows-902}"
-    },
-    {
-      "productIds": [
         "gtx-860m-laptop-2gb-gddr5",
         "gtx-860m-laptop-4gb-gddr5"
       ],
@@ -572,25 +532,6 @@
     },
     {
       "productIds": [
-        "gtx-960m-laptop-2gb-gddr5"
-      ],
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{audit.device-readings-2-gb-version}"
-    },
-    {
-      "productIds": [
-        "gtx-965m-laptop-2gb-gddr5",
-        "gtx-965m-laptop-4gb-gddr5"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.1-mb-third-party-tables}"
-    },
-    {
-      "productIds": [
         "gtx-980-laptop-8gb-gddr5"
       ],
       "fields": [
@@ -598,15 +539,6 @@
         "boost_mhz"
       ],
       "reason": "{audit.sources-give-1064-or-1126}"
-    },
-    {
-      "productIds": [
-        "quadro-m3000m-laptop-4gb-gddr5"
-      ],
-      "fields": [
-        "boost_mhz"
-      ],
-      "reason": "{audit.neither-notebookcheck-nor-other-tables}"
     },
     {
       "productIds": [
@@ -830,33 +762,6 @@
     },
     {
       "productIds": [
-        "gtx-750-desktop-2gb-gddr5"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.l2-figures-third-party-tables}"
-    },
-    {
-      "productIds": [
-        "quadro-rtx-3000-laptop-6gb-gddr6"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.third-party-table-lists-4}"
-    },
-    {
-      "productIds": [
-        "quadro-rtx-3000-max-q-laptop-6gb-gddr6"
-      ],
-      "fields": [
-        "l2"
-      ],
-      "reason": "{audit.third-party-table-lists-4}"
-    },
-    {
-      "productIds": [
         "tesla-v100-fhhl-pcie-16gb-hbm2"
       ],
       "fields": [
@@ -1010,25 +915,11 @@
         "reason": "{audit.dp4a}"
       }
     ],
-    "nvlink": [
-      {
-        "fields": "^nvlink$",
-        "reason": "{audit.maxwellNoLink}"
-      }
-    ],
     "geforceNvlink": [
       {
         "fields": "^nvlink$",
         "category": "consumer",
         "reason": "{audit.geforceNoLink}"
-      }
-    ],
-    "nvlinkConnector": [
-      {
-        "fields": "^nvlink$",
-        "category": "consumer",
-        "modded": false,
-        "reason": "{audit.noConnector}"
       }
     ]
   },
@@ -1038,16 +929,6 @@
       "category": "consumer",
       "modded": false,
       "name": "^(GTX 16|MX)",
-      "reason": "{audit.noConnector}"
-    },
-    {
-      "fields": "^nvlink$",
-      "category": "consumer",
-      "modded": false,
-      "forms": [
-        "desktop"
-      ],
-      "name": "^(RTX 30(50|60|70|80)|RTX 2060|RTX 2070$)",
       "reason": "{audit.noConnector}"
     }
   ],

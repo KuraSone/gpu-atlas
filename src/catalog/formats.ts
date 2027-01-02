@@ -1,9 +1,7 @@
 import type { Arch } from './architectures'
 import type { ByField, Field } from './fields'
 import config from '../../data/catalog/formats.json'
-import { keysOf } from '../lib/keys'
 import { aboutField, fitsCard, type CardMatch } from './cardRules'
-import { vendorOf } from './vendors'
 
 type Unit = 'vector' | 'matrix'
 type Rule = CardMatch & {
@@ -14,11 +12,7 @@ type Rule = CardMatch & {
   reason?: string
 }
 const metrics: ByField<{ input: string; sparsity: string; operands?: string }> = config.metrics
-const units: Record<string, Record<Unit, string>> = config.units
-// Some architectures name their units apart from the rest of the vendor.
-const architectureUnits: Record<string, Record<Unit, string>> = config.architectureUnits
 export const accumulation = config.accumulation as Rule[]
-export const formatMetrics = keysOf(config.metrics)
 
 function ruleOf(g: { arch: Arch }, k: Field) {
   const [rule, ...others] = accumulation.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
@@ -38,20 +32,6 @@ export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[
   const undisclosed = accumulators.delete(null)
   const open = vector ? rules.some((rule) => !rule.unit) : undisclosed
   return { ...metric, vector, accumulators: [...accumulators], open }
-}
-
-/** What a figure counts: its input, how it adds up, whether it is sparse, and which part of the chip does it. */
-export function formatOf(g: { arch: Arch }, k: Field) {
-  const metric = metrics[k]
-  if (!metric) return undefined
-  const { unit, accumulator, sources, reason } = ruleOf(g, k)
-  return {
-    ...metric,
-    accumulator,
-    unit: unit && (architectureUnits[g.arch] ?? units[vendorOf(g)]!)[unit],
-    sources,
-    reason,
-  }
 }
 
 type Encoding = CardMatch & {

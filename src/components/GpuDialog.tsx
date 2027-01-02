@@ -214,11 +214,11 @@ export default function GpuDialog({
                             </b>
                           )}{' '}
                           {sourceCategory && (
-                            <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
+                            <Badge className={'source-tag ' + sourceCategory}>
                               {t(sourceCategoryLabels[sourceCategory])}
                             </Badge>
                           )}{' '}
-                          <Badge variant="secondary">{t(label)}</Badge>
+                          <Badge>{t(label)}</Badge>
                           {refs(modal, k)}
                         </div>
                         {kind !== 'vendor' && <div>{t(reason)}</div>}
@@ -244,7 +244,7 @@ export default function GpuDialog({
                       <div>
                         <strong>{t(titles[k])}</strong>
                         {sourceCategory && (
-                          <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
+                          <Badge className={'source-tag ' + sourceCategory}>
                             {t(sourceCategoryLabels[sourceCategory])}
                           </Badge>
                         )}

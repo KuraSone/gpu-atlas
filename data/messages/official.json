@@ -155,22 +155,6 @@
     "zh": "这些资料没有列出该配置的美元建议价。",
     "en": "None gives a US dollar list price for this configuration."
   },
-  "quadroM": {
-    "zh": "NVIDIA 旧版名录列为 5.0，但该型号采用的 GM204 属于 5.2，两处资料矛盾，保留现值。",
-    "en": "The legacy NVIDIA list gives 5.0, while the GM204 chip in this model belongs to 5.2. The sources conflict, so the current value is kept."
-  },
-  "quadroM620": {
-    "zh": "NVIDIA 旧版名录列为 5.2，但现有芯片记录 GM107 属于 5.0，两处资料矛盾，保留现值。",
-    "en": "The legacy NVIDIA list gives 5.2, while the recorded GM107 chip belongs to 5.0. The sources conflict, so the current value is kept."
-  },
-  "quadroK": {
-    "zh": "NVIDIA 旧版名录列为 3.0，与 GM107 芯片不符，保留现值。",
-    "en": "The legacy NVIDIA list gives 3.0, which does not match the GM107 chip. The current value is kept."
-  },
-  "cc": {
-    "zh": "NVIDIA 现行和旧版 CUDA 名录都没有单独列出该型号。",
-    "en": "Neither the current nor the legacy NVIDIA CUDA list includes this model separately."
-  },
   "multipleCodes": {
     "zh": "官方资料最多写明其中一种核心，其余变体只见于设备记录。",
     "en": "NVIDIA documents name at most one of these chips. The other variants appear only in device records."

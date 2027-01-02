@@ -3,7 +3,6 @@ import { vendorOf } from './vendors'
 import modelData from '../../data/sources/game-models.json'
 import { gpus, type ListedGPU } from './data'
 import type { Arch } from './architectures'
-import { inGameLadder } from './ladders'
 import { classifyUrl, type SourceCategory } from './sourceCategories'
 
 type ChartSource = {
@@ -186,7 +185,7 @@ function joinVersions(all: Score[]) {
       : best
   })
 }
-export const scores: Score[] = joinVersions(allScores.filter(inGameLadder))
+export const scores: Score[] = joinVersions(allScores)
 // Only the groups a test really contains are offered as filters. The cross-platform test opens with all of them.
 export const devicesIn = (test: Test) =>
   deviceIds.filter((id) => scores.some((s) => s.test === test && s.device === id))

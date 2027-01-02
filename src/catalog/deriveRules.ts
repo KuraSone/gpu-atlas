@@ -20,7 +20,6 @@ export function fillDerived(
   value: number,
   digits: number,
 ) {
-  if (!Number.isFinite(value) || value <= 0) return
   writeSpec(g, to, {
     value: +value.toFixed(digits),
     status: Status.derived,

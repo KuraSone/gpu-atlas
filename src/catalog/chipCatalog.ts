@@ -2,6 +2,7 @@ import { Status } from './status'
 import { Form } from './forms'
 import { unlockedFrom } from './editions'
 import type { Arch } from './architectures'
+import { at } from '../lib/at'
 import { keysOf } from '../lib/keys'
 import type { Category, Metric } from './fields'
 import config from '../../data/catalog/chipFields.json'
@@ -68,7 +69,6 @@ export const chipUnit = (key: CellKey) =>
 
 const labels: Record<string, Record<string, string>> = config.vendorLabels
 const fieldNames: Record<CellKey, string> = { ...sortKeys, ...configFields }
-export const cellKeys = Object.keys(fieldNames) as CellKey[]
 export const fieldLabel = (chip: Chip, key: CellKey) => labels[chip.vendor]?.[key] ?? fieldNames[key]
 
 // Share of the full die that a card enables. Boards with several GPUs report totals, so they are skipped.
@@ -86,18 +86,18 @@ const missing = (reason: string, kind: GapKind = 'notfound'): ChipCell => ({
   reason,
   label: config.missingLabels[kind],
 })
-const gapCell = (gap?: Gap) => (gap ? missing(gap.reason, gap.kind) : missing(config.missing.config))
+const gapCell = (gap: Gap) => missing(gap.reason, gap.kind)
 // A config can supply a die figure that must not be inherited by every card on the chip.
 function dieCell(code: string, spec: ChipSpec, key: 'die' | 'transistors'): ChipCell {
-  const row = chipConfigs[code]
-  const field = spec[key] ?? row?.fields[key]
+  const row = at(chipConfigs, code)
+  const field = spec[key] ?? row.fields[key]
   return field
     ? { ...field, sourceCategory: classifySource(field), reason: field.formula }
-    : gapCell(row?.gaps[key])
+    : gapCell(at(row.gaps, key))
 }
-function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: ChipCell): ChipCell {
-  if (row?.gaps.density) return missing(row.gaps.density.reason, 'density')
-  if (!die.value || !transistors.value) return missing(config.missing.density, 'density')
+function densityCell(row: ChipConfig, die: ChipCell, transistors: ChipCell): ChipCell {
+  if (row.gaps.density) return missing(row.gaps.density.reason, 'density')
+  if (!die.value || !transistors.value) return missing(config.missingDensity, 'density')
   const sources = [...new Set([...transistors.sources, ...die.sources])]
   return {
     value: +((transistors.value * 1000) / die.value).toFixed(1),
@@ -106,12 +106,11 @@ function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: Ch
     sourceCategory: 'estimated',
   }
 }
-function configCell(row: ChipConfig | undefined, key: keyof typeof configFields): ChipCell {
-  if (!row) return missing(config.missing.config)
+function configCell(row: ChipConfig, key: keyof typeof configFields): ChipCell {
   const field = row.fields[key]
   if (field) return { ...field, sourceCategory: classifySource(field), reason: field.formula }
   if (row.na.includes(key)) return { value: null, status: Status.not_applicable, sources: [] }
-  return gapCell(row.gaps[key])
+  return gapCell(at(row.gaps, key))
 }
 
 const cardsByCode = new Map<string, ListedGPU[]>()
@@ -120,7 +119,7 @@ for (const card of gpus.filter((g) => !unlockedFrom(g)))
   for (const code of card.codenames) cardsByCode.set(code, [...(cardsByCode.get(code) ?? []), card])
 
 export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {
-  const row = chipConfigs[code]
+  const row = at(chipConfigs, code)
   const die = dieCell(code, spec, 'die')
   const transistors = dieCell(code, spec, 'transistors')
   const cards = cardsByCode.get(code) ?? []

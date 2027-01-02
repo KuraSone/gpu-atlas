@@ -29,10 +29,13 @@ export function useChoice(
   alike = alone,
 ): Choice & { ticked: Set<string> | undefined } {
   const ticks = useSelection(key, place, shown, exists, alike)
-  const { ids, set, toggle } = ticks
+  const { ids, set, toggle, untick } = ticks
   const hide = useCallback(
-    (id: string) => setShown((prev) => alike(id).reduce(hideFrom, prev)),
-    [setShown, alike],
+    (id: string) => {
+      untick(id)
+      setShown((prev) => hideFrom(prev, alike(id)))
+    },
+    [setShown, alike, untick],
   )
   // Every card of a row is kept, as another list may show them apart. The list itself only knows its rows.
   const rowsOf = (ids: Iterable<string>) => new Set([...ids].map((id) => alike(id)[0]!))
@@ -50,7 +53,10 @@ export function useChoice(
     hide,
     // A limited list follows every tick at once.
     tick: shown.mode === 'all' ? toggle : hide,
-    remove: (id) => setShown((prev) => alike(id).reduce(unchoose, prev)),
+    remove: (id) => {
+      untick(id)
+      setShown((prev) => unchoose(prev, alike(id)))
+    },
     apply: (next) => setShown(() => (next.mode === 'all' ? next : limitTo(next.mode, cardsOf(next.ids)))),
     showAll: () => setShown(() => everything),
   }

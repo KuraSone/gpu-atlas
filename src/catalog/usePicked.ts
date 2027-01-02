@@ -9,7 +9,7 @@ export const maxPicked = 4
 export function usePicked() {
   const [picked, setPicked] = useState<ListedGPU[]>(() => {
     const saved = load('visits', 'compare')
-    return Array.isArray(saved) ? cardsOf(saved).slice(0, maxPicked) : []
+    return Array.isArray(saved) ? cardsOf([...new Set<string>(saved)]).slice(0, maxPicked) : []
   })
   useEffect(() => {
     const ids = picked.map((g) => g.id)

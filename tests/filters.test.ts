@@ -23,11 +23,11 @@ import type { Shown } from '../src/catalog/shown'
 test('hiding and choosing cards combine', () => {
   const kept = (shown: Shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
   assert.equal(kept(everything), 'abc')
-  assert.equal(kept(hideFrom(everything, 'a')), 'bc')
+  assert.equal(kept(hideFrom(everything, ['a'])), 'bc')
   const chosen = limitTo('only', ['a', 'b'])
   assert.equal(kept(chosen), 'ab')
-  assert.equal(kept(hideFrom(chosen, 'a')), 'b')
-  assert.equal(kept(unchoose(unchoose(chosen, 'a'), 'b')), 'abc')
+  assert.equal(kept(hideFrom(chosen, ['a'])), 'b')
+  assert.equal(kept(unchoose(unchoose(chosen, ['a']), ['b'])), 'abc')
   assert.equal(limitTo('only', []), everything)
   // @ts-expect-error a limit to no card at all
   const none: Shown = { mode: 'only', ids: [] }

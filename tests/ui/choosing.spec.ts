@@ -157,6 +157,34 @@ test('ticks outlast a search, and a limited list can be changed', async ({ page 
   await expect(bar).toBeHidden()
 })
 
+test('the last card that leaves a limited list takes its tick and the limit along', async ({ page }) => {
+  const bar = page.locator('.select-bar')
+  const ticks = page.locator('article [data-state=checked]')
+  const limit = page.locator('.hidden-bar')
+  const metric = (name: string) => page.locator('.metrics button', { hasText: name }).click()
+  const card = cards(page).filter({ hasText: /^RTX 3060$/ })
+  const only = bar.getByRole('button', { name: '只看' })
+  await page.locator('aside [data-slot=input]').fill('3060')
+  // One of two cards that share a row in the next metric, which takes both away at once.
+  await metric('显存容量')
+  await expect(card).toHaveCount(2)
+  await page.locator('.tool.choose').click()
+  await card.first().click()
+  await only.click()
+  await expect(cards(page)).toHaveCount(1)
+  await metric('TF32')
+  await card.click()
+  await expect(limit).toHaveCount(0)
+  await expect(ticks).toHaveCount(0)
+  await expect(card).toHaveCount(1)
+  // The same from the bar above the list.
+  await card.click()
+  await only.click()
+  await limit.locator('.hidden-chip').click()
+  await expect(limit).toHaveCount(0)
+  await expect(ticks).toHaveCount(0)
+})
+
 test.describe('with the comparison', () => {
   test.use({ comparing: true })
   for (const name of ['compute', 'games'] as const)

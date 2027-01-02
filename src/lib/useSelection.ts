@@ -10,6 +10,7 @@ export type Selection = {
   set: (ids: string[]) => void
   /** Stable, so that one tick does not draw the whole list again. */
   toggle: (id: string) => void
+  untick: (id: string) => void
 }
 
 type Ticks = Record<number, string[]>
@@ -59,6 +60,14 @@ export function useSelection(
           const row = alike(id)
           const rest = ids.filter((x) => !row.includes(x))
           return { ...prev, [place]: rest.length < ids.length ? rest : [...ids, ...row] }
+        }),
+      [place, alike],
+    ),
+    untick: useCallback(
+      (id) =>
+        setTicks((prev) => {
+          const row = alike(id)
+          return { ...prev, [place]: (prev[place] ?? []).filter((x) => !row.includes(x)) }
         }),
       [place, alike],
     ),

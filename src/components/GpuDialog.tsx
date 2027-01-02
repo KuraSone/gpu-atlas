@@ -100,7 +100,7 @@ export default function GpuDialog({
   subtitle: (g: ListedGPU) => string
   close: () => void
 }) {
-  const { fmt: listedValue, unitOf } = useMeasure()
+  const { fmtExact: listedValue, unitOf } = useMeasure()
   const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
   const modal = detailed(selected)
   const aiKeys = vendors[vendorOf(modal)].aiKeys

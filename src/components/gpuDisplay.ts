@@ -33,6 +33,12 @@ export function quantityOf(k: string): Quantity | undefined {
   if (!Object.hasOwn(catalogMetrics, k)) return undefined
   return k === 'bandwidth_GBps' ? 'bandwidth' : unit(k) === 'TFLOPS' ? 'flops' : undefined
 }
+const upTo = (digits: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
+const [whole, oneDigit, hundredths] = [upTo(0), upTo(1), upTo(2)] as const
+const threeDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 })
+/** A figure of a list, rounded to what tells cards apart. */
+export const formatRounded = (n: number) =>
+  (n >= 1000 ? whole : n >= 10 ? oneDigit : n >= 1 ? hundredths : threeDigits).format(n)
 const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 const twoDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 })
 export const formatPercent = (n: number) => (n < 1 ? twoDigits : tenths).format(n) + '%'
@@ -58,18 +64,20 @@ export function measureIn(units: Units, base?: ListedGPU) {
     const quantity = quantityOf(k)
     return quantity ? units[quantity] : unit(k)
   }
+  const fmt = (g: ListedGPU, k: string, format: (k: string) => (n: number) => string) => {
+    const value = g.values[k]
+    if (value == null) return g.missing?.[k] ?? ''
+    return (isRelative(k) ? formatPercent : format(k))(amount(k, value))
+  }
   return {
     units,
     base,
     isRelative,
     amount,
     unitOf,
-    fmt(g: ListedGPU, k: string) {
-      const value = g.values[k]
-      if (value == null) return g.missing?.[k] ?? ''
-      if (isRelative(k)) return formatPercent(amount(k, value))
-      return (formats[quantityOf(k) ?? ''] ?? formatCount)(amount(k, value))
-    },
+    fmt: (g: ListedGPU, k: string) => fmt(g, k, () => formatRounded),
+    /** In full, for the details of a card. */
+    fmtExact: (g: ListedGPU, k: string) => fmt(g, k, (k) => formats[quantityOf(k) ?? ''] ?? formatCount),
     metricTitle: (t: Translate, k: string) => t(at(metrics, k)) + ' (' + unitOf(k) + ')',
   }
 }

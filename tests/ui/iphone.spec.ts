@@ -8,11 +8,19 @@ test('the name and memory of every card share one line on a phone', async ({ pag
   const { cards, scored } = await withModules(async (load) => {
     const { gpus } = await load('/src/catalog/assemble.ts')
     const { scores } = await load('/src/catalog/games.ts')
-    const { modelName } = await load('/src/i18n/index.ts')
-    const both = (name: string) => [name, modelName(name)]
+    const { loadEnglish, modelName, translate } = await load('/src/i18n/index.ts')
+    const { memoryOf } = await load('/src/catalog/gameMemory.ts')
+    const both = (name: string, parts: string[]) => {
+      const detail = parts.filter(Boolean)
+      return [
+        { name, detail: detail.join(' · ') },
+        { name: modelName(name), detail: detail.map(translate).join(' · ') },
+      ]
+    }
+    await loadEnglish()
     return {
-      cards: gpus.flatMap((g) => both(g.name).map((name) => ({ name, detail: g.detail }))),
-      scored: scores.flatMap((s) => both(s.name).map((name) => ({ name, detail: '' }))),
+      cards: gpus.flatMap((g) => both(g.name, [g.detail])),
+      scored: scores.flatMap((s) => both(s.name, [memoryOf(s), s.detail, s.note])),
     }
   })
   expect(cards.length).toBeGreaterThan(0)

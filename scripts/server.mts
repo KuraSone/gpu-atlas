@@ -8,6 +8,7 @@ type Modules = {
   '/src/catalog/data.ts': typeof import('../src/catalog/data')
   '/src/catalog/filters.ts': typeof import('../src/catalog/filters')
   '/src/catalog/games.ts': typeof import('../src/catalog/games')
+  '/src/catalog/gameMemory.ts': typeof import('../src/catalog/gameMemory')
   '/src/catalog/hardware.ts': typeof import('../src/catalog/hardware')
   '/src/catalog/snapshot.ts': typeof import('../src/catalog/snapshot')
   '/src/catalog/sourceCategories.ts': typeof import('../src/catalog/sourceCategories')

@@ -117,13 +117,17 @@ export default function GameLadder({
     { label: '隐藏', icon: EyeOff, run: () => choice.hide(s.card) },
     baseAction(s.card === view.base, () => change({ base: s.card === view.base ? '' : s.card })),
   ]
-  // Every memory size of the card, and the scores of those that were tested.
-  const rowOf = ({ test, versions, gpu }: Score) =>
-    versions && {
-      cards: gpus.filter((g) => g.versionOf === gpu?.versionOf),
-      scores: [
-        tests[test] + ' · ' + versions.map((v) => memoryName(v) + ' ' + formatCount(v.score)).join(' / '),
-      ],
+  /** Every score of the card, with the sizes of the memory where they differ. */
+  const scoresOf = (s: Score) => {
+    const all = s.versions ?? [s]
+    const differ = new Set(all.map(memoryName)).size > 1
+    const texts = all.map((v) => (differ ? memoryName(v) + ' ' : '') + formatCount(v.score))
+    return tests[s.test] + ' · ' + texts.join(' / ')
+  }
+  const rowOf = (s: Score) =>
+    s.versions && {
+      cards: gpus.filter((g) => g === s.gpu || (g.versionOf && g.versionOf === s.gpu?.versionOf)),
+      scores: [scoresOf(s)],
     }
   const openCard = (s: Score) => (s.gpu ? show(s.gpu, actionsOf(s), rowOf(s)) : setBare(s))
   const press = (s: Score) => (ids ? choice.tick(s.card) : openCard(s))
@@ -131,7 +135,7 @@ export default function GameLadder({
     <ScoreDialog
       name={nameOf(bare)}
       detail={subtitle(bare)}
-      score={'3DMark ' + tests[bare.test] + ' · ' + formatCount(bare.score)}
+      score={'3DMark ' + scoresOf(bare)}
       actions={actionsOf(bare)}
       t={t}
       close={() => setBare(undefined)}

@@ -108,6 +108,15 @@ test('readers find no comparison for now, also by its old address', async ({ pag
   await expect(page.locator('header .clear-picked')).toHaveCount(0)
 })
 
+test('a card without specifications shows every score a chart gives it', async ({ page }) => {
+  await openPage(page, 'games')
+  await page.locator('.metrics button', { hasText: 'Wild Life' }).click()
+  await search(page, 'Dimensity 720')
+  await expect(rows(page)).toHaveCount(1)
+  await rows(page).click()
+  await expect(page.locator('.dialog')).toContainText('Wild Life Extreme · 363 / 349')
+})
+
 test('the gaming ladder ranks the memory versions of a card once, and its dialog has every score', async ({
   page,
 }) => {

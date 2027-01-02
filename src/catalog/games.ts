@@ -84,7 +84,7 @@ export type Score = {
   sourceCategory: SourceCategory
   score: number
   gpu?: ListedGPU
-  /** The scores of cards that only differ in the size of their memory. This one is the best of them. */
+  /** Every score of a card that has several, also with other sizes of its memory. This one is the best of them. */
   versions?: Score[]
 }
 const deviceIds = Object.keys(devices) as Device[]
@@ -112,7 +112,6 @@ function entry(
   test: Test,
   device: Device,
   result: ReturnType<typeof resolveResult>,
-  repeated: boolean,
 ): Score {
   const { row, model, name, label, alias, setup } = result
   const { score, watts } = row
@@ -120,11 +119,10 @@ function entry(
   if (model.productId && !gpu) throw Error('找不到显卡 ' + model.productId)
   const brand = gpu ? vendorOf(gpu) : model.brand
   if (!brand) throw Error('未登记品牌 ' + label)
-  const note = repeated
-    ? '有多条成绩'
-    : (test === benchmarks.anomalyTest && device === 'laptop' && model.starved) ||
-        // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
-        (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6)
+  const note =
+    (test === benchmarks.anomalyTest && device === 'laptop' && model.starved) ||
+    // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
+    (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6)
       ? '显存不足'
       : test === benchmarks.anomalyTest && model.nonRayTracing
         ? '非光追显卡，仅供参考'
@@ -134,8 +132,8 @@ function entry(
   return {
     source: chart,
     sourceCategory: classifyUrl(chart.url),
-    id: [test, device, label, ...(repeated ? [score] : [])].join(' '),
-    card: [device, familyOfCard(model) ?? alias, setup, ...(repeated ? [score] : [])].join(':'),
+    id: [test, device, label].join(' '),
+    card: [device, familyOfCard(model) ?? alias, setup].join(':'),
     test,
     device,
     brand,
@@ -150,28 +148,23 @@ function entry(
     gpu,
   }
 }
-// Compare editions only. Keep repeated labels and distinct power limits within a chart.
+// Compare editions only. Keep every score of a card within a chart.
 const allScores: Score[] = []
 const covered = new Set<string>()
 for (const chart of charts) {
   for (const [test, groups] of Object.entries(chart.scores)) {
     for (const [device, rows] of Object.entries(groups)) {
       const entries = rows.map((row) => resolveResult(device as Device, row))
-      const counts = new Map<string, number>()
-      for (const { label } of entries) counts.set(label, (counts.get(label) ?? 0) + 1)
       const prefix = test + ':' + device + ':'
       for (const result of entries) {
         if (covered.has(prefix + result.key)) continue
-        allScores.push(
-          entry(chart.source, test as Test, device as Device, result, counts.get(result.label)! > 1),
-        )
+        allScores.push(entry(chart.source, test as Test, device as Device, result))
       }
       for (const { key } of entries) covered.add(prefix + key)
     }
   }
 }
-if (new Set(allScores.map((s) => s.id)).size !== allScores.length) throw Error('成绩条目重复')
-/** One entry for each card of a test, whatever the size of its memory. */
+/** One entry for each card of a test, whatever the size of its memory and however often it was tested. */
 function joinVersions(all: Score[]) {
   const rows = new Map<string, Score[]>()
   for (const s of all) {
@@ -186,6 +179,7 @@ function joinVersions(all: Score[]) {
   })
 }
 export const scores: Score[] = joinVersions(allScores)
+if (new Set(scores.map((s) => s.id)).size !== scores.length) throw Error('成绩条目重复')
 // Only the groups a test really contains are offered as filters. The cross-platform test opens with all of them.
 export const devicesIn = (test: Test) =>
   deviceIds.filter((id) => scores.some((s) => s.test === test && s.device === id))

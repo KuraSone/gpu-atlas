@@ -315,3 +315,19 @@ test.describe('in a dark system', () => {
     await expect(root).toContainClass('dark')
   })
 })
+
+test('a broken address opens the site all the same', async ({ page }) => {
+  for (const hash of ['#%', '#games%E0%A4']) {
+    await page.goto('about:blank')
+    await page.goto('/' + hash)
+    await expect(page.locator('.ranking-row').first()).toBeVisible()
+  }
+})
+
+test('a card that was opened by its address leaves the address when it closes', async ({ page }) => {
+  await page.evaluate(() => (location.hash = '#library/geforce-rtx-4090-desktop-24gb-gddr6x'))
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page).toHaveURL(/#library$/)
+})

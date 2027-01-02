@@ -9,9 +9,17 @@ type Route = { page: Page; detail?: string | undefined }
 const slugs = Object.keys(sections) as (keyof typeof sections)[]
 const slugOf = (page: Page) => slugs.find((slug) => sections[slug] === page)!
 
+/** An address typed by hand, or cut short on its way, need not be one. */
+function decoded(text: string) {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    return ''
+  }
+}
 /** What the address names, if it names a page. */
 export function routeOf(hash = globalThis.location?.hash ?? ''): Route | undefined {
-  const [slug, ...detail] = decodeURIComponent(hash.slice(1)).split('/')
+  const [slug, ...detail] = decoded(hash.slice(1)).split('/')
   const page: Page | undefined = Object.hasOwn(sections, slug!)
     ? sections[slug as keyof typeof sections]
     : undefined
@@ -63,7 +71,9 @@ export function addLayer(layer: Layer) {
   layers.push(layer)
   schedule()
   return () => {
-    layers.splice(layers.indexOf(layer), 1)
+    const place = layers.indexOf(layer)
+    if (place < 0) return
+    layers.splice(place, 1)
     schedule()
   }
 }
@@ -85,9 +95,9 @@ export function startNavigation(first: Page, follow: (route: Route) => void) {
   else schedule()
   const onPopState = ({ state: saved }: PopStateEvent) => {
     const route = routeOf()
-    // An address typed by hand has no state.
+    // An address typed by hand has no state. Its card becomes a step above the page, as at the start.
     step = (saved as Step | null) ?? { page: route?.page ?? page, depth: 0 }
-    if (!saved) history.replaceState(step, '')
+    if (!saved) history.replaceState(step, '', '#' + slugOf(step.page))
     if (state === 'returning') return settle()
     for (const layer of layers.slice(step.depth).toReversed()) layer.close()
     if (step.page !== page || (route?.detail && step.depth > layers.length) || (!saved && route?.detail)) {

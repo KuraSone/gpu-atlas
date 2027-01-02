@@ -38,3 +38,18 @@ test('a spring does not leap over the last of its way', () => {
     assert(steps.at(-1)! < 0.0015 && steps.at(-1)! <= steps.at(-2)! + 0.0002, String(steps.slice(-3)))
   }
 })
+
+test('a spring comes to rest at its goal, however fast it was sent away', () => {
+  for (const velocity of [16, 0, -1, -100, -1e4, -1e6]) {
+    const points = pointsOf(spring(0.42, 1, velocity))
+    assert.deepEqual([points[0], points.at(-1)], [0, 1])
+    // Away is away: it comes back from there, and never passes the goal.
+    assert(Math.max(...points) <= 1, String(velocity))
+    if (velocity >= 0)
+      assert(
+        points.every((point, i) => !i || point >= points[i - 1]!),
+        String(velocity),
+      )
+    else assert(points[1]! < 0.1, String(velocity))
+  }
+})

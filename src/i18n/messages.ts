@@ -14,12 +14,15 @@ export const say = (id: MessageId, ...args: (string | number)[]) => `{${[id, ...
 
 export type Table = Record<string, string>
 export function render(text: string, table: Table, argument = (value: string) => value) {
-  while (text.includes('{'))
+  while (text.includes('{')) {
+    const before = text
     text = text.replace(/\{([^{}]+)\}/g, (_, reference: string) => {
       const [id = '', ...args] = reference.split('|')
       const text = Object.hasOwn(table, id) ? table[id] : undefined
       if (text === undefined) throw Error('Unknown message ' + id)
       return text.replace(/<(\d)>/g, (_, n) => argument(args[n - 1] ?? ''))
     })
+    if (text === before) throw Error('Unknown reference in ' + text)
+  }
   return text
 }

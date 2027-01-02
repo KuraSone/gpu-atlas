@@ -7,9 +7,12 @@ export const startMoving = (who: object) => void movers.add(who)
 
 export function stopMoving(who: object) {
   if (!movers.delete(who) || movers.size) return
-  const works = [...waiting]
-  waiting.clear()
-  for (const work of works) work()
+  for (const work of waiting) {
+    waiting.delete(work)
+    work()
+    // It can move something itself, or call off what comes next.
+    if (movers.size) return
+  }
 }
 
 /** Runs the work at once, or when everything has arrived. Returns how to call it off. */

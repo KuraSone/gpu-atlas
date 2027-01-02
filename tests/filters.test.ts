@@ -9,7 +9,7 @@ import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
 import { kindOf, kinds } from '../src/catalog/hardware'
 import { inComputeLadder, inGameLadder, outsideComputeLadder } from '../src/catalog/ladders'
-import { everything, hideFrom, keepShown, unchoose } from '../src/catalog/shown'
+import { everything, hideFrom, keepShown, limitTo, restoreShown, unchoose } from '../src/catalog/shown'
 import { filterCatalog } from '../src/catalog/useCatalog'
 import { vendorOf, vendors } from '../src/catalog/vendors'
 import { at } from '../src/lib/at'
@@ -24,10 +24,23 @@ test('hiding and choosing cards combine', () => {
   const kept = (shown: Shown) => keepShown(['a', 'b', 'c'], shown, (id) => id).join('')
   assert.equal(kept(everything), 'abc')
   assert.equal(kept(hideFrom(everything, 'a')), 'bc')
-  const chosen = { only: true, ids: ['a', 'b'] }
+  const chosen = limitTo('only', ['a', 'b'])
   assert.equal(kept(chosen), 'ab')
   assert.equal(kept(hideFrom(chosen, 'a')), 'b')
   assert.equal(kept(unchoose(unchoose(chosen, 'a'), 'b')), 'abc')
+  assert.equal(limitTo('only', []), everything)
+  // @ts-expect-error a limit to no card at all
+  const none: Shown = { mode: 'only', ids: [] }
+  assert(none)
+})
+
+test('a choice from an earlier visit still counts', () => {
+  const restore = (saved: unknown) => restoreShown(saved, (id) => id !== 'gone')
+  assert.deepEqual(restore({ only: true, ids: ['a', 'gone'] }), { mode: 'only', ids: ['a'] })
+  assert.deepEqual(restore({ only: false, ids: ['a'] }), { mode: 'hidden', ids: ['a'] })
+  for (const choice of [limitTo('only', ['a']), limitTo('hidden', ['a', 'b']), everything])
+    assert.deepEqual(restore(JSON.parse(JSON.stringify(choice))), choice)
+  for (const saved of [null, 1, {}, { only: true, ids: ['gone'] }]) assert.equal(restore(saved), everything)
 })
 
 test('the compute ladder lists only its architectures', () => {

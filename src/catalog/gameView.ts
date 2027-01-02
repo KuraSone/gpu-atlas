@@ -50,7 +50,7 @@ function restoreView(): GameView {
   const saved = load('tab', 'test')
   const view = openTest(testIds.find((id) => id === saved) ?? at(testIds, 0))
   const shown = restoreShown(load('visits', 'games'), (id) => scores.some((s) => s.card === id))
-  const chosen = scores.filter((s) => shown.only && shown.ids.includes(s.card))
+  const chosen = shown.mode === 'only' ? scores.filter((s) => shown.ids.includes(s.card)) : []
   // No device filter already means every device.
   const devices = view.devices.length
     ? [...new Set([...view.devices, ...chosen.map((s) => s.device)])]

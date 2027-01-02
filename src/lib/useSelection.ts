@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Shown } from '../catalog/shown'
+import { chosenIds, type Shown } from '../catalog/shown'
 import { load, save } from './stored'
 
 /** Ticking cards in the list itself. Without `ids` the list is as usual, and a click opens a card. */
@@ -41,9 +41,9 @@ export function useSelection(
     setSeen({ place, shown })
     if (seen.place !== place) setOn(undefined)
     // Cards hidden or dropped one by one.
-    else if (shown.ids.length) setTicks({ ...ticks, [place]: shown.ids })
+    else if (shown.mode !== 'all') setTicks({ ...ticks, [place]: shown.ids })
   }
-  const current = ticks[place] ?? shown.ids
+  const current = ticks[place] ?? chosenIds(shown)
   return {
     ids: on === place ? new Set(current) : undefined,
     start: () => {

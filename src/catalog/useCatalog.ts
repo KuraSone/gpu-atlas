@@ -24,7 +24,7 @@ import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
 import { mergeRows, sameFigure } from './sameFigure'
 import { sections, tabs, type Page } from './sections'
-import { everything, keepShown, restoreShown, type Shown } from './shown'
+import { chosenIds, everything, keepShown, restoreShown, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
 import { load, save } from '../lib/stored'
@@ -137,8 +137,8 @@ const ladderStart = (key: Metric): OwnFilters => ({
   vendor: [...vendorsRankedBy(key)],
 })
 // Widen the start of the ladder when a saved choice needs more.
-function firstFilters({ only, ids }: Shown, key: Metric): OwnFilters {
-  const cards = only ? cardsOf(ids) : []
+function firstFilters(shown: Shown, key: Metric): OwnFilters {
+  const cards = shown.mode === 'only' ? cardsOf(shown.ids) : []
   const fits = (group: Group, ids: OptionId[]) =>
     cards.every((g) => ids.some((id) => matchesOption(g, group, id)))
   const { scope, vendor, version } = ladderStart(key)
@@ -260,7 +260,7 @@ export function useCatalog(page: Page, compact: boolean) {
       ),
     [allRows, shown, alike],
   )
-  const chosen = useMemo(() => mergeRows(cardsOf(shown.ids), alike), [shown, alike])
+  const chosen = useMemo(() => mergeRows(cardsOf(chosenIds(shown)), alike), [shown, alike])
   const max = ranking ? (rows[asc ? rows.length - 1 : 0]?.g.values[key] ?? 0) : 0
   /** The rows of the list, or those of ticked cards, which a filter may leave out now. */
   const rowsOf = (ids: string[]) => {

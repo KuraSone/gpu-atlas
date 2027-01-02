@@ -16,7 +16,7 @@ import {
   type GameView,
 } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
-import { keepShown, type Shown } from '../catalog/shown'
+import { chosenIds, keepShown, type Shown } from '../catalog/shown'
 import { modelName } from '../i18n'
 import { baseAction, type CardAction } from '../lib/dialog'
 import { save } from '../lib/stored'
@@ -86,7 +86,7 @@ export default function GameLadder({
   const relative = base?.test === view.test
   const amount = (score: number) => (relative ? (score / base.score) * 100 : score)
   const fmt = (s: Score) => (relative ? formatPercent : formatCount)(amount(s.score))
-  const chosen = shown.ids.map((id) => cardOf(id)!)
+  const chosen = chosenIds(shown).map((id) => cardOf(id)!)
   const detailOf = (s: Score) => (s.cores ? t('<1> 核 GPU').replace('<1>', s.cores) : s.detail)
   const chosenItems = chosen.map((s) => ({
     id: s.card,
@@ -170,7 +170,7 @@ export default function GameLadder({
     })
   }
   const conditions = conditionsOf(view, change, t)
-  const listView = JSON.stringify({ ...view, shown: shown.only, base: undefined })
+  const listView = JSON.stringify({ ...view, shown: shown.mode === 'only', base: undefined })
   if (fullscreen)
     return (
       <>

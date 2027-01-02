@@ -80,7 +80,7 @@ export default function CatalogPage({
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((row, i) => ({ ...row, rank: String(i + 1).padStart(2, '0') }))
   const specs = Array.from(new Set([metric, ...specColumns, defaultMetric])).slice(0, 3)
-  const listed = new Set((shown.only ? rows : chosen).map(({ g }) => rowId(g)))
+  const listed = new Set((shown.mode === 'only' ? rows : chosen).map(({ g }) => rowId(g)))
   const chosenItems = chosen.map(({ g }) => ({
     id: rowId(g),
     label: nameOf(g),

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type PointerEvent, type RefObject } from 'react'
-import { everything } from '../catalog/shown'
+import { limitTo } from '../catalog/shown'
 import { cardRows } from './motion'
 import type { Choice } from './useChoice'
 
@@ -38,7 +38,7 @@ export function useSweep(list: RefObject<HTMLElement | null>, listed: string[], 
   }
   // A limited list follows the ticks. It waits for the end of a drag, or the rows would move below the pointer.
   const finish = (ticks: string[]) => {
-    if (shown.ids.length) apply(ticks.length ? { only: shown.only, ids: ticks } : everything)
+    if (shown.mode !== 'all') apply(limitTo(shown.mode, ticks))
   }
   const rowsOf = () => list.current!.querySelectorAll(cardRows)
   const indexOf = (target: EventTarget) => {

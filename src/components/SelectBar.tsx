@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Eye, EyeOff, Scale, X } from 'lucide-react'
 import type { ListedGPU } from '../catalog/data'
 import { comparing } from '../catalog/sections'
-import { everything, type Shown } from '../catalog/shown'
+import { everything, limitTo, type Limit, type Shown } from '../catalog/shown'
 import { maxPicked } from '../catalog/usePicked'
 import { addLayer } from '../lib/navigation'
 import { firstSection, type ShareData } from '../lib/shareImage'
@@ -64,14 +64,14 @@ export default function SelectBar({
   const cards = comparable(chosen)
   const fits = cards.length === chosen.length && cards.length > 1 && cards.length <= maxPicked
   const full = listed.length > 0 && listed.every((id) => last?.has(id))
-  const limited = shown.ids.length > 0
-  const view = (only: boolean) => {
-    const pressed = limited && shown.only === only
-    return { pressed, run: () => apply(pressed ? everything : { only, ids: chosen }) }
+  const limited = shown.mode !== 'all'
+  const view = (mode: Limit) => {
+    const pressed = shown.mode === mode
+    return { pressed, run: () => apply(pressed ? everything : limitTo(mode, chosen)) }
   }
   const actions: Action[] = [
-    { label: '只看', icon: <Eye />, ...view(true) },
-    { label: '不看', icon: <EyeOff />, ...view(false) },
+    { label: '只看', icon: <Eye />, ...view('only') },
+    { label: '不看', icon: <EyeOff />, ...view('hidden') },
     ...(comparing
       ? [
           {
@@ -88,7 +88,7 @@ export default function SelectBar({
       : []),
   ]
   // What is left of the list when cards are left out or none is ticked. Otherwise the ticked ones.
-  const rest = !chosen.length || (limited && !shown.only)
+  const rest = !chosen.length || shown.mode === 'hidden'
   const shared = rest ? listed : chosen
   return (
     <div className={'select-bar' + (on ? ' on' : '')} role="region" aria-label={t('选择显卡')} inert={!on}>

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { everything, hideFrom, unchoose, type Shown } from '../catalog/shown'
+import { everything, hideFrom, limitTo, unchoose, type Shown } from '../catalog/shown'
 import { useSelection, type Selection } from './useSelection'
 
 /** Which cards a list is limited to or leaves out, and the ticks that lead to such a choice. */
@@ -39,16 +39,19 @@ export function useChoice(
   const cardsOf = (ids: string[]) => [...new Set(ids.flatMap(alike))]
   return {
     shown: useMemo(
-      () => ({ ...shown, ids: [...new Set(shown.ids.map((id) => alike(id)[0]!))] }),
+      () =>
+        shown.mode === 'all'
+          ? shown
+          : limitTo(shown.mode, [...new Set(shown.ids.map((id) => alike(id)[0]!))]),
       [shown, alike],
     ),
     selection: { ...ticks, ids: ids && rowsOf(ids), set: (ids) => set(cardsOf(ids)) },
     ticked: ids,
     hide,
     // A limited list follows every tick at once.
-    tick: shown.ids.length ? hide : toggle,
+    tick: shown.mode === 'all' ? toggle : hide,
     remove: (id) => setShown((prev) => alike(id).reduce(unchoose, prev)),
-    apply: (next) => setShown(() => ({ ...next, ids: cardsOf(next.ids) })),
+    apply: (next) => setShown(() => (next.mode === 'all' ? next : limitTo(next.mode, cardsOf(next.ids)))),
     showAll: () => setShown(() => everything),
   }
 }

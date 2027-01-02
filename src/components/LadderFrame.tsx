@@ -110,13 +110,13 @@ export default function LadderFrame({
         </Toolbar>
         {tabs}
         <FilterBar t={t} picked={conditions} base={base} />
-        <ShownBar only={shown.only} items={chosen} t={t} remove={remove} clear={showAll} />
+        <ShownBar only={shown.mode === 'only'} items={chosen} t={t} remove={remove} clear={showAll} />
         {rows.length ? (
           children
         ) : (
           <div className="empty">
             {found ? (
-              <NoneShown only={shown.only} t={t} clear={showAll} />
+              <NoneShown only={shown.mode === 'only'} t={t} clear={showAll} />
             ) : (
               <>
                 {t(none.text)}

@@ -17,7 +17,7 @@ export function gameImage({
   t,
 }: {
   rows: Score[]
-  rankOf: (s: Score) => string
+  rankOf: (score: number) => string
   top: number
   test: Test
   measure: string
@@ -36,7 +36,7 @@ export function gameImage({
           id: s.id,
           name: nameOf(s),
           detail: subtitle(s),
-          rank: rankOf(s),
+          rank: rankOf(s.score),
           cells: [fmt(s)],
           ratio: s.score / top,
           color: s.brand,

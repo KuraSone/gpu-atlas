@@ -2,6 +2,7 @@ import type { Metric } from '../catalog/fields'
 import display from '../../data/catalog/display.json'
 import { categories } from '../catalog/data'
 import type { Row } from '../catalog/sameFigure'
+import { ranksOf } from '../lib/ranks'
 import type { ShareData } from '../lib/shareImage'
 import { chipName, metrics, textsFor, type useMeasure } from './gpuDisplay'
 
@@ -43,6 +44,7 @@ export function catalogImage({
         },
       ],
     }
+  const rankOf = ranksOf(rows.map(({ g }) => g.values[metric] ?? 0))
   return {
     title,
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
@@ -52,13 +54,13 @@ export function catalogImage({
           t(display.model),
           baseLabel ? `${t(metrics[metric])} (${baseLabel})` : metricTitle(t, metric),
         ],
-        rows: rows.map(({ g, detail }, i) => ({
+        rows: rows.map(({ g, detail }) => ({
           id: g.id,
           name: nameOf(g),
           detail: subtitle({ detail }),
           cells: [t(fmt(g, metric))],
           color: g.category,
-          rank: String(i + 1).padStart(2, '0'),
+          rank: rankOf(g.values[metric] ?? 0),
           ratio: g.values[metric] != null && max > 0 ? g.values[metric] / max : undefined,
         })),
       },

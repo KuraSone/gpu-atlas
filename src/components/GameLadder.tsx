@@ -7,18 +7,12 @@ import { gpus } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
 import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
 import { conditionsOf } from '../catalog/gameConditions'
-import {
-  filterScores,
-  firstGameView,
-  openTest,
-  ranksOf,
-  switchTest,
-  type GameView,
-} from '../catalog/gameView'
+import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
 import { chosenIds, keepShown, type Shown } from '../catalog/shown'
 import { modelName } from '../i18n'
 import { baseAction, type CardAction } from '../lib/dialog'
+import { ranksOf } from '../lib/ranks'
 import { save } from '../lib/stored'
 import { useFilters } from '../lib/useFilters'
 import { useChoice } from '../lib/useChoice'
@@ -97,7 +91,7 @@ export default function GameLadder({
     ...new Set((ranked.length ? ranked : pool).flatMap((s) => s.versions ?? s).map((s) => s.source)),
   ].sort((a, b) => b.charts.localeCompare(a.charts))
   const top = ranked[0]?.score ?? 1
-  const rankOf = ranksOf(ranked)
+  const rankOf = ranksOf(ranked.map((s) => s.score))
   const rows = view.asc ? ranked.toReversed() : ranked
   // The memory, or the architecture of a chip without its own. A power limit or the GPU cores are added, because one chip is ranked once for each.
   const summary = (s: Score) =>
@@ -159,7 +153,7 @@ export default function GameLadder({
     const cards = pool.filter((s) => ids.includes(s.card)).sort((a, b) => b.score - a.score)
     return gameImage({
       rows: view.asc ? cards.toReversed() : cards,
-      rankOf: ranksOf(cards),
+      rankOf: ranksOf(cards.map((s) => s.score)),
       top: cards[0]?.score ?? 1,
       test: view.test,
       measure: baseLabel || measure,
@@ -180,7 +174,7 @@ export default function GameLadder({
           unit={'3DMark ' + (baseLabel || measure)}
           items={rows.map((s) => ({
             id: s.id,
-            rank: rankOf(s),
+            rank: rankOf(s.score),
             name: nameOf(s),
             detail: subtitle(s),
             value: fmt(s),
@@ -263,7 +257,7 @@ export default function GameLadder({
                 className={cn('row item ranking-row game-row opens', ticked && 'ticked')}
                 onClick={openRow(() => press(s))}
               >
-                <Rank rank={rankOf(s)} ticked={ticked} />
+                <Rank rank={rankOf(s.score)} ticked={ticked} />
                 <button
                   className="name"
                   title={title + (s.gpu ? ' · ' + t('查看规格') : '')}

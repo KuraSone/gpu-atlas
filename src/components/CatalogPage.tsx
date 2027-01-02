@@ -17,6 +17,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
+import { ranksOf } from '../lib/ranks'
 import { defaultMetric, metrics, textsFor, useMeasure, valueRoom, visibleKeys } from './gpuDisplay'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
@@ -78,7 +79,9 @@ export default function CatalogPage({
   const metricName = t(metrics[metric])
   const about = { metric, name: metricName, hint, t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
-  const ranked = rows.map((row, i) => ({ ...row, rank: String(i + 1).padStart(2, '0') }))
+  const figure = (g: ListedGPU) => g.values[metric] ?? 0
+  const rankOf = ranksOf(rows.map(({ g }) => figure(g)))
+  const ranked = rows.map((row) => ({ ...row, rank: rankOf(figure(row.g)) }))
   const specs = Array.from(new Set([metric, ...specColumns, defaultMetric])).slice(0, 3)
   const listed = new Set((shown.mode === 'only' ? rows : chosen).map(({ g }) => rowId(g)))
   const chosenItems = chosen.map(({ g }) => ({
@@ -105,7 +108,7 @@ export default function CatalogPage({
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
     const rows = catalog.rowsOf(ids)
-    const max = Math.max(0, ...rows.map(({ g }) => g.values[metric] ?? 0))
+    const max = Math.max(0, ...rows.map(({ g }) => figure(g)))
     const title = t(at(display.titles, page))
     return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
   }
@@ -122,7 +125,7 @@ export default function CatalogPage({
           name: nameOf(g),
           detail: subtitle({ detail }),
           value: t(fmt(g, metric)),
-          ratio: max > 0 ? (g.values[metric] ?? 0) / max : 0,
+          ratio: max > 0 ? figure(g) / max : 0,
           group: g.category,
           onClick: () => show(g),
         }))}
@@ -214,9 +217,7 @@ export default function CatalogPage({
       }
       style={
         ranking
-          ? valueRoom(
-              rows.map(({ g }) => ({ value: t(fmt(g, metric)), ratio: (g.values[metric] ?? 0) / max })),
-            )
+          ? valueRoom(rows.map(({ g }) => ({ value: t(fmt(g, metric)), ratio: figure(g) / max })))
           : undefined
       }
       conditions={conditions}

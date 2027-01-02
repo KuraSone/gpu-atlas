@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test'
+import { launchOptions } from './scripts/browser.mts'
 
 const port = 5290
 export default defineConfig({
@@ -17,6 +18,7 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     contextOptions: { reducedMotion: 'reduce' },
     actionTimeout: 8000,
+    launchOptions,
   },
   webServer: {
     command: `node node_modules/vite/bin/vite.js preview --port ${port} --strictPort`,

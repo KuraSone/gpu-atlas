@@ -2,6 +2,7 @@
 // Later runs compare with it. `--reset` saves again.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium, type Browser, type Page } from '@playwright/test'
+import { launchOptions } from './browser.mts'
 import { preview } from 'vite'
 import { openPage, still } from '../tests/ui/site.ts'
 
@@ -105,7 +106,7 @@ async function visit(browser: Browser, url: string, [width, colorScheme, lang]: 
 }
 
 const server = await preview({ preview: { port: 5291 }, logLevel: 'error' })
-const browser = await chromium.launch()
+const browser = await chromium.launch(launchOptions)
 try {
   const url = server.resolvedUrls!.local[0]!
   await Promise.all(views.map((view) => visit(browser, url, view)))

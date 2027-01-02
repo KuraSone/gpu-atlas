@@ -1,8 +1,9 @@
 import display from '../../data/catalog/display.json'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useReducer } from 'react'
 import { Check, ChevronLeft, ChevronRight, Copy, Download, ListChecks, Share2 } from 'lucide-react'
 import CardPicker from './CardPicker'
 import Choices from './Choices'
+import { firstSharing, nextSharing, type Sharing, type View } from '../lib/sharing'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import { firstSection, pictureShape, type ShareData } from '../lib/shareImage'
@@ -83,11 +84,6 @@ function selectedData(source: ShareData, ids: Set<string>): ShareData {
   return { ...source, sections }
 }
 
-// What the picture shows. Every result names its view, so one that comes late says nothing about the next picture.
-type View = { data: ShareData; start: number; size: number }
-type Shot = { of: View; url: string; file: File }
-type Notice = { of: View; kind: 'copied' } | { of: View; kind: 'error'; text: string }
-
 function Preview({
   prepared,
   t,
@@ -100,16 +96,19 @@ function Preview({
   close: () => void
 }) {
   const source = prepared.data
-  const [view, setView] = useState<View>({ data: source, start: 0, size: prepared.size })
+  const [{ view, picture, notice }, send] = useReducer(
+    nextSharing,
+    { data: source, start: 0, size: prepared.size },
+    firstSharing,
+  )
   const { data, start, size } = view
   const [choosing, setChoosing] = useState(false)
   const pane = useRef<HTMLDivElement>(null)
-  const [shot, setShot] = useState<Shot>()
-  const [lastNotice, setNotice] = useState<Notice>()
-  const notice = lastNotice?.of === view ? lastNotice : undefined
-  const error = notice?.kind === 'error' && notice.text
+  const { last: shot } = picture
+  const error =
+    picture.state === 'failed' ? '图片生成失败' : notice?.kind === 'failed' ? notice.text : undefined
   const copied = notice?.kind === 'copied'
-  const fail = (text: string) => setNotice({ of: view, kind: 'error', text })
+  const tell = (notice: NonNullable<Sharing['notice']>) => send({ type: 'noticed', of: view, notice })
   const [zoomed, setZoomed] = useState(false)
   const total = firstSection(data).rows.length
   const end = Math.min(total, start + size)
@@ -131,32 +130,32 @@ function Preview({
       await image.decode().catch(() => {})
       if (cancelled) return URL.revokeObjectURL(url)
       pane.current?.scrollTo(0, 0)
-      setShot({ url, file, of: view })
+      send({ type: 'drawn', of: view, drawn: { url, file } })
     }
     generate().catch(() => {
-      if (!cancelled) setNotice({ of: view, kind: 'error', text: '图片生成失败' })
+      if (!cancelled) send({ type: 'failed', of: view })
     })
     return () => {
       cancelled = true
     }
   }, [view, prepared])
   useEffect(() => () => void (shot && URL.revokeObjectURL(shot.url)), [shot])
-  // The last image stays in view until the next one is drawn, so the dialog does not flicker.
-  const ready = shot?.of === view ? shot : undefined
-  const change = (next: Partial<View>) => setView({ ...view, start: 0, ...next })
+  const ready = picture.state === 'ready' ? picture.last : undefined
+  const change = (next: Partial<View>) => send({ type: 'change', view: { ...view, start: 0, ...next } })
   async function share(file: File) {
     try {
       await navigator.share({ files: [file], title: data.title })
     } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) fail('分享失败，请保存图片后分享')
+      if (!(e instanceof DOMException && e.name === 'AbortError'))
+        tell({ kind: 'failed', text: '分享失败，请保存图片后分享' })
     }
   }
   async function copy(file: File) {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })])
-      setNotice({ of: view, kind: 'copied' })
+      tell({ kind: 'copied' })
     } catch {
-      fail('复制失败，请保存图片后分享')
+      tell({ kind: 'failed', text: '复制失败，请保存图片后分享' })
     }
   }
   function save(file: File) {

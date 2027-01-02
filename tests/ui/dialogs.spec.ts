@@ -2,11 +2,13 @@ import type { Page } from '@playwright/test'
 import { expect, openPage, pageNames, pages, test, pause, still } from './site'
 import { share, boxOf } from './steps'
 
-test('the dialog of a card tells its FP8 and FP4 figures, and in which format', async ({ page }) => {
+test('the dialog of a card tells its FP8 and FP4 figures, and the names of their encodings, without explaining them', async ({
+  page,
+}) => {
   await openPage(page, 'library')
   const row = page.locator('.dialog .comparison tr', { hasText: /^FP8 TFLOPS/ })
   for (const [name, text] of [
-    ['RTX 4090', /FP8 TFLOPS\s*[\d,.]+.*W8A8.*E4M3.*4 位指数、3 位尾数.*E5M2.*5 位指数、2 位尾数/],
+    ['RTX 4090', /^FP8 TFLOPS\s*[\d,.]+[^一-龥]*E4M3 · E5M2$/],
     ['RTX 3090', /FP8 TFLOPS\s*不适用$/],
     ['RX 9070 XT', /FP8 TFLOPS\s*[\d,.]+/],
     ['RX 7900 XTX', /FP8 TFLOPS\s*不适用$/],
@@ -21,7 +23,7 @@ test('the dialog of a card tells its FP8 and FP4 figures, and in which format', 
   await page.locator('aside [data-slot=input]').fill('RTX 5090')
   await page.locator('tbody .name', { hasText: 'RTX 5090' }).first().click()
   await expect(page.locator('.dialog .comparison tr', { hasText: /^FP4 TFLOPS/ })).toHaveText(
-    /W4A4.*NVFP4.*每 16 个值共用一个 E4M3 缩放系数.*MXFP4.*每 32 个值/,
+    /^FP4 TFLOPS\s*[\d,.]+[^一-龥]*NVFP4 · MXFP4$/,
   )
 })
 

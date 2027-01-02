@@ -245,7 +245,9 @@ for (const rule of formats.accumulation) {
 }
 
 for (const [k, metric] of Object.entries(formats.metrics))
-  if ('operands' in metric) assert(/^W\d+A\d+$/.test(metric.operands), k)
+  // A low precision figure says in which formats weights and activations are.
+  if (/^FP[468]$/.test(metric.input))
+    assert.equal('operands' in metric && metric.operands, metric.input.replace(/^FP(\d)$/, 'W$1A$1'), k)
 for (const [name, { text, sources }] of Object.entries(formats.encodingInfo)) {
   assert(/^\{formats\.encoding-[a-z0-9]+\}$/.test(text), name)
   assert(sources.length, name)

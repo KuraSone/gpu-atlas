@@ -75,7 +75,7 @@ for (const width of [800, 1000, 1280])
             seen('.facet > div > .option:not(.single-form) [role=checkbox], .arch-head [role=checkbox]'),
             'left',
           ),
-          ...wrong(seen('.facet > div > .option small, .reset span'), 'right'),
+          ...wrong(seen('.facet > div > .option small:not(:empty), .reset span'), 'right'),
         ]
       })
       expect(off, name).toEqual([])

@@ -87,12 +87,3 @@
     padding-bottom: 0.875rem;
   }
 }
-/* One encoding a line, its name first. */
-.comparison .encodings span {
-  display: block;
-  margin-top: 0.25rem;
-}
-.comparison .encodings b {
-  color: var(--ink);
-  font-weight: 600;
-}

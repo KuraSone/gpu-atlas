@@ -11,7 +11,7 @@ type Rule = CardMatch & {
   sources: string[]
   reason?: string
 }
-const metrics: ByField<{ input: string; sparsity: string; operands?: string }> = config.metrics
+const metrics: ByField<{ input: string; sparsity: string }> = config.metrics
 export const accumulation = config.accumulation as Rule[]
 
 function ruleOf(g: { arch: Arch }, k: Field) {
@@ -34,26 +34,12 @@ export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[
   return { ...metric, vector, accumulators: [...accumulators], open }
 }
 
-type Encoding = CardMatch & {
-  fields: string[]
-  encodings: string[]
-  sources: string[]
-  reason?: string
-}
+type Encoding = CardMatch & { fields: string[]; encodings: string[] }
 const encodings = config.encodings as Encoding[]
-/** What each encoding is, in a few words. */
-export const encodingInfo: Record<string, { text: string; sources: string[] }> = config.encodingInfo
 
-/** Which formats the two inputs of a low precision figure are in, as W8A8 names weights and activations. */
-export function encodingOf(g: { arch: Arch }, k: Field) {
-  const { input, operands } = metrics[k] ?? {}
+/** The encodings the vendor names for a low precision figure. */
+export function encodingsOf(g: { arch: Arch }, k: Field) {
   const [rule, ...others] = encodings.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
   if (others.length) throw Error(`${others.length + 1} 条编码规则对应 ${g.arch} ${k}`)
-  return {
-    input,
-    operands,
-    encodings: rule?.encodings ?? [],
-    sources: rule?.sources ?? [],
-    reason: rule?.reason,
-  }
+  return rule?.encodings ?? []
 }

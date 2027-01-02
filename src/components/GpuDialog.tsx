@@ -26,7 +26,7 @@ import { inspectField } from '../catalog/audit'
 import { sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
-import { encodingInfo, encodingOf } from '../catalog/formats'
+import { encodingsOf } from '../catalog/formats'
 import { chipName, useMeasure } from './gpuDisplay'
 
 export const blankReason = (g: ListedGPU, k: Field) => inspectField(detailed(g), k).reason
@@ -45,24 +45,10 @@ function metricValue(g: GPU, k: Field, t: (text: string) => string, fmt: (g: GPU
     </>
   )
 }
-// Low precision figures count both inputs in that format, in one of the encodings the vendor names.
-function encodingLine(g: GPU, k: Field, t: (text: string) => string) {
-  const { input, operands, encodings, reason } = encodingOf(g, k)
-  if (!input || !operands || !cardKeys.some((key) => key === k)) return null
-  return (
-    <small className="block encodings">
-      {t('权重和激活都用 <1>（<2>）').replace('<1>', input).replace('<2>', operands)}
-      {encodings.length ? (
-        encodings.map((name) => (
-          <span key={name}>
-            <b>{name}</b> {t(at(encodingInfo, name).text)}
-          </span>
-        ))
-      ) : (
-        <span>{t(reason ?? '')}</span>
-      )}
-    </small>
-  )
+/** The encodings a low precision figure stands for, by name. */
+function encodingLine(g: GPU, k: Field) {
+  const encodings = cardKeys.some((key) => key === k) ? encodingsOf(g, k) : []
+  return encodings.length > 0 && <small className="block">{encodings.join(' · ')}</small>
 }
 const titles = { codename: '核心代号', ...catalogAttributes, ...catalogMetrics }
 // Shared metrics first, then the vendor's own terms wherever this card has a value.
@@ -172,7 +158,7 @@ export default function GpuDialog({
               <TableCell>
                 {isMetric(k) ? metricValue(g, k, t, fmt) : t(fmt(g, k))}
                 {refs(g, k)}
-                {g.values[k] != null && encodingLine(g, k, t)}
+                {g.values[k] != null && encodingLine(g, k)}
               </TableCell>
             </TableRow>
           ))}

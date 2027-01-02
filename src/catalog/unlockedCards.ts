@@ -1,3 +1,5 @@
+import { keysOf, entriesOf } from '../lib/keys'
+import type { Field } from './fields'
 import filters from '../../data/catalog/filters.json'
 import unlocked from '../../data/sources/unlocked-gpus.json'
 import unlockedCores from '../../data/sources/unlocked-cores.json'
@@ -10,7 +12,7 @@ import { resolveSource, resolveSources } from './links'
 import { modelRules } from './modelPatterns'
 import { writeSpec } from './specWriter'
 
-const untested = ['fp16_sparse', 'bf16_sparse', 'tf32_sparse', 'fp8_sparse']
+const untested: Field[] = ['fp16_sparse', 'bf16_sparse', 'tf32_sparse', 'fp8_sparse']
 type Test = { kind: string; source: string; results: Partial<Record<keyof typeof unlockedPeaks, number[]>> }
 
 function measured({ kind, results }: Test, k: keyof typeof unlockedPeaks) {
@@ -19,7 +21,7 @@ function measured({ kind, results }: Test, k: keyof typeof unlockedPeaks) {
   return say(kind === 'issue' ? 'unlocked.issue' : 'unlocked.gemm', unlockedPeaks[k], ...result)
 }
 
-function without(g: GPU, keys: string[]) {
+function without(g: GPU, keys: Field[]) {
   for (const k of keys) {
     if (k in g.values) g.values[k] = null
     for (const map of [g.attrs, g.state, g.evidence, g.sourceCategories, g.calculations]) delete map?.[k]
@@ -33,7 +35,7 @@ function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base
     unlocked: baseId,
     name: base.name.replace(modelRules.founders, '') + ' ' + filters.version.unlocked,
   }
-  const keys = Object.keys(unlockedPeaks) as (keyof typeof unlockedPeaks)[]
+  const keys = keysOf(unlockedPeaks)
   for (const k of keys) {
     const peak = base.values[k]
     if (peak == null) continue
@@ -59,7 +61,7 @@ function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base
 }
 
 // Fields that described the other chips of the original, or its own disabled units.
-const replaced = ['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors', 'vendor_tensor']
+const replaced: Field[] = ['codename', 'cc', 'tensor_gen', 'process', 'die', 'transistors', 'vendor_tensor']
 
 type CoreRow = {
   baseId: string
@@ -86,20 +88,20 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
     name: [base.name, ...(otherChip ? [chip] : []), '核心' + filters.version.unlocked].join(' '),
     codenames: [chip],
   }
-  without(g, [...replaced, ...Object.keys(g.values).filter((k) => k.endsWith('_sparse'))])
+  without(g, [...replaced, ...keysOf(g.values).filter((k) => k.endsWith('_sparse'))])
   if (model !== base) without(g, ['l2'])
   writeSpec(g, 'codename', { value: chip, status: 'reference', sources: reports }, 'override')
   applyChipSpecs(g)
-  for (const [k, value] of Object.entries(specs))
+  for (const [k, value] of entriesOf(specs))
     writeSpec(g, k, { value, status: 'reference', sources: reports }, 'override')
-  const test = (k: string) => {
+  const test = (k: Field) => {
     const result = tests[k as keyof typeof tests]
     const label = k === 'fp32' ? 'FP32' : unlockedPeaks[k as keyof typeof unlockedPeaks]
     return result
       ? say(row.fullRateBefore ? 'unlocked.coresTestFullRate' : 'unlocked.coresTest', label, ...result)
       : ''
   }
-  const derive = (k: string, value: number, formula: string, source: GPU, field = k) => {
+  const derive = (k: Field, value: number, formula: string, source: GPU, field = k) => {
     const faster = (tests[k as keyof typeof tests]?.[1] ?? 0) > value
     writeSpec(
       g,
@@ -119,13 +121,13 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
   const modelFp32 = at(model.values, 'fp32')!
   const slower = Math.round(modelFp32 / at(model.values, 'fp64')!)
   derive('fp64', fp32 / slower, say('unlocked.coresFp64', slower, chip), model)
-  for (const k of ['tensor', 'rt']) {
+  for (const k of ['tensor', 'rt'] as const) {
     const units = model.values[k]
     if (units == null) continue
     const perSm = units / at(model.values, 'sm')!
     derive(k, specs.sm * perSm, say('unlocked.coresUnits', specs.sm, perSm), model)
   }
-  for (const k of ['int8', 'int4', 'ai_tops', ...Object.keys(unlockedPeaks)]) {
+  for (const k of ['int8', 'int4', 'ai_tops', ...keysOf(unlockedPeaks)] as const) {
     const peak = model.values[k]
     if (peak == null) continue
     const limited = k in unlockedPeaks
@@ -139,7 +141,7 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
     model !== base ? say('unlocked.coresEnabled') : base.values.tensor ? say('unlocked.coresFullRate') : '',
     specs.power_w ? say('unlocked.coresPower', specs.power_w) : '',
     say('unlocked.coresRisk'),
-    ...Object.keys(tests).map(test),
+    ...keysOf(tests).map(test),
   ].join('')
   return g
 }

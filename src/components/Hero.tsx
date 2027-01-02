@@ -1,5 +1,5 @@
 import { gpus } from '../catalog/data'
-import { sections } from '../catalog/sections'
+import { sections, type Page } from '../catalog/sections'
 import HeroArt from './HeroArt'
 
 export default function Hero({
@@ -10,7 +10,7 @@ export default function Hero({
 }: {
   t: (text: string) => string
   english: boolean
-  page: number
+  page: Page
   title: string
 }) {
   return (

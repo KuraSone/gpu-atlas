@@ -1,3 +1,4 @@
+import { keysOf } from '../src/lib/keys'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
@@ -32,7 +33,7 @@ test('labels have English texts', () => {
   for (const label of [
     ...Object.values(fields),
     ...Object.values(categories),
-    ...Object.keys(metrics).map(unit),
+    ...keysOf(metrics).map(unit),
   ]) {
     check(translate(label))
   }
@@ -63,12 +64,12 @@ test('every card is explained in English', () => {
       assert(matchesOption(gpu, 'video', 'off') && matchesOption(gpu, 'video', 'supported'))
     }
     assert.equal(
-      Object.keys(options.video).filter((id) => id !== 'supported' && matchesOption(gpu, 'video', id)).length,
+      keysOf(options.video).filter((id) => id !== 'supported' && matchesOption(gpu, 'video', id)).length,
       1,
       gpu.id,
     )
     assert.equal(
-      Object.keys(options.rendering).filter((id) => matchesOption(gpu, 'rendering', id)).length,
+      keysOf(options.rendering).filter((id) => matchesOption(gpu, 'rendering', id)).length,
       1,
       gpu.id,
     )
@@ -77,7 +78,7 @@ test('every card is explained in English', () => {
     check(modelName(gpu.name))
     check(translate(gpu.detail))
     check(translate(gpu.notes ?? ''))
-    for (const key of Object.keys(fields)) {
+    for (const key of keysOf(fields)) {
       const { label, value, reason } = inspectField(gpu, key)
       check(translate(label))
       check(translate(reason))

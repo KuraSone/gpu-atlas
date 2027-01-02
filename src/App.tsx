@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import display from '../data/catalog/display.json'
 import { gpus, type ListedGPU } from './catalog/data'
-import { comparing, sections, tabs } from './catalog/sections'
+import { comparing, sections, tabs, type Page } from './catalog/sections'
 import { initialPage, useCatalog } from './catalog/useCatalog'
 import { maxPicked, usePicked } from './catalog/usePicked'
 import BackToTop from './components/BackToTop'
@@ -51,7 +51,7 @@ const none: ListedGPU[] = []
 
 // Holds the state that outlives a page change. Each page lives in its own component.
 export default function App({ language }: { language: Language }) {
-  const [page, setPage] = useState<number>(initialPage)
+  const [page, setPage] = useState<Page>(initialPage)
   const [units, setUnits] = useState(savedUnits)
   const [base, setBase] = useState(() => gpus.find((g) => g.id === load('visits', 'base')))
   useEffect(() => save('visits', 'base', base?.id), [base])
@@ -102,12 +102,12 @@ export default function App({ language }: { language: Language }) {
 
   const [slides, setSlides] = useState(() => load('visits', 'slides') === true)
   useEffect(() => save('visits', 'slides', slides), [slides])
-  const turnTo = (next: number) => {
+  const turnTo = (next: Page) => {
     // The last page leaves from where it was scrolled to.
     flushSync(() => setPage(next))
     scrollToPlace()
   }
-  const go = (next: number) => {
+  const go = (next: Page) => {
     if (next === page) window.scrollTo(0, 0)
     else turnTo(next)
     openPage(next)

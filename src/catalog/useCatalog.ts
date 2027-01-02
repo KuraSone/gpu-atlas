@@ -1,13 +1,28 @@
+import { Form } from './forms'
 import { scopeOf } from './cardDetail'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import display from '../../data/catalog/display.json'
+import { defaultMetric, visibleKeys, type Metric } from './fields'
 import { gpus, type ListedGPU } from './data'
 import { modelName, translate } from '../i18n'
-import { groups, options, isDisplayMode, emptyFilters, matchesOption, type Group } from './filters'
+import {
+  groups,
+  options,
+  optionsOf,
+  isDisplayMode,
+  emptyFilters,
+  matchesOption,
+  type Group,
+  type OptionId,
+  type OptionIds,
+  type Ticked,
+  type Version,
+} from './filters'
+import type { KindId } from './hardware'
 import { inComputeLadder } from './ladders'
 import { brandedNames, compactText, modifiedSearch, searchAliases } from './search'
 import { mergeRows, sameFigure } from './sameFigure'
-import { sections, tabs } from './sections'
+import { sections, tabs, type Page } from './sections'
 import { everything, keepShown, restoreShown, type Shown } from './shown'
 import { vendorLabels, vendorOf } from './vendors'
 import { routeOf } from '../lib/navigation'
@@ -16,17 +31,15 @@ import { useChoice } from '../lib/useChoice'
 import { useFilters } from '../lib/useFilters'
 
 const initialScope = new URLSearchParams(globalThis.location?.search).get('scope') ?? ''
-const libraryScope = initialScope && Object.hasOwn(options.scope, initialScope) ? [initialScope] : []
+const libraryScope = Object.hasOwn(options.scope, initialScope) ? [initialScope as KindId] : []
 const linkedPage = libraryScope.length || initialScope === 'mod' ? sections.library : undefined
 const savedPage = load('tab', 'page')
 export const initialPage =
-  linkedPage ??
-  routeOf()?.page ??
-  (typeof savedPage === 'number' && tabs.includes(savedPage) ? savedPage : sections.compute)
+  linkedPage ?? routeOf()?.page ?? tabs.find((page) => page === savedPage) ?? sections.compute
 function searchText(g: ListedGPU) {
   const mod = g.name.includes(modifiedSearch.desktop)
     ? modifiedSearch.mobileAliases
-    : g.form === 'PCIe'
+    : g.form === Form.PCIe
       ? modifiedSearch.adapter
       : modifiedSearch.memory
   const vendor = vendorOf(g)
@@ -61,14 +74,14 @@ function matchesQuery(g: ListedGPU, query: string) {
 }
 
 // The ladder and the library open on different cards, so each keeps these filters to itself.
-type OwnFilters = { scope: string[]; vendor: string[]; version: string }
-type SharedFilters = Omit<Record<Group, string[]>, keyof OwnFilters> & { query: string }
-type Filters = Record<Group, string[]> & { query: string }
+type OwnFilters = Pick<Ticked, 'scope' | 'vendor'> & { version: Version }
+type SharedFilters = typeof emptyFilters
+type Filters = Ticked & { query: string }
 
 /** With `alike`, a facet counts the rows that cards share. */
 export function filterCatalog(
   filters: Filters,
-  key: string,
+  key: Metric,
   ranking: boolean,
   alike?: ReturnType<typeof sameFigure>,
 ) {
@@ -93,7 +106,7 @@ export function filterCatalog(
   const counts = new Map(
     groups.map((group) => [
       group,
-      Object.entries(options[group]).map(([id, title]) => ({
+      optionsOf(group).map(([id, title]) => ({
         id,
         title,
         count: countRows(pools.get(group)!.filter((g) => matchesOption(g, group, id))),
@@ -104,28 +117,28 @@ export function filterCatalog(
 }
 
 /** The vendors with figures for a metric of the ladder. Filters do not count, so ticking one never changes the list. */
-const vendorsRankedBy = (key: string) =>
-  new Set<string>(gpus.filter((g) => inComputeLadder(g) && g.values[key] != null).map(vendorOf))
+const vendorsRankedBy = (key: Metric) =>
+  new Set<OptionIds['vendor']>(gpus.filter((g) => inComputeLadder(g) && g.values[key] != null).map(vendorOf))
 
 const byId = new Map(gpus.map((g) => [g.id, g]))
 export const cardsOf = (ids: string[]) => ids.flatMap((id) => byId.get(id) ?? [])
-const catalogPages: number[] = [sections.compute, sections.library]
-function savedChoices(): Record<number, Shown> {
-  const saved = (load('visits', 'shown') ?? {}) as Record<number, unknown>
+const catalogPages: Page[] = [sections.compute, sections.library]
+function savedChoices(): Partial<Record<Page, Shown>> {
+  const saved = (load('visits', 'shown') ?? {}) as Partial<Record<Page, unknown>>
   return Object.fromEntries(
     catalogPages.map((page) => [page, restoreShown(saved[page], (id) => byId.has(id))]),
   )
 }
 const everyCard: OwnFilters = { scope: [], vendor: [], version: 'all' }
 /** The ladder starts with every vendor it ranks. */
-const ladderStart = (key: string): OwnFilters => ({
-  ...display.ladders.compute.start,
+const ladderStart = (key: Metric): OwnFilters => ({
+  ...(display.ladders.compute.start as Pick<OwnFilters, 'scope' | 'version'>),
   vendor: [...vendorsRankedBy(key)],
 })
 // Widen the start of the ladder when a saved choice needs more.
-function firstFilters({ only, ids }: Shown, key: string): OwnFilters {
+function firstFilters({ only, ids }: Shown, key: Metric): OwnFilters {
   const cards = only ? cardsOf(ids) : []
-  const fits = (group: Group, ids: string[]) =>
+  const fits = (group: Group, ids: OptionId[]) =>
     cards.every((g) => ids.some((id) => matchesOption(g, group, id)))
   const { scope, vendor, version } = ladderStart(key)
   return {
@@ -135,14 +148,13 @@ function firstFilters({ only, ids }: Shown, key: string): OwnFilters {
   }
 }
 
-const { defaultMetric, visibleKeys } = display
 function savedMetric() {
   const saved = load('tab', 'metric')
-  return typeof saved === 'string' && visibleKeys.includes(saved) ? saved : defaultMetric
+  return visibleKeys.find((key) => key === saved) ?? defaultMetric
 }
 
 /** The state of the compute ladder and the library. It outlives both, and other pages leave it alone. */
-export function useCatalog(page: number, compact: boolean) {
+export function useCatalog(page: Page, compact: boolean) {
   const ranking = page === sections.compute
   const [key, setMetric] = useState(savedMetric)
   useEffect(() => save('tab', 'metric', key), [key])
@@ -190,7 +202,7 @@ export function useCatalog(page: number, compact: boolean) {
     choice.selection.set([])
   }
   /** With every vendor ticked, the next metric starts with every vendor it ranks. */
-  const pickMetric = (next: string) => {
+  const pickMetric = (next: Metric) => {
     setMetric(next)
     if (ranked && [...ranked].every((id) => own.vendor.includes(id)))
       setLadder((prev) => ({ ...prev, vendor: [...vendorsRankedBy(next)] }))
@@ -201,13 +213,13 @@ export function useCatalog(page: number, compact: boolean) {
     sort(false)
   }
   const filterCount = groups.reduce((n, k) => n + filters[k].length, Number(!!q.trim()))
-  function select(group: Group, id: string) {
-    if (group === 'version') return setOwn((prev) => ({ ...prev, version: id }))
-    const toggleOption = (prev: string[]) => {
+  function select(group: Group, id: OptionId) {
+    if (group === 'version') return setOwn((prev) => ({ ...prev, version: id as Version }))
+    const toggleOption = (prev: OptionId[]) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id)
       if (group !== 'video') return [...prev, id]
       // Any video output stands for all of its kinds.
-      const fits = (x: string) =>
+      const fits = (x: OptionId) =>
         id === 'supported' ? !isDisplayMode(x) : !isDisplayMode(id) || x !== 'supported'
       return [...prev.filter(fits), id]
     }
@@ -275,7 +287,8 @@ export function useCatalog(page: number, compact: boolean) {
     clear,
     version,
     update,
-    pick: (group: 'scope' | 'vendor', ids: string[]) => setOwn((prev) => ({ ...prev, [group]: ids })),
+    pick: <G extends 'scope' | 'vendor'>(group: G, ids: OptionIds[G][]) =>
+      setOwn((prev) => ({ ...prev, [group]: ids })),
     rows,
     allRows,
     rowsOf,

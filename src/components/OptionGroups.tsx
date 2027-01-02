@@ -1,31 +1,30 @@
 import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { architecture } from '../catalog/architectures'
 import { newestArchFirst } from '../catalog/filters'
 import { vendorLabels } from '../catalog/vendors'
 import { cn, flip } from '../lib/utils'
 import { FilterOption } from './FilterPanel'
 
-// Options under a heading that ticks or clears all of them, by default architectures under their vendor.
+// Options under a heading that ticks or clears all of them.
 // Architectures run from new to old. Entries without a group follow at the end.
-export default function OptionGroups({
+export default function OptionGroups<Id extends string>({
   ids,
   selected,
   change,
   count,
   render,
   labels = vendorLabels,
-  groupOf = (id) => architecture(id).vendor,
+  groupOf,
   unfolded,
   dots,
 }: {
-  ids: string[]
-  selected: string[]
-  change: (selected: string[]) => void
-  count: (id: string) => number
-  render: (id: string) => ReactNode
+  ids: Id[]
+  selected: Id[]
+  change: (selected: Id[]) => void
+  count: (id: Id) => number
+  render: (id: Id) => ReactNode
   labels?: Record<string, string>
-  groupOf?: (id: string) => string | undefined
+  groupOf: (id: Id) => string | undefined
   /** The groups that start unfolded, beside those with a tick. */
   unfolded: string[]
   /** Whether the headings show the colour of their group. */

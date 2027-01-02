@@ -4,7 +4,9 @@ import products from '../../data/sources/products.json'
 import { at } from '../lib/at'
 import { chips } from './chipSpecs'
 import { chipMapping } from './codenames'
-import { metrics } from './fields'
+import type { Form } from './forms'
+import { metrics, type ByField, type Category } from './fields'
+import { entriesOf, keysOf } from '../lib/keys'
 import { nvidiaRules, ratesOf } from './nvidia'
 import { resolveSource, resolveSources } from './links'
 import { inGroup } from './modelPatterns'
@@ -16,7 +18,7 @@ import { writeSpec } from './specWriter'
 
 export type Supplement = {
   source: string
-  fields: Record<string, number>
+  fields: ByField<number>
   derived?: boolean
   inputs?: string[]
 }
@@ -25,20 +27,20 @@ const consumerNames = new RegExp(nvidiaRules.consumer)
 export const memoryTypes = new Map<string, string>()
 function hydrate(p: (typeof products)[number]) {
   const { id, name, category, form } = p
-  const values: Record<string, number | null> = {}
+  const values: ByField<number | null> = {}
   const spec = productSpecs(id)
   if (spec.memoryType) memoryTypes.set(id, spec.memoryType)
-  const state: Record<string, Status> = spec.state
+  const state: ByField<Status> = spec.state
   const chip = chipMapping(id)
   const arch = chip.arch ?? at(chips, chip.codes[0]).arch
   if (chip.codes.some((code) => at(chips, code).arch !== arch)) throw Error('候选核心架构不一致 ' + id)
   const codenames = [...chip.codes]
-  const evidence: Record<string, string[]> = codenames.length ? { codename: [...chip.sources] } : {}
-  const sourceCategories: Record<string, SourceCategory> = {}
+  const evidence: ByField<string[]> = codenames.length ? { codename: [...chip.sources] } : {}
+  const sourceCategories: ByField<SourceCategory> = {}
   if (chip.status && codenames.length) state.codename = chip.status
   const codenameCat = classifySource({ ...chip, value: codenames[0] })
   if (codenameCat) sourceCategories.codename = codenameCat
-  for (const k in metrics) {
+  for (const k of keysOf(metrics)) {
     const row = spec.values[k]
     values[k] = row?.[0] ?? null
     if (row && row[0] != null) {
@@ -54,8 +56,8 @@ function hydrate(p: (typeof products)[number]) {
     name,
     arch,
     codenames,
-    category,
-    form,
+    category: category as Category,
+    form: form as Form,
     values,
     state,
     sourceCategories,
@@ -78,20 +80,20 @@ export type GPU = ReturnType<typeof hydrate> & {
   /** Shared by cards that only differ in the size of their memory. */
   versionOf?: string
   explicitMemoryType?: boolean
-  attrs?: Record<string, string>
-  calculations?: Record<string, string>
+  attrs?: ByField<string>
+  calculations?: ByField<string>
   gameRendering?: RenderingStatus
   gameRenderingReason?: string
   gameRenderingSource?: string
   videoOutput?: VideoStatus
   videoOutputSource?: string
   // Why a listed metric is blank, as a short label.
-  missing?: Record<string, string>
+  missing?: ByField<string>
 }
 function supplement(g: GPU) {
   const { name, values, evidence } = g
-  function add(source: string, fields: Record<string, number>, derived = false, inputs: string[] = []) {
-    for (const [k, v] of Object.entries(fields)) {
+  function add(source: string, fields: ByField<number>, derived = false, inputs: string[] = []) {
+    for (const [k, v] of entriesOf(fields)) {
       writeSpec(
         g,
         k,
@@ -118,7 +120,7 @@ function supplement(g: GPU) {
   ) {
     const peak = values.fp32
     const { dense, source } = ratesOf(g)
-    for (const [k, r] of Object.entries(dense)) {
+    for (const [k, r] of entriesOf(dense)) {
       if (values[k] != null) continue
       add(source(k), { [k]: +(peak * r).toFixed(1) }, true, evidence.fp32)
     }

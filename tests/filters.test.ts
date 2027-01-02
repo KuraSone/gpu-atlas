@@ -3,7 +3,7 @@ import { inspectField } from '../src/catalog/audit'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/data'
 import { detailed } from '../src/catalog/details'
-import { groups, options, emptyFilters, matchesOption } from '../src/catalog/filters'
+import { groups, options, optionsOf, emptyFilters, matchesOption } from '../src/catalog/filters'
 import { memoryOf } from '../src/catalog/gameMemory'
 import { scores, devicesIn, charts } from '../src/catalog/games'
 import { kindOf, kinds } from '../src/catalog/hardware'
@@ -13,7 +13,9 @@ import { filterCatalog } from '../src/catalog/useCatalog'
 import { vendorOf, vendors } from '../src/catalog/vendors'
 import { at } from '../src/lib/at'
 import type { ListedGPU } from '../src/catalog/data'
-import type { Group } from '../src/catalog/filters'
+import type { Group, OptionId, OptionIds, Ticked } from '../src/catalog/filters'
+import type { Metric } from '../src/catalog/fields'
+import { entriesOf, keysOf } from '../src/lib/keys'
 import type { Test } from '../src/catalog/games'
 import type { Shown } from '../src/catalog/shown'
 
@@ -83,7 +85,7 @@ test('unlocked cards are twice as fast where the tensor cores were limited, and 
   const doubled = new Set(['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
   for (const g of cards) {
     const base = gpus.find(({ id }) => id === g.unlocked)!
-    for (const [key, value] of Object.entries(g.values)) {
+    for (const [key, value] of entriesOf(g.values)) {
       if (/^(fp|bf|tf).*_sparse$/.test(key)) assert.equal(value, null, g.id + ' ' + key)
       else if (doubled.has(key) && base.values[key] != null)
         assert(Math.abs(value! - 2 * base.values[key]) < 0.01, g.id + ' ' + key)
@@ -112,25 +114,25 @@ test('a card with unlocked cores gains units and keeps the memory of the origina
   for (const g of cards) {
     const base = gpus.find(({ id }) => id === g.unlocked)!
     const ratio = g.values.cuda_cores! / base.values.cuda_cores!
-    const grows = (key: string, factor: number) =>
+    const grows = (key: Metric, factor: number) =>
       assert(Math.abs(g.values[key]! / (base.values[key]! * factor) - 1) < 0.015, g.id + ' ' + key)
-    for (const key of ['memory_gb', 'bandwidth_GBps', 'bus_bits', 'boost_mhz'])
+    for (const key of ['memory_gb', 'bandwidth_GBps', 'bus_bits', 'boost_mhz'] as const)
       assert.equal(g.values[key], base.values[key], g.id + ' ' + key)
     assert(ratio > 1, g.id)
-    for (const key of ['codename', 'cuda_cores', 'sm'])
+    for (const key of ['codename', 'cuda_cores', 'sm'] as const)
       assert.equal(inspectField(detailed(g), key).kind, 'measured', g.id + ' ' + key)
     assert.equal(g.codenames.length, 1, g.id)
-    for (const key of ['sm', 'fp32', 'fp64']) grows(key, ratio)
-    for (const key of Object.keys(g.values).filter((key) => key.endsWith('_sparse')))
+    for (const key of ['sm', 'fp32', 'fp64'] as const) grows(key, ratio)
+    for (const key of keysOf(g.values).filter((key) => key.endsWith('_sparse')))
       assert.equal(g.values[key], null, g.id + ' ' + key)
     if (base.values.tensor) {
-      for (const key of ['tensor', 'rt', 'int8', 'int4', 'ai_tops']) grows(key, ratio)
-      for (const key of ['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
+      for (const key of ['tensor', 'rt', 'int8', 'int4', 'ai_tops'] as const) grows(key, ratio)
+      for (const key of ['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'] as const)
         if (base.values[key] == null) assert.equal(g.values[key], null, g.id + ' ' + key)
         else grows(key, 2 * ratio)
     }
     // A card can run above its rated boost clock, but a larger gap means that the peak is wrong.
-    for (const [key, formula] of Object.entries(detailed(g).calculations!)) {
+    for (const [key, formula] of entriesOf(detailed(g).calculations!)) {
       const measured = formula.match(/coresTest(?:FullRate)?\|\w+\|[\d.]+\|([\d.]+)/)
       if (measured) assert(+measured[1]! <= g.values[key]! * 1.25, g.id + ' ' + key)
     }
@@ -140,7 +142,8 @@ test('a card with unlocked cores gains units and keeps the memory of the origina
 test('a card that gets the tensor cores of a larger chip ranks by their full speed', () => {
   const g = gpus.find((g) => g.unlockedCores && g.unlocked === 'geforce-gtx-1650-desktop-4gb-gddr6')!
   const model = gpus.find(({ id }) => id === 'geforce-rtx-2070-desktop-8gb-gddr6')!
-  for (const key of ['cuda_cores', 'sm', 'tensor', 'rt']) assert.equal(g.values[key], model.values[key], key)
+  for (const key of ['cuda_cores', 'sm', 'tensor', 'rt'] as const)
+    assert.equal(g.values[key], model.values[key], key)
   assert(Math.abs(g.values.fp16_acc32! / g.values.fp32! - 8) < 0.01)
   // Boards with the larger chip have another power limit than the listed card.
   assert.equal(g.values.power_w, 90)
@@ -152,7 +155,7 @@ test('processors with large shared memory rank beside graphics cards', () => {
     ['DGX Spark', 'superchip', 'workstation-superchip'],
   ] as const) {
     const filters = { ...emptyFilters, scope: [kind], vendor: [], version: [], query }
-    for (const key of ['fp32', 'memory_gb']) {
+    for (const key of ['fp32', 'memory_gb'] as const) {
       const { rows } = filterCatalog(filters, key, true)
       assert(rows.length > 0 && rows.every((g) => g.form === form), query + ' ' + key)
     }
@@ -236,10 +239,10 @@ test('console nicknames find consoles, but not in the compute ladder', () => {
 
 test('every console has one brand and stays under its chip vendor', () => {
   // Every console has one brand, and stays listed under its chip vendor.
-  const byVendor = (...vendor: string[]) =>
+  const byVendor = (...vendor: OptionIds['vendor'][]) =>
     filterCatalog({ ...emptyFilters, scope: [], version: [], vendor }, 'fp32', false).rows
   const consoles = gpus.filter((g) => g.form === 'console').map((g) => g.id)
-  const brands = ['playstation', 'xbox', 'nintendo']
+  const brands = ['playstation', 'xbox', 'nintendo'] as const
   assert.deepEqual(
     byVendor(...brands).map((g) => g.id),
     consoles,
@@ -248,7 +251,7 @@ test('every console has one brand and stays under its chip vendor', () => {
     brands.reduce((n, id) => n + byVendor(id).length, 0),
     consoles.length,
   )
-  assert.equal(byVendor(...Object.keys(vendors)).length, gpus.length)
+  assert.equal(byVendor(...keysOf(vendors)).length, gpus.length)
   for (const id of brands) assert(byVendor(id).length > 0 && outsideComputeLadder('vendor', id), id)
 })
 
@@ -274,7 +277,7 @@ test('handhelds stay out of the compute ladder', () => {
 })
 
 test('facet counts match an independent count', () => {
-  const cases = [
+  const cases: Partial<Ticked>[] = [
     {},
     { scope: ['desktop', 'laptop', 'apu'], version: ['standard'] },
     { scope: ['PCIe'], video: ['supported'] },
@@ -291,14 +294,23 @@ test('facet counts match an independent count', () => {
   ]
   // Independent reference: count each option with its own group removed.
   for (const ranking of [false, true])
-    for (const key of ['tf32', 'fp32', 'memory_gb'])
+    for (const key of ['tf32', 'fp32', 'memory_gb'] as const)
       for (const choice of cases) {
-        const filters = { ...emptyFilters, scope: [], vendor: [], version: [], ...choice }
+        const filters: Ticked & { query: string } = {
+          ...emptyFilters,
+          scope: [],
+          vendor: [],
+          version: [],
+          ...choice,
+        }
         const result = filterCatalog(filters, key, ranking)
         const candidates = gpus
         const matches = (g: ListedGPU, skip?: Group) =>
           groups.every(
-            (k) => k === skip || !filters[k].length || filters[k].some((id) => matchesOption(g, k, id)),
+            (k) =>
+              k === skip ||
+              !filters[k].length ||
+              (filters[k] as OptionId[]).some((id) => matchesOption(g, k, id)),
           )
         const eligible = candidates.filter((g) => !ranking || (inComputeLadder(g) && g.values[key] != null))
         assert.equal(
@@ -311,7 +323,7 @@ test('facet counts match an independent count', () => {
         )
         for (const group of groups) {
           const pool = eligible.filter((g) => matches(g, group))
-          const expected = Object.entries(options[group]).map(([id, title]) => ({
+          const expected = optionsOf(group).map(([id, title]) => ({
             id,
             title,
             count: pool.filter((g) => matchesOption(g, group, id)).length,
@@ -322,7 +334,7 @@ test('facet counts match an independent count', () => {
 })
 
 test('the memory bands hold every card once, from small to large', () => {
-  const bands = Object.keys(options.memory)
+  const bands = keysOf(options.memory)
   assert.equal(new Set(bands).size, bands.length)
   const found = bands.map((id) => gpus.filter((g) => matchesOption(g, 'memory', id)))
   assert.equal(found.flat().length, gpus.length)

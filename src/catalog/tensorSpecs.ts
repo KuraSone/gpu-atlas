@@ -1,3 +1,5 @@
+import { Form } from './forms'
+import type { Field, Metric } from './fields'
 import { at } from '../lib/at'
 import { architecture } from './architectures'
 import { fitsCard, type CardMatch } from './cardRules'
@@ -19,8 +21,16 @@ const sourceOf = (name: string) => at(sources as Record<string, string>, name)
 const noLink: Record<string, string> = Object.fromEntries(
   Object.entries(overrides.noBridge).map(([id, link]) => [id, resolveSource(link)]),
 )
-type BridgeRule = CardMatch & { source?: string; input?: string; chipSource?: boolean }
-const bridgeRules: BridgeRule[] = data.bridgeRules
+type BridgeRule = CardMatch & { source?: string; input?: Metric; chipSource?: boolean }
+const bridgeRules = data.bridgeRules as BridgeRule[]
+type TopRule = CardMatch & {
+  input: Metric
+  source?: string
+  formula: string
+  excludeHeadline?: boolean
+  requireTensor?: boolean
+}
+const derivedTops = data.derivedTops as TopRule[]
 function noBridge(g: GPU): string | undefined {
   if (noLink[g.id]) return noLink[g.id]
   const chip = g.codenames[0]
@@ -37,9 +47,9 @@ function noBridge(g: GPU): string | undefined {
 }
 
 export function tensorSpecs(g: GPU) {
-  if (g.modded || g.form === 'console' || !isNvidia(g)) return g
+  if (g.modded || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, evidence, arch, category } = g
-  function rate(k: string, n: number, url: string | undefined, why?: string, refs: string[] = []) {
+  function rate(k: Field, n: number, url: string | undefined, why?: string, refs: string[] = []) {
     if (n > 0 && url)
       writeSpec(g, k, {
         value: n,
@@ -48,17 +58,17 @@ export function tensorSpecs(g: GPU) {
         formula: why,
       })
   }
-  function na(k: string, url: string) {
+  function na(k: Field, url: string) {
     if (v[k] == null && g.attrs?.[k] == null)
       writeSpec(g, k, { value: null, status: 'not_applicable', sources: [url] }, 'override')
   }
 
-  function applyRatings(field: string, fromEvidence = false) {
+  function applyRatings(field: Field, fromEvidence = false) {
     for (const entry of overrides.ratings) {
       if (entry.field !== field || (entry.source === 'vendor_tensor') !== fromEvidence) continue
       if (!entry.productIds.includes(g.id)) continue
       const url = entry.source === 'vendor_tensor' ? evidence.vendor_tensor?.[0] : resolveSource(entry.source)
-      rate(entry.field, entry.value, url, entry.reason, entry.refs ? resolveSources(entry.refs) : undefined)
+      rate(field, entry.value, url, entry.reason, entry.refs ? resolveSources(entry.refs) : undefined)
     }
   }
   applyRatings('nvlink')
@@ -72,16 +82,16 @@ export function tensorSpecs(g: GPU) {
       : category === 'consumer'
         ? compare
         : sources.quadroMobile
-    for (const k of ['ai_tops', 'tensor', 'vendor_tensor']) na(k, source)
+    for (const k of ['ai_tops', 'tensor', 'vendor_tensor'] as const) na(k, source)
   }
   if (data.uncertainIds.includes(g.id)) {
-    for (const k of data.uncertainFields) evidence[k] = [mx, ...(evidence.cuda_cores ?? [])]
+    for (const k of data.uncertainFields as Field[]) evidence[k] = [mx, ...(evidence.cuda_cores ?? [])]
   }
   applyRatings('ai_tops')
   const skipHeadline = data.excludedHeadlineIds.includes(g.id)
   if (skipHeadline)
     evidence.vendor_tensor = evidence.ai_tops = [sources.adaException, ...at(evidence, 'fp8_sparse')]
-  for (const rule of data.derivedTops) {
+  for (const rule of derivedTops) {
     if (!fitsCard(rule, g) || (rule.excludeHeadline && skipHeadline)) continue
     if (rule.requireTensor && (!v.tensor || data.excludedTensorPeakIds.includes(g.id))) continue
     const value = v[rule.input]
@@ -99,7 +109,7 @@ export function tensorSpecs(g: GPU) {
   }
   // Retain only directly published, sourced Tensor ratings. Never promote a derived peak.
   if (!skipHeadline) {
-    for (const [k, label] of data.formats as [string, string][]) {
+    for (const [k, label] of data.formats as [Metric, string][]) {
       if (v[k] && state[k] === 'published' && evidence[k]?.some((u) => /\.nvidia\.(com|cn)\//.test(u))) {
         const detail = category === 'consumer' && k !== 'fp4_sparse' ? ' (FP32 accumulate)' : ''
         headline(label + detail + ' ' + v[k] + ' TFLOPS', evidence[k])

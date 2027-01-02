@@ -1,3 +1,7 @@
+import { Form } from './forms'
+import type { Arch } from './architectures'
+import { keysOf } from '../lib/keys'
+import type { Category, Metric } from './fields'
 import type { Status } from './status'
 import config from '../../data/catalog/chipFields.json'
 import rawConfigs from '../../data/sources/chip-configs.json'
@@ -25,17 +29,17 @@ export type ChipCell = {
   // Shown in place of a missing number.
   label?: string
 }
-type CellKey = 'die' | 'transistors' | 'density' | keyof typeof config.fields
+export type CellKey = 'die' | 'transistors' | 'density' | keyof typeof config.fields
 export type Chip = {
   code: string
-  arch: string
+  arch: Arch
   vendor: Vendor
   spec: ChipSpec
   cells: Record<CellKey, ChipCell>
   basis?: string
   note?: string
   cards: ListedGPU[]
-  categories: string[]
+  categories: Category[]
 }
 
 const chipConfigs: Record<string, ChipConfig> = Object.fromEntries(
@@ -58,7 +62,7 @@ export const sortKeys = config.sortKeys
 export type SortKey = keyof typeof sortKeys
 export const sortIds = Object.keys(sortKeys) as SortKey[]
 const units: Record<string, string> = config.units
-export const chipUnit = (key: string) =>
+export const chipUnit = (key: CellKey) =>
   key === 'die' || key === 'transistors' ? cardUnit(key) : (units[key] ?? '')
 
 const labels: Record<string, Record<string, string>> = config.vendorLabels
@@ -69,9 +73,9 @@ export const fieldLabel = (chip: Chip, key: CellKey) => labels[chip.vendor]?.[ke
 // Share of the full die that a card enables. Boards with several GPUs report totals, so they are skipped.
 export function enabledShaders(chip: Chip, card: ListedGPU) {
   const full = chip.cells.shaders.value
-  const value = config.cardFields.shaders.map((key) => card.values[key]).find((n) => n != null)
+  const value = (config.cardFields.shaders as Metric[]).map((key) => card.values[key]).find((n) => n != null)
   if (full == null || value == null || card.codenames.length > 1) return null
-  return ['multi', 'superchip'].includes(card.form) ? null : { value, full }
+  return card.form === Form.multi || card.form === Form.superchip ? null : { value, full }
 }
 
 const missing = (reason: string, kind: GapKind = 'notfound'): ChipCell => ({
@@ -101,7 +105,7 @@ function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: Ch
     sourceCategory: 'estimated',
   }
 }
-function configCell(row: ChipConfig | undefined, key: string): ChipCell {
+function configCell(row: ChipConfig | undefined, key: keyof typeof configFields): ChipCell {
   if (!row) return missing(config.missing.config)
   const field = row.fields[key]
   if (field) return { ...field, sourceCategory: classifySource(field), reason: field.formula }
@@ -127,7 +131,7 @@ export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {
     basis: row && (config.basis as Record<string, string>)[row.basis],
     note: row?.note,
     cards,
-    categories: Object.keys(categories).filter((id) => cards.some((g) => g.category === id)),
+    categories: keysOf(categories).filter((id) => cards.some((g) => g.category === id)),
     cells: {
       die,
       transistors,

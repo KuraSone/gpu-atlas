@@ -1,3 +1,4 @@
+import type { Field } from './fields'
 import type { ListedGPU } from './data'
 import { unit } from './fields'
 
@@ -22,7 +23,7 @@ export function sharedDetail(cards: ListedGPU[]) {
  * The cards of one name that do the same work in a compute metric, on paper and in use: the same peak and the
  * power to hold it. The key is every such card, the value all of them in the order of the catalog.
  */
-export function sameFigure(gpus: ListedGPU[], metric: string) {
+export function sameFigure(gpus: ListedGPU[], metric: Field) {
   const alike = new Map<ListedGPU, ListedGPU[]>()
   if (unit(metric) !== 'TFLOPS') return alike
   const named = new Map<string, ListedGPU[]>()

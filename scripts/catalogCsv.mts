@@ -1,3 +1,4 @@
+import { entriesOf } from '../src/lib/keys.ts'
 import { at } from '../src/lib/at.ts'
 import { read } from './data.mts'
 import type { Load } from './server.mts'
@@ -14,7 +15,7 @@ export async function catalogRows(load: Load) {
   const { headings, isDisplayMode, options } = await load('/src/catalog/filters.ts')
   const { kindOf } = await load('/src/catalog/hardware.ts')
   const display = read('catalog/display')
-  const fields = Object.entries({ ...attributes, ...metrics })
+  const fields = entriesOf({ ...attributes, ...metrics })
   const rows = [
     [
       ...[

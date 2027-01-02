@@ -1,3 +1,4 @@
+import type { Metric } from '../catalog/fields'
 import Choices from './Choices'
 import { quantities, quantityOf, unitsOf, useMeasure, type Quantity } from './gpuDisplay'
 
@@ -10,7 +11,7 @@ export default function UnitChoice({
   t,
   pick,
 }: {
-  shown: string[]
+  shown: Metric[]
   t: (text: string) => string
   pick: PickUnit
 }) {

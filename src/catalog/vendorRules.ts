@@ -1,4 +1,4 @@
-import { at } from '../lib/at'
+import type { ByField, Field } from './fields'
 import amd from '../../data/catalog/amd.json'
 import huawei from '../../data/catalog/huawei.json'
 import intel from '../../data/catalog/intel.json'
@@ -16,7 +16,7 @@ import type { GPU } from './data'
 type Rules = {
   unsupported: CardRule[]
   dotProduct: string
-  gaps: Record<string, string>
+  gaps: ByField<string> & { default: string }
   findings: CardRule[]
   published: string
   reference: string
@@ -27,7 +27,7 @@ type Rules = {
   rendering: RenderingRule[]
 }
 // NVIDIA has more kinds of rules, in audit.json and officialGaps.json.
-const byVendor: Partial<Record<Vendor, Rules>> = {
+const byVendor = {
   amd,
   intel,
   huawei,
@@ -37,25 +37,25 @@ const byVendor: Partial<Record<Vendor, Rules>> = {
   hygon,
   biren,
   metax,
-}
+} as Partial<Record<Vendor, Rules>>
 function rulesFor(g: GPU) {
   const rules = byVendor[vendorOf(g)]
   if (!rules) throw Error('缺少厂商规则 ' + g.arch)
   return rules
 }
 
-export function vendorUnsupported(g: GPU, k: string) {
+export function vendorUnsupported(g: GPU, k: Field) {
   const rules = rulesFor(g)
   if (k === 'int8_dp4a') return rules.dotProduct
   return ruleReason(rules.unsupported, g, k)
 }
 
-export function vendorGap(g: GPU, k: string) {
+export function vendorGap(g: GPU, k: Field) {
   const { findings, gaps } = rulesFor(g)
-  return ruleReason(findings, g, k) || (gaps[k] ?? at(gaps, 'default'))
+  return ruleReason(findings, g, k) || (gaps[k] ?? gaps.default)
 }
 
-export function vendorSource(g: GPU, k: string) {
+export function vendorSource(g: GPU, k: Field) {
   const rules = rulesFor(g)
   const urls = g.evidence[k] ?? []
   const official = urls.some(isOfficial)

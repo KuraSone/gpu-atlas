@@ -1,10 +1,11 @@
 import type { Status } from './status'
-import { architecture } from './architectures'
+import { architecture, type Arch } from './architectures'
 import rawChips from '../../data/sources/chips.json'
 import { skipDieIds } from '../../data/catalog/nvidia.json'
 import { resolveSource, resolveSources } from './links'
 import { canInheritTensor } from './tensorSupport'
 import { writeSpec } from './specWriter'
+import type { Field } from './fields'
 import type { GPU } from './data'
 
 export type ChipField<T extends string | number> = {
@@ -15,7 +16,7 @@ export type ChipField<T extends string | number> = {
 }
 
 export type ChipSpec = {
-  arch: string
+  arch: Arch
   cc?: ChipField<string>
   tensor_gen?: ChipField<string>
   process?: ChipField<string>
@@ -55,7 +56,7 @@ export const chips: Record<string, ChipSpec> = Object.fromEntries(
   }),
 )
 const chipFields = ['cc', 'tensor_gen', 'process', 'die', 'transistors'] as const
-const dieFields = new Set(['process', 'die', 'transistors'])
+const dieFields = new Set<Field>(['process', 'die', 'transistors'])
 
 // Hydrate intrinsic silicon properties from the chip entity store.
 // Multi-chip products inherit a property only when every candidate chip shares the exact same value.

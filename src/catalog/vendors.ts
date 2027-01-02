@@ -1,4 +1,5 @@
-import { architecture } from './architectures'
+import type { Attribute, Field, Metric } from './fields'
+import { architecture, type Arch } from './architectures'
 import config from '../../data/catalog/vendors.json'
 import { resolveSources } from './links'
 
@@ -12,13 +13,13 @@ type Profile = {
   // Announcements of the vendor in those areas, as source ids.
   staffPosts?: string[]
   // Metrics that only exist on this vendor's hardware.
-  fields: string[]
+  fields: Field[]
   // Extra rows of the detail table, shown when the card has a value.
-  detailKeys: string[]
+  detailKeys: (Metric | Attribute)[]
   // Metrics grouped in the AI section of the detail dialog.
-  aiKeys: string[]
+  aiKeys: (Metric | Attribute)[]
 }
-export const vendors: Record<Vendor, Profile> = config
+export const vendors = config as Record<Vendor, Profile>
 const entries = Object.entries(vendors) as [Vendor, Profile][]
 export const vendorLabels = Object.fromEntries(entries.map(([k, v]) => [k, v.label])) as Record<
   Vendor,
@@ -27,12 +28,12 @@ export const vendorLabels = Object.fromEntries(entries.map(([k, v]) => [k, v.lab
 
 const byField = new Map(entries.flatMap(([id, v]) => v.fields.map((field) => [field, id] as const)))
 
-export function vendorOf(g: { arch: string }): Vendor {
+export function vendorOf(g: { arch: Arch }): Vendor {
   return architecture(g.arch).vendor
 }
-export const isNvidia = (g: { arch: string }) => vendorOf(g) === 'nvidia'
+export const isNvidia = (g: { arch: Arch }) => vendorOf(g) === 'nvidia'
 // The vendor a metric belongs to, when it is exclusive to one.
-export const fieldOwner = (k: string) => byField.get(k)
+export const fieldOwner = (k: Field) => byField.get(k)
 
 export const within = (host: string, domain: string) => host === domain || host.endsWith('.' + domain)
 export function publishes(vendor: Vendor, url: string) {

@@ -2,6 +2,7 @@ import benchmarks from '../../data/gaming/benchmarks.json'
 import { vendorOf } from './vendors'
 import modelData from '../../data/sources/game-models.json'
 import { gpus, type ListedGPU } from './data'
+import type { Arch } from './architectures'
 import { inGameLadder } from './ladders'
 import { classifyUrl, type SourceCategory } from './sourceCategories'
 
@@ -40,7 +41,7 @@ export type GameModel = {
   chip?: string
   productId?: string
   brand?: Brand
-  arch?: string
+  arch?: Arch
   average?: boolean
   starved?: boolean
   nonRayTracing?: boolean

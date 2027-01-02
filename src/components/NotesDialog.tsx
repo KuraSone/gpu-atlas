@@ -1,5 +1,5 @@
 import display from '../../data/catalog/display.json'
-import { sections } from '../catalog/sections'
+import { sections, type Page } from '../catalog/sections'
 import { at } from '../lib/at'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 
@@ -12,7 +12,7 @@ export default function NotesDialog({
   t,
   close,
 }: {
-  page: number
+  page: Page
   t: (text: string) => string
   close: () => void
 }) {

@@ -4,7 +4,7 @@ import { useSlidingMark } from '../lib/motion'
 import { useTheme, type Theme } from '../lib/theme'
 import { GalleryHorizontal, Info, ListX, Moon, Sun, SunMoon } from 'lucide-react'
 import display from '../../data/catalog/display.json'
-import { comparing, sections, tabs } from '../catalog/sections'
+import { comparing, sections, tabs, type Page } from '../catalog/sections'
 import { maxPicked } from '../catalog/usePicked'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
@@ -31,8 +31,8 @@ export default function Header({
 }: {
   t: (text: string) => string
   english: boolean
-  page: number
-  go: (page: number) => void
+  page: Page
+  go: (page: Page) => void
   goHome: () => void
   pickedCount: number
   clearPicked: () => void

@@ -1,7 +1,7 @@
 import type { GPU } from './baseCards'
 
 // A larger memory also takes some power and money.
-const free = new Set(['memory_gb', 'power_w', 'msrp'])
+const free = new Set<string>(['memory_gb', 'power_w', 'msrp'])
 
 /** Everything recorded of a card but the size of its memory. What is missing on one side only tells two cards apart. */
 const restOf = (g: GPU) =>

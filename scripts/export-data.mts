@@ -1,3 +1,4 @@
+import { entriesOf } from '../src/lib/keys.ts'
 import { at } from '../src/lib/at.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { catalogRows, csvText } from './catalogCsv.mts'
@@ -13,7 +14,7 @@ await withModules(async (load) => {
   const { headings, options } = await load('/src/catalog/filters.ts')
   const { kindOf } = await load('/src/catalog/hardware.ts')
   const display = read('catalog/display')
-  const fields = Object.entries({ ...metrics, ...attributes })
+  const fields = entriesOf({ ...metrics, ...attributes })
   const rows = [
     [
       display.model,

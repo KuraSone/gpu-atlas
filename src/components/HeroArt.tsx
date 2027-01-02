@@ -1,4 +1,4 @@
-import { sections } from '../catalog/sections'
+import { sections, type Page } from '../catalog/sections'
 
 // The picture in the banner of every page, drawn on one slanted board in one set of colours.
 const series = (n: number) => Array.from({ length: n }, (_, i) => i)
@@ -217,8 +217,8 @@ const pictures = {
   [sections.compare]: Pair,
 }
 
-export default function HeroArt({ page }: { page: number }) {
-  const Picture = pictures[page as keyof typeof pictures]
+export default function HeroArt({ page }: { page: Page }) {
+  const Picture = pictures[page]
   return (
     <svg className="gpu" viewBox="0 0 540 180" aria-hidden="true">
       <defs>

@@ -1,6 +1,5 @@
 import { say } from '../i18n/messages'
 import { at } from '../lib/at'
-import display from '../../data/catalog/display.json'
 import { amdSpecs } from './amdSpecs'
 import { architecture } from './architectures'
 import { inspectField } from './audit'
@@ -10,7 +9,8 @@ import { nameMemoryVersions } from './memoryVersions'
 import { applyChipSpecs } from './chipSpecs'
 import { completeSpecs } from './completeSpecs'
 import { dSeriesTf32Ids, sharedFp32Ids } from './derivedPeaks'
-import { attributes, metrics } from './fields'
+import { isAttribute, isMetric, visibleKeys, type ByField } from './fields'
+import { entriesOf } from '../lib/keys'
 import { intelSpecs } from './intelSpecs'
 import { legacySpecs } from './legacySpecs'
 import { resolveSource, resolveSources } from './links'
@@ -34,7 +34,7 @@ const sameClockNames = new RegExp(nvidiaRules.sameClock)
 const sameClockSource = resolveSource(nvidiaRules.sameClockSource)
 
 function enrich(g: GPU) {
-  const attrs: Record<string, string> = {}
+  const attrs: ByField<string> = {}
   const type = memoryTypes.get(g.id)
   const entries = boardOverrides(g.id)
   // Preserve the export order when the source table supplies calculations.
@@ -46,17 +46,17 @@ function enrich(g: GPU) {
       status: at(g.state, 'memory_gb'),
       sources: g.evidence.memory_gb ?? [],
     })
-  for (const [k, [v, status, sourceIds, formula]] of Object.entries(entries)) {
+  for (const [k, [v, status, sourceIds, formula]] of entriesOf(entries)) {
     let value: string | number
     if (k === 'codename') value = String(v)
-    else if (k in attributes)
+    else if (isAttribute(k))
       value =
         k === 'cc' || k === 'pcie'
           ? Number(v).toFixed(1)
           : k === 'process' && /^\d+$/.test(String(v))
             ? v + ' nm'
             : String(v)
-    else if (k in metrics && typeof v === 'number') value = v
+    else if (isMetric(k) && typeof v === 'number') value = v
     else throw Error('未知规格 ' + k)
     writeSpec(
       g,
@@ -181,7 +181,7 @@ function collectSources(g: GPU) {
 }
 // The lists show this label without loading the audit rules.
 function labelBlanks(g: GPU) {
-  const blank = display.visibleKeys.filter((k) => g.values[k] == null)
+  const blank = visibleKeys.filter((k) => g.values[k] == null)
   if (blank.length) g.missing = Object.fromEntries(blank.map((k) => [k, inspectField(g, k).label]))
 }
 

@@ -1,3 +1,5 @@
+import { entriesOf, keysOf } from '../lib/keys'
+import type { ByField, Field, Metric } from './fields'
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import rules from '../../data/catalog/nvidia.json'
@@ -26,13 +28,13 @@ export type Capability = {
     Record<'tensor' | 'rt' | 'fp64' | 'sparse' | 'dp4a' | 'fp6' | 'int4' | 'paper', string>
   >
 }
-const capabilities: Record<string, Capability> = computeCapabilities
+const capabilities = computeCapabilities as Record<string, Capability>
 export const capabilityOf = (g: GPU) => capabilities[g.attrs?.cc ?? '']
 
 // Sparse peaks are twice the dense ones.
-export const sparsePairs = Object.entries(rules.sparse)
-export const densePeaks = Object.values(rules.sparse)
-const denseOf: Record<string, string> = rules.sparse
+export const sparsePairs = entriesOf(rules.sparse) as [Metric, Metric][]
+export const densePeaks = sparsePairs.map(([, dense]) => dense)
+const denseOf = rules.sparse as ByField<Metric>
 export const rateClass = (g: Pick<GPU, 'category'>): RateClass =>
   g.category === 'consumer' ? 'consumer' : 'professional'
 
@@ -40,20 +42,20 @@ export const rateClass = (g: Pick<GPU, 'category'>): RateClass =>
 export function ratesOf(g: Pick<GPU, 'arch' | 'category'>) {
   const { ratios, ratioSource, aiTops } = architecture(g.arch)
   const own = rateClass(g)
-  const dense = ratios?.[own] ?? {}
+  const dense = ratios?.[own] ?? ({} as ByField<number>)
   const source = ratioSource?.[own]
   return {
     dense,
-    ratio: (k: string) => dense[k] ?? 2 * at(dense, at(denseOf, k)),
+    ratio: (k: Field) => dense[k] ?? 2 * at(dense, at(denseOf, k)),
     /** Every peak with a known ratio, sparse ones included. */
-    peaks: [...Object.keys(dense), ...sparsePairs.flatMap(([k, from]) => (dense[from] ? [k] : []))],
-    source: (k: string) => resolveSource(source?.[k] ?? source?.default ?? ''),
+    peaks: [...keysOf(dense), ...sparsePairs.flatMap(([k, from]) => (dense[from] ? [k] : []))],
+    source: (k: Field) => resolveSource(source?.[k] ?? source?.default ?? ''),
     /** The peak that the vendor advertises as AI TOPS. */
     aiTops: aiTops?.[own],
   }
 }
 
-type Put = (k: string, value: number, formula: string, inputs: string[], source?: string) => void
+type Put = (k: Field, value: number, formula: string, inputs: Field[], source?: string) => void
 /**
  * Units and FP64 that follow from the compute capability. The first pass calculates them from listed figures
  * alone and may replace other sources. The second one fills what is still missing.
@@ -75,7 +77,7 @@ export function unitSpecs(g: GPU, pass: 'listed' | 'missing', put: Put) {
       ['cuda_cores', 'cc'],
       source('sm'),
     )
-  const inputs = listed ? ['sm'] : ['sm', 'cc']
+  const inputs: Field[] = listed ? ['sm'] : ['sm', 'cc']
   // A chip without tensor cores can share its compute capability with one that has them.
   const whole = v.sm && (listed || v.sm * cores === v.cuda_cores)
   const units = whole && state.tensor !== 'not_applicable' && canInheritTensor(g)

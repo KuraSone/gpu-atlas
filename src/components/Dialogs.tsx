@@ -1,3 +1,4 @@
+import type { Page } from '../catalog/sections'
 import { lazy, useState, type ComponentProps } from 'react'
 import { show, useShown, type CardAction } from '../lib/dialog'
 import { openGpuDialog, readyGpuDialog } from '../lib/pages'
@@ -22,7 +23,7 @@ export default function Dialogs({
   versionsOf,
   ...texts
 }: ReturnType<typeof textsFor> & {
-  page: number
+  page: Page
   actionsOf: (g: ListedGPU) => CardAction[]
   /** The cards that share a row with this one. */
   versionsOf: (g: ListedGPU) => ListedGPU[]

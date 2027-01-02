@@ -1,12 +1,13 @@
+import type { Field } from './fields'
 import type { Status } from './status'
 import type { GPU } from './data'
 import { classifySource } from './sourceCategories'
 import { isOfficial } from './vendors'
 
-function currentValue(g: GPU, k: string) {
+function currentValue(g: GPU, k: Field) {
   return k === 'codename' ? g.codenames[0] : (g.attrs?.[k] ?? g.values[k])
 }
-export function valueIsOfficial(g: GPU, k: string) {
+export function valueIsOfficial(g: GPU, k: Field) {
   const value = currentValue(g, k)
   const urls = g.evidence[k] ?? []
   return (
@@ -26,7 +27,7 @@ type Entry = {
 }
 
 // The caller selects the priority of its source, independently of the value's publication status.
-export function writeSpec(g: GPU, key: string, entry: Entry, policy: Policy = 'fill') {
+export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = 'fill') {
   const { value, status, sources, formula } = entry
   const current = currentValue(g, key)
   const previous = g.state[key]
@@ -73,6 +74,6 @@ export function writeSpec(g: GPU, key: string, entry: Entry, policy: Policy = 'f
   return true
 }
 
-export function inputSources(g: GPU, inputs: string[], source?: string) {
+export function inputSources(g: GPU, inputs: Field[], source?: string) {
   return [...(source ? [source] : []), ...inputs.flatMap((key) => g.evidence[key] ?? [])]
 }

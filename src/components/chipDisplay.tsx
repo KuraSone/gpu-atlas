@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { formatCount, localUnit } from './gpuDisplay'
-import { chipUnit, type ChipCell } from '../catalog/chipCatalog'
+import { chipUnit, type CellKey, type ChipCell } from '../catalog/chipCatalog'
 
 type Translate = (text: string) => string
 
-export const chipFieldTitle = (t: Translate, label: string, key: string) =>
+export const chipFieldTitle = (t: Translate, label: string, key: CellKey) =>
   t(label) + (chipUnit(key) ? ' (' + localUnit(t, chipUnit(key)).label + ')' : '')
 
-export const chipText = (cell: ChipCell, t: Translate, key: string) =>
+export const chipText = (cell: ChipCell, t: Translate, key: CellKey) =>
   cell.value == null
     ? t(cell.status === 'not_applicable' ? '不适用' : (cell.label ?? '未核实'))
     : formatCount(cell.value * localUnit(t, chipUnit(key)).factor)
@@ -25,7 +25,7 @@ export function ChipValue({
   children,
 }: {
   cell: ChipCell
-  field: string
+  field: CellKey
   t: Translate
   withReason?: boolean
   children?: ReactNode

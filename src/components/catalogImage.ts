@@ -1,7 +1,7 @@
+import type { Metric } from '../catalog/fields'
 import display from '../../data/catalog/display.json'
 import { categories } from '../catalog/data'
 import type { Row } from '../catalog/sameFigure'
-import { at } from '../lib/at'
 import type { ShareData } from '../lib/shareImage'
 import { chipName, metrics, textsFor, type useMeasure } from './gpuDisplay'
 
@@ -21,9 +21,9 @@ export function catalogImage({
   max: number
   ranking: boolean
   title: string
-  metric: string
+  metric: Metric
   baseLabel: string | false
-  specs: string[]
+  specs: Metric[]
   english: boolean
   measure: ReturnType<typeof useMeasure>
 }): ShareData {
@@ -50,7 +50,7 @@ export function catalogImage({
       {
         labels: [
           t(display.model),
-          baseLabel ? `${t(at(metrics, metric))} (${baseLabel})` : metricTitle(t, metric),
+          baseLabel ? `${t(metrics[metric])} (${baseLabel})` : metricTitle(t, metric),
         ],
         rows: rows.map(({ g, detail }, i) => ({
           id: g.id,

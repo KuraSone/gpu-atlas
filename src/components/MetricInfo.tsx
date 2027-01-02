@@ -1,9 +1,10 @@
+import type { ByField, Metric } from '../catalog/fields'
 import type { ComponentProps } from 'react'
 import { Popover } from 'radix-ui'
 import display from '../../data/catalog/display.json'
 import { Info } from 'lucide-react'
 
-const about: Partial<Record<string, string>> = display.about
+const about: ByField<string> = display.about
 
 /**
  * A button that says in plain words what the current metric tells, when PyTorch uses it, and how its figures count.
@@ -17,7 +18,7 @@ export default function MetricInfo({
   children,
   ...button
 }: {
-  metric: string
+  metric: Metric
   name: string
   hint?: string
   t: (text: string) => string

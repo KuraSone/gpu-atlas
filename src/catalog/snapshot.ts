@@ -1,4 +1,6 @@
 import { at } from '../lib/at'
+import type { ByField, Metric } from './fields'
+import { keysOf } from '../lib/keys'
 import type { GPU } from './data'
 
 // The lists and filters only need these fields. Sources and explanations travel in a second file,
@@ -23,7 +25,7 @@ const listed = [
 ] as const
 export type ListedGPU = Pick<GPU, (typeof listed)[number]>
 
-export function packListed(gpus: GPU[], columns: string[]) {
+export function packListed(gpus: GPU[], columns: Metric[]) {
   const rows = gpus.map((g) => ({
     ...(Object.fromEntries(listed.map((key) => [key, g[key]])) as Omit<ListedGPU, 'values'>),
     values: columns.map((key) => g.values[key]),
@@ -40,15 +42,14 @@ export function restoreListed({ columns, rows }: ReturnType<typeof packListed>):
 
 // Build one dictionary for repeated URLs, field names, statuses and formulas.
 // Ordered pairs preserve field order, including the original citation numbering.
-export function packDetails(gpus: GPU[], omit: string[]) {
+export function packDetails(gpus: GPU[], omit: Metric[]) {
   const ids = new Map<string, number>()
   const id = (text: string) => {
     if (!ids.has(text)) ids.set(text, ids.size)
     return ids.get(text)!
   }
-  const pairs = (fields: Record<string, string>) =>
-    Object.entries(fields).map(([k, v]) => [id(k), id(v)] as const)
-  const columns = Object.keys(gpus[0]?.values ?? {}).filter((key) => !omit.includes(key))
+  const pairs = (fields: ByField<string>) => Object.entries(fields).map(([k, v]) => [id(k), id(v)] as const)
+  const columns = (keysOf(gpus[0]?.values ?? {}) as Metric[]).filter((key) => !omit.includes(key))
   const rows = gpus.map(({ values, sources, evidence, state, sourceCategories, calculations, ...card }) => ({
     ...(Object.fromEntries(
       Object.entries(card).filter(([key]) => !(listed as readonly string[]).includes(key)),

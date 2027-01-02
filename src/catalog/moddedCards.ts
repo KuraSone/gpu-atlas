@@ -1,3 +1,4 @@
+import { Form } from './forms'
 import { say } from '../i18n/messages'
 import fields from '../../data/catalog/fields.json'
 import filters from '../../data/catalog/filters.json'
@@ -6,14 +7,15 @@ import { at } from '../lib/at'
 import { architecture } from './architectures'
 import { memoryTypes, originals, type GPU } from './baseCards'
 import { sharedFp32Ids } from './derivedPeaks'
-import { metrics } from './fields'
+import { isMetric, metrics, type Field } from './fields'
+import { entriesOf, keysOf } from '../lib/keys'
 import { resolveSource } from './links'
 import { modelRules } from './modelPatterns'
 import { nvidiaRules, ratesOf, sparsePairs } from './nvidia'
 import { writeSpec } from './specWriter'
 
 const modded: Record<string, { source?: string; sparse?: boolean }> = nvidiaRules.modded
-const computeMetrics = new Set(fields.computeMetrics)
+const computeMetrics = new Set<string>(fields.computeMetrics)
 export const originalByMod = new Map<string, GPU>()
 
 function modifiedCard(m: (typeof mods)[number]): GPU {
@@ -39,7 +41,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
   const card: GPU = {
     ...base,
     calculations: undefined,
-    form: origin === 'SXM' ? 'PCIe' : 'desktop',
+    form: origin === Form.SXM ? Form.PCIe : Form.desktop,
     id,
     modded: true,
     name,
@@ -50,7 +52,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     evidence,
     sources: [],
   }
-  for (const k in metrics) {
+  for (const k of keysOf(metrics)) {
     values[k] = null
     if (k === 'memory_gb' || k === 'bandwidth_GBps') {
       const value = k === 'memory_gb' ? m.to : m.bandwidth
@@ -82,11 +84,11 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
   ] as const) {
     if (!fields) continue
     for (const [k, v] of Object.entries(fields)) {
-      if (!source || typeof v !== 'number' || !(k in metrics)) throw Error('无效改装规格 ' + k)
+      if (!source || typeof v !== 'number' || !isMetric(k)) throw Error('无效改装规格 ' + k)
       writeSpec(card, k, { value: v, status: 'reference', sources: [source] }, 'override')
     }
   }
-  function estimate(k: string, v: number, refs: string[]) {
+  function estimate(k: Field, v: number, refs: string[]) {
     writeSpec(
       card,
       k,
@@ -95,8 +97,8 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     )
   }
   // Board ratings take precedence over module or laptop reference limits.
-  if (origin !== 'desktop') {
-    for (const k of ['bandwidth_GBps', 'power_w']) {
+  if (origin !== Form.desktop) {
+    for (const k of ['bandwidth_GBps', 'power_w'] as const) {
       if (values[k] != null || base.values[k] == null) continue
       estimate(
         k,
@@ -116,7 +118,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
       refs = [...at(evidence, 'cuda_cores'), ...at(evidence, 'boost_mhz'), resolveSource(mod.source)]
       estimate('fp32', peak, refs)
     }
-    for (const [k, r] of Object.entries(ratesOf(base).dense)) estimate(k, peak * r, [paper(), ...refs])
+    for (const [k, r] of entriesOf(ratesOf(base).dense)) estimate(k, peak * r, [paper(), ...refs])
     if (mod.sparse) estimate('fp16_sparse', values.fp16_acc32! * 2, at(evidence, 'fp16_acc32'))
   }
   if (values.fp64 == null && values.fp32 != null && modifiedFP64) {
@@ -132,7 +134,7 @@ function modifiedCard(m: (typeof mods)[number]): GPU {
     }
   }
   if (
-    origin === 'desktop' &&
+    origin === Form.desktop &&
     !m.referenceFP32 &&
     base.values.fp32 != null &&
     values.cuda_cores === base.values.cuda_cores &&

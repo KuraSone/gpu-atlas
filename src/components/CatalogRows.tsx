@@ -1,3 +1,4 @@
+import type { Metric } from '../catalog/fields'
 import { cn, wrapAfterDots } from '../lib/utils'
 import { memo, type MouseEvent } from 'react'
 import { Check } from 'lucide-react'
@@ -36,7 +37,7 @@ function Name({ g, detail, english, show, picked, ticked }: Named) {
 }
 
 // A blank value explains itself in the tooltip. The reason is part of the details, so it is fetched on hover.
-function Value({ g, metric, t }: { g: ListedGPU; metric: string; t: (text: string) => string }) {
+function Value({ g, metric, t }: { g: ListedGPU; metric: Metric; t: (text: string) => string }) {
   const { fmt } = useMeasure()
   if (g.values[metric] != null) return fmt(g, metric)
   const explain = async (target: HTMLElement) => {
@@ -49,7 +50,7 @@ function Value({ g, metric, t }: { g: ListedGPU; metric: string; t: (text: strin
   )
 }
 
-export function MetricBar({ g, english, show, metric, top }: Common & { metric: string; top: number }) {
+export function MetricBar({ g, english, show, metric, top }: Common & { metric: Metric; top: number }) {
   const { t, nameOf } = textsFor(english)
   const { fmt, metricTitle } = useMeasure()
   const value = g.values[metric]
@@ -78,7 +79,7 @@ export const RankingRow = memo(function RankingRow({
   metric,
   top,
   ...common
-}: Named & { rank: string; metric: string; top: number }) {
+}: Named & { rank: string; metric: Metric; top: number }) {
   const { g, show, ticked } = common
   return (
     <div className={cn('row item ranking-row opens', ticked && 'ticked')} onClick={openRow(() => show(g))}>
@@ -101,7 +102,7 @@ export const SpecRow = memo(function SpecRow({ specs, ...common }: Named & { spe
         <Name {...common} />
       </TableCell>
       <TableCell data-label={t('核心代号')}>{chipName(g)}</TableCell>
-      {specs.split(',').map((k) => (
+      {(specs.split(',') as Metric[]).map((k) => (
         <TableCell key={k} data-label={metricTitle(t, k)}>
           <Value g={g} metric={k} t={t} />
         </TableCell>

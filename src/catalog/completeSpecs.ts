@@ -1,9 +1,12 @@
+import { Form } from './forms'
+import type { ByField, Field } from './fields'
+import { entriesOf } from '../lib/keys'
 import { say } from '../i18n/messages'
 import { fitsCard, type CardMatch } from './cardRules'
 import { inGroup, modelRules } from './modelPatterns'
 import { writeSpec, inputSources } from './specWriter'
 import { chips as chipCatalog } from './chipSpecs'
-import rules from '../../data/catalog/boardRules.json'
+import boardRules from '../../data/catalog/boardRules.json'
 import perProductSpecs from '../../data/sources/board-specs.json'
 import { resolveSource } from './links'
 import { capabilityOf, nvidiaRules, ratesOf, sparsePairs, unitSpecs } from './nvidia'
@@ -12,9 +15,9 @@ import { isNvidia } from './vendors'
 
 export type BoardSpec = CardMatch & {
   source: string
-  values?: Record<string, number | undefined>
+  values?: ByField<number>
   formula?: string
-  inputs?: string[]
+  inputs?: Field[]
   scale?: number
   divisor?: number
   reference?: boolean
@@ -22,22 +25,13 @@ export type BoardSpec = CardMatch & {
   lanes?: number
   release?: string
 }
-const boardSpecs: Record<
-  'priority' | 'reference' | 'fallback' | 'final',
-  Record<string, BoardSpec[]>
-> = perProductSpecs
+const rules = boardRules as Record<keyof typeof boardRules, BoardSpec[]>
+const boardSpecs = perProductSpecs as Record<keyof typeof perProductSpecs, Record<string, BoardSpec[]>>
 // Apply after all source overrides. Never replace an existing measurement or an explicit exclusion.
 export function completeSpecs(g: GPU) {
-  if (g.modded || g.form === 'console' || !isNvidia(g)) return g
+  if (g.modded || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, name, form } = g
-  function put(
-    k: string,
-    n: number,
-    url: string,
-    formula?: string,
-    inputs: string[] = [],
-    reference = false,
-  ) {
+  function put(k: Field, n: number, url: string, formula?: string, inputs: Field[] = [], reference = false) {
     if (!Number.isFinite(n) || n <= 0) return
     writeSpec(g, k, {
       value: +n.toFixed(6),
@@ -50,12 +44,12 @@ export function completeSpecs(g: GPU) {
     if (!fitsCard(row, g)) return
     const { source: sourceId, values, formula, inputs, scale = 1, divisor = 1, reference } = row
     const source = resolveSource(sourceId)
-    for (const [key, value] of Object.entries(values ?? {})) {
+    for (const [key, value] of entriesOf(values ?? {})) {
       if (value == null || v[key] != null) continue
       put(key, (value * scale) / divisor, source, formula, inputs, reference)
     }
     if (!g.attrs) return
-    for (const [key, value] of Object.entries({ pcie: row.pcie, lanes: row.lanes, release: row.release })) {
+    for (const [key, value] of entriesOf({ pcie: row.pcie, lanes: row.lanes, release: row.release })) {
       if (value)
         writeSpec(g, key, {
           value: String(value),
@@ -81,7 +75,7 @@ export function completeSpecs(g: GPU) {
     v.bus_bits &&
     v.bandwidth_GBps &&
     state.bandwidth_GBps !== 'derived' &&
-    !['superchip', 'multi'].includes(form)
+    !(form === Form.superchip || form === Form.multi)
   ) {
     put('mem_rate', (v.bandwidth_GBps * 8) / v.bus_bits, '', say('formula.memRate'), [
       'bandwidth_GBps',
@@ -93,7 +87,7 @@ export function completeSpecs(g: GPU) {
   if (!v.fp32 || !family) return g
   const { rated, dp4a, fp6OfFp4, cores, tensor = 0 } = family
   const source = (k: keyof typeof family.sources) => resolveSource(family.sources[k] ?? '')
-  const ofFp32 = (k: string, ratio: number, url: string) =>
+  const ofFp32 = (k: Field, ratio: number, url: string) =>
     put(k, v.fp32! * ratio, url, say('formula.seriesRatio', ratio), ['fp32', 'cc'])
   // Every SM has its tensor cores, so nothing limits the card to a part of the rates of its class.
   const whole = !!v.tensor && v.tensor * cores === v.cuda_cores! * tensor
@@ -101,7 +95,7 @@ export function completeSpecs(g: GPU) {
   if (rated && whole && fitsCard(rated, g)) {
     const { fp16_acc32: fp16 = 0, ...others } = rates.dense
     ofFp32('fp16_acc32', fp16, rates.source('fp16_acc32'))
-    for (const [k, ratio] of Object.entries(others)) {
+    for (const [k, ratio] of entriesOf(others)) {
       if (k === 'int4') continue
       if (['fp8_acc32', 'fp4_acc32'].includes(k)) ofFp32(k, ratio, rates.source(k))
       else if (v.fp16_acc32) {
@@ -111,13 +105,13 @@ export function completeSpecs(g: GPU) {
     }
   }
   const { fourGpuBf16, geforceRates } = nvidiaRules
-  if (fitsCard(fourGpuBf16, g) && v.fp16_acc32)
+  if (fitsCard(fourGpuBf16 as CardMatch, g) && v.fp16_acc32)
     put('bf16_acc32', v.fp16_acc32, resolveSource(fourGpuBf16.source), say('formula.fourGpuBf16'), [
       'fp16_acc32',
     ])
   if (dp4a) put('int8_dp4a', dp4a * v.fp32, source('dp4a'), say('formula.dp4a'), ['fp32', 'cc'])
-  if (fitsCard(geforceRates, g) && whole)
-    for (const [k, ratio] of Object.entries(rates.dense))
+  if (fitsCard(geforceRates as CardMatch, g) && whole)
+    for (const [k, ratio] of entriesOf(rates.dense))
       if (k !== 'int4') ofFp32(k, ratio, resolveSource(geforceRates.source))
   if (v.int4_sparse && family.sources.int4)
     put('int4', v.int4_sparse / 2, source('int4'), say('formula.sparseInt4'), ['int4_sparse'])

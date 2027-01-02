@@ -1,3 +1,5 @@
+import { cardKeys, isMetric, type Field } from '../catalog/fields'
+import { entriesOf } from '../lib/keys'
 import { at } from '../lib/at'
 import display from '../../data/catalog/display.json'
 import { useState, type ReactNode } from 'react'
@@ -26,8 +28,8 @@ import { detailed } from '../catalog/details'
 import { encodingInfo, encodingOf } from '../catalog/formats'
 import { chipName, useMeasure } from './gpuDisplay'
 
-export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
-function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
+export const blankReason = (g: ListedGPU, k: Field) => inspectField(detailed(g), k).reason
+function metricValue(g: GPU, k: Field, t: (text: string) => string, fmt: (g: GPU, k: Field) => string) {
   if (g.values[k] == null) return <span>{t(inspectField(g, k).label)}</span>
   const value = t(fmt(g, k))
   const marked = hideEstimateMarker(g, k)
@@ -41,9 +43,9 @@ function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GP
   )
 }
 // Low precision figures count both inputs in that format, in one of the encodings the vendor names.
-function encodingLine(g: GPU, k: string, t: (text: string) => string) {
+function encodingLine(g: GPU, k: Field, t: (text: string) => string) {
   const { input, operands, encodings, reason } = encodingOf(g, k)
-  if (!input || !operands || !display.cardKeys.includes(k)) return null
+  if (!input || !operands || !cardKeys.some((key) => key === k)) return null
   return (
     <small className="block encodings">
       {t('权重和激活都用 <1>（<2>）').replace('<1>', input).replace('<2>', operands)}
@@ -59,8 +61,7 @@ function encodingLine(g: GPU, k: string, t: (text: string) => string) {
     </small>
   )
 }
-const titles: Record<string, string> = { ...catalogAttributes, ...catalogMetrics }
-const { cardKeys } = display
+const titles = { codename: '核心代号', ...catalogAttributes, ...catalogMetrics }
 // Shared metrics first, then the vendor's own terms wherever this card has a value.
 const rowKeys = (g: GPU) => [
   ...cardKeys,
@@ -104,11 +105,11 @@ export default function GpuDialog({
   close: () => void
 }) {
   const { fmtExact: listedValue, unitOf } = useMeasure()
-  const fmt = (g: GPU, k: string) => g.attrs?.[k] ?? listedValue(g, k)
+  const fmt = (g: GPU, k: Field) => g.attrs?.[k] ?? listedValue(g, k)
   const modal = detailed(selected)
   const aiKeys = vendors[vendorOf(modal)].aiKeys
-  const foreign = (g: GPU, k: string) => (fieldOwner(k) ?? vendorOf(g)) !== vendorOf(g)
-  const refs = (g: GPU, k: string) => (
+  const foreign = (g: GPU, k: Field) => (fieldOwner(k) ?? vendorOf(g)) !== vendorOf(g)
+  const refs = (g: GPU, k: Field) => (
     <SourceRefs
       urls={(g.evidence[k] ?? []).toSorted((a, b) => g.sources.indexOf(a) - g.sources.indexOf(b))}
       among={g.sources}
@@ -163,10 +164,10 @@ export default function GpuDialog({
           {rowKeys(g).map((k) => (
             <TableRow key={k}>
               <TableCell>
-                {t(at(titles, k))} {k in catalogMetrics && <small>{t(unitOf(k))}</small>}
+                {t(titles[k])} {isMetric(k) && <small>{t(unitOf(k))}</small>}
               </TableCell>
               <TableCell>
-                {k in catalogMetrics ? metricValue(g, k, t, fmt) : t(fmt(g, k))}
+                {isMetric(k) ? metricValue(g, k, t, fmt) : t(fmt(g, k))}
                 {refs(g, k)}
                 {g.values[k] != null && encodingLine(g, k, t)}
               </TableCell>
@@ -203,7 +204,7 @@ export default function GpuDialog({
                     return (
                       <div className="audit-row" key={k}>
                         <div>
-                          <strong>{t(catalogAttributes[k] ?? at(catalogMetrics, k))}</strong>{' '}
+                          <strong>{t(titles[k])}</strong>{' '}
                           {value != null && (
                             <b>
                               {t(fmt(modal, k))} {typeof value === 'number' ? t(unitOf(k)) : ''}
@@ -233,15 +234,12 @@ export default function GpuDialog({
                     '按现有链接和字段记录分类。「NVIDIA 来源」这类厂商标签表示已关联原厂资料，仍可能存在不同版本。未核实表示当前资料不足。',
                   )}
                 </p>
-                {Object.entries({
-                  codename: '核心代号',
-                  ...Object.fromEntries(rowKeys(modal).map((k) => [k, titles[k]])),
-                }).map(([k, title]) => {
+                {(['codename', ...rowKeys(modal)] as const).map((k) => {
                   const { kind, label, reason, urls, sourceCategory } = inspectField(modal, k)
                   return (
                     <div className="audit-row" key={k}>
                       <div>
-                        <strong>{t(title)}</strong>
+                        <strong>{t(titles[k])}</strong>
                         {sourceCategory && (
                           <Badge variant="secondary" className={'source-tag ' + sourceCategory}>
                             {t(sourceCategoryLabels[sourceCategory])}
@@ -260,8 +258,8 @@ export default function GpuDialog({
           <Section key={'gaps-' + modal.id} title={t('其他规格缺失原因')}>
             {() => (
               <>
-                {Object.entries({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
-                  if (cardKeys.includes(k) || aiKeys.includes(k) || foreign(modal, k)) return null
+                {entriesOf({ ...catalogAttributes, ...catalogMetrics }).map(([k, title]) => {
+                  if ([...cardKeys, ...aiKeys].some((key) => key === k) || foreign(modal, k)) return null
                   const { value, label, reason } = inspectField(modal, k)
                   if (value != null) return null
                   return (

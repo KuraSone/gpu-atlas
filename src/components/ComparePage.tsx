@@ -1,7 +1,7 @@
+import type { Metric } from '../catalog/fields'
 import { X } from 'lucide-react'
 import { categories, type ListedGPU } from '../catalog/data'
 import type { ShareData } from '../lib/shareImage'
-import { at } from '../lib/at'
 import { MetricBar } from './CatalogRows'
 import FilterBar from './FilterBar'
 import UnitChoice, { type PickUnit } from './UnitChoice'
@@ -10,9 +10,9 @@ import Toolbar from './Toolbar'
 import { Button } from './ui/button'
 
 // One ranking per metric. Equal values share a rank, and cards without data go last.
-const byMetric = (cards: ListedGPU[], k: string) =>
+const byMetric = (cards: ListedGPU[], k: Metric) =>
   cards.toSorted((a, b) => (b.values[k] ?? -1) - (a.values[k] ?? -1))
-const rankIn = (list: ListedGPU[], g: ListedGPU, k: string) =>
+const rankIn = (list: ListedGPU[], g: ListedGPU, k: Metric) =>
   g.values[k] == null ? '—' : String(list.findIndex((x) => x.values[k] === g.values[k]) + 1).padStart(2, '0')
 
 export default function ComparePage({
@@ -36,8 +36,8 @@ export default function ComparePage({
 }) {
   const { t, nameOf, subtitle } = textsFor(english)
   const { fmt, metricTitle, unitOf, isRelative, base } = useMeasure()
-  const titleOf = (k: string) =>
-    isRelative(k) ? `${t(at(metrics, k))} (${nameOf(base!)} = 100%)` : metricTitle(t, k)
+  const titleOf = (k: Metric) =>
+    isRelative(k) ? `${t(metrics[k])} (${nameOf(base!)} = 100%)` : metricTitle(t, k)
   const shareData = (): ShareData => ({
     title,
     groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
@@ -111,7 +111,7 @@ export default function ComparePage({
                   )}
                 >
                   <h3>
-                    {t(at(metrics, k))} <small>{unitOf(k)}</small>
+                    {t(metrics[k])} <small>{unitOf(k)}</small>
                   </h3>
                   {list.map((g) => (
                     <div className="row item" key={g.id}>

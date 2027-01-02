@@ -1,9 +1,15 @@
-import { groups, headings, isDisplayMode, type Group } from '../catalog/filters'
+import {
+  groups,
+  headings,
+  isDisplayMode,
+  type Group,
+  type OptionId,
+  type OptionIds,
+} from '../catalog/filters'
+import { vendorOfArch, type Arch } from '../catalog/architectures'
 import type { useCatalog } from '../catalog/useCatalog'
 import { categories } from '../catalog/data'
 import { kinds } from '../catalog/hardware'
-import { at } from '../lib/at'
-import { vendorOf } from '../catalog/vendors'
 import { ArchitectureOption } from './ArchitectureFilter'
 import OptionGroups from './OptionGroups'
 import Choices from './Choices'
@@ -26,11 +32,18 @@ export default function CatalogFilters({
   if (!counts) return null
   const segments = Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)]))
   // The ladder leaves out what it cannot rank.
-  const listed = (group: Group, id: string) =>
+  const listed = (group: Group, id: OptionId) =>
     !ranked ||
     (group === 'vendor'
-      ? ranked.has(id)
-      : !outsideComputeLadder(group, id) && (group !== 'arch' || ranked.has(vendorOf({ arch: id }))))
+      ? ranked.has(id as OptionIds['vendor'])
+      : !outsideComputeLadder(group, id) && (group !== 'arch' || ranked.has(vendorOfArch(id as Arch))))
+  const itemsOf = <G extends Group>(group: G) => {
+    const ticked: OptionId[] = filters[group]
+    return counts
+      .get(group)!
+      .filter(({ id }) => ticked.includes(id) || listed(group, id))
+      .map((item) => ({ ...item, id: item.id as OptionIds[G], title: t(item.title) }))
+  }
   return (
     <FilterPanel
       id="filter-options"
@@ -46,11 +59,8 @@ export default function CatalogFilters({
       placeholder={t('搜索型号或核心代号')}
     >
       {groups.map((group) => {
-        const selected = filters[group]
-        const items = counts
-          .get(group)!
-          .filter(({ id }) => selected.includes(id) || listed(group, id))
-          .map((item) => ({ ...item, title: t(item.title) }))
+        const selected: OptionId[] = filters[group]
+        const items = itemsOf(group)
         const names = items.filter(({ id }) => selected.includes(id)).map(({ title }) => title)
         if (group === 'vendor' && items.length < 2) return null
         if (group === 'version')
@@ -70,21 +80,21 @@ export default function CatalogFilters({
             </div>
           )
         if (group === 'scope') {
-          const byId = new Map(items.map((item) => [item.id, item]))
+          const byId = new Map(itemsOf(group).map((item) => [item.id, item]))
           return (
             <Facet t={t} key={group} title={t(headings[group])} picked={names}>
               <OptionGroups
                 ids={[...byId.keys()]}
-                selected={selected}
+                selected={filters.scope}
                 unfolded={Object.keys(categories)}
                 change={(ids) => catalog.pick('scope', ids)}
                 count={(id) => byId.get(id)!.count}
                 labels={segments}
-                groupOf={(id) => at(kinds, id).category}
+                groupOf={(id) => kinds[id].category}
                 dots
                 render={(id) => {
                   const { title, count } = byId.get(id)!
-                  const { hint } = at(kinds, id)
+                  const { hint } = kinds[id]
                   return (
                     <FilterOption
                       key={id}
@@ -101,13 +111,14 @@ export default function CatalogFilters({
           )
         }
         if (group === 'arch') {
-          const totals = new Map(items.map(({ id, count }) => [id, count]))
+          const totals = new Map(itemsOf(group).map(({ id, count }) => [id, count]))
           return (
             <Facet t={t} key={group} title={t(headings[group])} picked={names} folded>
               <OptionGroups
                 ids={[...totals.keys()]}
-                selected={selected}
+                selected={filters.arch}
                 unfolded={filters.vendor}
+                groupOf={vendorOfArch}
                 change={(arch) => update((prev) => ({ ...prev, arch }))}
                 count={(id) => totals.get(id)!}
                 render={(id) => (
@@ -138,7 +149,7 @@ export default function CatalogFilters({
                 t={t}
                 ids={items.map(({ id }) => id)}
                 selected={selected}
-                change={(all) => catalog.pick(group, all ? items.map(({ id }) => id) : [])}
+                change={(all) => catalog.pick(group, all ? itemsOf(group).map(({ id }) => id) : [])}
               />
             )}
             {items.map(({ id, title, count }) => (

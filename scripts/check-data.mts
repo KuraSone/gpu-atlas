@@ -1,14 +1,16 @@
 import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import type { Metric } from '../src/catalog/fields.ts'
+import { Form } from '../src/catalog/forms.ts'
 import type { RateClass } from '../src/catalog/architectures.ts'
 import type { CardRule } from '../src/catalog/cardRules.ts'
 import { at } from '../src/lib/at.ts'
-import { read, specFiles } from './data.mts'
+import { read, readSchema, specFiles } from './data.mts'
 import { readMessages } from './messages.mts'
 
 const { metrics, attributes } = read('catalog/fields')
-const { visibleKeys, defaultMetric } = read('catalog/display')
+const { visibleKeys, defaultMetric, cardKeys, specColumns, ladders } = read('catalog/display')
 const vendors = read('catalog/vendors')
 const boardRules = read('catalog/boardRules')
 const boardSpecs = read('sources/board-specs')
@@ -34,7 +36,8 @@ function numbers(values: Record<string, number | undefined>) {
 }
 assert(visibleKeys.includes(defaultMetric))
 assert.equal(new Set(visibleKeys).size, visibleKeys.length)
-for (const field of visibleKeys) assert(Object.hasOwn(metrics, field), field)
+for (const field of [...visibleKeys, ...cardKeys, ...specColumns])
+  assert(Object.hasOwn(metrics, field), field)
 // Every architecture belongs to one vendor, and vendor metrics never overlap.
 const architectures = read('catalog/architectures')
 for (const [name, profile] of Object.entries(architectures)) {
@@ -64,13 +67,20 @@ const known = {
   architectures: Object.keys(architectures),
   chips: Object.keys(read('sources/chips')),
   exceptChips: Object.keys(read('sources/chips')),
-  forms: [...new Set(products.map((p) => p.form))],
-  exceptForms: [...new Set(products.map((p) => p.form))],
+  forms: Object.keys(Form),
+  exceptForms: Object.keys(Form),
   category: [...new Set(products.map((p) => p.category))],
   exceptCategory: [...new Set(products.map((p) => p.category))],
   vendor: Object.keys(vendors),
   group: Object.keys(groups),
 }
+// What the code calls these is what the schemas allow.
+type Properties = { properties: { form: { enum: string[] } } }
+const cardSchema = readSchema('gpu') as Properties
+const { items: productSchema } = readSchema('products') as { items: Properties }
+for (const { properties } of [cardSchema, productSchema])
+  assert.deepEqual(properties.form.enum.toSorted(), Object.keys(Form).toSorted(), 'forms.ts')
+for (const arch of ladders.compute.architectures) assert(Object.hasOwn(architectures, arch), arch)
 // Every table of rules names its conditions alike, so that fitsCard can read all of them.
 const ownNames = [
   'arch',
@@ -173,7 +183,7 @@ for (const [sparse, dense] of Object.entries(nvidia.sparse)) assert(metrics[spar
 for (const [name, { ratios, aiTops }] of Object.entries(architectures))
   for (const [own, top] of Object.entries(aiTops ?? {})) {
     linkId(top.source)
-    const dense = at(nvidia.sparse as Record<string, string>, top.field)
+    const dense = at(nvidia.sparse as Record<string, string>, top.field) as Metric
     assert(ratios?.[own as RateClass][dense], name + ' has no ratio for its AI TOPS')
     // What professional cards count is also written where AI TOPS are filled in.
     if (own === 'professional')

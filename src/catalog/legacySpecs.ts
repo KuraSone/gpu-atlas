@@ -1,6 +1,8 @@
+import { Form } from './forms'
+import type { ByField, Field, Metric } from './fields'
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
-import { fitsCard, ruleReason, type CardMatch } from './cardRules'
+import { fitsCard, ruleReason, ruleRows, type CardMatch, type CardRule } from './cardRules'
 import { inGroup } from './modelPatterns'
 import rules from '../../data/catalog/legacy.json'
 import { chips } from './chipSpecs'
@@ -9,13 +11,15 @@ import { inputSources, writeSpec } from './specWriter'
 import type { GPU } from './data'
 
 // Kepler, Fermi and Tesla. Tesla and Fermi run their shaders on a clock of their own.
-type Peak = { clock: string; perClock: number; fallbackClock?: string; noL2?: boolean; formula: string }
+type Peak = { clock: Metric; perClock: number; fallbackClock?: Metric; noL2?: boolean; formula: string }
 type Rate = CardMatch & { divisor?: number; source?: string; reason?: string }
-const peaks: Record<string, Peak> = rules.peaks
-const rates: Rate[] = rules.fp64
-const reasons: Record<string, string> = rules.reasons
+const peaks = rules.peaks as Record<string, Peak>
+const rates = ruleRows<Rate>(rules.fp64)
+const configurations = ruleRows<CardRule>(rules.configurations)
+const findings = ruleRows<CardRule>(rules.findings)
+const reasons: ByField<string> & typeof rules.reasons = rules.reasons
 const checkedText = rules.checked as Record<string, string>
-const { partition, configurations } = rules
+const { partition } = rules
 const fixedClock = (g: GPU) => rules.noBoost.find((row) => row.productIds.includes(g.id))
 
 // L2 is tied to the memory controllers, so a narrower bus carries less of it.
@@ -47,7 +51,7 @@ const doubleRate = (g: GPU) => rates.find((row) => fitsCard(row, g))
 export function legacySpecs(g: GPU) {
   if (!isLegacy(g) || g.modded) return g
   const { values: v, arch } = g
-  const na = (k: string, source: string) => {
+  const na = (k: Field, source: string) => {
     if (v[k] == null)
       writeSpec(g, k, { value: null, status: 'not_applicable', sources: [resolveSource(source)] }, 'override')
   }
@@ -65,7 +69,7 @@ export function legacySpecs(g: GPU) {
     })
   const peak = at(peaks, arch)
   if (peak.noL2) na('l2', rules.noL2Source)
-  const clock = v[peak.clock] ? peak.clock : (peak.fallbackClock ?? '')
+  const clock = v[peak.clock] ? peak.clock : peak.fallbackClock
   if (v.cuda_cores && clock && v[clock])
     writeSpec(g, 'fp32', {
       value: +((v.cuda_cores * v[clock]! * peak.perClock) / 1e6).toPrecision(4),
@@ -86,29 +90,31 @@ export function legacySpecs(g: GPU) {
 }
 
 // Why a field cannot apply to these architectures, or why the shader clock cannot apply to later ones.
-export function legacyIrrelevant(g: GPU, k: string) {
+export function legacyIrrelevant(g: GPU, k: Field) {
   if (k === 'shader_mhz') return splitClock(g) ? '' : reasons.shader_mhz
   if (!isLegacy(g)) return ''
   if (k === 'msrp' && inGroup(g, 'oem')) return reasons.oemPrice
   if (k === 'boost_mhz' && !splitClock(g))
-    return g.state[k] === 'not_applicable' ? reasons[fixedClock(g)?.reason ?? 'noBoost'] : ''
+    return g.state[k] === 'not_applicable'
+      ? (rules.reasons as Record<string, string>)[fixedClock(g)?.reason ?? 'noBoost']
+      : ''
   return k === 'nvlink' || g.state[k] === 'not_applicable' ? (reasons[k] ?? '') : ''
 }
 
 export function legacyChecked(g: GPU) {
   if (g.category !== 'consumer') return checkedText[g.category]
-  return g.form === 'laptop' ? checkedText.laptop : checkedText[g.arch]
+  return g.form === Form.laptop ? checkedText.laptop : checkedText[g.arch]
 }
 
 // Findings that replace the generic text for a missing or third-party value.
-export function legacyFinding(g: GPU, k: string) {
+export function legacyFinding(g: GPU, k: Field) {
   const reason = ruleReason(configurations, g, k)
   if (reason) return reason
   if (g.values[k] != null || g.attrs?.[k] != null) return ''
   if (k === 'fp64') return doubleRate(g)?.reason ?? ''
   if (k === 'boost_mhz')
     return rules.mobileBoostIds.includes(g.id) ? rules.gaps.mobileBoost : rules.gaps.boost_mhz
-  if (k === 'die' || k === 'transistors') return ruleReason(rules.findings, g, k)
+  if (k === 'die' || k === 'transistors') return ruleReason(findings, g, k)
   if (k === 'l2') {
     if (!g.values.bus_bits) return rules.gaps.l2NoBus
     if (g.codenames.length > 1) return rules.gaps.l2Multiple

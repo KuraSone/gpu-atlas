@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
-import display from '../data/catalog/display.json'
+import { visibleKeys, type Metric } from '../src/catalog/fields'
 import { inComputeLadder } from '../src/catalog/ladders'
 import { mergeRows, sameFigure } from '../src/catalog/sameFigure'
 
-const ranked = (metric: string) => gpus.filter((g) => inComputeLadder(g) && g.values[metric] != null)
-const rowsOf = (name: string, metric: string) =>
+const ranked = (metric: Metric) => gpus.filter((g) => inComputeLadder(g) && g.values[metric] != null)
+const rowsOf = (name: string, metric: Metric) =>
   mergeRows(ranked(metric), sameFigure(gpus, metric))
     .filter(({ g }) => g.name === name)
     .map(({ detail }) => detail)
@@ -22,7 +22,7 @@ test('cards that only differ in something else than the metric share a row', () 
 })
 
 test('a shared row holds every card once, and no two rows look the same', () => {
-  for (const metric of display.visibleKeys) {
+  for (const metric of visibleKeys) {
     const cards = ranked(metric)
     const rows = mergeRows(cards, sameFigure(gpus, metric))
     assert.equal(rows.flatMap((row) => row.cards).length, cards.length)

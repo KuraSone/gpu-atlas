@@ -1,4 +1,7 @@
+import type { Arch } from './architectures'
+import type { ByField, Field } from './fields'
 import config from '../../data/catalog/formats.json'
+import { keysOf } from '../lib/keys'
 import { aboutField, fitsCard, type CardMatch } from './cardRules'
 import { vendorOf } from './vendors'
 
@@ -10,21 +13,21 @@ type Rule = CardMatch & {
   sources: string[]
   reason?: string
 }
-const metrics: Record<string, { input: string; sparsity: string; operands?: string }> = config.metrics
+const metrics: ByField<{ input: string; sparsity: string; operands?: string }> = config.metrics
 const units: Record<string, Record<Unit, string>> = config.units
 // Some architectures name their units apart from the rest of the vendor.
 const architectureUnits: Record<string, Record<Unit, string>> = config.architectureUnits
 export const accumulation = config.accumulation as Rule[]
-export const formatMetrics = Object.keys(metrics)
+export const formatMetrics = keysOf(config.metrics)
 
-function ruleOf(g: { arch: string }, k: string) {
+function ruleOf(g: { arch: Arch }, k: Field) {
   const [rule, ...others] = accumulation.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
   if (!rule || others.length) throw Error(`${rule ? others.length + 1 : 0} 条累加规则对应 ${g.arch} ${k}`)
   return rule
 }
 
 /** What a column of figures counts, over all of its cards. `open` tells that some vendors leave it out. */
-export function countedIn(cards: { arch: string; values: Record<string, number | null> }[], k: string) {
+export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[], k: Field) {
   const metric = metrics[k]
   const listed = new Map(cards.filter((g) => g.values[k] != null).map((g) => [g.arch, g]))
   if (!metric || !listed.size) return undefined
@@ -38,7 +41,7 @@ export function countedIn(cards: { arch: string; values: Record<string, number |
 }
 
 /** What a figure counts: its input, how it adds up, whether it is sparse, and which part of the chip does it. */
-export function formatOf(g: { arch: string }, k: string) {
+export function formatOf(g: { arch: Arch }, k: Field) {
   const metric = metrics[k]
   if (!metric) return undefined
   const { unit, accumulator, sources, reason } = ruleOf(g, k)
@@ -62,7 +65,7 @@ const encodings = config.encodings as Encoding[]
 export const encodingInfo: Record<string, { text: string; sources: string[] }> = config.encodingInfo
 
 /** Which formats the two inputs of a low precision figure are in, as W8A8 names weights and activations. */
-export function encodingOf(g: { arch: string }, k: string) {
+export function encodingOf(g: { arch: Arch }, k: Field) {
   const { input, operands } = metrics[k] ?? {}
   const [rule, ...others] = encodings.filter((rule) => aboutField(rule, k) && fitsCard(rule, g))
   if (others.length) throw Error(`${others.length + 1} 条编码规则对应 ${g.arch} ${k}`)

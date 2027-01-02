@@ -1,10 +1,11 @@
 import { at } from '../lib/at'
 import { useCallback, useMemo } from 'react'
 import display from '../../data/catalog/display.json'
+import { specColumns } from '../catalog/fields'
 import { categories, gpus, type ListedGPU } from '../catalog/data'
 import { groups, headings, matchesOption, options } from '../catalog/filters'
 import { countedIn } from '../catalog/formats'
-import { sections } from '../catalog/sections'
+import { sections, type Page } from '../catalog/sections'
 import type { Row } from '../catalog/sameFigure'
 import type { useCatalog } from '../catalog/useCatalog'
 import CatalogFilters from './CatalogFilters'
@@ -16,7 +17,7 @@ import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GradualRows from './GradualRows'
 import MetricInfo from './MetricInfo'
-import { defaultMetric, metrics, textsFor, useMeasure, valueRoom } from './gpuDisplay'
+import { defaultMetric, metrics, textsFor, useMeasure, valueRoom, visibleKeys } from './gpuDisplay'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
@@ -33,6 +34,7 @@ function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: str
   )
 }
 
+type Labels = Partial<Record<string, string>>
 /** The compute ladder and the library: two views of one catalog. */
 export default function CatalogPage({
   page,
@@ -48,7 +50,7 @@ export default function CatalogPage({
   pickUnit,
   setBase,
 }: ListPageProps & {
-  page: number
+  page: Page
   catalog: ReturnType<typeof useCatalog>
   englishRow: (index: number) => boolean
   pickUnit: PickUnit
@@ -73,11 +75,11 @@ export default function CatalogPage({
     [vendor, metric],
   )
   const hint = format && hintOf(format, t)
-  const metricName = t(at(metrics, metric))
+  const metricName = t(metrics[metric])
   const about = { metric, name: metricName, hint, t }
   const view = JSON.stringify([page, metric, asc, catalog.filters])
   const ranked = rows.map((row, i) => ({ ...row, rank: String(i + 1).padStart(2, '0') }))
-  const specs = Array.from(new Set([metric, ...display.specColumns, defaultMetric])).slice(0, 3)
+  const specs = Array.from(new Set([metric, ...specColumns, defaultMetric])).slice(0, 3)
   const listed = new Set((shown.only ? rows : chosen).map(({ g }) => rowId(g)))
   const chosenItems = chosen.map(({ g }) => ({
     id: rowId(g),
@@ -111,7 +113,7 @@ export default function CatalogPage({
     return (
       <FullscreenLadder
         {...fullscreen}
-        title={t(at(metrics, metric))}
+        title={t(metrics[metric])}
         unit={baseLabel || unitOf(metric)}
         explain={<MetricInfo {...about} aria-label={metricName + ' · ' + t('说明')} />}
         items={ranked.map(({ g, detail, rank }) => ({
@@ -181,7 +183,7 @@ export default function CatalogPage({
     ...groups.map((group) => ({
       group,
       title: t(headings[group]),
-      labels: catalog.filters[group].map((id) => t(options[group][id] ?? id)),
+      labels: (catalog.filters[group] as string[]).map((id) => t((options[group] as Labels)[id] ?? id)),
       remove: (index?: number) => catalog.clear(group, index),
     })),
     {
@@ -205,7 +207,7 @@ export default function CatalogPage({
       tabs={
         <Choices
           className="metrics"
-          options={Object.entries(metrics).map(([id, label]) => ({ id, label: t(label) }))}
+          options={visibleKeys.map((id) => ({ id, label: t(metrics[id]) }))}
           value={metric}
           pick={setMetric}
         />

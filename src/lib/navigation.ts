@@ -1,14 +1,13 @@
-import { sections, tabs } from '../catalog/sections'
+import { sections, tabs, type Page } from '../catalog/sections'
 
 // Pages, and whatever opens above them, are steps in the browser's history. So the back button closes what is on top,
 // then returns to the page before, and every page and card has an address: `#games`, `#library/<card>`.
-type Page = (typeof sections)[keyof typeof sections]
-type Step = { page: number; depth: number }
+type Step = { page: Page; depth: number }
 export type Layer = { close: () => void; route?: string | undefined }
-type Route = { page: number; detail?: string | undefined }
+type Route = { page: Page; detail?: string | undefined }
 
 const slugs = Object.keys(sections) as (keyof typeof sections)[]
-const slugOf = (page: number) => slugs.find((slug) => sections[slug] === page)!
+const slugOf = (page: Page) => slugs.find((slug) => sections[slug] === page)!
 
 /** What the address names, if it names a page. */
 export function routeOf(hash = globalThis.location?.hash ?? ''): Route | undefined {
@@ -23,8 +22,8 @@ export function routeOf(hash = globalThis.location?.hash ?? ''): Route | undefin
 
 const layers: Layer[] = []
 // Where the history stands. It follows `layers` and `page` a moment later, see settle.
-let step: Step = { page: 0, depth: 0 }
-let page = 0
+let step: Step = { page: sections.compute, depth: 0 }
+let page: Page = sections.compute
 // `scheduled` waits for the end of this step, `returning` for the browser, which goes back in its own time.
 let state: 'resting' | 'scheduled' | 'returning' = 'resting'
 
@@ -32,7 +31,7 @@ function push(next: Step, route?: string) {
   step = next
   history.pushState(next, '', addressOf(next.page, route))
 }
-const addressOf = (page: number, route?: string) =>
+const addressOf = (page: Page, route?: string) =>
   '#' + slugOf(page) + (route ? '/' + encodeURIComponent(route) : '')
 function settle() {
   state = 'resting'
@@ -69,13 +68,13 @@ export function addLayer(layer: Layer) {
   }
 }
 
-export function openPage(next: number) {
+export function openPage(next: Page) {
   page = next
   schedule()
 }
 
 /** Starts at `first`. `follow` opens what the reader returns to. */
-export function startNavigation(first: number, follow: (route: Route) => void) {
+export function startNavigation(first: Page, follow: (route: Route) => void) {
   page = first
   // After a reload the steps below this one are still there.
   step = { page, depth: (history.state as Step | null)?.depth ?? 0 }

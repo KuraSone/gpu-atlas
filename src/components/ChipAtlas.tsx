@@ -3,6 +3,8 @@ import display from '../../data/catalog/display.json'
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
+import { vendorOfArch } from '../catalog/architectures'
+import type { Category } from '../catalog/fields'
 import OptionGroups from './OptionGroups'
 import { Facet, FilterOption, FilterPanel, SelectAll } from './FilterPanel'
 import FilterBar from './FilterBar'
@@ -15,7 +17,7 @@ import { localUnit } from './gpuDisplay'
 import { chipList, chipUnit, sortIds, sortKeys, type Chip, type SortKey } from '../catalog/chipCatalog'
 import { vendorLabels } from '../catalog/vendors'
 import { brandedNames, compactText } from '../catalog/search'
-import { consoleBrandOf, headings, vendorOptions } from '../catalog/filters'
+import { consoleBrandOf, headings, vendorOptions, type OptionIds as CatalogOptions } from '../catalog/filters'
 import { architectures, attributes, categories, type ListedGPU } from '../catalog/data'
 import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
@@ -25,7 +27,9 @@ import { flip } from '../lib/utils'
 
 const groups = ['vendor', 'arch', 'category'] as const
 type Group = (typeof groups)[number]
-export type ChipView = Record<Group, string[]> & { query: string; key: SortKey; asc: boolean }
+type OptionIds = Pick<CatalogOptions, 'vendor' | 'arch'> & { category: Category }
+type Options = { [G in Group]: OptionIds[G][] }
+export type ChipView = Options & { query: string; key: SortKey; asc: boolean }
 const defaultView: ChipView = {
   vendor: [],
   arch: [],
@@ -44,19 +48,21 @@ const labels: Record<Group, Record<string, string>> = {
   arch: Object.fromEntries(architectures.map((arch) => [arch, arch])),
   category: categories,
 }
-const valuesOf = (chip: Chip, group: Group): string[] => {
+const valuesOf = (chip: Chip, group: Group): OptionIds[Group][] => {
   if (group === 'category') return chip.categories
   if (group === 'arch') return [chip.arch]
   // A console chip is listed under its chip vendor and under the console brand.
   return [chip.vendor, ...chip.cards.flatMap((g) => consoleBrandOf(g) ?? [])]
 }
+/** What is ticked in a group, whichever it is. */
+const tickedIn = (view: Options, group: Group): OptionIds[Group][] => view[group]
 // Options without a match stay in their place, faded.
 const optionsOf = Object.fromEntries(
   groups.map((group) => {
-    const used = new Set(chipList.flatMap((chip) => valuesOf(chip, group)))
+    const used = new Set<string>(chipList.flatMap((chip) => valuesOf(chip, group)))
     return [group, Object.keys(labels[group]).filter((id) => used.has(id))]
   }),
-) as Record<Group, string[]>
+) as Options
 const index = chipList.map((chip) => ({
   chip,
   text: compactText(
@@ -99,7 +105,9 @@ export default function ChipAtlas({
   const found = index.filter((row) => row.text.includes(query)).map((row) => row.chip)
   // Each facet counts matches under all other active filters.
   const matches = (c: Chip, skip?: Group) =>
-    groups.every((k) => k === skip || !view[k].length || valuesOf(c, k).some((id) => view[k].includes(id)))
+    groups.every(
+      (k) => k === skip || !view[k].length || valuesOf(c, k).some((id) => tickedIn(view, k).includes(id)),
+    )
   const { key, asc } = view
   const rows = found
     .filter((c) => matches(c))
@@ -144,11 +152,11 @@ export default function ChipAtlas({
         search={(next) => change({ query: next })}
       >
         {groups.map((group) => {
-          const selected = view[group]
-          const total = (id: string) =>
+          const selected = tickedIn(view, group)
+          const total = (id: OptionIds[Group]) =>
             found.filter((c) => matches(c, group) && valuesOf(c, group).includes(id)).length
           const ids = optionsOf[group]
-          const option = (id: string) => (
+          const option = (id: OptionIds[Group]) => (
             <FilterOption
               key={id}
               label={t(labels[group][id] ?? id)}
@@ -167,8 +175,9 @@ export default function ChipAtlas({
             >
               {group === 'arch' ? (
                 <OptionGroups
-                  ids={ids}
-                  selected={selected}
+                  ids={optionsOf.arch}
+                  selected={view.arch}
+                  groupOf={vendorOfArch}
                   unfolded={view.vendor}
                   change={(arch) => change({ arch })}
                   count={total}
@@ -181,7 +190,7 @@ export default function ChipAtlas({
                       t={t}
                       ids={ids}
                       selected={selected}
-                      change={(all) => change({ vendor: all ? ids : [] })}
+                      change={(all) => change({ vendor: all ? optionsOf.vendor : [] })}
                     />
                   )}
                   {ids.map(option)}

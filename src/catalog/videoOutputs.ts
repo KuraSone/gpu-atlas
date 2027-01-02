@@ -1,6 +1,8 @@
 import type { displayModes } from '../../data/catalog/filters.json'
 import data from '../../data/sources/video-outputs.json'
-import { fitsCard, type CardMatch } from './cardRules'
+import { fitsCard, ruleRows, type CardMatch } from './cardRules'
+import type { Form } from './forms'
+import type { Category } from './fields'
 import { resolveSource } from './links'
 
 /** Display outputs as the card ships. Cards that have them differ in whether they start switched on. */
@@ -13,9 +15,9 @@ const overrides: Record<string, Output> = Object.fromEntries(
   ]),
 )
 const defaults: Record<string, Output> = data.defaults as Record<string, Output>
-const rules: (CardMatch & { use: string })[] = data.rules
+const rules = ruleRows<CardMatch & { use: string }>(data.rules)
 
-export function videoOutputFor(card: { id: string; form: string; category: string; modded?: boolean }) {
+export function videoOutputFor(card: { id: string; form: Form; category: Category; modded?: boolean }) {
   const own = overrides[card.id]
   if (own) return own
   const rule = rules.find((row) => fitsCard(row, card))

@@ -1,3 +1,4 @@
+import type { Metric } from '../src/catalog/fields.ts'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { Ajv } from 'ajv'
@@ -333,7 +334,7 @@ export async function prepareCatalog() {
     for (const g of gpus) {
       if (g.codenames.length !== 1 || ['multi', 'superchip'].includes(g.form)) continue
       const row = chipConfigs[at(g.codenames, 0)]
-      for (const [key, metricKeys] of Object.entries(cardFields)) {
+      for (const [key, metricKeys] of Object.entries(cardFields) as [string, Metric[]][]) {
         const full = row?.fields[key]?.value
         if (full == null || row?.disputed?.includes(key)) continue
         for (const metric of metricKeys)
@@ -342,7 +343,7 @@ export async function prepareCatalog() {
     }
     const columns = [
       ...new Set([...read('catalog/display').visibleKeys, 'power_w', ...at(cardFields, 'shaders')]),
-    ]
+    ] as Metric[]
     const listed = JSON.stringify(snapshot.packListed(gpus, columns))
     const details = JSON.stringify(snapshot.packDetails(gpus, columns))
     const restored = snapshot.restoreListed(JSON.parse(listed))

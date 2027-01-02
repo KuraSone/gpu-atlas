@@ -1,3 +1,5 @@
+import { Form } from './forms'
+import type { Field } from './fields'
 import { at } from '../lib/at'
 import { say } from '../i18n/messages'
 import { inGroup } from './modelPatterns'
@@ -9,14 +11,14 @@ import { writeSpec, inputSources, valueIsOfficial } from './specWriter'
 
 // Replace third-party values with figures computed from NVIDIA inputs. Never touch an NVIDIA listing.
 export function preferOfficial(g: GPU) {
-  if (g.modded || g.form === 'superchip' || g.form === 'console' || !isNvidia(g)) return g
+  if (g.modded || g.form === Form.superchip || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, evidence, form } = g
-  const known = (k: string) => valueIsOfficial(g, k)
+  const known = (k: Field) => valueIsOfficial(g, k)
   function derive(
-    k: string,
+    k: Field,
     n: number,
     formula: string,
-    inputs: string[],
+    inputs: Field[],
     paper?: string,
     digits = 3,
     recompute = false,
@@ -35,7 +37,7 @@ export function preferOfficial(g: GPU) {
       recompute ? 'recompute' : 'official',
     )
   }
-  if (form === 'multi') return g
+  if (form === Form.multi) return g
   const old = v.fp32
   const stale = new Set((evidence.fp32 ?? []).filter((u) => !isOfficial(u)))
   derive('fp32', (v.cuda_cores! * v.boost_mhz! * 2) / 1e6, say('formula.officialFp32'), [
@@ -65,7 +67,7 @@ export function preferOfficial(g: GPU) {
   if (
     aiTops &&
     !inGroup(g, 'restricted') &&
-    ['desktop', 'laptop'].includes(form) &&
+    (form === Form.desktop || form === Form.laptop) &&
     known(aiTops.field) &&
     v.ai_tops === v[aiTops.field]
   ) {

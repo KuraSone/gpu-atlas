@@ -1,4 +1,6 @@
+import { entriesOf } from '../lib/keys'
 import type { ChipField } from './chipSpecs'
+import type { ByField } from './fields'
 import type { Status } from './status'
 import packages from '../../data/sources/chip-packages.json'
 import chipConfigs from '../../data/sources/chip-configs.json'
@@ -8,8 +10,8 @@ type Base = [value: number | null, status: Status, sourceIds?: string[]]
 export type Specs = {
   memoryType?: string
   sources?: string[]
-  base?: Record<string, Base>
-  overrides?: Record<string, Reading<string | number>>
+  base?: ByField<Base>
+  overrides?: ByField<Reading<string | number>>
 }
 const files = import.meta.glob<Record<string, Specs>>('../../data/sources/specs/*/*.json', {
   eager: true,
@@ -33,8 +35,8 @@ for (const { chip, cards, transistors } of packages) {
 export function productSpecs(id: string) {
   const spec = specs[id]
   if (!spec?.base || !spec.sources) throw Error('缺少产品规格 ' + id)
-  const state = Object.fromEntries(Object.entries(spec.base).map(([key, row]) => [key, row[1]]))
-  const values: Record<string, Base | Reading<number>> = { ...spec.base }
+  const state: ByField<Status> = Object.fromEntries(entriesOf(spec.base).map(([key, row]) => [key, row[1]]))
+  const values: ByField<Base | Reading<number>> = { ...spec.base }
   const count = transistorCounts.get(id)
   if (count) {
     values.transistors = count

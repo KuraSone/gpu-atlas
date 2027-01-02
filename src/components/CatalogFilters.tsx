@@ -78,7 +78,6 @@ export default function CatalogFilters({
               <OptionGroups
                 ids={[...byId.keys()]}
                 selected={filters.scope}
-                unfolded={Object.keys(categories)}
                 change={(ids) => catalog.pick('scope', ids)}
                 count={(id) => byId.get(id)!.count}
                 labels={segments}
@@ -109,7 +108,7 @@ export default function CatalogFilters({
               <OptionGroups
                 ids={[...totals.keys()]}
                 selected={filters.arch}
-                unfolded={filters.vendor}
+                lead={filters.vendor}
                 groupOf={vendorOfArch}
                 change={(arch) => update((prev) => ({ ...prev, arch }))}
                 count={(id) => totals.get(id)!}

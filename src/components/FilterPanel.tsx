@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { Badge } from './ui/badge'
@@ -38,6 +38,13 @@ export function FilterPanel({
   search,
   children,
 }: PanelProps) {
+  const [round, setRound] = useState(0)
+  // Made anew by a reset, so that the groups fold as they do at the start.
+  const groups = <Fragment key={round}>{children}</Fragment>
+  const startOver = () => {
+    reset()
+    setRound(round + 1)
+  }
   const title = (
     <>
       <span className="filter-title">{t('筛选条件')}</span>
@@ -45,7 +52,7 @@ export function FilterPanel({
     </>
   )
   const clear = (
-    <Button variant="ghost" size="sm" className="reset h-7 px-2" onClick={reset}>
+    <Button variant="ghost" size="sm" className="reset h-7 px-2" onClick={startOver}>
       <RotateCcw className="size-3.5" />
       <span>{t('重置')}</span>
     </Button>
@@ -88,7 +95,7 @@ export function FilterPanel({
             </DialogHeader>
             {field}
             <div className="dialog-body options" id={id}>
-              {children}
+              {groups}
             </div>
             <div className="picker-actions">
               <Button className="primary" onClick={() => expand(false)}>
@@ -111,7 +118,7 @@ export function FilterPanel({
       </div>
       {field}
       <div className="options" id={id}>
-        {children}
+        {groups}
       </div>
     </aside>
   )

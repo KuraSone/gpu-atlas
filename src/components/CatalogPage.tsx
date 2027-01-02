@@ -196,7 +196,8 @@ export default function CatalogPage({
       t={t}
       title={t(ranking ? '算力排名' : '硬件规格')}
       digits={ranking ? 3 : 4}
-      filters={<CatalogFilters catalog={catalog} t={t} compact={compact} />}
+      // Each page folds its groups by its own ticks.
+      filters={<CatalogFilters key={page} catalog={catalog} t={t} compact={compact} />}
       openFilters={compact && (() => catalog.expandFilters(true))}
       asc={asc}
       sort={catalog.sort}

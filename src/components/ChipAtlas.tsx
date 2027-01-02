@@ -188,7 +188,7 @@ export default function ChipAtlas({
                   ids={optionsOf.arch}
                   selected={view.arch}
                   groupOf={vendorOfArch}
-                  unfolded={view.vendor}
+                  lead={view.vendor}
                   change={(arch) => change({ arch })}
                   count={total}
                   render={option}

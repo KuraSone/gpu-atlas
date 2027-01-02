@@ -9,6 +9,7 @@ const metric = (page: Page, name: string) =>
 
 test('the ladder opens with every vendor and the cards for a desk', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: '全选' }).first()).toBeChecked()
+  await page.getByRole('button', { name: /^数据中心 \/ AI 算力 · / }).click()
   for (const [name, on] of [
     ['桌面独立显卡', true],
     ['笔记本显卡', false],

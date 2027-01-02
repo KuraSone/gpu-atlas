@@ -12,6 +12,12 @@ export async function everyType(page: Page) {
   for (const type of ['桌面独立显卡', '桌面工作站显卡'])
     await page.locator('.filter-bar').getByRole('button', { name: type }).click()
 }
+/** The Chinese vendors start folded under their heading. */
+export const unfoldChina = (page: Page) =>
+  page
+    .locator('aside')
+    .getByRole('button', { name: /^中国 · / })
+    .click()
 /** Opens a row of the list and presses a button of its dialog. */
 export async function onCard(page: Page, index: number, action: string) {
   await page.locator('.item .name, tbody .name').nth(index).click()

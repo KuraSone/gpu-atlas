@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, openPage, pageNames, pages, test } from './site'
-import { share, boxOf, loseFont } from './steps'
+import { share, boxOf, loseFont, switchLanguage } from './steps'
 
 test('the notice to AI crawlers is served but not shown', async ({ page, request }) => {
   expect(await (await request.get('/')).text()).toContain('爬取本网站维护的数据是不道德的')
@@ -127,6 +127,34 @@ for (const width of [320, 360, 390, 768, 800, 1000, 1280])
       expect(Number.parseFloat(looks[0]!.split(',').at(-1)!)).toBeGreaterThanOrEqual(34)
       const nav = await page.locator('header nav').boundingBox()
       if (width > 760) expect(nav!.x + nav!.width).toBeLessThanOrEqual(boxes[1]!.left + 1)
+    })
+
+for (const width of [320, 390, 768, 1280])
+  for (const lang of ['zh-CN', 'en'] as const)
+    test(`the tabs share the row evenly, at ${width} in ${lang}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      if (lang === 'en') await switchLanguage(page, lang)
+      const { nav, tabs, labels } = await page.evaluate(() => {
+        const sides = (e: Element) => {
+          const { left, right } = e.getBoundingClientRect()
+          return { left, right }
+        }
+        const all = [...document.querySelectorAll('header nav button')]
+        return {
+          nav: sides(document.querySelector('header nav')!),
+          tabs: all.map(sides),
+          labels: all.map((e) => sides(e.firstElementChild!)),
+        }
+      })
+      // A tab that is hidden leaves no room behind.
+      expect(Math.abs(nav.left - tabs[0]!.left)).toBeLessThan(1)
+      expect(Math.abs(nav.right - tabs.at(-1)!.right)).toBeLessThan(1)
+      if (width < 760) expect(nav.right - nav.left).toBeGreaterThan(width - 40)
+      for (const { left, right } of tabs) expect(right - left).toBeGreaterThanOrEqual(56)
+      const widths = tabs.map(({ left, right }) => right - left)
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+      const gaps = labels.slice(1).map(({ left }, i) => left - labels[i]!.right)
+      expect(Math.min(...gaps)).toBeGreaterThan(7)
     })
 
 test('a tap opens a page even when the browser sends no click', async ({ page }) => {

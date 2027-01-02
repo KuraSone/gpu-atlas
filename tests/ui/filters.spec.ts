@@ -1,5 +1,5 @@
 import { expect, openPage, test } from './site'
-import { cards, switchLanguage, choose, boxOf } from './steps'
+import { cards, switchLanguage, choose, boxOf, unfoldChina } from './steps'
 
 test('the filters stay short, and say what is picked', async ({ page }) => {
   await openPage(page, 'library')
@@ -228,6 +228,40 @@ test.describe('on a phone', () => {
   })
 })
 
+for (const width of [1280, 390])
+  test(`only groups with a part of their boxes ticked start unfolded, also after a reset, at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const [name, start] of [
+      ['compute', { 中国: false, 消费级: true, '专业级 / 工作站': true, '数据中心 / AI 算力': false }],
+      ['library', { 中国: false, 消费级: false, '专业级 / 工作站': false, '数据中心 / AI 算力': false }],
+      ['dies', { 中国: false }],
+    ] as const) {
+      await openPage(page, name)
+      if (width === 390) await page.locator('.filter-open').click()
+      const panel = page.locator(width === 390 ? '.filter-sheet' : 'aside')
+      const heads = panel.locator('.facet[open] .arch-head')
+      const folds = () =>
+        heads.evaluateAll((all) =>
+          Object.fromEntries(
+            all.map((e) => [
+              e.querySelector('.option > span')!.textContent,
+              e.querySelector('button[aria-expanded]')!.getAttribute('aria-expanded') === 'true',
+            ]),
+          ),
+        )
+      expect(await folds(), name).toEqual(start)
+      for (const button of await heads.locator('> [aria-expanded]').all()) await button.click()
+      await panel.locator('summary', { hasText: '芯片架构' }).click()
+      await expect(panel.locator('.facet[open]', { hasText: '芯片架构' })).toHaveCount(1)
+      await panel.locator('.reset').click()
+      await expect(panel.locator('.facet[open]', { hasText: '芯片架构' })).toHaveCount(0)
+      expect(await folds(), name).toEqual(start)
+      if (width === 390) await page.keyboard.press('Escape')
+    }
+  })
+
 test('the Chinese vendors share a heading, which ticks all of them', async ({ page }) => {
   for (const [name, some, other] of [
     ['compute', 'Huawei', 'NVIDIA'],
@@ -240,6 +274,7 @@ test('the Chinese vendors share a heading, which ticks all of them', async ({ pa
     if (name === 'compute') await expect(box('中国')).not.toBeChecked()
     else await box('全选').click()
     await box('中国').click()
+    await unfoldChina(page)
     await expect(box(some)).toBeChecked()
     await expect(box(other)).not.toBeChecked()
     await box(some).click()

@@ -1,5 +1,5 @@
 import { expect, openPage, test, still } from './site'
-import { everyType, cards, switchLanguage, onCard, boxOf, figure } from './steps'
+import { everyType, cards, switchLanguage, onCard, boxOf, figure, unfoldChina } from './steps'
 
 test.use({ comparing: true })
 
@@ -17,6 +17,7 @@ test('the ladder lists only vendors with figures for the metric', async ({ page 
   await everyType(page)
   await metric('BF16')
   await vendor('全选').click()
+  await unfoldChina(page)
   await vendor('Cambricon').click()
   const search = page.locator('.search-field input')
   await search.fill('MLU370')
@@ -28,6 +29,7 @@ test('the ladder lists only vendors with figures for the metric', async ({ page 
   await vendor('Cambricon').click()
   await expect(vendor('Cambricon')).toHaveCount(0)
   await openPage(page, 'library')
+  await unfoldChina(page)
   await expect(vendor('Hygon')).toBeVisible()
 })
 

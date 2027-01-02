@@ -15,7 +15,7 @@ export default function OptionGroups<Id extends string>({
   render,
   labels = vendorLabels,
   groupOf,
-  unfolded,
+  lead = [],
   dots,
 }: {
   ids: Id[]
@@ -25,14 +25,21 @@ export default function OptionGroups<Id extends string>({
   render: (id: Id) => ReactNode
   labels?: Record<string, string>
   groupOf: (id: Id) => string | undefined
-  /** The groups that start unfolded, beside those with a tick. */
-  unfolded: string[]
+  /** The groups ticked in the filter above. A single one starts unfolded. */
+  lead?: string[]
   /** Whether the headings show the colour of their group. */
   dots?: boolean
 }) {
-  const [open, setOpen] = useState(() => [...unfolded, ...selected.map(groupOf)])
+  const listOf = (group: string) => ids.filter((id) => groupOf(id) === group).sort(newestArchFirst)
+  // The box of a heading tells all or nothing by itself. Only a part has to be seen.
+  const [open, setOpen] = useState(() =>
+    Object.keys(labels).filter((group) => {
+      const ticks = new Set(listOf(group).map((id) => selected.includes(id)))
+      return ticks.size > 1 || (lead.length === 1 && lead[0] === group)
+    }),
+  )
   const groups = Object.entries(labels).map(([group, label]) => {
-    const list = ids.filter((id) => groupOf(id) === group).sort(newestArchFirst)
+    const list = listOf(group)
     if (!list.length) return null
     const picked = list.filter((id) => selected.includes(id)).length
     const all = picked === list.length

@@ -139,7 +139,7 @@ export default function GameFilters({
               <OptionGroups
                 ids={ids}
                 selected={view.arch}
-                unfolded={view.brands}
+                lead={view.brands}
                 change={(arch) => change({ arch })}
                 count={(id) => totals.get(id) ?? 0}
                 labels={Object.fromEntries(

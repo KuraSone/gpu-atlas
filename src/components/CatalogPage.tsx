@@ -22,17 +22,9 @@ import { defaultMetric, metrics, textsFor, useMeasure, valueRoom, visibleKeys } 
 import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
-  const { input, vector, accumulators, open } = format
-  const text = vector
-    ? '<1> 向量运算'
-    : accumulators.length
-      ? '稠密 <1> · <2> 累加'
-      : '稠密 <1> · 累加类型未公布'
-  const partly = open && (vector || accumulators.length)
-  return (
-    t(text).replace('<1>', input).replace('<2>', accumulators.join(' / ')) +
-    (partly ? t('（部分未公布）') : '')
-  )
+  const { input, vector, accumulators } = format
+  const text = vector ? '<1> 向量运算' : accumulators.length ? '稠密 <1> · <2> 累加' : '稠密 <1>'
+  return t(text).replace('<1>', input).replace('<2>', accumulators.join(' / '))
 }
 
 type Labels = Partial<Record<string, string>>

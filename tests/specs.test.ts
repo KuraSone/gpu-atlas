@@ -36,7 +36,6 @@ test('every figure of computing power says what it counts', () => {
     sparsity: 'dense',
     vector: false,
     accumulators: ['FP32'],
-    open: false,
   })
 })
 

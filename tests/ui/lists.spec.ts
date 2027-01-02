@@ -165,6 +165,7 @@ test('the heading tells when PyTorch uses the metric, and what it counts', async
     await page.locator('.headings button, .specs th button').click()
     for (const word of words) await expect(tip).toContainText(word)
     await expect(tip.locator('code')).toHaveCount(0)
+    await expect(tip).not.toContainText('未公布')
     await page.keyboard.press('Escape')
     await expect(tip).toHaveCount(0)
   }
@@ -172,9 +173,9 @@ test('the heading tells when PyTorch uses the metric, and what it counts', async
   await explains('BF16', 'PyTorch 混合精度选 BF16 后', '稠密 BF16 · FP32 累加')
   await explains('FP32', 'PyTorch 默认的数据类型', 'FP32 向量运算')
   await explains('FP16', '不指定类型时用的就是它')
-  // Other vendors leave the accumulator open, and the explanation says so.
+  // What some vendors leave open says nothing about the metric.
   await openPage(page, 'library')
-  await explains('BF16', '稠密 BF16 · FP32 累加（部分未公布）')
+  await explains('BF16', '稠密 BF16 · FP32 累加')
   await openPage(page, 'compute')
   await switchLanguage(page, 'en')
   await explains('TF32', 'Dense TF32 with FP32 accum.')

@@ -20,7 +20,7 @@ function ruleOf(g: { arch: Arch }, k: Field) {
   return rule
 }
 
-/** What a column of figures counts, over all of its cards. `open` tells that some vendors leave it out. */
+/** What a column of figures counts, over all of its cards. What a vendor leaves open is not told. */
 export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[], k: Field) {
   const metric = metrics[k]
   const listed = new Map(cards.filter((g) => g.values[k] != null).map((g) => [g.arch, g]))
@@ -28,10 +28,8 @@ export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[
   const rules = [...listed.values()].map((g) => ruleOf(g, k))
   const vector = rules.some((rule) => rule.unit === 'vector')
   // Vector units add up in the format they read, so only the unit is worth telling.
-  const accumulators = new Set(rules.map((rule) => rule.accumulator))
-  const undisclosed = accumulators.delete(null)
-  const open = vector ? rules.some((rule) => !rule.unit) : undisclosed
-  return { ...metric, vector, accumulators: [...accumulators], open }
+  const accumulators = new Set(rules.flatMap((rule) => rule.accumulator ?? []))
+  return { ...metric, vector, accumulators: [...accumulators] }
 }
 
 type Encoding = CardMatch & { fields: string[]; encodings: string[] }

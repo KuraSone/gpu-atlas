@@ -12,12 +12,14 @@ export type CardAction = {
   run: () => void
 }
 // `actions` come from the page that opened the card, when only that page knows them.
-type Shown = { target: ListedGPU | 'info'; actions: CardAction[] } | null
+/** What a page knows about the row of a card: the cards that share it, and their scores. */
+type Row = { cards: ListedGPU[]; scores: string[] }
+type Shown = { target: ListedGPU | 'info'; actions: CardAction[]; row: Row | undefined } | null
 let shown: Shown = null
 const listeners = new Set<() => void>()
 
-export function show(target: ListedGPU | 'info' | null, actions: CardAction[] = []) {
-  shown = target && { target, actions }
+export function show(target: ListedGPU | 'info' | null, actions: CardAction[] = [], row?: Row) {
+  shown = target && { target, actions, row }
   for (const listener of listeners) listener()
 }
 const current = () => shown

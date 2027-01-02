@@ -75,6 +75,8 @@ export type GPU = ReturnType<typeof hydrate> & {
   unlocked?: string
   /** The unlock also turned on units that the maker had disabled. */
   unlockedCores?: boolean
+  /** Shared by cards that only differ in the size of their memory. */
+  versionOf?: string
   explicitMemoryType?: boolean
   attrs?: Record<string, string>
   calculations?: Record<string, string>

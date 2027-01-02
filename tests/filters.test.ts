@@ -52,7 +52,7 @@ test('memory and models do not depend on names', () => {
   for (const score of scores) {
     const renamed = { ...score, name: 'renamed', gpu: score.gpu && { ...score.gpu, name: 'renamed' } }
     assert.equal(memoryOf(renamed), memoryOf(score), score.id)
-    if (score.gpu) assert.equal(score.model.productId, score.gpu.id)
+    for (const { gpu, model } of score.versions ?? [score]) if (gpu) assert.equal(model.productId, gpu.id)
   }
 })
 
@@ -60,12 +60,12 @@ test('the newest chart keeps every score', () => {
   const latest = at(charts, 0)
   for (const [test, devices] of Object.entries(latest.scores)) {
     for (const [device, rows] of Object.entries(devices)) {
-      const current = scores.filter(
-        (s) => s.test === test && s.device === device && s.source.url === latest.source.url,
-      )
+      const current = scores
+        .flatMap((s) => s.versions ?? [s])
+        .filter((s) => s.test === test && s.device === device && s.source.url === latest.source.url)
       assert.deepEqual(
-        current.map((s) => [s.score, s.watts]),
-        rows.map(({ score, watts }) => [score, watts]),
+        current.map((s) => [s.score, s.watts]).sort(),
+        rows.map(({ score, watts }) => [score, watts]).sort(),
         test + ' ' + device,
       )
     }

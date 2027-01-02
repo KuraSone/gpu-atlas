@@ -81,6 +81,7 @@
     "modded": { "type": "boolean" },
     "unlocked": { "$ref": "#/definitions/text" },
     "unlockedCores": { "type": "boolean" },
+    "versionOf": { "type": "string", "minLength": 1 },
     "explicitMemoryType": { "type": "boolean" },
     "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },
     "gameRenderingReason": { "$ref": "#/definitions/text" },

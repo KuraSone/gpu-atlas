@@ -5,7 +5,8 @@ import { amdSpecs } from './amdSpecs'
 import { architecture } from './architectures'
 import { inspectField } from './audit'
 import { memoryTypes, originals, standard, type GPU } from './baseCards'
-import { describeCards } from './cardDetail'
+import { describeCards, shortenNames } from './cardDetail'
+import { nameMemoryVersions } from './memoryVersions'
 import { applyChipSpecs } from './chipSpecs'
 import { completeSpecs } from './completeSpecs'
 import { dSeriesTf32Ids, sharedFp32Ids } from './derivedPeaks'
@@ -196,4 +197,6 @@ for (const step of [addOutputs, addLimitedTf32, matchSameClock, shareOfficialCat
   gpus.forEach(step)
 gpus.push(...unlockedCards(gpus))
 for (const step of [collectSources, labelBlanks]) gpus.forEach(step)
+shortenNames(gpus)
 describeCards(gpus)
+nameMemoryVersions(gpus)

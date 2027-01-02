@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './site'
+import { expect, openPage, test } from './site'
 import { named } from './steps'
 
 const search = (page: Page, text: string) => page.locator('aside [data-slot=input]').fill(text)
@@ -98,4 +98,20 @@ test('readers find no comparison for now, also by its old address', async ({ pag
   await rows(page).first().click()
   await expect(page.locator('.card-actions button')).toHaveText(['隐藏', '设为基准'])
   await expect(page.locator('header .clear-picked')).toHaveCount(0)
+})
+
+test('the gaming ladder ranks the memory versions of a card once, and its dialog has every score', async ({
+  page,
+}) => {
+  await openPage(page, 'games')
+  await page.locator('.metrics button', { hasText: 'Speed Way' }).click()
+  await search(page, 'RTX 4060 Ti 16GB')
+  await expect(rows(page)).toHaveText([/^RTX 4060 Ti8 \/ 16.GB$/])
+  await rows(page).click()
+  await expect(page.locator('.dialog')).toContainText('Speed Way · 8 GB 3,275 / 16 GB 3,253')
+  const versions = page.locator('.versions button')
+  await expect(versions).toHaveText([/^8.GB$/, /^16.GB$/])
+  await versions.last().click()
+  await expect(page.locator('.dialog .comparison tr', { hasText: /^显存容量/ })).toContainText('16')
+  await expect(page.locator('.dialog')).toContainText('Speed Way · ')
 })

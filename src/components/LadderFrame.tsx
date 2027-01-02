@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import type { ListedGPU } from '../catalog/data'
-import type { CardAction } from '../lib/dialog'
+import type { show } from '../lib/dialog'
 import { RowSlide } from '../lib/motion'
 import type { ShareData } from '../lib/shareImage'
 import type { Choice } from '../lib/useChoice'
@@ -17,7 +17,7 @@ import { Button } from './ui/button'
 export type ListPageProps = {
   english: boolean
   compact: boolean
-  show: (g: ListedGPU, actions?: CardAction[]) => void
+  show: typeof show
   /** The cards of the comparison page. */
   picked: ListedGPU[]
   compareCards: (cards: ListedGPU[]) => void

@@ -18,6 +18,7 @@ const listed = [
   'modded',
   'unlocked',
   'unlockedCores',
+  'versionOf',
   'missing',
 ] as const
 export type ListedGPU = Pick<GPU, (typeof listed)[number]>

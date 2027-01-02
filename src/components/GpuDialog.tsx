@@ -84,6 +84,7 @@ function Section({ title, children }: { title: string; children: () => ReactNode
 export default function GpuDialog({
   modal: selected,
   versions,
+  scores,
   pick,
   actions,
   t,
@@ -93,6 +94,8 @@ export default function GpuDialog({
 }: {
   modal: ListedGPU
   versions: ListedGPU[]
+  /** One line for each, of the test the card was opened from. */
+  scores: string[]
   pick: (g: ListedGPU) => void
   actions: CardAction[]
   t: (text: string) => string
@@ -183,6 +186,9 @@ export default function GpuDialog({
               .filter(Boolean)
               .join(' · ')}
           </DialogDescription>
+          {scores.map((line) => (
+            <DialogDescription key={line}>{line}</DialogDescription>
+          ))}
           <Versions cards={versions} value={modal} pick={pick} t={t} subtitle={subtitle} />
         </DialogHeader>
         <div className="dialog-body">

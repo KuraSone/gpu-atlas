@@ -35,6 +35,8 @@ function searchText(g: ListedGPU) {
     [
       g.name,
       ...[g.name, modelName(g.name)].flatMap((name) => brandedNames(vendor, vendorLabels[vendor], name)),
+      // With the size of the memory, where makers and shops put it.
+      g.name.replace(/( 改装版)?$/, ' ' + g.detail + '$1'),
       ...(searchAliases[g.id] ?? []),
       ...facts,
       ...g.codenames,

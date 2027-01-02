@@ -3,6 +3,7 @@ import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import { Check, EyeOff } from 'lucide-react'
+import { gpus } from '../catalog/data'
 import { gameValues } from '../catalog/gameFilters'
 import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
 import { conditionsOf } from '../catalog/gameConditions'
@@ -55,6 +56,12 @@ export default function GameLadder({
   useEffect(() => save('tab', 'test', view.test), [view.test])
   const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
   const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
+  const memoryName = (s: Score) => (s.gpu ? gameValues.memory(s) : t('未注明显存'))
+  // A name on its own tells the size of the memory where another card has the same name.
+  const fullNameOf = (s: Score) =>
+    scores.some((x) => x.name === s.name && x.device === s.device && x.card !== s.card && x.model !== s.model)
+      ? [nameOf(s), t(gameValues.memory(s))].filter(Boolean).join(' ')
+      : nameOf(s)
   const pickTest = (test: Test) => setView((prev = firstGameView) => switchTest(prev, test))
   const filtered = filterScores(view, t)
   const { pool, found, matches } = filtered
@@ -83,12 +90,12 @@ export default function GameLadder({
   const detailOf = (s: Score) => (s.cores ? t('<1> 核 GPU').replace('<1>', s.cores) : s.detail)
   const chosenItems = chosen.map((s) => ({
     id: s.card,
-    label: [nameOf(s), detailOf(s)].filter(Boolean).join(' · '),
+    label: [fullNameOf(s), detailOf(s)].filter(Boolean).join(' · '),
     absent: !listed.has(s.card),
   }))
-  const sources = [...new Set((ranked.length ? ranked : pool).map((s) => s.source))].sort((a, b) =>
-    b.charts.localeCompare(a.charts),
-  )
+  const sources = [
+    ...new Set((ranked.length ? ranked : pool).flatMap((s) => s.versions ?? s).map((s) => s.source)),
+  ].sort((a, b) => b.charts.localeCompare(a.charts))
   const top = ranked[0]?.score ?? 1
   const rankOf = ranksOf(ranked)
   const rows = view.asc ? ranked.toReversed() : ranked
@@ -106,7 +113,7 @@ export default function GameLadder({
       ' · ',
     )
   const baseChip = base && {
-    name: nameOf(base),
+    name: fullNameOf(base),
     detail: summary(base),
     missing: !relative,
     clear: () => change({ base: '' }),
@@ -116,7 +123,15 @@ export default function GameLadder({
     { label: '隐藏', icon: EyeOff, run: () => choice.hide(s.card) },
     baseAction(s.card === view.base, () => change({ base: s.card === view.base ? '' : s.card })),
   ]
-  const openCard = (s: Score) => (s.gpu ? show(s.gpu, actionsOf(s)) : setBare(s))
+  // Every memory size of the card, and the scores of those that were tested.
+  const rowOf = ({ test, versions, gpu }: Score) =>
+    versions && {
+      cards: gpus.filter((g) => g.versionOf === gpu?.versionOf),
+      scores: [
+        tests[test] + ' · ' + versions.map((v) => memoryName(v) + ' ' + formatCount(v.score)).join(' / '),
+      ],
+    }
+  const openCard = (s: Score) => (s.gpu ? show(s.gpu, actionsOf(s), rowOf(s)) : setBare(s))
   const press = (s: Score) => (ids ? choice.tick(s.card) : openCard(s))
   const bareCard = bare && (
     <ScoreDialog
@@ -138,7 +153,7 @@ export default function GameLadder({
     />
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
-  const baseLabel = relative && nameOf(base) + ' = 100%'
+  const baseLabel = relative && fullNameOf(base) + ' = 100%'
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
     const cards = pool.filter((s) => ids.includes(s.card)).sort((a, b) => b.score - a.score)

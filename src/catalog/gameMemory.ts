@@ -13,7 +13,9 @@ const desktop = capacitiesByModel(memory.desktop)
 const laptop = capacitiesByModel(memory.laptop)
 
 const capacities = new Map(gpus.map((g) => [g.id, g.values.memory_gb]))
-function memorySizes({ device, model, gpu }: Score): number[] | null {
+function memorySizes(score: Score): number[] | null {
+  const { device, model, gpu, versions } = score
+  if (versions) return [...new Set(versions.flatMap((s) => memorySizes(s) ?? []))].sort((a, b) => a - b)
   if ((device !== 'laptop' && device !== 'desktop') || model.sharedMemory) return null
   const gb = model.memoryGB ?? gpu?.values.memory_gb
   if (gb) return [gb]

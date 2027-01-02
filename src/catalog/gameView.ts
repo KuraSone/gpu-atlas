@@ -94,6 +94,7 @@ export function filterScores(view: GameView, t: (text: string) => string) {
               [s.name, modelName(s.name)].flatMap((name) => brandedNames(s.brand, label, name)),
             ),
           ),
+          ...(s.versions ?? [s]).map(({ model }) => model.label),
           s.detail,
           s.chip,
           t(gameValues.arch(s)),

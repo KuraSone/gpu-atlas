@@ -29,14 +29,15 @@ export default function Dialogs({
 }) {
   const shown = useShown()
   if (!shown) return null
-  const { target, actions } = shown
+  const { target, actions, row } = shown
   if (target === 'info') return <NotesDialog page={page} t={texts.t} close={close} />
   return (
     <DialogLoader title={texts.nameOf(target)} t={texts.t} route={target.id} close={close}>
       <GpuDialog
         modal={target}
-        versions={versionsOf(target)}
-        pick={(g) => show(g, actions)}
+        versions={row?.cards ?? versionsOf(target)}
+        scores={row?.scores ?? []}
+        pick={(g) => show(g, actions, row)}
         actions={[...actions, ...actionsOf(target)]}
         {...texts}
         close={close}

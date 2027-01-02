@@ -59,10 +59,11 @@ function resolveResult(device: Device, row: Result) {
   const watts = row.watts ? ' ' + row.watts + 'W' : ''
   const speed = row.memoryGbps ? ' ' + row.memoryGbps + 'Gbps' : ''
   const label = model.label + voltage + watts + speed
-  const name = (model.name ?? model.label) + voltage + speed
+  // The size of the memory stands beside the name.
+  const name = (model.name ?? model.label).replace(/ \d+GB\b/, '') + voltage + speed
   const alias = (row.watts && model.powerGroup) || model.compareAs || row.modelId
-  const key = [alias, row.voltage, row.watts, row.memoryGbps].join(':')
-  return { row, model, label, name, key }
+  const setup = [row.voltage, row.watts, row.memoryGbps].join(':')
+  return { row, model, label, name, alias, setup, key: alias + ':' + setup }
 }
 export type Score = {
   model: GameModel
@@ -83,6 +84,8 @@ export type Score = {
   sourceCategory: SourceCategory
   score: number
   gpu?: ListedGPU
+  /** The scores of cards that only differ in the size of their memory. This one is the best of them. */
+  versions?: Score[]
 }
 const deviceIds = Object.keys(devices) as Device[]
 const brandIds = Object.keys(brands) as Brand[]
@@ -97,6 +100,13 @@ export const testFamilies = [...new Set(testIds.map(familyOf))].map((name) => ({
 }))
 
 const byId = new Map(gpus.map((g) => [g.id, g]))
+/** What a model shares with the other memory sizes of the same card, also when its source does not tell the size. */
+function familyOfCard({ productId, candidateIds }: GameModel) {
+  const families = new Set(
+    (productId ? [productId] : (candidateIds ?? [])).map((id) => byId.get(id)?.versionOf),
+  )
+  return families.size === 1 ? [...families][0] : undefined
+}
 function entry(
   chart: ChartSource,
   test: Test,
@@ -104,7 +114,7 @@ function entry(
   result: ReturnType<typeof resolveResult>,
   repeated: boolean,
 ): Score {
-  const { row, model, name, label, key } = result
+  const { row, model, name, label, alias, setup } = result
   const { score, watts } = row
   const gpu = model.productId ? byId.get(model.productId) : undefined
   if (model.productId && !gpu) throw Error('找不到显卡 ' + model.productId)
@@ -125,7 +135,7 @@ function entry(
     source: chart,
     sourceCategory: classifyUrl(chart.url),
     id: [test, device, label, ...(repeated ? [score] : [])].join(' '),
-    card: [device, key, ...(repeated ? [score] : [])].join(':'),
+    card: [device, familyOfCard(model) ?? alias, setup, ...(repeated ? [score] : [])].join(':'),
     test,
     device,
     brand,
@@ -161,7 +171,21 @@ for (const chart of charts) {
   }
 }
 if (new Set(allScores.map((s) => s.id)).size !== allScores.length) throw Error('成绩条目重复')
-export const scores: Score[] = allScores.filter(inGameLadder)
+/** One entry for each card of a test, whatever the size of its memory. */
+function joinVersions(all: Score[]) {
+  const rows = new Map<string, Score[]>()
+  for (const s of all) {
+    const key = s.test + ' ' + s.card
+    rows.set(key, [...(rows.get(key) ?? []), s])
+  }
+  return [...rows.values()].map((versions) => {
+    const best = versions.reduce((a, b) => (b.score > a.score ? b : a))
+    return versions.length > 1
+      ? { ...best, gpu: best.gpu ?? versions.find((s) => s.gpu)?.gpu, versions }
+      : best
+  })
+}
+export const scores: Score[] = joinVersions(allScores.filter(inGameLadder))
 // Only the groups a test really contains are offered as filters. The cross-platform test opens with all of them.
 export const devicesIn = (test: Test) =>
   deviceIds.filter((id) => scores.some((s) => s.test === test && s.device === id))

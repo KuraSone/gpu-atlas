@@ -1,3 +1,4 @@
+import { isModded } from './editions'
 import { Form } from './forms'
 import { scopeOf } from './cardDetail'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -55,7 +56,7 @@ function searchText(g: ListedGPU) {
       ...g.codenames,
       modelName(g.name),
       ...facts.map(translate),
-      g.modded
+      isModded(g)
         ? g.name.replace(options.version.mod ?? '', modifiedSearch.legacy) +
           ' ' +
           modifiedSearch.alias +

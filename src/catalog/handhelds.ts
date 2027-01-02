@@ -1,3 +1,4 @@
+import { Status } from './status'
 import { Form } from './forms'
 import type { ByField, Field } from './fields'
 import rules from '../../data/catalog/handheld.json'
@@ -23,9 +24,10 @@ const madeBy = (url: string) => {
 // Figures that belong to the device rather than to the processor vendor.
 export function handheldSource(g: GPU, k: Field) {
   const urls = g.evidence[k] ?? []
-  if (g.state[k] === 'published' && urls.some(madeBy))
+  if (g.state[k] === Status.published && urls.some(madeBy))
     return { kind: 'device' as const, reason: rules.published }
-  if (g.state[k] === 'published' && k === 'power_w') return { kind: 'vendor' as const, reason: rules.power }
+  if (g.state[k] === Status.published && k === 'power_w')
+    return { kind: 'vendor' as const, reason: rules.power }
   return null
 }
 export const handheldReference = rules.reference

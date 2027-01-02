@@ -1,3 +1,5 @@
+import { isModded } from './editions'
+import { Status } from './status'
 import { Form } from './forms'
 import type { Field } from './fields'
 import { at } from '../lib/at'
@@ -7,11 +9,11 @@ import { resolveSource } from './links'
 import { densePeaks, ratesOf, unitSpecs } from './nvidia'
 import type { GPU } from './data'
 import { isNvidia, isOfficial } from './vendors'
-import { writeSpec, inputSources, valueIsOfficial } from './specWriter'
+import { writeSpec, inputSources, valueIsOfficial, Policy } from './specWriter'
 
 // Replace third-party values with figures computed from NVIDIA inputs. Never touch an NVIDIA listing.
 export function preferOfficial(g: GPU) {
-  if (g.modded || g.form === Form.superchip || g.form === Form.console || !isNvidia(g)) return g
+  if (isModded(g) || g.form === Form.superchip || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, evidence, form } = g
   const known = (k: Field) => valueIsOfficial(g, k)
   function derive(
@@ -30,11 +32,11 @@ export function preferOfficial(g: GPU) {
       k,
       {
         value: +n.toFixed(digits),
-        status: 'derived',
+        status: Status.derived,
         sources: inputSources(g, inputs, paper),
         formula,
       },
-      recompute ? 'recompute' : 'official',
+      recompute ? Policy.recompute : Policy.official,
     )
   }
   if (form === Form.multi) return g
@@ -46,18 +48,18 @@ export function preferOfficial(g: GPU) {
   ])
   if (known('fp32') && old && stale.size)
     for (const k of densePeaks) {
-      if (state[k] !== 'derived' || v[k] == null || !evidence[k]?.some((u) => stale.has(u))) continue
+      if (state[k] !== Status.derived || v[k] == null || !evidence[k]?.some((u) => stale.has(u))) continue
       const ratio = Math.round((v[k]! / old) * 2) / 2
       writeSpec(
         g,
         k,
         {
           value: +(v.fp32! * ratio).toFixed(1),
-          status: 'derived',
+          status: Status.derived,
           sources: [...at(evidence, k).filter((u) => !stale.has(u)), ...at(evidence, 'fp32')],
           formula: say('formula.whitepaperRatio', ratio),
         },
-        'override',
+        Policy.override,
       )
     }
   // NVIDIA rates AI TOPS as sparse FP4 on Blackwell, sparse FP8 on professional Ada and sparse INT8 on GeForce Ada.

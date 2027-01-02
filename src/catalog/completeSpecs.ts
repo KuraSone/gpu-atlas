@@ -1,3 +1,5 @@
+import { isModded } from './editions'
+import { Status } from './status'
 import { Form } from './forms'
 import type { ByField, Field } from './fields'
 import { entriesOf } from '../lib/keys'
@@ -29,13 +31,13 @@ const rules = boardRules as Record<keyof typeof boardRules, BoardSpec[]>
 const boardSpecs = perProductSpecs as Record<keyof typeof perProductSpecs, Record<string, BoardSpec[]>>
 // Apply after all source overrides. Never replace an existing measurement or an explicit exclusion.
 export function completeSpecs(g: GPU) {
-  if (g.modded || g.form === Form.console || !isNvidia(g)) return g
+  if (isModded(g) || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, name, form } = g
   function put(k: Field, n: number, url: string, formula?: string, inputs: Field[] = [], reference = false) {
     if (!Number.isFinite(n) || n <= 0) return
     writeSpec(g, k, {
       value: +n.toFixed(6),
-      status: formula ? 'derived' : reference ? 'reference' : 'published',
+      status: formula ? Status.derived : reference ? Status.reference : 'published',
       sources: inputSources(g, inputs, url),
       formula,
     })
@@ -53,7 +55,7 @@ export function completeSpecs(g: GPU) {
       if (value)
         writeSpec(g, key, {
           value: String(value),
-          status: formula ? 'derived' : reference ? 'reference' : 'published',
+          status: formula ? Status.derived : reference ? Status.reference : 'published',
           sources: [source],
           formula,
         })
@@ -74,7 +76,7 @@ export function completeSpecs(g: GPU) {
   if (
     v.bus_bits &&
     v.bandwidth_GBps &&
-    state.bandwidth_GBps !== 'derived' &&
+    state.bandwidth_GBps !== Status.derived &&
     !(form === Form.superchip || form === Form.multi)
   ) {
     put('mem_rate', (v.bandwidth_GBps * 8) / v.bus_bits, '', say('formula.memRate'), [

@@ -78,9 +78,22 @@
     "calculations": { "$ref": "#/definitions/labels" },
     "sources": { "$ref": "#/definitions/urls" },
     "evidence": { "type": "object", "additionalProperties": { "$ref": "#/definitions/urls" } },
-    "modded": { "type": "boolean" },
-    "unlocked": { "$ref": "#/definitions/text" },
-    "unlockedCores": { "type": "boolean" },
+    "edition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "modded" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "of"],
+          "properties": { "kind": { "enum": ["unlocked", "unlockedCores"] }, "of": { "$ref": "#/definitions/text" } }
+        }
+      ]
+    },
     "versionOf": { "type": "string", "minLength": 1 },
     "explicitMemoryType": { "type": "boolean" },
     "gameRendering": { "enum": ["supported", "conditional", "unsupported", "unknown"] },

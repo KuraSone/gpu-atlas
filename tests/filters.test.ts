@@ -1,3 +1,4 @@
+import { isModded, unlockedFrom } from '../src/catalog/editions'
 import assert from 'node:assert/strict'
 import { inspectField } from '../src/catalog/audit'
 import { test } from 'vitest'
@@ -80,11 +81,11 @@ test('the newest chart keeps every score', () => {
 })
 
 test('unlocked cards are twice as fast where the tensor cores were limited, and nowhere else', () => {
-  const cards = gpus.filter((g) => g.unlocked && !g.unlockedCores)
+  const cards = gpus.filter((g) => g.edition?.kind === 'unlocked')
   assert(cards.length > 0)
   const doubled = new Set(['fp16_acc32', 'bf16_acc32', 'tf32', 'fp8_acc32'])
   for (const g of cards) {
-    const base = gpus.find(({ id }) => id === g.unlocked)!
+    const base = gpus.find(({ id }) => id === unlockedFrom(g))!
     for (const [key, value] of entriesOf(g.values)) {
       if (/^(fp|bf|tf).*_sparse$/.test(key)) assert.equal(value, null, g.id + ' ' + key)
       else if (doubled.has(key) && base.values[key] != null)
@@ -98,21 +99,21 @@ test('unlocked cards are twice as fast where the tensor cores were limited, and 
         filterCatalog({ ...emptyFilters, scope: [], vendor: [], version: [], query }, 'memory_gb', false)
           .rows,
       ),
-      new Set(gpus.filter((g) => g.unlocked)),
+      new Set(gpus.filter((g) => unlockedFrom(g))),
     )
   const standard = filterCatalog(
     { ...emptyFilters, scope: [], vendor: [], version: ['standard'] },
     'tf32',
     false,
   )
-  assert(standard.rows.every((g) => !g.unlocked))
+  assert(standard.rows.every((g) => !unlockedFrom(g)))
 })
 
 test('a card with unlocked cores gains units and keeps the memory of the original', () => {
-  const cards = gpus.filter((g) => g.unlockedCores)
+  const cards = gpus.filter((g) => g.edition?.kind === 'unlockedCores')
   assert(cards.length > 0)
   for (const g of cards) {
-    const base = gpus.find(({ id }) => id === g.unlocked)!
+    const base = gpus.find(({ id }) => id === unlockedFrom(g))!
     const ratio = g.values.cuda_cores! / base.values.cuda_cores!
     const grows = (key: Metric, factor: number) =>
       assert(Math.abs(g.values[key]! / (base.values[key]! * factor) - 1) < 0.015, g.id + ' ' + key)
@@ -140,7 +141,9 @@ test('a card with unlocked cores gains units and keeps the memory of the origina
 })
 
 test('a card that gets the tensor cores of a larger chip ranks by their full speed', () => {
-  const g = gpus.find((g) => g.unlockedCores && g.unlocked === 'geforce-gtx-1650-desktop-4gb-gddr6')!
+  const g = gpus.find(
+    (g) => g.edition?.kind === 'unlockedCores' && g.edition.of === 'geforce-gtx-1650-desktop-4gb-gddr6',
+  )!
   const model = gpus.find(({ id }) => id === 'geforce-rtx-2070-desktop-8gb-gddr6')!
   for (const key of ['cuda_cores', 'sm', 'tensor', 'rt'] as const)
     assert.equal(g.values[key], model.values[key], key)
@@ -163,7 +166,7 @@ test('processors with large shared memory rank beside graphics cards', () => {
 })
 
 test('modified cards are found by any of their names', () => {
-  const modified = gpus.filter((g) => g.modded).map((g) => g.id)
+  const modified = gpus.filter(isModded).map((g) => g.id)
   assert(modified.length > 0)
   for (const query of ['改装版', '魔改', 'Modified']) {
     const { rows } = filterCatalog(

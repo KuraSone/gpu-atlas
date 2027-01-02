@@ -1,10 +1,12 @@
+import { isModded } from './editions'
+import { Status } from './status'
 import { Form } from './forms'
 import type { Field, Metric } from './fields'
 import { at } from '../lib/at'
 import { architecture } from './architectures'
 import { fitsCard, type CardMatch } from './cardRules'
 import { lacksTensor } from './tensorSupport'
-import { writeSpec } from './specWriter'
+import { noteSources, writeSpec, Policy } from './specWriter'
 import { chips } from './chipSpecs'
 import data from '../../data/catalog/tensor.json'
 import overrides from '../../data/sources/tensor-overrides.json'
@@ -47,20 +49,20 @@ function noBridge(g: GPU): string | undefined {
 }
 
 export function tensorSpecs(g: GPU) {
-  if (g.modded || g.form === Form.console || !isNvidia(g)) return g
+  if (isModded(g) || g.form === Form.console || !isNvidia(g)) return g
   const { values: v, state, evidence, arch, category } = g
   function rate(k: Field, n: number, url: string | undefined, why?: string, refs: string[] = []) {
     if (n > 0 && url)
       writeSpec(g, k, {
         value: n,
-        status: why ? 'derived' : 'published',
+        status: why ? Status.derived : Status.published,
         sources: [url, ...refs],
         formula: why,
       })
   }
   function na(k: Field, url: string) {
     if (v[k] == null && g.attrs?.[k] == null)
-      writeSpec(g, k, { value: null, status: 'not_applicable', sources: [url] }, 'override')
+      writeSpec(g, k, { value: null, status: Status.not_applicable, sources: [url] }, Policy.override)
   }
 
   function applyRatings(field: Field, fromEvidence = false) {
@@ -85,12 +87,13 @@ export function tensorSpecs(g: GPU) {
     for (const k of ['ai_tops', 'tensor', 'vendor_tensor'] as const) na(k, source)
   }
   if (data.uncertainIds.includes(g.id)) {
-    for (const k of data.uncertainFields as Field[]) evidence[k] = [mx, ...(evidence.cuda_cores ?? [])]
+    for (const k of data.uncertainFields as Field[]) noteSources(g, k, [mx, ...(evidence.cuda_cores ?? [])])
   }
   applyRatings('ai_tops')
   const skipHeadline = data.excludedHeadlineIds.includes(g.id)
   if (skipHeadline)
-    evidence.vendor_tensor = evidence.ai_tops = [sources.adaException, ...at(evidence, 'fp8_sparse')]
+    for (const k of ['ai_tops', 'vendor_tensor'] as const)
+      noteSources(g, k, [sources.adaException, ...at(evidence, 'fp8_sparse')])
   for (const rule of derivedTops) {
     if (!fitsCard(rule, g) || (rule.excludeHeadline && skipHeadline)) continue
     if (rule.requireTensor && (!v.tensor || data.excludedTensorPeakIds.includes(g.id))) continue
@@ -101,7 +104,7 @@ export function tensorSpecs(g: GPU) {
   }
   applyRatings('ai_tops', true)
   function headline(value: string, urls?: string[]) {
-    if (urls?.length) writeSpec(g, 'vendor_tensor', { value, status: 'published', sources: urls })
+    if (urls?.length) writeSpec(g, 'vendor_tensor', { value, status: Status.published, sources: urls })
   }
 
   for (const entry of overrides.headlines) {
@@ -110,7 +113,7 @@ export function tensorSpecs(g: GPU) {
   // Retain only directly published, sourced Tensor ratings. Never promote a derived peak.
   if (!skipHeadline) {
     for (const [k, label] of data.formats as [Metric, string][]) {
-      if (v[k] && state[k] === 'published' && evidence[k]?.some((u) => /\.nvidia\.(com|cn)\//.test(u))) {
+      if (v[k] && state[k] === Status.published && evidence[k]?.some((u) => /\.nvidia\.(com|cn)\//.test(u))) {
         const detail = category === 'consumer' && k !== 'fp4_sparse' ? ' (FP32 accumulate)' : ''
         headline(label + detail + ' ' + v[k] + ' TFLOPS', evidence[k])
         break

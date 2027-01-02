@@ -1,3 +1,4 @@
+import { isModded } from '../src/catalog/editions'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
@@ -73,7 +74,7 @@ test('every field has a source or a reason', () => {
     if (['A100', 'A30'].includes(g.name)) assert.equal(g.gameRendering, 'unsupported', g.id)
     for (const key of keysOf({ ...metrics, ...attributes })) {
       const { kind, reason, value, urls } = inspectField(g, key)
-      if (!g.modded && ['ai_tops', 'vendor_tensor', 'nvlink'].includes(key)) {
+      if (!isModded(g) && ['ai_tops', 'vendor_tensor', 'nvlink'].includes(key)) {
         if (value != null || g.state[key] === 'not_applicable') {
           assert(
             urls.length && urls.every((u) => g.sources.includes(u) && /^https?:\/\//.test(u)),
@@ -105,7 +106,7 @@ test('modified cards match their originals', () => {
   for (const { baseId, to } of mods) {
     const base = card(baseId)
     const modified = card(baseId + '-mod-' + to)
-    assert(modified.modded && !base.modded)
+    assert(isModded(modified) && !base.edition)
     assert.equal(modified.values.memory_gb, to)
     assert.deepEqual(modified.codenames, base.codenames)
   }
@@ -117,9 +118,10 @@ test('video outputs follow the rules and exceptions', () => {
   }
   const sampleCard = { id: 'fixture', form: 'desktop', category: 'consumer' } as const
   assert.equal(videoOutputFor(sampleCard).output, 'unspecified')
-  assert.equal(videoOutputFor({ ...sampleCard, modded: true }).output, 'mod')
+  assert.equal(videoOutputFor({ ...sampleCard, edition: { kind: 'modded' } }).output, 'mod')
   assert.equal(
-    videoOutputFor({ ...sampleCard, form: 'PCIe', modded: true, category: 'datacenter' }).output,
+    videoOutputFor({ ...sampleCard, form: 'PCIe', edition: { kind: 'modded' }, category: 'datacenter' })
+      .output,
     'none',
   )
 })
@@ -170,7 +172,7 @@ test('better sources replace weaker ones, never the other way round', () => {
   assert(writeSpec(sample, 'nvlink', { value: null, status: 'not_applicable', sources: [official] }))
   for (const policy of ['fill', 'replaceEstimate', 'official', 'measurement'] as const)
     assert(!writeSpec(sample, 'nvlink', estimate, policy))
-  assert(!writeSpec({ ...sample, modded: true }, 'boost_mhz', reading, 'measurement'))
+  assert(!writeSpec({ ...sample, edition: { kind: 'modded' } }, 'boost_mhz', reading, 'measurement'))
   assert.throws(() => writeSpec(sample, 'codename', { ...listing, value: 'other' }, 'override'))
   assert.throws(() => writeSpec(sample, 'power_w', { ...listing, value: NaN }))
 })
@@ -225,7 +227,7 @@ test('peaks at the same clock agree', () => {
   assert.equal(rtx5060ti.sourceCategories.fp32, 'estimated')
   assert.equal(rtx5060ti.sourceCategories.tf32, 'estimated')
   // Laptop AI TOPS can assume a clock above the listed boost. Every other precision stays at that boost.
-  for (const g of gpus.filter((g) => g.category === 'consumer' && g.form === 'laptop' && !g.modded)) {
+  for (const g of gpus.filter((g) => g.category === 'consumer' && g.form === 'laptop' && !isModded(g))) {
     const { tf32, fp16_acc32: fp16 } = g.values
     if (tf32 && fp16) assert(Math.abs(fp16 / tf32 - 2) < 0.03, g.id + ' FP16 and TF32 use different clocks')
   }

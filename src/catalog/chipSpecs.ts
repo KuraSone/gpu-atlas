@@ -1,3 +1,4 @@
+import { isModded } from './editions'
 import type { Status } from './status'
 import { architecture, type Arch } from './architectures'
 import rawChips from '../../data/sources/chips.json'
@@ -61,7 +62,7 @@ const dieFields = new Set<Field>(['process', 'die', 'transistors'])
 // Hydrate intrinsic silicon properties from the chip entity store.
 // Multi-chip products inherit a property only when every candidate chip shares the exact same value.
 export function applyChipSpecs(g: GPU) {
-  if (g.modded || !g.codenames.length) return g
+  if (isModded(g) || !g.codenames.length) return g
   const rows = g.codenames.map((code) => {
     const chip = chips[code]
     if (!chip) throw Error('未知核心 ' + code + ' (' + g.id + ')')

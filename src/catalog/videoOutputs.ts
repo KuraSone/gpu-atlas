@@ -1,6 +1,7 @@
 import type { displayModes } from '../../data/catalog/filters.json'
 import data from '../../data/sources/video-outputs.json'
 import { fitsCard, ruleRows, type CardMatch } from './cardRules'
+import type { Edition } from './editions'
 import type { Form } from './forms'
 import type { Category } from './fields'
 import { resolveSource } from './links'
@@ -17,7 +18,7 @@ const overrides: Record<string, Output> = Object.fromEntries(
 const defaults: Record<string, Output> = data.defaults as Record<string, Output>
 const rules = ruleRows<CardMatch & { use: string }>(data.rules)
 
-export function videoOutputFor(card: { id: string; form: Form; category: Category; modded?: boolean }) {
+export function videoOutputFor(card: { id: string; form: Form; category: Category; edition?: Edition }) {
   const own = overrides[card.id]
   if (own) return own
   const rule = rules.find((row) => fitsCard(row, card))

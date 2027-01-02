@@ -17,9 +17,7 @@ const listed = [
   'values',
   'gameRendering',
   'videoOutput',
-  'modded',
-  'unlocked',
-  'unlockedCores',
+  'edition',
   'versionOf',
   'missing',
 ] as const

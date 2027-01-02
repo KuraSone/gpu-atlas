@@ -1,3 +1,4 @@
+import { isModded, unlockedFrom } from './editions'
 import { Form } from './forms'
 import config from '../../data/catalog/filters.json'
 import { labels as renderingLabels } from '../../data/catalog/rendering.json'
@@ -92,7 +93,7 @@ function value(g: ListedGPU, group: Group): OptionId | undefined {
   if (group === 'scope') return kindOf(g)
   if (group === 'video') return g.videoOutput
   if (group === 'rendering') return g.gameRendering ?? 'unknown'
-  if (group === 'version') return g.unlocked ? 'unlocked' : g.modded ? 'mod' : 'standard'
+  if (group === 'version') return unlockedFrom(g) ? 'unlocked' : isModded(g) ? 'mod' : 'standard'
   if (group === 'vendor') return vendorOf(g)
   if (group !== 'memory') return g[group]
   return memoryBand(g.values.memory_gb)

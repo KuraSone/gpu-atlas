@@ -281,7 +281,7 @@ export async function prepareCatalog() {
       checkGpu(g, g.id)
       assert(!ids.has(g.id), 'Duplicate GPU ' + g.id)
       ids.add(g.id)
-      if (!g.modded && !g.unlocked) baseIds.add(g.id)
+      if (!g.edition) baseIds.add(g.id)
       for (const code of g.codenames) {
         assert.equal(at(chips, code).arch, g.arch, g.id + ' arch mismatch with ' + code)
       }

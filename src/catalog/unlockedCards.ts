@@ -1,3 +1,4 @@
+import { Status } from './status'
 import { keysOf, entriesOf } from '../lib/keys'
 import type { Field } from './fields'
 import filters from '../../data/catalog/filters.json'
@@ -10,7 +11,7 @@ import { unlockedPeaks } from './derivedPeaks'
 import { applyChipSpecs } from './chipSpecs'
 import { resolveSource, resolveSources } from './links'
 import { modelRules } from './modelPatterns'
-import { writeSpec } from './specWriter'
+import { clearSpecs, writeSpec, Policy } from './specWriter'
 
 const untested: Field[] = ['fp16_sparse', 'bf16_sparse', 'tf32_sparse', 'fp8_sparse']
 type Test = { kind: string; source: string; results: Partial<Record<keyof typeof unlockedPeaks, number[]>> }
@@ -21,18 +22,11 @@ function measured({ kind, results }: Test, k: keyof typeof unlockedPeaks) {
   return say(kind === 'issue' ? 'unlocked.issue' : 'unlocked.gemm', unlockedPeaks[k], ...result)
 }
 
-function without(g: GPU, keys: Field[]) {
-  for (const k of keys) {
-    if (k in g.values) g.values[k] = null
-    for (const map of [g.attrs, g.state, g.evidence, g.sourceCategories, g.calculations]) delete map?.[k]
-  }
-}
-
 function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base: GPU): GPU {
   const g: GPU = {
     ...structuredClone(base),
     id: baseId + '-unlocked',
-    unlocked: baseId,
+    edition: { kind: 'unlocked', of: baseId },
     name: base.name.replace(modelRules.founders, '') + ' ' + filters.version.unlocked,
   }
   const keys = keysOf(unlockedPeaks)
@@ -45,17 +39,17 @@ function unlockedCard({ baseId, tests }: { baseId: string; tests: Test[] }, base
       k,
       {
         value: +(peak * 2).toFixed(3),
-        status: 'derived',
+        status: Status.derived,
         sources: [
           ...at(base.evidence, k),
           ...(proofs.length ? proofs : tests).map(({ source }) => resolveSource(source)),
         ],
         formula: say('unlocked.peak', peak) + proofs.map((test) => measured(test, k)).join(''),
       },
-      'override',
+      Policy.override,
     )
   }
-  without(g, untested)
+  clearSpecs(g, untested)
   g.notes = say('unlocked.about') + tests.flatMap((test) => keys.map((k) => measured(test, k))).join('')
   return g
 }
@@ -83,17 +77,16 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
   const g: GPU = {
     ...structuredClone(base),
     id: [base.id, chip.toLowerCase(), 'unlocked-cores'].join('-'),
-    unlocked: base.id,
-    unlockedCores: true,
+    edition: { kind: 'unlockedCores', of: base.id },
     name: [base.name, ...(otherChip ? [chip] : []), '核心' + filters.version.unlocked].join(' '),
     codenames: [chip],
   }
-  without(g, [...replaced, ...keysOf(g.values).filter((k) => k.endsWith('_sparse'))])
-  if (model !== base) without(g, ['l2'])
-  writeSpec(g, 'codename', { value: chip, status: 'reference', sources: reports }, 'override')
+  clearSpecs(g, [...replaced, ...keysOf(g.values).filter((k) => k.endsWith('_sparse'))])
+  if (model !== base) clearSpecs(g, ['l2'])
+  writeSpec(g, 'codename', { value: chip, status: Status.reference, sources: reports }, Policy.override)
   applyChipSpecs(g)
   for (const [k, value] of entriesOf(specs))
-    writeSpec(g, k, { value, status: 'reference', sources: reports }, 'override')
+    writeSpec(g, k, { value, status: Status.reference, sources: reports }, Policy.override)
   const test = (k: Field) => {
     const result = tests[k as keyof typeof tests]
     const label = k === 'fp32' ? 'FP32' : unlockedPeaks[k as keyof typeof unlockedPeaks]
@@ -108,11 +101,11 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
       k,
       {
         value: +value.toFixed(3),
-        status: 'derived',
+        status: Status.derived,
         sources: [...reports, ...at(source.evidence, field)],
         formula: formula + test(k) + (faster ? say('unlocked.coresClock') : ''),
       },
-      'override',
+      Policy.override,
     )
   }
   const clock = at(base.values, 'boost_mhz')!

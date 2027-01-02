@@ -1,3 +1,5 @@
+import { isModded, unlockedFrom } from './editions'
+import { Status } from './status'
 import { Form } from './forms'
 import type { ByField, Field } from './fields'
 import { say } from '../i18n/messages'
@@ -59,7 +61,7 @@ function irrelevant(g: GPU, k: Field) {
   }
   const legacy = legacyIrrelevant(g, k)
   if (legacy) return legacy
-  if (k === 'nvlink' && g.state[k] === 'not_applicable') return say('audit.noLink')
+  if (k === 'nvlink' && g.state[k] === Status.not_applicable) return say('audit.noLink')
   // Grace superchips without a listed GPU host interface reach the CPU over NVLink-C2C.
   if (g.form === Form.superchip && (k === 'pcie' || k === 'lanes')) return say('audit.graceNoPcie')
   const unsupported = ruleReason([...lacking(g), ...unsupportedRules], g, k)
@@ -71,7 +73,7 @@ function irrelevant(g: GPU, k: Field) {
   const chip = chips[g.codenames[0] ?? '']
   if (k === 'int8_dp4a' && chip?.noDP4A) return say('audit.gp100')
   if (k === 'rt' && chip?.noRT) return say('audit.noRT')
-  if (g.state[k] === 'not_applicable') return say('audit.notApplicable')
+  if (g.state[k] === Status.not_applicable) return say('audit.notApplicable')
   return ''
 }
 // List the figure of every die used under one model name.
@@ -109,7 +111,7 @@ function requirement(g: GPU, k: Field): string {
   }
   if (k === 'fp64' && inGroup(g, 'combinedFP64')) return say('audit.combinedFP64')
   if (k === 'mem_rate' && !g.values.bus_bits) return say('audit.noBus')
-  if (k === 'mem_rate' && g.state.bandwidth_GBps === 'derived') return say('audit.derivedBandwidth')
+  if (k === 'mem_rate' && g.state.bandwidth_GBps === Status.derived) return say('audit.derivedBandwidth')
   if (k === 'sm' && !g.values.cuda_cores) return say('audit.noCores')
   if (text.conflictingIds.includes(g.id) && ['codename', 'die', 'transistors'].includes(k))
     return say('audit.chipConflict')
@@ -129,7 +131,7 @@ function requirement(g: GPU, k: Field): string {
 }
 function calculation(g: GPU, k: Field) {
   if (g.calculations?.[k]) return g.calculations[k]
-  if (g.modded) {
+  if (isModded(g)) {
     if (k === 'power_w') return g.form === Form.PCIe ? say('audit.sxmPower') : say('audit.mobilePower')
     if (k === 'bandwidth_GBps')
       return g.form === Form.PCIe
@@ -156,7 +158,7 @@ const unofficial = new Set<Kind>(['unverified', 'thirdParty', 'device', 'externa
 export function inspectField(card: GPU, k: Field): ReturnType<typeof classifyField> {
   // The other fields of an unlocked card are those of the original, which the rules name by its id.
   // Cards with more cores no longer have the limits of the original.
-  const g = card.unlocked && !card.unlockedCores ? { ...card, id: card.unlocked } : card
+  const g = card.edition?.kind === 'unlocked' ? { ...card, id: card.edition.of } : card
   const result = classifyField(g, k)
   return unofficial.has(result.kind)
     ? { ...result, reason: result.reason + officialGap(g, k) + measuredGap(g, k) }
@@ -181,37 +183,37 @@ function classifyField(g: GPU, k: Field) {
   if (value == null || value === '') {
     const skip = irrelevant(g, k)
     if (skip) return result('notApplicable', skip)
-    if (g.unlocked && k.endsWith('_sparse')) return result('unverified', say('unlocked.sparse'))
-    if (g.modded) return result('modifiedUnverified', say('audit.modifiedMissing') + requirement(g, k))
+    if (unlockedFrom(g) && k.endsWith('_sparse')) return result('unverified', say('unlocked.sparse'))
+    if (isModded(g)) return result('modifiedUnverified', say('audit.modifiedMissing') + requirement(g, k))
     return result('unverified', requirement(g, k))
   }
   if (text.conflictingIds.includes(g.id) && ['codename', 'die', 'transistors'].includes(k))
     return result('conflict', requirement(g, k))
   // The peak is calculated, and the state and formula of the field say so. It is not a source category.
   if (isUnlockedPeak(g, k)) return { ...result('unlocked', calculation(g, k)), sourceCategory: undefined }
-  if (g.unlockedCores && g.state[k] === 'reference' && unlockReportFields.has(k))
+  if (g.edition?.kind === 'unlockedCores' && g.state[k] === Status.reference && unlockReportFields.has(k))
     return result('measured', say('unlocked.coresReport'))
-  if (g.state[k] === 'measured') return result('measured', measuredReason(g, k))
-  if (g.state[k] === 'same_clock') return result('sameClock', say('audit.sameClock'))
-  if (g.state[k] === 'derived') return result('derived', calculation(g, k))
-  if (g.state[k] === 'reference') {
+  if (g.state[k] === Status.measured) return result('measured', measuredReason(g, k))
+  if (g.state[k] === Status.same_clock) return result('sameClock', say('audit.sameClock'))
+  if (g.state[k] === Status.derived) return result('derived', calculation(g, k))
+  if (g.state[k] === Status.reference) {
     const reason = ruleReason(references, g, k, urls[0])
     if (reason) return result('thirdParty', reason)
   }
-  if (g.modded && (k === 'codename' || (k === 'cuda_cores' && urls.length > 1)))
+  if (isModded(g) && (k === 'codename' || (k === 'cuda_cores' && urls.length > 1)))
     return result('original', say('audit.originalCard'))
-  if (g.modded) return result('modification', say('audit.modification'))
+  if (isModded(g)) return result('modification', say('audit.modification'))
   if (isIntegrated(g)) {
     const device = handheldSource(g, k)
     if (device) return result(device.kind, device.reason)
-    if (g.state[k] === 'reference') return result('thirdParty', handheldReference)
+    if (g.state[k] === Status.reference) return result('thirdParty', handheldReference)
   }
-  if (urls.some((u) => publishes(vendor, u)) && g.state[k] === 'published') {
+  if (urls.some((u) => publishes(vendor, u)) && g.state[k] === Status.published) {
     if (coreFields.includes(k))
       return result(
         'vendorChip',
         say('audit.chipMatch', g.codenames.join('/')) +
-          (g.state.codename === 'published' ? '' : say('audit.unverifiedMatch')),
+          (g.state.codename === Status.published ? '' : say('audit.unverifiedMatch')),
       )
     if (k === 'memory_type' && !g.explicitMemoryType && urls[0] === g.evidence.memory_gb?.[0])
       return result('followsCapacity', say('audit.memoryType'))
@@ -222,10 +224,10 @@ function classifyField(g: GPU, k: Field) {
       return result('peakUnverified', say('audit.accumulationUnknown'))
     return result('vendor', say('audit.official'))
   }
-  if (vendor !== 'nvidia' && g.form !== Form.console && g.state[k] === 'reference')
+  if (vendor !== 'nvidia' && g.form !== Form.console && g.state[k] === Status.reference)
     return result('thirdParty', vendorSource(g, k))
   if (urls.some(isPartner)) return result('device', say('audit.partner'))
-  if (g.state[k] === 'published')
+  if (g.state[k] === Status.published)
     return result(
       'external',
       (!isNvidia(g) && g.form !== Form.console && vendorMirror(g)) || say('audit.external'),

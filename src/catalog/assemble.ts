@@ -1,3 +1,5 @@
+import { isModded } from './editions'
+import { Status } from './status'
 import { say } from '../i18n/messages'
 import { at } from '../lib/at'
 import { amdSpecs } from './amdSpecs'
@@ -21,7 +23,7 @@ import { nvidiaRules, ratesOf } from './nvidia'
 import { preferOfficial } from './officialSpecs'
 import { boardOverrides } from './productSpecs'
 import { renderingEvidence } from './rendering'
-import { writeSpec } from './specWriter'
+import { setCategory, writeSpec, Policy } from './specWriter'
 import { tensorSpecs } from './tensorSpecs'
 import { unlockedCards } from './unlockedCards'
 import { videoOutputFor } from './videoOutputs'
@@ -67,7 +69,7 @@ function enrich(g: GPU) {
         sources: resolveSources(sourceIds),
         formula: formula ? String(formula) : undefined,
       },
-      'override',
+      Policy.override,
     )
   }
   if (!type && attrs.memory_type) g.mem += ' ' + attrs.memory_type
@@ -86,7 +88,7 @@ function addOutputs(g: GPU) {
   g.videoOutputSource = source
 }
 function addLimitedTf32(g: GPU) {
-  const base = g.modded ? originalByMod.get(g.id) : g
+  const base = isModded(g) ? originalByMod.get(g.id) : g
   const limit = base && limited[base.id]
   if (!limit) return
   const standardCard = originals.get(limit.baseId)!
@@ -98,16 +100,16 @@ function addLimitedTf32(g: GPU) {
     'tf32',
     {
       value: +(base.values.ai_tops / divisor).toFixed(1),
-      status: 'derived',
+      status: Status.derived,
       sources: [
         ...at(base.evidence, 'ai_tops'),
         ...at(standardCard.evidence, 'ai_tops'),
         ...at(standardCard.evidence, 'tf32'),
-        ...(g.modded ? at(g.evidence, 'memory_gb') : []),
+        ...(isModded(g) ? at(g.evidence, 'memory_gb') : []),
       ],
       formula: say('formula.geforceRatio', base.name, base.values.ai_tops!, divisor),
     },
-    'replaceEstimate',
+    Policy.replaceEstimate,
   )
   if (!written) return
   dSeriesTf32Ids.add(g.id)
@@ -127,14 +129,14 @@ function matchSameClock(g: GPU) {
       'tf32',
       {
         value: g.values.fp32,
-        status: 'same_clock',
+        status: Status.same_clock,
         sources: [...at(g.evidence, 'fp32'), sameClockSource],
       },
-      'replaceEstimate',
+      Policy.replaceEstimate,
     )
     if (g.values.tf32 === g.values.fp32 && category) {
-      g.sourceCategories.tf32 = category
-      g.sourceCategories.fp32 = category
+      setCategory(g, 'tf32', category)
+      setCategory(g, 'fp32', category)
     }
   } else if (g.values.tf32 != null) {
     const category = g.sourceCategories.tf32
@@ -143,12 +145,12 @@ function matchSameClock(g: GPU) {
       'fp32',
       {
         value: g.values.tf32,
-        status: 'same_clock',
+        status: Status.same_clock,
         sources: [...at(g.evidence, 'tf32'), sameClockSource],
       },
-      'replaceEstimate',
+      Policy.replaceEstimate,
     )
-    if (written && category) g.sourceCategories.fp32 = category
+    if (written && category) setCategory(g, 'fp32', category)
   }
 }
 // Equal BF16 and FP16 peaks share the official category of either one.
@@ -156,7 +158,7 @@ function shareOfficialCategory(g: GPU) {
   const { values, sourceCategories } = g
   if (values.fp16_acc32 == null || values.fp16_acc32 !== values.bf16_acc32) return
   if (sourceCategories.fp16_acc32 === 'official' || sourceCategories.bf16_acc32 === 'official')
-    sourceCategories.fp16_acc32 = sourceCategories.bf16_acc32 = 'official'
+    for (const k of ['fp16_acc32', 'bf16_acc32'] as const) setCategory(g, k, 'official')
 }
 function inheritFp32(g: GPU) {
   const limit = limited[g.id]
@@ -168,11 +170,11 @@ function inheritFp32(g: GPU) {
     'fp32',
     {
       value: at(standard.values, 'fp32'),
-      status: 'derived',
+      status: Status.derived,
       sources: at(standard.evidence, 'fp32'),
       formula: say('formula.sharedFp32', standard.name),
     },
-    'override',
+    Policy.override,
   )
 }
 // Runs after the last correction, so replaced evidence cannot leak into exports.

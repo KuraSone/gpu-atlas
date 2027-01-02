@@ -1,8 +1,9 @@
+import { Status } from './status'
 import { Form } from './forms'
+import { unlockedFrom } from './editions'
 import type { Arch } from './architectures'
 import { keysOf } from '../lib/keys'
 import type { Category, Metric } from './fields'
-import type { Status } from './status'
 import config from '../../data/catalog/chipFields.json'
 import rawConfigs from '../../data/sources/chip-configs.json'
 import { resolveSources } from './links'
@@ -100,7 +101,7 @@ function densityCell(row: ChipConfig | undefined, die: ChipCell, transistors: Ch
   const sources = [...new Set([...transistors.sources, ...die.sources])]
   return {
     value: +((transistors.value * 1000) / die.value).toFixed(1),
-    status: 'derived',
+    status: Status.derived,
     sources,
     sourceCategory: 'estimated',
   }
@@ -109,13 +110,13 @@ function configCell(row: ChipConfig | undefined, key: keyof typeof configFields)
   if (!row) return missing(config.missing.config)
   const field = row.fields[key]
   if (field) return { ...field, sourceCategory: classifySource(field), reason: field.formula }
-  if (row.na.includes(key)) return { value: null, status: 'not_applicable', sources: [] }
+  if (row.na.includes(key)) return { value: null, status: Status.not_applicable, sources: [] }
   return gapCell(row.gaps[key])
 }
 
 const cardsByCode = new Map<string, ListedGPU[]>()
 // An unlocked card is the same board, so it is not one more configuration of its chip.
-for (const card of gpus.filter((g) => !g.unlocked))
+for (const card of gpus.filter((g) => !unlockedFrom(g)))
   for (const code of card.codenames) cardsByCode.set(code, [...(cardsByCode.get(code) ?? []), card])
 
 export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {

@@ -1,3 +1,4 @@
+import { Status } from './status'
 import { entriesOf, keysOf } from '../lib/keys'
 import type { ByField, Field, Metric } from './fields'
 import { at } from '../lib/at'
@@ -80,7 +81,7 @@ export function unitSpecs(g: GPU, pass: 'listed' | 'missing', put: Put) {
   const inputs: Field[] = listed ? ['sm'] : ['sm', 'cc']
   // A chip without tensor cores can share its compute capability with one that has them.
   const whole = v.sm && (listed || v.sm * cores === v.cuda_cores)
-  const units = whole && state.tensor !== 'not_applicable' && canInheritTensor(g)
+  const units = whole && state.tensor !== Status.not_applicable && canInheritTensor(g)
   if (tensor && units)
     put(
       'tensor',

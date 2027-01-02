@@ -1,77 +1,115 @@
+import { isModded } from './editions'
 import type { Field } from './fields'
-import type { Status } from './status'
+import { Status } from './status'
 import type { GPU } from './data'
-import { classifySource } from './sourceCategories'
+import { classifySource, type SourceCategory } from './sourceCategories'
 import { isOfficial } from './vendors'
+
+// The fields of a card are read-only everywhere else, so every change of a value goes through here.
 
 function currentValue(g: GPU, k: Field) {
   return k === 'codename' ? g.codenames[0] : (g.attrs?.[k] ?? g.values[k])
 }
 export function valueIsOfficial(g: GPU, k: Field) {
   const value = currentValue(g, k)
+  const state = g.state[k]
   const urls = g.evidence[k] ?? []
   return (
     value != null &&
-    ['published', 'derived'].includes(g.state[k] ?? '') &&
+    (state === Status.published || state === Status.derived) &&
     urls.length > 0 &&
     urls.every(isOfficial)
   )
 }
 
-type Policy = 'fill' | 'replaceEstimate' | 'official' | 'measurement' | 'recompute' | 'override'
+/** Why a value is written. It depends on the source, whatever the value itself rests on. */
+export const Policy = {
+  /** Only where nothing is known. */
+  fill: 'fill',
+  /** Also in place of a figure that was calculated. */
+  replaceEstimate: 'replaceEstimate',
+  /** In place of anything but an official figure. */
+  official: 'official',
+  /** In place of anything but an official listing, on a card as it was sold. */
+  measurement: 'measurement',
+  /** In place of anything but an official listing. Follows the listings in the export. */
+  recompute: 'recompute',
+  /** A correction, or a figure that depends on one that changed. */
+  override: 'override',
+} as const
+export type Policy = (typeof Policy)[keyof typeof Policy]
+
+const excluded = (g: GPU, k: Field) => g.state[k] === Status.not_applicable
+const listed = (g: GPU, k: Field) => g.state[k] === Status.published && valueIsOfficial(g, k)
+/** Whether a policy may replace what a field holds now. */
+const mayWrite: Record<Policy, (g: GPU, k: Field) => boolean> = {
+  fill: (g, k) => !excluded(g, k) && currentValue(g, k) == null,
+  replaceEstimate: (g, k) => !excluded(g, k) && (currentValue(g, k) == null || g.state[k] === Status.derived),
+  official: (g, k) => !excluded(g, k) && !valueIsOfficial(g, k),
+  measurement: (g, k) => !excluded(g, k) && !isModded(g) && !listed(g, k),
+  recompute: (g, k) => !listed(g, k),
+  override: () => true,
+}
+
 type Entry = {
   value: number | string | null
   status: Status
   sources: string[]
   formula?: string
 }
+type Writable<T> = { -readonly [K in keyof T]: T[K] }
 
-// The caller selects the priority of its source, independently of the value's publication status.
-export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = 'fill') {
+export function writeSpec(g: GPU, key: Field, entry: Entry, policy: Policy = Policy.fill) {
   const { value, status, sources, formula } = entry
-  const current = currentValue(g, key)
-  const previous = g.state[key]
-  switch (policy) {
-    case 'fill':
-      if (current != null || previous === 'not_applicable') return false
-      break
-    case 'replaceEstimate':
-      if (previous === 'not_applicable' || (current != null && previous !== 'derived')) return false
-      break
-    case 'official':
-      if (previous === 'not_applicable' || valueIsOfficial(g, key)) return false
-      break
-    case 'recompute':
-      if (previous === 'published' && valueIsOfficial(g, key)) return false
-      break
-    case 'measurement':
-      if (g.modded || previous === 'not_applicable' || (previous === 'published' && valueIsOfficial(g, key)))
-        return false
-      break
-    case 'override':
-      // Explicit corrections from ordered catalogs or recomputation of a dependent field.
-      break
-  }
-  if (value === null && (status !== 'not_applicable' || current != null))
+  if (!mayWrite[policy](g, key)) return false
+  if (value === null && (status !== Status.not_applicable || currentValue(g, key) != null))
     throw Error('无效空值 ' + g.id + ' ' + key)
+  const state: Writable<GPU['state']> = g.state
+  const evidence: Writable<GPU['evidence']> = g.evidence
   if (key === 'codename') {
     if (g.codenames.join(' / ') !== value) throw Error('核心代号不一致 ' + g.id)
   } else if (typeof value === 'string') {
-    ;(g.attrs ??= {})[key] = value
+    const attrs: Writable<NonNullable<GPU['attrs']>> = (g.attrs ??= {})
+    attrs[key] = value
   } else if (value !== null) {
     if (!Number.isFinite(value)) throw Error('无效规格 ' + g.id + ' ' + key)
-    g.values[key] = value
+    const values: Writable<GPU['values']> = g.values
+    values[key] = value
   }
   // Recomputed fields follow the original listings in the JSON export.
-  if (policy === 'recompute') delete g.state[key]
-  g.state[key] = status
-  g.evidence[key] = [...new Set(sources)]
-  const category = classifySource({ status, sources, value })
-  if (category) g.sourceCategories[key] = category
-  else delete g.sourceCategories[key]
-  if (formula) (g.calculations ??= {})[key] = formula
-  else if (g.calculations) delete g.calculations[key]
+  if (policy === Policy.recompute) delete state[key]
+  state[key] = status
+  evidence[key] = [...new Set(sources)]
+  setCategory(g, key, classifySource({ status, sources, value }))
+  const calculations: Writable<NonNullable<GPU['calculations']>> | undefined = formula
+    ? (g.calculations ??= {})
+    : g.calculations
+  if (formula) calculations![key] = formula
+  else delete calculations?.[key]
   return true
+}
+
+/** For figures that two fields share, so that they also share the better source. */
+export function setCategory(g: GPU, key: Field, category: SourceCategory | undefined) {
+  const categories: Writable<GPU['sourceCategories']> = g.sourceCategories
+  if (category) categories[key] = category
+  else delete categories[key]
+}
+
+/** Keeps the documents that were read for a field, when they say nothing that could be written. */
+export function noteSources(g: GPU, key: Field, urls: string[]) {
+  const evidence: Writable<GPU['evidence']> = g.evidence
+  evidence[key] = urls
+}
+
+/** Forgets fields that described another card. */
+export function clearSpecs(g: GPU, keys: Field[]) {
+  const values: Writable<GPU['values']> = g.values
+  for (const k of keys) {
+    if (k in values) values[k] = null
+    for (const map of [g.attrs, g.state, g.evidence, g.sourceCategories, g.calculations])
+      delete (map as Partial<Record<Field, unknown>> | undefined)?.[k]
+  }
 }
 
 export function inputSources(g: GPU, inputs: Field[], source?: string) {

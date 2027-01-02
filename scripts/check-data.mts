@@ -2,6 +2,7 @@ import { prepareCatalog } from './catalog.mts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import type { Metric } from '../src/catalog/fields.ts'
+import { Status } from '../src/catalog/status.ts'
 import { Form } from '../src/catalog/forms.ts'
 import type { RateClass } from '../src/catalog/architectures.ts'
 import type { CardRule } from '../src/catalog/cardRules.ts'
@@ -80,6 +81,13 @@ const cardSchema = readSchema('gpu') as Properties
 const { items: productSchema } = readSchema('products') as { items: Properties }
 for (const { properties } of [cardSchema, productSchema])
   assert.deepEqual(properties.form.enum.toSorted(), Object.keys(Form).toSorted(), 'forms.ts')
+// Each table allows some of the states. None may have one that the code does not know.
+for (const file of readdirSync('data/schemas')) {
+  const lists = readFileSync('data/schemas/' + file, 'utf8').matchAll(/"enum": (\[[^\]]*"derived"[^\]]*\])/g)
+  for (const [, list] of lists)
+    for (const state of JSON.parse(list!) as string[])
+      assert(Object.hasOwn(Status, state), file + ' ' + state)
+}
 for (const arch of ladders.compute.architectures) assert(Object.hasOwn(architectures, arch), arch)
 // Every table of rules names its conditions alike, so that fitsCard can read all of them.
 const ownNames = [

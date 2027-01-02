@@ -56,7 +56,7 @@ export async function catalogRows(load: Load) {
       at(options.video, isDisplayMode(g.videoOutput) ? 'supported' : (g.videoOutput ?? '')),
       isDisplayMode(g.videoOutput) ? at(options.video, g.videoOutput ?? '') : '',
       g.videoOutputSource ?? '',
-      g.modded ? (g.notes ?? '') : '',
+      g.edition?.kind === 'modded' ? (g.notes ?? '') : '',
       ...fields.flatMap(([k]) => {
         const { value, kind, reason, urls, sourceCategory } = inspectField(g, k)
         const status =

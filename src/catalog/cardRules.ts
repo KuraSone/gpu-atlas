@@ -1,6 +1,7 @@
 import type { Arch } from './architectures'
 import type { ByField, Category, Field } from './fields'
 import { entriesOf } from '../lib/keys'
+import { isModded, type Edition } from './editions'
 import type { Form } from './forms'
 import { inGroup, type Group } from './modelPatterns'
 import { vendorOf, type Vendor } from './vendors'
@@ -37,7 +38,7 @@ type Card = {
   category?: Category
   form?: Form
   codenames?: string[]
-  modded?: boolean
+  edition?: Edition
   values?: ByField<number | null>
   attrs?: ByField<string>
 }
@@ -73,7 +74,7 @@ export function fitsCard(row: CardMatch, g: Card) {
     (!row.chips || codes.some((code) => row.chips!.includes(code))) &&
     !codes.some((code) => row.exceptChips?.includes(code)) &&
     (row.chipCount === undefined || row.chipCount === codes.length) &&
-    (row.modded === undefined || row.modded === !!g.modded) &&
+    (row.modded === undefined || row.modded === isModded(g)) &&
     entriesOf(row.having ?? {}).every(([k, value]) => (g.values?.[k] ?? g.attrs?.[k]) === value)
   )
 }

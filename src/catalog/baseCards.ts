@@ -1,4 +1,4 @@
-import type { Status } from './status'
+import { Status } from './status'
 import supplements from '../../data/sources/compute-peaks.json'
 import products from '../../data/sources/products.json'
 import { at } from '../lib/at'
@@ -12,9 +12,10 @@ import { resolveSource, resolveSources } from './links'
 import { inGroup } from './modelPatterns'
 import { productSpecs } from './productSpecs'
 import type { RenderingStatus } from './rendering'
+import type { Edition } from './editions'
 import { classifySource, type SourceCategory } from './sourceCategories'
 import type { VideoStatus } from './videoOutputs'
-import { writeSpec } from './specWriter'
+import { writeSpec, Policy } from './specWriter'
 
 export type Supplement = {
   source: string
@@ -58,12 +59,13 @@ function hydrate(p: (typeof products)[number]) {
     codenames,
     category: category as Category,
     form: form as Form,
-    values,
-    state,
-    sourceCategories,
+    // Only specWriter.ts changes what is known of a card.
+    values: values as Readonly<typeof values>,
+    state: state as Readonly<typeof state>,
+    sourceCategories: sourceCategories as Readonly<typeof sourceCategories>,
     mem,
     id,
-    evidence,
+    evidence: evidence as Readonly<typeof evidence>,
     // Set by describeCards, once every card is known.
     detail: '',
     notes: p.notes,
@@ -72,16 +74,12 @@ function hydrate(p: (typeof products)[number]) {
 }
 
 export type GPU = ReturnType<typeof hydrate> & {
-  modded?: boolean
-  /** The original card, for one whose tensor cores were unlocked by software. */
-  unlocked?: string
-  /** The unlock also turned on units that the maker had disabled. */
-  unlockedCores?: boolean
+  edition?: Edition
   /** Shared by cards that only differ in the size of their memory. */
   versionOf?: string
   explicitMemoryType?: boolean
-  attrs?: ByField<string>
-  calculations?: ByField<string>
+  attrs?: Readonly<ByField<string>>
+  calculations?: Readonly<ByField<string>>
   gameRendering?: RenderingStatus
   gameRenderingReason?: string
   gameRenderingSource?: string
@@ -97,8 +95,8 @@ function supplement(g: GPU) {
       writeSpec(
         g,
         k,
-        { value: v, status: derived ? 'derived' : 'published', sources: [source, ...inputs] },
-        'replaceEstimate',
+        { value: v, status: derived ? Status.derived : Status.published, sources: [source, ...inputs] },
+        Policy.replaceEstimate,
       )
     }
   }

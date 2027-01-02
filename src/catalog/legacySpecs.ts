@@ -1,3 +1,5 @@
+import { isModded } from './editions'
+import { Status } from './status'
 import { Form } from './forms'
 import type { ByField, Field, Metric } from './fields'
 import { at } from '../lib/at'
@@ -7,7 +9,7 @@ import { inGroup } from './modelPatterns'
 import rules from '../../data/catalog/legacy.json'
 import { chips } from './chipSpecs'
 import { resolveSource } from './links'
-import { inputSources, writeSpec } from './specWriter'
+import { inputSources, writeSpec, Policy } from './specWriter'
 import type { GPU } from './data'
 
 // Kepler, Fermi and Tesla. Tesla and Fermi run their shaders on a clock of their own.
@@ -49,11 +51,16 @@ const splitClock = (g: Pick<GPU, 'arch'>) => peaks[g.arch]?.clock === 'shader_mh
 const doubleRate = (g: GPU) => rates.find((row) => fitsCard(row, g))
 
 export function legacySpecs(g: GPU) {
-  if (!isLegacy(g) || g.modded) return g
+  if (!isLegacy(g) || isModded(g)) return g
   const { values: v, arch } = g
   const na = (k: Field, source: string) => {
     if (v[k] == null)
-      writeSpec(g, k, { value: null, status: 'not_applicable', sources: [resolveSource(source)] }, 'override')
+      writeSpec(
+        g,
+        k,
+        { value: null, status: Status.not_applicable, sources: [resolveSource(source)] },
+        Policy.override,
+      )
   }
   if (splitClock(g)) na('boost_mhz', rules.boostSource)
   else na('shader_mhz', rules.boostSource)
@@ -63,7 +70,7 @@ export function legacySpecs(g: GPU) {
   if (cache)
     writeSpec(g, 'l2', {
       value: cache.value,
-      status: 'derived',
+      status: Status.derived,
       sources: [...new Set([...cache.sources, ...inputSources(g, ['bus_bits'])])],
       formula: partition.formula,
     })
@@ -73,7 +80,7 @@ export function legacySpecs(g: GPU) {
   if (v.cuda_cores && clock && v[clock])
     writeSpec(g, 'fp32', {
       value: +((v.cuda_cores * v[clock]! * peak.perClock) / 1e6).toPrecision(4),
-      status: 'derived',
+      status: Status.derived,
       sources: inputSources(g, ['cuda_cores', clock]),
       formula: clock === peak.clock ? peak.formula : rules.baseFormula,
     })
@@ -82,7 +89,7 @@ export function legacySpecs(g: GPU) {
   if (v.fp32 && rate?.divisor)
     writeSpec(g, 'fp64', {
       value: +(v.fp32 / rate.divisor).toPrecision(4),
-      status: 'derived',
+      status: Status.derived,
       sources: inputSources(g, ['fp32'], resolveSource(rate.source ?? '')),
       formula: say('formula.fp64Ratio', rate.divisor),
     })
@@ -95,10 +102,10 @@ export function legacyIrrelevant(g: GPU, k: Field) {
   if (!isLegacy(g)) return ''
   if (k === 'msrp' && inGroup(g, 'oem')) return reasons.oemPrice
   if (k === 'boost_mhz' && !splitClock(g))
-    return g.state[k] === 'not_applicable'
+    return g.state[k] === Status.not_applicable
       ? (rules.reasons as Record<string, string>)[fixedClock(g)?.reason ?? 'noBoost']
       : ''
-  return k === 'nvlink' || g.state[k] === 'not_applicable' ? (reasons[k] ?? '') : ''
+  return k === 'nvlink' || g.state[k] === Status.not_applicable ? (reasons[k] ?? '') : ''
 }
 
 export function legacyChecked(g: GPU) {

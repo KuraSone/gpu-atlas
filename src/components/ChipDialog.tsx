@@ -1,4 +1,4 @@
-import type { Status } from '../catalog/status'
+import { Status } from '../catalog/status'
 import display from '../../data/catalog/display.json'
 import { Badge } from './ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
@@ -27,7 +27,7 @@ export default function ChipDialog({
 }) {
   const { spec, cells, cards } = chip
   const keys = (['die', 'transistors', 'density', ...configKeys] as const).filter(
-    (k) => k !== 'l3' || cells[k].status !== 'not_applicable',
+    (k) => k !== 'l3' || cells[k].status !== Status.not_applicable,
   )
   const sources = [
     ...new Set([
@@ -45,7 +45,7 @@ export default function ChipDialog({
         <TableCell>{t(label)}</TableCell>
         <TableCell>
           {field.value}
-          {field.status === 'reference' && <sup title={t('第三方参考')}>†</sup>}
+          {field.status === Status.reference && <sup title={t('第三方参考')}>†</sup>}
           {category && (
             <Badge variant="secondary" className={'source-tag ' + category}>
               {t(sourceCategoryLabels[category])}

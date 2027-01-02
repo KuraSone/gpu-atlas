@@ -1,4 +1,5 @@
 import { keysOf } from '../lib/keys'
+import type { Edition } from './editions'
 import type { Field } from './fields'
 // Cards whose peak comes from another card. The details page explains it.
 export const sharedFp32Ids = new Set<string>()
@@ -15,6 +16,7 @@ export const unlockedCorePeaks = new Set<Field>([
   'ai_tops',
   ...keysOf(unlockedPeaks),
 ])
-type Unlocked = { unlocked?: string | undefined; unlockedCores?: boolean | undefined }
-export const isUnlockedPeak = (g: Unlocked, k: Field) =>
-  !!g.unlocked && (g.unlockedCores ? unlockedCorePeaks.has(k) : Object.hasOwn(unlockedPeaks, k))
+export const isUnlockedPeak = ({ edition }: { edition?: Edition }, k: Field) =>
+  edition?.kind === 'unlockedCores'
+    ? unlockedCorePeaks.has(k)
+    : edition?.kind === 'unlocked' && Object.hasOwn(unlockedPeaks, k)

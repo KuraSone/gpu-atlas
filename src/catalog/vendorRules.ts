@@ -1,3 +1,4 @@
+import { Status } from './status'
 import type { ByField, Field } from './fields'
 import amd from '../../data/catalog/amd.json'
 import huawei from '../../data/catalog/huawei.json'
@@ -60,7 +61,7 @@ export function vendorSource(g: GPU, k: Field) {
   const urls = g.evidence[k] ?? []
   const official = urls.some(isOfficial)
   // Clocks need two sources that agree. One of them can be the FP32 peak of the vendor.
-  if (g.state[k] === 'reference' && ['base_mhz', 'boost_mhz'].includes(k) && urls.length > 1)
+  if (g.state[k] === Status.reference && ['base_mhz', 'boost_mhz'].includes(k) && urls.length > 1)
     return (official ? rules.agreedPeak : rules.agreed) ?? rules.reference
   return official ? rules.published : rules.reference
 }

@@ -1,3 +1,4 @@
+import { Status } from '../catalog/status'
 import { cardKeys, isMetric, type Field } from '../catalog/fields'
 import { entriesOf } from '../lib/keys'
 import { at } from '../lib/at'
@@ -36,9 +37,11 @@ function metricValue(g: GPU, k: Field, t: (text: string) => string, fmt: (g: GPU
   return (
     <>
       {value}
-      {!marked && g.state[k] === 'derived' && <sup title={t(g.calculations?.[k] ?? '按规格推算')}>*</sup>}
-      {!marked && g.state[k] === 'reference' && <sup title={t('第三方参考')}>†</sup>}
-      {!marked && g.state[k] === 'measured' && <sup title={t('用户实测')}>‡</sup>}
+      {!marked && g.state[k] === Status.derived && (
+        <sup title={t(g.calculations?.[k] ?? '按规格推算')}>*</sup>
+      )}
+      {!marked && g.state[k] === Status.reference && <sup title={t('第三方参考')}>†</sup>}
+      {!marked && g.state[k] === Status.measured && <sup title={t('用户实测')}>‡</sup>}
     </>
   )
 }
@@ -129,7 +132,7 @@ export default function GpuDialog({
             <TableCell>{t('核心代号')}</TableCell>
             <TableCell>
               <b>{chipName(g)}</b>
-              {g.state.codename === 'measured' && <sup title={t('用户实测')}>‡</sup>}
+              {g.state.codename === Status.measured && <sup title={t('用户实测')}>‡</sup>}
               {refs(g, 'codename')}
             </TableCell>
           </TableRow>

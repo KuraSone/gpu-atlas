@@ -1,3 +1,4 @@
+import { Status } from '../catalog/status'
 import type { ReactNode } from 'react'
 import { formatCount, localUnit } from './gpuDisplay'
 import { chipUnit, type CellKey, type ChipCell } from '../catalog/chipCatalog'
@@ -9,7 +10,7 @@ export const chipFieldTitle = (t: Translate, label: string, key: CellKey) =>
 
 export const chipText = (cell: ChipCell, t: Translate, key: CellKey) =>
   cell.value == null
-    ? t(cell.status === 'not_applicable' ? '不适用' : (cell.label ?? '未核实'))
+    ? t(cell.status === Status.not_applicable ? '不适用' : (cell.label ?? '未核实'))
     : formatCount(cell.value * localUnit(t, chipUnit(key)).factor)
 
 const marks: Partial<Record<ChipCell['status'], [string, string]>> = {

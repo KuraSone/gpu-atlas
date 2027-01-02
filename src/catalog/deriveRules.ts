@@ -1,3 +1,4 @@
+import { Status } from './status'
 import { fitsCard, type CardMatch } from './cardRules'
 import type { Field } from './fields'
 import type { GPU } from './data'
@@ -22,7 +23,7 @@ export function fillDerived(
   if (!Number.isFinite(value) || value <= 0) return
   writeSpec(g, to, {
     value: +value.toFixed(digits),
-    status: 'derived',
+    status: Status.derived,
     sources: [...sources, ...inputSources(g, inputs)],
     formula,
   })

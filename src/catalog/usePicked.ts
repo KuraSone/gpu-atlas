@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ListedGPU } from './data'
-import { cardsOf } from './useCatalog'
+import { cardsOf } from './filterCatalog'
 import { load, save } from '../lib/stored'
 
 export const maxPicked = 4

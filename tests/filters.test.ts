@@ -1,3 +1,4 @@
+import { groupBy } from '../src/lib/groupBy'
 import { isModded, unlockedFrom } from '../src/catalog/editions'
 import assert from 'node:assert/strict'
 import { inspectField } from '../src/catalog/audit'
@@ -10,7 +11,7 @@ import { scores, devicesIn, charts } from '../src/catalog/games'
 import { kindOf, kinds } from '../src/catalog/hardware'
 import { inComputeLadder } from '../src/catalog/ladders'
 import { everything, hideFrom, keepShown, limitTo, restoreShown, unchoose } from '../src/catalog/shown'
-import { filterCatalog } from '../src/catalog/useCatalog'
+import { filterCatalog } from '../src/catalog/filterCatalog'
 import { vendorOf, vendors } from '../src/catalog/vendors'
 import { at } from '../src/lib/at'
 import type { ListedGPU } from '../src/catalog/data'
@@ -364,12 +365,12 @@ test('the memory bands hold every card once, from small to large', () => {
 
 test('Apple chips of one generation are faster with more GPU cores', () => {
   const apple = scores.filter((s) => s.test === 'wildlifeextreme' && s.model.name?.startsWith('Apple M'))
-  const generations = new Map<string, { cores: number; score: number }[]>()
-  for (const { model, score } of apple) {
-    const generation = (model.name ?? '').slice(0, 'Apple M1'.length)
-    const cores = Number(model.chip?.split('×')[1])
-    generations.set(generation, [...(generations.get(generation) ?? []), { cores, score }])
-  }
+  const counted = apple.map(({ model, score }) => ({
+    generation: (model.name ?? '').slice(0, 'Apple M1'.length),
+    cores: Number(model.chip?.split('×')[1]),
+    score,
+  }))
+  const generations = groupBy(counted, ({ generation }) => generation)
   for (const generation of ['M1', 'M2', 'M3', 'M4', 'M5'])
     assert(generations.has('Apple ' + generation), generation)
   for (const [generation, chips] of generations) {

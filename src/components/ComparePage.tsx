@@ -1,3 +1,4 @@
+import { mapValues } from '../lib/keys'
 import type { Metric } from '../catalog/fields'
 import { X } from 'lucide-react'
 import { categories, type ListedGPU } from '../catalog/data'
@@ -40,7 +41,7 @@ export default function ComparePage({
     isRelative(k) ? `${t(metrics[k])} (${nameOf(base!)} = 100%)` : metricTitle(t, k)
   const shareData = (): ShareData => ({
     title,
-    groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
+    groups: mapValues(categories, t),
     sections: visibleKeys.map((k) => {
       const list = byMetric(picked, k)
       const top = list[0]?.values[k] ?? 0

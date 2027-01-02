@@ -74,17 +74,21 @@ export const options: { [G in Group]: Partial<Record<OptionIds[G], string>> } = 
   ),
   arch: Object.fromEntries(architectures.map((x) => [x, x])),
 }
-function value(g: ListedGPU, group: Group): OptionId | undefined {
-  if (group === 'scope') return kindOf(g)
-  if (group === 'version') return unlockedFrom(g) ? 'unlocked' : isModded(g) ? 'mod' : 'standard'
-  if (group === 'vendor') return vendorOf(g)
-  if (group !== 'memory') return g[group]
-  return memoryBand(g.values.memory_gb)
+function versionOf(g: ListedGPU): Version {
+  if (unlockedFrom(g)) return 'unlocked'
+  return isModded(g) ? 'mod' : 'standard'
+}
+const valueOf: { [G in Group]: (g: ListedGPU) => OptionIds[G] | undefined } = {
+  version: versionOf,
+  vendor: vendorOf,
+  scope: kindOf,
+  arch: (g) => g.arch,
+  memory: (g) => memoryBand(g.values.memory_gb),
 }
 export function matchesOption(g: ListedGPU, group: Group, id: OptionId) {
   if (group === 'version' && id === 'all') return true
   if (group === 'vendor' && consoleBrandOf(g) === id) return true
-  return value(g, group) === id
+  return valueOf[group](g) === id
 }
 export const optionsOf = (group: Group) => Object.entries(options[group]) as [OptionId, string][]
 export const emptyFilters: Omit<Ticked, 'version' | 'vendor' | 'scope'> & { query: string } = {

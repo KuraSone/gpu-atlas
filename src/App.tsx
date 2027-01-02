@@ -122,28 +122,62 @@ export default function App({ language }: { language: Language }) {
     go(sections.compare)
   }
   const rowOf = (g: ListedGPU) => catalog.rows.find(({ cards }) => cards.includes(g))
-  const actionsOf = (g: ListedGPU): CardAction[] => {
-    const inComparison = picked.includes(g)
-    const full = !inComparison && picked.length >= maxPicked
-    return [
-      ...((page === sections.compute || page === sections.library) && rowOf(g)
-        ? [{ label: '隐藏', icon: EyeOff, run: () => catalog.choice.hide(g.id) }]
-        : []),
-      ...(ranks ? [baseAction(g === base, () => setBase(g === base ? undefined : g))] : []),
-      ...(comparing
-        ? [
-            {
-              label: inComparison ? '取消对比' : full ? '对比已满' : '加入对比',
-              ...(full && { title: '最多对比 4 款显卡' }),
-              icon: inComparison ? Minus : Plus,
-              disabled: full,
-              run: () => toggle(g),
-            },
-          ]
-        : []),
-    ]
+  const compareAction = (g: ListedGPU): CardAction => {
+    if (picked.includes(g)) return { label: '取消对比', icon: Minus, run: () => toggle(g) }
+    if (picked.length < maxPicked) return { label: '加入对比', icon: Plus, run: () => toggle(g) }
+    return { label: '对比已满', title: '最多对比 4 款显卡', icon: Plus, disabled: true, run: () => {} }
+  }
+  const actionsOf = (g: ListedGPU) => {
+    const actions: CardAction[] = []
+    if ((page === sections.compute || page === sections.library) && rowOf(g))
+      actions.push({ label: '隐藏', icon: EyeOff, run: () => catalog.choice.hide(g.id) })
+    if (ranks) actions.push(baseAction(g === base, () => setBase(g === base ? undefined : g)))
+    if (comparing) actions.push(compareAction(g))
+    return actions
   }
   const shared = { english, compact, show, picked, compareCards, fullscreen, toggleFullscreen }
+  const content = () => {
+    switch (page) {
+      case sections.games:
+        return <GameLadder {...shared} t={t} view={gameView} setView={setGameView} />
+      case sections.dies:
+        return (
+          <ChipAtlas
+            view={chipView}
+            setView={setChipView}
+            compact={compact}
+            t={t}
+            nameOf={nameOf}
+            subtitle={subtitle}
+            show={show}
+          />
+        )
+      case sections.compare:
+        return (
+          <ComparePage
+            picked={picked}
+            title={title}
+            english={english}
+            show={show}
+            toggle={toggle}
+            browse={() => go(sections.compute)}
+            pickUnit={pickUnit}
+            setBase={setBase}
+          />
+        )
+      default:
+        return (
+          <CatalogPage
+            {...shared}
+            page={page}
+            catalog={catalog}
+            englishRow={englishRow}
+            pickUnit={pickUnit}
+            setBase={setBase}
+          />
+        )
+    }
+  }
   return (
     <Measure value={measure}>
       <div className={'app' + (fullscreen ? ' fullscreen-mode' : '')}>
@@ -165,39 +199,7 @@ export default function App({ language }: { language: Language }) {
         <Measure value={ranked}>
           <main ref={main} className={fullscreen ? undefined : 'wrap'}>
             {!fullscreen && <Hero t={t} english={english} page={page} title={title} />}
-            {page === sections.games ? (
-              <GameLadder {...shared} t={t} view={gameView} setView={setGameView} />
-            ) : page === sections.dies ? (
-              <ChipAtlas
-                view={chipView}
-                setView={setChipView}
-                compact={compact}
-                t={t}
-                nameOf={nameOf}
-                subtitle={subtitle}
-                show={show}
-              />
-            ) : page === sections.compare ? (
-              <ComparePage
-                picked={picked}
-                title={title}
-                english={english}
-                show={show}
-                toggle={toggle}
-                browse={() => go(sections.compute)}
-                pickUnit={pickUnit}
-                setBase={setBase}
-              />
-            ) : (
-              <CatalogPage
-                {...shared}
-                page={page}
-                catalog={catalog}
-                englishRow={englishRow}
-                pickUnit={pickUnit}
-                setBase={setBase}
-              />
-            )}
+            {content()}
           </main>
         </Measure>
         <PageTurn

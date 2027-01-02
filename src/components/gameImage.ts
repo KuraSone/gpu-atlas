@@ -1,3 +1,4 @@
+import { mapValues } from '../lib/keys'
 import display from '../../data/catalog/display.json'
 import { brands, tests, type Score, type Test } from '../catalog/games'
 import { sections } from '../catalog/sections'
@@ -28,7 +29,7 @@ export function gameImage({
 }): ShareData {
   return {
     title: t(at(display.titles, sections.games)),
-    groups: Object.fromEntries(Object.entries(brands).map(([id, label]) => [id, t(label)])),
+    groups: mapValues(brands, t),
     sections: [
       {
         labels: [t(display.model), '3DMark ' + tests[test] + ' · ' + measure],

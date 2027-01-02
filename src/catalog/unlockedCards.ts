@@ -100,7 +100,7 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
       g,
       k,
       {
-        value: value,
+        value,
         status: Status.derived,
         sources: [...reports, ...at(source.evidence, field)],
         formula: formula + test(k) + (faster ? say('unlocked.coresClock') : ''),
@@ -131,7 +131,8 @@ function unlockedCoreCard(row: CoreRow, base: GPU, model: GPU): GPU {
   g.notes = [
     otherChip ? say('unlocked.coresChip', chip, base.name) : '',
     say('unlocked.cores', at(base.values, 'cuda_cores')!, specs.cuda_cores),
-    model !== base ? say('unlocked.coresEnabled') : base.values.tensor ? say('unlocked.coresFullRate') : '',
+    model !== base ? say('unlocked.coresEnabled') : '',
+    model === base && base.values.tensor ? say('unlocked.coresFullRate') : '',
     specs.power_w ? say('unlocked.coresPower', specs.power_w) : '',
     say('unlocked.coresRisk'),
     ...keysOf(tests).map(test),

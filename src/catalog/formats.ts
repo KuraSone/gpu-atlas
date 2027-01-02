@@ -1,3 +1,4 @@
+import { groupBy } from '../lib/groupBy'
 import type { Arch } from './architectures'
 import type { ByField, Field } from './fields'
 import config from '../../data/catalog/formats.json'
@@ -34,13 +35,8 @@ export function countedIn(cards: { arch: Arch; values: ByField<number | null> }[
 
 /** The figures of a card by the format their products are added up in, which is empty where the vendor leaves it open. */
 export function accumulatorsOf(g: { arch: Arch; values: ByField<number | null> }, keys: Field[]) {
-  const counted = new Map<string, Field[]>()
-  for (const k of keys) {
-    if (!metrics[k] || g.values[k] == null) continue
-    const format = ruleOf(g, k).accumulator ?? ''
-    counted.set(format, [...(counted.get(format) ?? []), k])
-  }
-  return [...counted]
+  const counted = keys.filter((k) => metrics[k] && g.values[k] != null)
+  return [...groupBy(counted, (k) => ruleOf(g, k).accumulator ?? '')]
 }
 
 type Encoding = CardMatch & { fields: string[]; encodings: string[] }

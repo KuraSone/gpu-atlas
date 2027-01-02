@@ -2,6 +2,12 @@ import { gpus } from '../catalog/data'
 import { sections, type Page } from '../catalog/sections'
 import HeroArt from './HeroArt'
 
+const topics: Partial<Record<Page, string>> = {
+  [sections.compare]: '最多选择 4 款显卡，比较算力、显存与互联带宽',
+  [sections.games]: '按 3DMark 分数排名，涵盖独立显卡、核显和 SoC',
+  [sections.dies]: '制程、面积、晶体管数和完整核心的单元规格',
+}
+
 export default function Hero({
   t,
   english,
@@ -13,17 +19,14 @@ export default function Hero({
   page: Page
   title: string
 }) {
+  const about = topics[page]
   return (
     <section className="hero">
       <HeroArt key={page} page={page} />
       <h1>{title}</h1>
       <p>
-        {page === sections.compare ? (
-          t('最多选择 4 款显卡，比较算力、显存与互联带宽')
-        ) : page === sections.games ? (
-          t('按 3DMark 分数排名，涵盖独立显卡、核显和 SoC')
-        ) : page === sections.dies ? (
-          t('制程、面积、晶体管数和完整核心的单元规格')
+        {about ? (
+          t(about)
         ) : (
           <>
             {!english && '收录 '}

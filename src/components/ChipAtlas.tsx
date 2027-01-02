@@ -5,9 +5,10 @@ import { Button } from './ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { vendorOfArch } from '../catalog/architectures'
 import type { Category } from '../catalog/fields'
+import OptionFacet from './OptionFacet'
 import OptionGroups from './OptionGroups'
 import VendorOptions from './VendorOptions'
-import { Facet, FilterOption, FilterPanel } from './FilterPanel'
+import { FilterPanel } from './FilterPanel'
 import FilterBar from './FilterBar'
 import Toolbar from './Toolbar'
 import Choices from './Choices'
@@ -24,7 +25,8 @@ import { sections } from '../catalog/sections'
 import { modelName } from '../i18n'
 import { RowSlide } from '../lib/motion'
 import { useFilters } from '../lib/useFilters'
-import { flip } from '../lib/utils'
+import { byFigure } from '../lib/order'
+import { without } from '../lib/utils'
 
 const groups = ['vendor', 'arch', 'category'] as const
 type Group = (typeof groups)[number]
@@ -109,14 +111,19 @@ export default function ChipAtlas({
     groups.every(
       (k) => k === skip || !view[k].length || valuesOf(c, k).some((id) => tickedIn(view, k).includes(id)),
     )
+  const facet = <G extends Group>(group: G) => ({
+    t,
+    title: t(titles[group]),
+    ids: optionsOf[group],
+    selected: view[group],
+    change: (ids: OptionIds[G][]) => change({ [group]: ids }),
+    count: (id: OptionIds[G]) =>
+      found.filter((c) => matches(c, group) && valuesOf(c, group).includes(id)).length,
+    labelOf: (id: OptionIds[G]) => t(labels[group][id] ?? id),
+  })
   const { key, asc } = view
-  const rows = found
-    .filter((c) => matches(c))
-    .sort((a, b) => {
-      const x = a.cells[key].value
-      const y = b.cells[key].value
-      return x == null ? Number(y != null) : y == null ? -1 : asc ? x - y : y - x
-    })
+  const order = asc ? 'ascending' : 'descending'
+  const rows = found.filter((c) => matches(c)).sort(byFigure((c) => c.cells[key].value, asc))
   const list = useRef<HTMLElement>(null)
   const count = groups.reduce((n, k) => n + view[k].length, Number(!!query))
   const title = (k: SortKey) => chipFieldTitle(t, sortKeys[k], k)
@@ -152,53 +159,13 @@ export default function ChipAtlas({
         query={view.query}
         search={(next) => change({ query: next })}
       >
-        {groups.map((group) => {
-          const selected = tickedIn(view, group)
-          const total = (id: OptionIds[Group]) =>
-            found.filter((c) => matches(c, group) && valuesOf(c, group).includes(id)).length
-          const ids = optionsOf[group]
-          const option = (id: OptionIds[Group]) => (
-            <FilterOption
-              key={id}
-              label={t(labels[group][id] ?? id)}
-              count={total(id)}
-              checked={selected.includes(id)}
-              pick={() => change({ [group]: flip(selected, id) })}
-            />
-          )
-          return (
-            <Facet
-              t={t}
-              key={group}
-              title={t(titles[group])}
-              picked={selected.map((id) => t(labels[group][id] ?? id))}
-              folded={group === 'arch'}
-            >
-              {group === 'vendor' ? (
-                <VendorOptions
-                  t={t}
-                  ids={optionsOf.vendor}
-                  selected={view.vendor}
-                  change={(vendor) => change({ vendor })}
-                  count={total}
-                  render={option}
-                />
-              ) : group === 'arch' ? (
-                <OptionGroups
-                  ids={optionsOf.arch}
-                  selected={view.arch}
-                  groupOf={vendorOfArch}
-                  lead={view.vendor}
-                  change={(arch) => change({ arch })}
-                  count={total}
-                  render={option}
-                />
-              ) : (
-                ids.map(option)
-              )}
-            </Facet>
-          )
-        })}
+        <OptionFacet {...facet('vendor')} arrange={(list) => <VendorOptions t={t} {...list} />} />
+        <OptionFacet
+          {...facet('arch')}
+          folded
+          arrange={(list) => <OptionGroups {...list} groupOf={vendorOfArch} lead={view.vendor} />}
+        />
+        <OptionFacet {...facet('category')} />
       </FilterPanel>
       <article className="panel" ref={list}>
         <RowSlide list={list} rows={rows} />
@@ -224,8 +191,7 @@ export default function ChipAtlas({
               group,
               title: t(titles[group]),
               labels: view[group].map((id) => t(labels[group][id] ?? id)),
-              remove: (index?: number) =>
-                change({ [group]: index === undefined ? [] : view[group].filter((_, i) => i !== index) }),
+              remove: (index?: number) => change({ [group]: without(tickedIn(view, group), index) }),
             })),
             {
               group: 'query',
@@ -243,7 +209,7 @@ export default function ChipAtlas({
                   <TableHead>{t('GPU 核心')}</TableHead>
                   <TableHead>{t(attributes.process)}</TableHead>
                   {sortIds.map((k) => (
-                    <TableHead key={k} aria-sort={key === k ? (asc ? 'ascending' : 'descending') : undefined}>
+                    <TableHead key={k} aria-sort={key === k ? order : undefined}>
                       {t(sortKeys[k])}
                       <small>{localUnit(t, chipUnit(k)).label}</small>
                     </TableHead>

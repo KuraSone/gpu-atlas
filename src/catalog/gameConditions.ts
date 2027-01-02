@@ -1,10 +1,14 @@
 import benchmarks from '../../data/gaming/benchmarks.json'
+import { without } from '../lib/utils'
 import { headings } from './filters'
-import { extraGroups } from './gameFilters'
+import { gameGroups, type GameGroup } from './gameFilters'
 import { brands, devices } from './games'
-import type { GameView } from './gameView'
+import { pickGame, type GameView } from './gameView'
 
-export const gameHeadings = { ...headings, ...benchmarks.headings }
+export const gameHeadings = { ...headings, ...benchmarks.headings, devices: '设备类型', brands: '品牌' }
+const names: Partial<Record<GameGroup, Record<string, string>>> = { devices, brands }
+/** An option as the filter calls it, before its translation. */
+export const gameOptionName = (group: GameGroup, id: string) => names[group]?.[id] ?? id
 
 /** What the gaming ladder is filtered by, and how to take each condition out. */
 export function conditionsOf(
@@ -12,30 +16,17 @@ export function conditionsOf(
   change: (next: Partial<GameView>) => void,
   t: (text: string) => string,
 ) {
-  const without = <T>(list: T[], index?: number) =>
-    index === undefined ? [] : list.filter((_, i) => i !== index)
   return [
-    {
-      group: 'devices',
-      title: t('设备类型'),
-      labels: view.devices.map((id) => t(devices[id])),
-      remove: (index?: number) => {
-        const rest = without(view.devices, index)
-        change({ devices: rest, power: rest.length && !rest.includes('laptop') ? [] : view.power })
-      },
-    },
-    {
-      group: 'brands',
-      title: t('品牌'),
-      labels: view.brands.map((id) => t(brands[id])),
-      remove: (index?: number) => change({ brands: without(view.brands, index) }),
-    },
-    ...extraGroups.map((group) => ({
-      group,
-      title: t(gameHeadings[group]),
-      labels: view[group].map((id) => t(id)),
-      remove: (index?: number) => change({ [group]: without(view[group], index) }),
-    })),
+    ...gameGroups.map((group) => {
+      const ticked: string[] = view[group]
+      return {
+        group,
+        title: t(gameHeadings[group]),
+        labels: ticked.map((id) => t(gameOptionName(group, id))),
+        remove: (index?: number) =>
+          change(pickGame(view, group, without(ticked, index) as GameView[typeof group])),
+      }
+    }),
     {
       group: 'linked',
       title: '',

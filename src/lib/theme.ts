@@ -47,7 +47,8 @@ paint()
 function nextTheme() {
   // The first click always changes the colours, the third one follows the system again.
   const [other, same] = system.matches ? (['light', 'dark'] as const) : (['dark', 'light'] as const)
-  theme = theme === 'system' ? other : theme === other ? same : 'system'
+  const turn: Theme[] = ['system', other, same]
+  theme = turn[(turn.indexOf(theme) + 1) % turn.length]!
   paint()
   redraw()
   try {

@@ -30,8 +30,8 @@ export const quantities = Object.keys(scales) as Quantity[]
 export const unitsOf = (quantity: Quantity) => Object.keys(scales[quantity])
 export const defaultUnits: Units = { flops: 'TFLOPS', bandwidth: 'GB/s' }
 export function quantityOf(k: Field): Quantity | undefined {
-  if (!Object.hasOwn(catalogMetrics, k)) return undefined
-  return k === 'bandwidth_GBps' ? 'bandwidth' : unit(k) === 'TFLOPS' ? 'flops' : undefined
+  if (k === 'bandwidth_GBps') return 'bandwidth'
+  return Object.hasOwn(catalogMetrics, k) && unit(k) === 'TFLOPS' ? 'flops' : undefined
 }
 const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 const twoDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 })
@@ -93,8 +93,9 @@ const english = texts(translate, (g) => modelName(g.name))
 export const textsFor = (inEnglish: boolean) => (inEnglish ? english : chinese)
 // A bar reads its length, from 0 to 1, in CSS.
 export const barStyle = (ratio: number) => ({ '--ratio': ratio }) as CSSProperties
-const digitsIn = (value: string) =>
-  [...value].reduce((n, c) => n + (c === '%' ? 1.5 : /[.,]/.test(c) ? 0.5 : 1), 0)
+// How much of a digit these take.
+const widths: Partial<Record<string, number>> = { '%': 1.5, '.': 0.5, ',': 0.5 }
+const digitsIn = (value: string) => [...value].reduce((n, c) => n + (widths[c] ?? 1), 0)
 /** How long the longest bar of a list can be, when every bar has its value behind it. */
 export function valueRoom(rows: { value: string; ratio: number }[]) {
   // The longest bar for each length of a value. A shorter one has more room behind it.

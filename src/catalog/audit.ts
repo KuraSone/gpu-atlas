@@ -76,23 +76,21 @@ function irrelevant(g: GPU, k: Field) {
   if (g.state[k] === Status.not_applicable) return say('audit.notApplicable')
   return ''
 }
+const dieUnits: ByField<string> = { die: ' mm²', transistors: ' B' }
 // List the figure of every die used under one model name.
 function dieList(g: GPU, k: Field) {
-  const row = (c: string) => {
-    const value = chips[c]?.[k as 'process' | 'die' | 'transistors']?.value
-    return value == null ? '' : c + ' ' + value + (k === 'die' ? ' mm²' : k === 'transistors' ? ' B' : '')
-  }
-  const rows = g.codenames.map(row).filter(Boolean)
+  const rows = g.codenames.flatMap((code) => {
+    const value = chips[code]?.[k as 'process' | 'die' | 'transistors']?.value
+    return value == null ? [] : code + ' ' + value + (dieUnits[k] ?? '')
+  })
   return rows.length ? say('audit.dieList', rows.join(' / ')) : ''
 }
 function requirement(g: GPU, k: Field): string {
   if (isIntegrated(g)) return handheldGap(g, k)
-  if (!isNvidia(g))
-    return g.form === Form.console
-      ? k === 'power_w'
-        ? say('audit.consolePower')
-        : say('audit.missing')
-      : vendorGap(g, k)
+  if (!isNvidia(g)) {
+    if (g.form !== Form.console) return vendorGap(g, k)
+    return say(k === 'power_w' ? 'audit.consolePower' : 'audit.missing')
+  }
   const legacy = legacyFinding(g, k)
   if (legacy) return legacy
   const exception = ruleReason(exceptions, g, k)
@@ -127,12 +125,10 @@ function calculation(g: GPU, k: Field) {
   if (g.calculations?.[k]) return g.calculations[k]
   if (isModded(g)) {
     if (k === 'power_w') return g.form === Form.PCIe ? say('audit.sxmPower') : say('audit.mobilePower')
-    if (k === 'bandwidth_GBps')
-      return g.form === Form.PCIe
-        ? say('audit.sxmBandwidth')
-        : inGroup(g, 'modifiedWorkstation')
-          ? say('audit.a2000Bandwidth')
-          : say('audit.mobileBandwidth')
+    if (k === 'bandwidth_GBps') {
+      if (g.form === Form.PCIe) return say('audit.sxmBandwidth')
+      return say(inGroup(g, 'modifiedWorkstation') ? 'audit.a2000Bandwidth' : 'audit.mobileBandwidth')
+    }
     if (k.endsWith('_sparse')) return say('audit.modifiedSparse')
     return g.notes!
   }

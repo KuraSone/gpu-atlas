@@ -58,8 +58,10 @@ await withModules(async (load) => {
     'outputs/gpu-atlas.json',
     JSON.stringify(
       gpus,
-      (key, value) =>
-        key === 'missing' ? undefined : typeof value === 'string' ? chineseText(value) : value,
+      (key, value) => {
+        if (key === 'missing') return undefined
+        return typeof value === 'string' ? chineseText(value) : value
+      },
       2,
     ) + '\n',
   )

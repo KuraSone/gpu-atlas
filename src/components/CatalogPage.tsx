@@ -9,7 +9,7 @@ import { sections, type Page } from '../catalog/sections'
 import type { Row } from '../catalog/sameFigure'
 import type { useCatalog } from '../catalog/useCatalog'
 import CatalogFilters from './CatalogFilters'
-import { catalogImage } from './catalogImage'
+import { ladderImage, libraryImage } from './catalogImage'
 import { RankingRow, SpecRow } from './CatalogRows'
 import Choices from './Choices'
 import UnitChoice, { type PickUnit } from './UnitChoice'
@@ -23,8 +23,10 @@ import { Table, TableBody, TableHead, TableHeader, TableRow } from './ui/table'
 
 function hintOf(format: NonNullable<ReturnType<typeof countedIn>>, t: (text: string) => string) {
   const { input, vector, accumulators } = format
-  const text = vector ? '<1> 向量运算' : accumulators.length ? '稠密 <1> · <2> 累加' : '稠密 <1>'
-  return t(text).replace('<1>', input).replace('<2>', accumulators.join(' / '))
+  if (vector) return t('<1> 向量运算').replace('<1>', input)
+  return t(accumulators.length ? '稠密 <1> · <2> 累加' : '稠密 <1>')
+    .replace('<1>', input)
+    .replace('<2>', accumulators.join(' / '))
 }
 
 type Labels = Partial<Record<string, string>>
@@ -102,10 +104,8 @@ export default function CatalogPage({
   })
   // Ticked cards count even when a filter leaves them out now.
   const shareTicked = (ids: string[]) => {
-    const rows = catalog.rowsOf(ids)
-    const max = Math.max(0, ...rows.map(({ g }) => figure(g)))
-    const title = t(at(display.titles, page))
-    return catalogImage({ rows, max, ranking, title, metric, baseLabel, specs, english, measure })
+    const picture = { rows: catalog.rowsOf(ids), title: t(at(display.titles, page)), english, measure }
+    return ranking ? ladderImage({ ...picture, metric, baseLabel }) : libraryImage({ ...picture, specs })
   }
   if (fullscreen)
     return (

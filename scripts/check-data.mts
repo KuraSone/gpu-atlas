@@ -194,9 +194,9 @@ for (const [name, { ratios, aiTops }] of Object.entries(architectures))
     const dense = at(nvidia.sparse as Record<string, string>, top.field) as Metric
     assert(ratios?.[own as RateClass][dense], name + ' has no ratio for its AI TOPS')
     // What professional cards count is also written where AI TOPS are filled in.
-    if (own === 'professional')
-      for (const row of tensor.derivedTops)
-        if (row.architectures.includes(name)) assert.equal(row.input, top.field, name + ' AI TOPS')
+    const rows = own === 'professional' ? tensor.derivedTops : []
+    for (const row of rows.filter(({ architectures }) => architectures.includes(name)))
+      assert.equal(row.input, top.field, name + ' AI TOPS')
   }
 assert(Object.hasOwn(tests, read('gaming/benchmarks').crossPlatform))
 assert.equal(powerBands.length, powerLimits.length + 2)

@@ -1,3 +1,4 @@
+import { groupBy } from '../lib/groupBy'
 import type { GPU } from './baseCards'
 
 // A larger memory also takes some power and money, and can come out on another day.
@@ -15,10 +16,6 @@ const restOf = (g: GPU) =>
 
 /** Gives the cards that only differ in the size of their memory the id of the first one. */
 export function nameMemoryVersions(gpus: GPU[]) {
-  const alike = new Map<string, GPU[]>()
-  for (const g of gpus) {
-    const key = restOf(g)
-    alike.set(key, [...(alike.get(key) ?? []), g])
-  }
-  for (const cards of alike.values()) if (cards.length > 1) for (const g of cards) g.versionOf = cards[0]!.id
+  for (const cards of groupBy(gpus, restOf).values())
+    if (cards.length > 1) for (const g of cards) g.versionOf = cards[0]!.id
 }

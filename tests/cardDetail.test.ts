@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import { gpus } from '../src/catalog/assemble'
 import { emptyFilters } from '../src/catalog/filters'
-import { filterCatalog } from '../src/catalog/useCatalog'
+import { filterCatalog } from '../src/catalog/filterCatalog'
 
 const sizeOf = ({ mem }: { mem: string }) => mem.split(' ').slice(0, 2).join(' ')
 

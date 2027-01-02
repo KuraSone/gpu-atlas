@@ -1,6 +1,7 @@
 import type { Field } from './fields'
 import type { ListedGPU } from './data'
 import { unit } from './fields'
+import { groupBy } from '../lib/groupBy'
 import { formatRounded } from '../lib/round'
 
 /** One row of a list: the cards that share its figure. The first one stands for all of them. */
@@ -24,26 +25,17 @@ export function sharedDetail(cards: ListedGPU[]) {
 export function sameFigure(gpus: ListedGPU[], metric: Field) {
   const alike = new Map<ListedGPU, ListedGPU[]>()
   if (unit(metric) !== 'TFLOPS') return alike
-  const named = new Map<string, ListedGPU[]>()
-  for (const g of gpus) {
-    const figure = g.values[metric]
-    if (figure == null) continue
-    const key = g.name + ' ' + formatRounded(figure)
-    named.set(key, [...(named.get(key) ?? []), g])
-  }
+  const named = groupBy(
+    gpus.filter((g) => g.values[metric] != null),
+    (g) => g.name + ' ' + formatRounded(g.values[metric]!),
+  )
   for (const cards of named.values()) if (cards.length > 1) for (const g of cards) alike.set(g, cards)
   return alike
 }
 
 /** Puts the cards of one figure into one row, at the place of the first. */
 export function mergeRows(cards: ListedGPU[], alike: ReturnType<typeof sameFigure>): Row[] {
-  const rows = new Map<ListedGPU, ListedGPU[]>()
-  for (const g of cards) {
-    const lead = alike.get(g)?.[0] ?? g
-    const row = rows.get(lead)
-    if (row) row.push(g)
-    else rows.set(lead, [g])
-  }
+  const rows = groupBy(cards, (g) => alike.get(g)?.[0] ?? g)
   return [...rows.values()].map((row) => {
     if (row.length === 1) return { g: row[0]!, cards: row, detail: row[0]!.detail }
     const inOrder = alike.get(row[0]!)!.filter((g) => row.includes(g))

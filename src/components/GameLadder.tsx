@@ -1,29 +1,26 @@
-import { cn, wrapAfterDots } from '../lib/utils'
 import display from '../../data/catalog/display.json'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react'
-import { Check, EyeOff } from 'lucide-react'
+import { EyeOff } from 'lucide-react'
 import { gpus } from '../catalog/data'
-import { gameValues } from '../catalog/gameFilters'
-import { brands, devices, scores, testFamilies, tests, type Score, type Test } from '../catalog/games'
+import { brands, scores, tests, type Score, type Test } from '../catalog/games'
 import { conditionsOf } from '../catalog/gameConditions'
 import { filterScores, firstGameView, openTest, switchTest, type GameView } from '../catalog/gameView'
 import { sections } from '../catalog/sections'
 import { chosenIds, keepShown, type Shown } from '../catalog/shown'
-import { modelName } from '../i18n'
 import { baseAction, type CardAction } from '../lib/dialog'
 import { ranksOf } from '../lib/ranks'
 import { save } from '../lib/stored'
 import { useFilters } from '../lib/useFilters'
 import { useChoice } from '../lib/useChoice'
-import { openRow, Rank } from './CatalogRows'
-import Choices from './Choices'
 import { gameImage } from './gameImage'
 import FullscreenLadder from './FullscreenLadder'
 import LadderFrame, { type ListPageProps } from './LadderFrame'
 import GameFilters from './GameFilters'
 import GradualRows from './GradualRows'
-import Bar from './Bar'
+import { TestTabs, TestVariants } from './GameTests'
+import GameRow from './GameRow'
+import { gameTexts } from './gameTexts'
 import { formatCount, formatPercent, valueRoom } from './gpuDisplay'
 import ScoreSources from './ScoreSources'
 import ScoreDialog from './ScoreDialog'
@@ -48,15 +45,13 @@ export default function GameLadder({
   useEffect(() => save('visits', 'games', view.shown), [view.shown])
   useEffect(() => save('visits', 'gameBase', view.base), [view.base])
   useEffect(() => save('tab', 'test', view.test), [view.test])
-  const change = (next: Partial<GameView>) => setView((prev = firstGameView) => ({ ...prev, ...next }))
-  const nameOf = (s: Score) => (english ? modelName(s.name) : s.name)
-  const memoryName = (s: Score) => (s.gpu ? gameValues.memory(s) : t('未注明显存'))
-  // A name on its own tells the size of the memory where another card has the same name.
-  const fullNameOf = (s: Score) =>
-    scores.some((x) => x.name === s.name && x.device === s.device && x.card !== s.card && x.model !== s.model)
-      ? [nameOf(s), t(gameValues.memory(s))].filter(Boolean).join(' ')
-      : nameOf(s)
-  const pickTest = (test: Test) => setView((prev = firstGameView) => switchTest(prev, test))
+  const update = useCallback(
+    (next: (prev: GameView) => GameView) => setView((prev = firstGameView) => next(prev)),
+    [setView],
+  )
+  const change = (next: Partial<GameView>) => update((prev) => ({ ...prev, ...next }))
+  const { nameOf, summary, fullNameOf, label, subtitlesIn, tooltip, scoresOf } = gameTexts(t, english)
+  const testing = { test: view.test, pick: (test: Test) => update((prev) => switchTest(prev, test)) }
   const filtered = filterScores(view, t)
   const { pool, found, matches } = filtered
   const allRanked = found.filter((s) => matches(s)).sort((a, b) => b.score - a.score)
@@ -64,14 +59,19 @@ export default function GameLadder({
   // A test may lack a chosen card. Its name then comes from another test.
   const cardOf = (id: string) => pool.find((s) => s.card === id) ?? scores.find((s) => s.card === id)
   const setShown = useCallback(
-    (next: (prev: Shown) => Shown) =>
-      setView((prev = firstGameView) => ({ ...prev, shown: next(prev.shown) })),
-    [setView],
+    (next: (prev: Shown) => Shown) => update((prev) => ({ ...prev, shown: next(prev.shown) })),
+    [update],
   )
-  const choice = useChoice('gameTicks', sections.games, shown, setShown, (id) => !!cardOf(id))
+  const choice = useChoice({
+    key: 'gameTicks',
+    place: sections.games,
+    shown,
+    setShown,
+    exists: (id) => !!cardOf(id),
+  })
   const { ids } = choice.selection
   const reset = () => {
-    setView((prev = firstGameView) => ({ ...openTest(prev.test), base: prev.base }))
+    update((prev) => ({ ...openTest(prev.test), base: prev.base }))
     choice.selection.set([])
   }
   const ranked = keepShown(allRanked, shown, (s) => s.card)
@@ -81,10 +81,9 @@ export default function GameLadder({
   const amount = (score: number) => (relative ? (score / base.score) * 100 : score)
   const fmt = (s: Score) => (relative ? formatPercent : formatCount)(amount(s.score))
   const chosen = chosenIds(shown).map((id) => cardOf(id)!)
-  const detailOf = (s: Score) => (s.cores ? t('<1> 核 GPU').replace('<1>', s.cores) : s.detail)
   const chosenItems = chosen.map((s) => ({
     id: s.card,
-    label: [fullNameOf(s), detailOf(s)].filter(Boolean).join(' · '),
+    label: label(s),
     absent: !listed.has(s.card),
   }))
   const sources = [
@@ -93,19 +92,7 @@ export default function GameLadder({
   const top = ranked[0]?.score ?? 1
   const rankOf = ranksOf(ranked.map((s) => s.score))
   const rows = view.asc ? ranked.toReversed() : ranked
-  // The memory, or the architecture of a chip without its own. A power limit or the GPU cores are added, because one chip is ranked once for each.
-  const summary = (s: Score) =>
-    [t(gameValues.memory(s) || gameValues.arch(s)), detailOf(s)].filter(Boolean).join(' · ')
-  const rowKey = (s: Score) => s.name + ' ' + summary(s)
-  const seen = new Map<string, number>()
-  for (const s of rows) seen.set(rowKey(s), (seen.get(rowKey(s)) ?? 0) + 1)
-  // Rows that would look the same also name the exact chip. Notes warn about unusual scores.
-  const subtitle = (s: Score) =>
-    [summary(s), seen.get(rowKey(s))! > 1 ? s.chip : '', t(s.note)].filter(Boolean).join(' · ')
-  const tooltip = (s: Score) =>
-    [nameOf(s), t(devices[s.device]), subtitle(s), s.source.author + ' ' + s.source.charts.slice(0, 7)].join(
-      ' · ',
-    )
+  const subtitle = subtitlesIn(rows)
   const baseChip = base && {
     name: fullNameOf(base),
     detail: summary(base),
@@ -117,13 +104,6 @@ export default function GameLadder({
     { label: '隐藏', icon: EyeOff, run: () => choice.hide(s.card) },
     baseAction(s.card === view.base, () => change({ base: s.card === view.base ? '' : s.card })),
   ]
-  /** Every score of the card, with the sizes of the memory where they differ. */
-  const scoresOf = (s: Score) => {
-    const all = s.versions ?? [s]
-    const differ = new Set(all.map(memoryName)).size > 1
-    const texts = all.map((v) => (differ ? memoryName(v) + ' ' : '') + formatCount(v.score))
-    return tests[s.test] + ' · ' + texts.join(' / ')
-  }
   const rowOf = (s: Score) =>
     s.versions && {
       cards: gpus.filter((g) => g === s.gpu || (g.versionOf && g.versionOf === s.gpu?.versionOf)),
@@ -139,15 +119,6 @@ export default function GameLadder({
       actions={actionsOf(bare)}
       t={t}
       close={() => setBare(undefined)}
-    />
-  )
-  const openFamily = testFamilies.find((f) => f.variants.some((v) => v.id === view.test))!
-  const variants = openFamily.variants.length > 1 && (
-    <Choices
-      className="variants"
-      options={openFamily.variants.map(({ id, api }) => ({ id, label: api }))}
-      value={view.test}
-      pick={pickTest}
     />
   )
   const measure = t(view.test === benchmarks.crossPlatform ? '分数' : '图形分')
@@ -167,6 +138,16 @@ export default function GameLadder({
       t,
     })
   }
+  const items = rows.map((s) => ({
+    id: s.id,
+    rank: rankOf(s.score),
+    name: nameOf(s),
+    detail: subtitle(s),
+    value: fmt(s),
+    ratio: s.score / top,
+    group: s.brand,
+    score: s,
+  }))
   const conditions = conditionsOf(view, change, t)
   const listView = JSON.stringify({ ...view, shown: shown.mode === 'only', base: undefined })
   if (fullscreen)
@@ -176,16 +157,7 @@ export default function GameLadder({
           {...fullscreen}
           title={tests[view.test]}
           unit={'3DMark ' + (baseLabel || measure)}
-          items={rows.map((s) => ({
-            id: s.id,
-            rank: rankOf(s.score),
-            name: nameOf(s),
-            detail: subtitle(s),
-            value: fmt(s),
-            ratio: s.score / top,
-            group: s.brand,
-            onClick: () => openCard(s),
-          }))}
+          items={items.map((item) => ({ ...item, onClick: () => openCard(item.score) }))}
           top={amount(top)}
           percent={relative}
           view={listView}
@@ -218,15 +190,8 @@ export default function GameLadder({
         asc={view.asc}
         sort={(asc) => change({ asc })}
         onFullscreen={toggleFullscreen}
-        tools={variants}
-        tabs={
-          <Choices
-            className="metrics tests"
-            options={testFamilies.map(({ name }) => ({ id: name, label: name }))}
-            value={openFamily.name}
-            pick={(name) => pickTest(testFamilies.find((f) => f.name === name)!.variants[0]!.id)}
-          />
-        }
+        tools={<TestVariants {...testing} />}
+        tabs={<TestTabs {...testing} />}
         conditions={conditions}
         base={baseChip}
         rows={rows}
@@ -238,7 +203,7 @@ export default function GameLadder({
         comparable={(ids) => [...new Set(ids.flatMap((id) => cardOf(id)?.gpu ?? []))]}
         compare={compareCards}
         share={shareTicked}
-        style={valueRoom(rows.map((s) => ({ value: fmt(s), ratio: s.score / top })))}
+        style={valueRoom(items)}
       >
         <div className="row headings game-row">
           <span>{t('排名')}</span>
@@ -249,40 +214,19 @@ export default function GameLadder({
         </div>
         <GradualRows
           rest="div"
-          rows={rows}
+          rows={items}
           view={listView}
-          rowKey={(s) => s.id}
-          render={(s) => {
-            const detail = subtitle(s)
-            const title = tooltip(s)
-            const ticked = ids?.has(s.card)
-            return (
-              <div
-                className={cn('row item ranking-row game-row opens', ticked && 'ticked')}
-                onClick={openRow(() => press(s))}
-              >
-                <Rank rank={rankOf(s.score)} ticked={ticked} />
-                <button
-                  className="name"
-                  title={title + (s.gpu ? ' · ' + t('查看规格') : '')}
-                  aria-pressed={ticked}
-                  onClick={() => press(s)}
-                >
-                  <b>
-                    {nameOf(s)}
-                    {s.gpu && picked.includes(s.gpu) && (
-                      <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />
-                    )}
-                  </b>
-                  {detail && <small>{wrapAfterDots(detail)}</small>}
-                </button>
-                <div className="chart">
-                  <Bar tone={s.brand} ratio={s.score / top} />
-                  <strong>{fmt(s)}</strong>
-                </div>
-              </div>
-            )
-          }}
+          rowKey={(item) => item.id}
+          render={({ score: s, ...item }) => (
+            <GameRow
+              item={item}
+              title={tooltip(s, item.detail)}
+              ticked={ids?.has(s.card)}
+              picked={!!s.gpu && picked.includes(s.gpu)}
+              press={() => press(s)}
+              t={t}
+            />
+          )}
         />
         <ScoreSources sources={sources} t={t} />
       </LadderFrame>

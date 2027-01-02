@@ -33,6 +33,11 @@ type TopRule = CardMatch & {
   requireTensor?: boolean
 }
 const derivedTops = data.derivedTops as TopRule[]
+/** The document that shows a card without tensor cores. */
+function noTensorSource({ arch, category }: GPU) {
+  if (architecture(arch).lacks?.includes('tensor')) return resolveSource(nvidiaRules.noTensorSource)
+  return category === 'consumer' ? compare : sources.quadroMobile
+}
 function noBridge(g: GPU): string | undefined {
   if (noLink[g.id]) return noLink[g.id]
   const chip = g.codenames[0]
@@ -50,7 +55,7 @@ function noBridge(g: GPU): string | undefined {
 
 export function tensorSpecs(g: GPU) {
   if (isModded(g) || g.form === Form.console || !isNvidia(g)) return g
-  const { values: v, state, evidence, arch, category } = g
+  const { values: v, state, evidence, category } = g
   function rate(k: Field, n: number, url: string | undefined, why?: string, refs: string[] = []) {
     if (n > 0 && url)
       writeSpec(g, k, {
@@ -79,11 +84,7 @@ export function tensorSpecs(g: GPU) {
     if (url) na('nvlink', url)
   }
   if (lacksTensor(g)) {
-    const source = architecture(arch).lacks?.includes('tensor')
-      ? resolveSource(nvidiaRules.noTensorSource)
-      : category === 'consumer'
-        ? compare
-        : sources.quadroMobile
+    const source = noTensorSource(g)
     for (const k of ['ai_tops', 'tensor', 'vendor_tensor'] as const) na(k, source)
   }
   if (data.uncertainIds.includes(g.id)) {

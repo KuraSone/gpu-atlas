@@ -167,7 +167,9 @@
           "desktop",
           "workstation-desktop"
         ],
-        "version": "standard"
+        "version": [
+          "standard"
+        ]
       },
       "architectures": [
         "Blackwell Ultra",

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium, type Browser, type Page } from '@playwright/test'
 import { launchOptions } from './browser.mts'
 import { preview } from 'vite'
+import { groupBy } from '../src/lib/groupBy.ts'
 import { openPage, still } from '../tests/ui/site.ts'
 
 type Style = Record<string, string>
@@ -120,8 +121,8 @@ if (!existsSync(file) || process.argv.includes('--reset')) {
   console.log('Saved ' + Object.keys(result).length + ' states to ' + file)
 } else {
   const before: typeof result = JSON.parse(readFileSync(file, 'utf8'))
-  const changes = new Map<string, string[]>()
-  const note = (text: string, state: string) => changes.set(text, [...(changes.get(text) ?? []), state])
+  const changes: { text: string; state: string }[] = []
+  const note = (text: string, state: string) => changes.push({ text, state })
   for (const [state, rows] of Object.entries(before)) {
     const now = result[state] ?? []
     if (now.length !== rows.length) note(rows.length + ' elements became ' + now.length, state)
@@ -134,8 +135,9 @@ if (!existsSync(file) || process.argv.includes('--reset')) {
           note(name + ' ' + key + ': ' + style[key] + ' became ' + now[i][2][key], state)
     })
   }
-  for (const [text, states] of [...changes].slice(0, 40))
-    console.log(text + ' (' + states[0] + ', ' + states.length + '×)')
-  console.log(changes.size + ' changes')
-  if (changes.size) process.exit(1)
+  const kinds = [...groupBy(changes, ({ text }) => text)]
+  for (const [text, found] of kinds.slice(0, 40))
+    console.log(text + ' (' + found[0]!.state + ', ' + found.length + '×)')
+  console.log(kinds.length + ' changes')
+  if (kinds.length) process.exit(1)
 }

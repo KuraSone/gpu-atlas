@@ -27,8 +27,7 @@ export function spring(response: number, damping = 1, velocity = 0): Spring {
   const count = Math.ceil(seconds * 60)
   // A spring never quite arrives. Spread over the whole time, what is missing does not show as a leap at the end.
   const missing = left(seconds)
-  const points = Array.from({ length: count + 1 }, (_, i) =>
-    i === 0 ? 0 : i === count ? 1 : +(1 - left((seconds * i) / count) + (missing * i) / count).toFixed(5),
-  )
+  const between = Array.from({ length: count - 1 }, (_, i) => (i + 1) / count)
+  const points = [0, ...between.map((part) => +(1 - left(seconds * part) + missing * part).toFixed(5)), 1]
   return { speedAt, duration, easing: `linear(${points.join(', ')})` }
 }

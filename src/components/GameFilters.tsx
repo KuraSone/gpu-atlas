@@ -1,14 +1,16 @@
 import benchmarks from '../../data/gaming/benchmarks.json'
-import { gameHeadings } from '../catalog/gameConditions'
 import { gameVendorLabels, gameVendorOf } from '../catalog/gameArchitecture'
-import { extraGroups, gameFilterValues, gameOptions } from '../catalog/gameFilters'
-import { brands, brandsIn, devices, devicesIn, type Device } from '../catalog/games'
-import type { Filtered, GameView } from '../catalog/gameView'
-import { flip } from '../lib/utils'
+import { gameHeadings, gameOptionName } from '../catalog/gameConditions'
+import { gameFilterValues, gameGroups, gameOptions, type GameGroup } from '../catalog/gameFilters'
+import { brandsIn, devicesIn } from '../catalog/games'
+import { hasLaptops, pickGame, type Filtered, type GameView } from '../catalog/gameView'
+import { groupBy } from '../lib/groupBy'
+import { mapValues } from '../lib/keys'
 import { ArchitectureOption } from './ArchitectureFilter'
+import { FilterOption, FilterPanel } from './FilterPanel'
+import OptionFacet from './OptionFacet'
 import OptionGroups from './OptionGroups'
 import VendorOptions from './VendorOptions'
-import { Facet, FilterOption, FilterPanel } from './FilterPanel'
 
 export default function GameFilters({
   view,
@@ -31,55 +33,27 @@ export default function GameFilters({
   expand: (open: boolean) => void
   total: number
 }) {
-  const mergeSeries = view.test !== benchmarks.crossPlatform
   const count =
-    view.devices.length +
-    view.brands.length +
-    Number(!!view.query.trim()) +
-    Number(view.linked) +
-    extraGroups.reduce((n, k) => n + view[k].length, 0)
-  const pickDevice = (id: Device) => {
-    const devices = flip(view.devices, id)
-    change({ devices, power: devices.length && !devices.includes('laptop') ? [] : view.power })
+    gameGroups.reduce((n, k) => n + view[k].length, 0) + Number(!!view.query.trim()) + Number(view.linked)
+  const facet = <G extends GameGroup>(group: G, ids: string[]) => {
+    const values = found.filter((s) => matches(s, group)).flatMap((s) => gameFilterValues(s, group))
+    const totals = groupBy(values, (id) => id)
+    return {
+      t,
+      title: t(gameHeadings[group]),
+      ids,
+      selected: view[group] as string[],
+      change: (ids: string[]) => change(pickGame(view, group, ids as GameView[G])),
+      count: (id: string) => totals.get(id)?.length ?? 0,
+      labelOf: (id: string) => t(gameOptionName(group, id)),
+    }
   }
-  const facet = <T extends string>(
-    title: string,
-    ids: T[],
-    labels: Record<T, string>,
-    selected: T[],
-    pick: (id: T) => void,
-    total: (id: T) => number,
-    dots = false,
-    folded = false,
-    pickMany?: (ids: T[]) => void,
-  ) => {
-    const option = (id: T) => (
-      <FilterOption
-        key={id}
-        label={t(labels[id])}
-        count={total(id)}
-        checked={selected.includes(id)}
-        pick={() => pick(id)}
-        dot={dots ? id : undefined}
-      />
-    )
-    return (
-      <Facet t={t} title={t(title)} picked={selected.map((id) => t(labels[id]))} folded={folded}>
-        {pickMany ? (
-          <VendorOptions
-            t={t}
-            ids={ids}
-            selected={selected}
-            change={pickMany}
-            count={total}
-            render={option}
-          />
-        ) : (
-          ids.map(option)
-        )}
-      </Facet>
-    )
-  }
+  const archs = gameOptions(pool, 'arch')
+  // The phones, tablets and computers of the cross-platform test have no common series.
+  const plain = (['series', 'memory', 'power'] as const).filter((group) => {
+    if (group === 'series') return view.test === benchmarks.crossPlatform
+    return group !== 'power' || hasLaptops(view)
+  })
   return (
     <FilterPanel
       id="game-filters"
@@ -102,79 +76,32 @@ export default function GameFilters({
           pick={() => change({ linked: !view.linked })}
         />
       )}
-      {facet(
-        '设备类型',
-        devicesIn(view.test),
-        devices,
-        view.devices,
-        pickDevice,
-        (id) => found.filter((s) => s.device === id && matches(s, 'devices')).length,
-      )}
-      {facet(
-        '品牌',
-        brandsIn(view.test),
-        brands,
-        view.brands,
-        (id) => change({ brands: flip(view.brands, id) }),
-        (id) => found.filter((s) => s.brand === id && matches(s, 'brands')).length,
-        true,
-        false,
-        (brands) => change({ brands }),
-      )}
-      {extraGroups.map((k) => {
-        if (k === 'series' && mergeSeries) return null
-        if (k === 'power' && view.devices.length && !view.devices.includes('laptop')) return null
-        const candidates = found.filter((s) => matches(s, k))
-        const totals = new Map<string, number>()
-        for (const s of candidates) {
-          for (const id of gameFilterValues(s, k)) {
-            totals.set(id, (totals.get(id) ?? 0) + 1)
+      <OptionFacet {...facet('devices', devicesIn(view.test))} />
+      <OptionFacet
+        {...facet('brands', brandsIn(view.test))}
+        dots
+        arrange={(list) => <VendorOptions t={t} {...list} />}
+      />
+      {archs.length > 0 && (
+        <OptionFacet
+          {...facet('arch', archs)}
+          folded
+          arrange={(list) => (
+            <OptionGroups
+              {...list}
+              lead={view.brands}
+              labels={mapValues(gameVendorLabels, t)}
+              groupOf={gameVendorOf}
+            />
+          )}
+          option={(id, state) =>
+            gameVendorOf(id) && <ArchitectureOption key={id} arch={id} t={t} {...state} />
           }
-        }
-        const ids = gameOptions(pool, k)
-        if (!ids.length) return null
-        if (k === 'arch')
-          return (
-            <Facet t={t} key={k} title={t(gameHeadings.arch)} picked={view.arch.map((id) => t(id))} folded>
-              <OptionGroups
-                ids={ids}
-                selected={view.arch}
-                lead={view.brands}
-                change={(arch) => change({ arch })}
-                count={(id) => totals.get(id) ?? 0}
-                labels={Object.fromEntries(
-                  Object.entries(gameVendorLabels).map(([id, label]) => [id, t(label)]),
-                )}
-                groupOf={gameVendorOf}
-                render={(id) => {
-                  const props = {
-                    checked: view.arch.includes(id),
-                    pick: () => change({ arch: flip(view.arch, id) }),
-                    count: totals.get(id) ?? 0,
-                  }
-                  return gameVendorOf(id) ? (
-                    <ArchitectureOption key={id} arch={id} t={t} {...props} />
-                  ) : (
-                    <FilterOption key={id} label={t(id)} {...props} />
-                  )
-                }}
-              />
-            </Facet>
-          )
-        return (
-          <div key={k}>
-            {facet(
-              gameHeadings[k],
-              ids,
-              Object.fromEntries(ids.map((id) => [id, id])),
-              view[k],
-              (id) => change({ [k]: flip(view[k], id) }),
-              (id) => totals.get(id) ?? 0,
-              false,
-              true,
-            )}
-          </div>
-        )
+        />
+      )}
+      {plain.map((group) => {
+        const ids = gameOptions(pool, group)
+        return ids.length > 0 && <OptionFacet key={group} {...facet(group, ids)} folded />
       })}
     </FilterPanel>
   )

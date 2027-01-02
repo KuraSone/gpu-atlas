@@ -1,13 +1,12 @@
 import { Status } from '../catalog/status'
 import display from '../../data/catalog/display.json'
-import { Badge } from './ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { configKeys, enabledShaders, fieldLabel, type Chip } from '../catalog/chipCatalog'
-import { classifySource, sourceCategoryLabels } from '../catalog/sourceCategories'
+import { classifySource } from '../catalog/sourceCategories'
 import { vendorLabels } from '../catalog/vendors'
 import { attributes, type ListedGPU } from '../catalog/data'
-import { SourceList, SourceRefs } from './Sources'
+import { CategoryTag, SourceList, SourceRefs } from './Sources'
 import { ChipValue, chipFieldTitle } from './chipDisplay'
 
 export default function ChipDialog({
@@ -39,16 +38,13 @@ export default function ChipDialog({
   const refs = (urls: string[]) => <SourceRefs urls={urls} among={sources} />
   const text = (label: string, field?: { value: string; status: Status; sources: string[] }) => {
     if (!field) return null
-    const category = classifySource(field)
     return (
       <TableRow>
         <TableCell>{t(label)}</TableCell>
         <TableCell>
           {field.value}
           {field.status === Status.reference && <sup title={t('第三方参考')}>†</sup>}
-          {category && (
-            <Badge className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</Badge>
-          )}
+          <CategoryTag category={classifySource(field)} t={t} />
           {refs(field.sources)}
         </TableCell>
       </TableRow>
@@ -77,11 +73,7 @@ export default function ChipDialog({
                     <TableCell>{chipFieldTitle(t, fieldLabel(chip, k), k)}</TableCell>
                     <TableCell>
                       <ChipValue field={k} cell={cells[k]} t={t} withReason>
-                        {cells[k].sourceCategory && (
-                          <Badge className={'source-tag ' + cells[k].sourceCategory}>
-                            {t(sourceCategoryLabels[cells[k].sourceCategory])}
-                          </Badge>
-                        )}
+                        <CategoryTag category={cells[k].sourceCategory} t={t} />
                         {k !== 'density' && refs(cells[k].sources)}
                       </ChipValue>
                     </TableCell>

@@ -1,7 +1,14 @@
 import { at } from '../lib/at'
 import { modelName } from '../i18n'
 import { load } from '../lib/stored'
-import { extraGroups, gameFilterValues, gameValues, seriesOf, type ExtraGroup } from './gameFilters'
+import {
+  gameFilterValues,
+  gameGroups,
+  gameValues,
+  seriesOf,
+  type ExtraGroup,
+  type GameGroup,
+} from './gameFilters'
 import {
   brands,
   brandsIn,
@@ -28,6 +35,14 @@ export type GameView = {
   /** The card that counts as 100%, or nothing. */
   base: string
 } & Record<ExtraGroup, string[]>
+
+/** Ticks these options of a group, and no others. Only laptops have a power limit to filter by. */
+export function pickGame<G extends GameGroup>(view: GameView, group: G, ids: GameView[G]): Partial<GameView> {
+  const next = { [group]: ids }
+  return hasLaptops({ ...view, ...next }) ? next : { ...next, power: [] }
+}
+/** No device filter already means every device. */
+export const hasLaptops = ({ devices }: GameView) => !devices.length || devices.includes('laptop')
 
 /** A test with its default filters. */
 export const openTest = (test: Test): GameView => ({
@@ -104,11 +119,10 @@ export function filterScores(view: GameView, t: (text: string) => string) {
       ).includes(query),
   )
   // Each facet counts matches under all other active filters.
-  const matches = (s: Score, skip?: ExtraGroup | 'devices' | 'brands') =>
-    (skip === 'devices' || !view.devices.length || view.devices.includes(s.device)) &&
-    (skip === 'brands' || !view.brands.length || view.brands.includes(s.brand)) &&
-    extraGroups.every(
-      (k) => k === skip || !view[k].length || gameFilterValues(s, k).some((v) => view[k].includes(v)),
-    )
+  const matches = (s: Score, skip?: GameGroup) =>
+    gameGroups.every((k) => {
+      const ticked: string[] = view[k]
+      return k === skip || !ticked.length || gameFilterValues(s, k).some((v) => ticked.includes(v))
+    })
   return { pool, found, matches }
 }

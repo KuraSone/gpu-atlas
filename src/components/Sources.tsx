@@ -1,5 +1,14 @@
 import { ExternalLink } from 'lucide-react'
-import { classifyUrl, sourceCategoryLabels } from '../catalog/sourceCategories'
+import { classifyUrl, sourceCategoryLabels, type SourceCategory } from '../catalog/sourceCategories'
+import { Badge } from './ui/badge'
+
+export const CategoryTag = ({
+  category,
+  t,
+}: {
+  category: SourceCategory | undefined
+  t: (text: string) => string
+}) => category && <Badge className={'source-tag ' + category}>{t(sourceCategoryLabels[category])}</Badge>
 
 /** Numbers that link a value to its entries in the list below it. */
 export function SourceRefs({ urls, among }: { urls: string[]; among: string[] }) {

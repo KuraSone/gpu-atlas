@@ -60,12 +60,8 @@ export async function catalogRows(load: Load) {
       g.edition?.kind === 'modded' ? (g.notes ?? '') : '',
       ...fields.flatMap(([k]) => {
         const { value, kind, reason, urls, sourceCategory } = inspectField(g, k)
-        const status =
-          value == null
-            ? kind === 'notApplicable'
-              ? 'not_applicable'
-              : 'unknown'
-            : (g.state[k] ?? 'published')
+        const blank = kind === 'notApplicable' ? 'not_applicable' : 'unknown'
+        const status = value == null ? blank : (g.state[k] ?? 'published')
         return [
           typeof value === 'string' ? value : (value ?? ''),
           sourceCategory ? sourceCategoryLabels[sourceCategory] : '',

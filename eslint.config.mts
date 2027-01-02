@@ -22,6 +22,11 @@ const restricted = [
       ':matches(BinaryExpression[operator=/^[!=]==$/], SwitchCase) > Literal[value=/[\\u4e00-\\u9fff]/]',
     message: 'Compare an id. Labels are only for display.',
   },
+  {
+    selector:
+      "CallExpression[callee.property.name='set'] SpreadElement CallExpression[callee.property.name='get']",
+    message: 'Use groupBy().',
+  },
 ]
 
 export default defineConfig([
@@ -31,6 +36,10 @@ export default defineConfig([
     extends: [js.configs.recommended, tseslint.configs.recommended],
     rules: {
       'no-restricted-syntax': ['error', ...restricted],
+      'no-nested-ternary': 'error',
+      // More belong in an object, where each has a name.
+      'max-params': ['error', 5],
+      'max-depth': ['error', 4],
     },
   },
   {
@@ -56,6 +65,9 @@ export default defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     extends: [hooks.configs.flat.recommended],
-    rules: { 'max-lines': ['error', { max: 320, skipBlankLines: true, skipComments: true }] },
+    rules: {
+      'max-lines': ['error', { max: 320, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['error', { max: 210, skipBlankLines: true, skipComments: true }],
+    },
   },
 ])

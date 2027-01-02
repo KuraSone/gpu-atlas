@@ -1,4 +1,6 @@
 import benchmarks from '../../data/gaming/benchmarks.json'
+import { groupBy } from '../lib/groupBy'
+import { entriesOf } from '../lib/keys'
 import { vendorOf } from './vendors'
 import modelData from '../../data/sources/game-models.json'
 import { gpus, type ListedGPU } from './data'
@@ -107,6 +109,15 @@ function familyOfCard({ productId, candidateIds }: GameModel) {
   )
   return families.size === 1 ? [...families][0] : undefined
 }
+/** A warning about a score that says little about the card. */
+function noteOn(test: Test, device: Device, model: GameModel, gpu: ListedGPU | undefined) {
+  const anomalous = test === benchmarks.anomalyTest
+  if (anomalous && device === 'laptop' && model.starved) return '显存不足'
+  // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
+  if (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6) return '显存不足'
+  if (anomalous && model.nonRayTracing) return '非光追显卡，仅供参考'
+  return model.average ? '平均值' : ''
+}
 function entry(
   chart: ChartSource,
   test: Test,
@@ -119,16 +130,6 @@ function entry(
   if (model.productId && !gpu) throw Error('找不到显卡 ' + model.productId)
   const brand = gpu ? vendorOf(gpu) : model.brand
   if (!brand) throw Error('未登记品牌 ' + label)
-  const note =
-    (test === benchmarks.anomalyTest && device === 'laptop' && model.starved) ||
-    // Speed Way asks for 6 GB. Smaller cards finish it, but the score says little about them.
-    (test === 'speedway' && (gpu?.values.memory_gb ?? model.memoryGB ?? 6) < 6)
-      ? '显存不足'
-      : test === benchmarks.anomalyTest && model.nonRayTracing
-        ? '非光追显卡，仅供参考'
-        : model.average
-          ? '平均值'
-          : ''
   return {
     source: chart,
     sourceCategory: classifyUrl(chart.url),
@@ -143,35 +144,29 @@ function entry(
     detail: watts ? watts + ' W' : '',
     chip: model.chip ?? '',
     cores: model.chip?.match(/^Apple\d+ ×(\d+)$/)?.[1],
-    note,
+    note: noteOn(test, device, model, gpu),
     score,
     gpu,
   }
 }
-// Compare editions only. Keep every score of a card within a chart.
-const allScores: Score[] = []
+// The newest chart with a card tells its scores, all of them. Older charts add the cards it lacks.
 const covered = new Set<string>()
-for (const chart of charts) {
-  for (const [test, groups] of Object.entries(chart.scores)) {
-    for (const [device, rows] of Object.entries(groups)) {
-      const entries = rows.map((row) => resolveResult(device as Device, row))
-      const prefix = test + ':' + device + ':'
-      for (const result of entries) {
-        if (covered.has(prefix + result.key)) continue
-        allScores.push(entry(chart.source, test as Test, device as Device, result))
-      }
-      for (const { key } of entries) covered.add(prefix + key)
-    }
-  }
-}
+const allScores = charts.flatMap(({ source, scores }) => {
+  const added = entriesOf(scores as Record<Test, Record<Device, Result[]>>).flatMap(([test, groups]) =>
+    entriesOf(groups).flatMap(([device, rows]) =>
+      rows.map((row) => {
+        const result = resolveResult(device, row)
+        return { key: [test, device, result.key].join(':'), score: entry(source, test, device, result) }
+      }),
+    ),
+  )
+  const fresh = added.filter(({ key }) => !covered.has(key))
+  for (const { key } of added) covered.add(key)
+  return fresh.map(({ score }) => score)
+})
 /** One entry for each card of a test, whatever the size of its memory and however often it was tested. */
 function joinVersions(all: Score[]) {
-  const rows = new Map<string, Score[]>()
-  for (const s of all) {
-    const key = s.test + ' ' + s.card
-    rows.set(key, [...(rows.get(key) ?? []), s])
-  }
-  return [...rows.values()].map((versions) => {
+  return [...groupBy(all, (s) => s.test + ' ' + s.card).values()].map((versions) => {
     const best = versions.reduce((a, b) => (b.score > a.score ? b : a))
     return versions.length > 1
       ? { ...best, gpu: best.gpu ?? versions.find((s) => s.gpu)?.gpu, versions }

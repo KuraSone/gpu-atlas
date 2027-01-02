@@ -209,7 +209,7 @@ export class PageTurn extends Component<Props> {
   drag(x: number): number {
     const places = this.parts().map(({ at }) => at)
     const [first, last] = [Math.min(...places), Math.max(...places)]
-    const side = x + last < 0 ? 1 : x + first > 0 ? -1 : 0
+    const side = Number(x + last < 0) - Number(x + first > 0)
     const edge = side > 0 ? last : first
     const next = this.props.tab + side
     if (side && !edge && next >= 0 && next < this.props.tabs) {

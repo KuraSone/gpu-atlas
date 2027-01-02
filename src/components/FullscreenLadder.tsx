@@ -7,7 +7,8 @@ import { Button } from './ui/button'
 import GradualRows from './GradualRows'
 import { barStyle, formatCount, formatPercent, valueRoom } from './gpuDisplay'
 
-type Item = {
+/** One row of a ladder, as both of its views show it. */
+export type Item = {
   id: string
   rank: string
   name: string

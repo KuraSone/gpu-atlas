@@ -19,15 +19,23 @@ export type Choice = {
 type Alike = (id: string) => string[]
 const alone: Alike = (id) => [id]
 
-/** `setShown` has to be stable. `key` and `place` name the list whose ticks are kept. */
-export function useChoice(
-  key: string,
-  place: number,
-  shown: Shown,
-  setShown: (next: (prev: Shown) => Shown) => void,
-  exists: (id: string) => boolean,
+export function useChoice({
+  key,
+  place,
+  shown,
+  setShown,
+  exists,
   alike = alone,
-): Choice & { ticked: Set<string> | undefined } {
+}: {
+  /** With `place` the name of the list whose ticks are kept. */
+  key: string
+  place: number
+  shown: Shown
+  /** It has to be stable. */
+  setShown: (next: (prev: Shown) => Shown) => void
+  exists: (id: string) => boolean
+  alike?: Alike
+}): Choice & { ticked: Set<string> | undefined } {
   const ticks = useSelection(key, place, shown, exists, alike)
   const { ids, set, toggle, untick } = ticks
   const hide = useCallback(

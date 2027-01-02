@@ -1,4 +1,5 @@
 import { at } from '../lib/at'
+import { keysOf } from '../lib/keys'
 import benchmarks from '../../data/gaming/benchmarks.json'
 import { memoryOf, memoryOptionsOf } from './gameMemory'
 import { architectureOf } from './gameArchitecture'
@@ -15,7 +16,8 @@ export function seriesOf({ name, chip, device, brand }: Score): string {
   if (device === 'soc') return chip.match(socSeries)?.[1] ?? '其他'
   if (device === 'integrated') {
     const { iris, irisAlias, amd, other } = benchmarks.integrated
-    return brand === 'amd' ? amd : name.includes(irisAlias) ? iris : other
+    if (brand === 'amd') return amd
+    return name.includes(irisAlias) ? iris : other
   }
   for (const { pattern, label } of families) {
     const match = name.match(pattern)
@@ -36,8 +38,13 @@ function powerOf(s: Score) {
 // Power comes and goes with the laptops, so it is last, where it moves nothing.
 export const gameValues = { arch: architectureOf, series: seriesOf, memory: memoryOf, power: powerOf }
 export type ExtraGroup = keyof typeof gameValues
-export const extraGroups = Object.keys(gameValues) as ExtraGroup[]
-export function gameFilterValues(s: Score, group: ExtraGroup): string[] {
+export const extraGroups = keysOf(gameValues)
+/** Every group of boxes in the filter of the games, in its order. */
+export const gameGroups = ['devices', 'brands', ...extraGroups] as const
+export type GameGroup = (typeof gameGroups)[number]
+export function gameFilterValues(s: Score, group: GameGroup): string[] {
+  if (group === 'devices') return [s.device]
+  if (group === 'brands') return [s.brand]
   if (group === 'memory') return memoryOptionsOf(s)
   const value = gameValues[group](s)
   return value ? [value] : []

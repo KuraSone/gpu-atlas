@@ -3,7 +3,7 @@ import { Form } from './forms'
 import { unlockedFrom } from './editions'
 import type { Arch } from './architectures'
 import { at } from '../lib/at'
-import { keysOf } from '../lib/keys'
+import { keysOf, mapValues } from '../lib/keys'
 import type { Category, Metric } from './fields'
 import config from '../../data/catalog/chipFields.json'
 import rawConfigs from '../../data/sources/chip-configs.json'
@@ -49,12 +49,7 @@ const chipConfigs: Record<string, ChipConfig> = Object.fromEntries(
     code,
     {
       ...row,
-      fields: Object.fromEntries(
-        Object.entries(row.fields).map(([key, field]) => [
-          key,
-          { ...field, sources: resolveSources(field.sources) },
-        ]),
-      ),
+      fields: mapValues(row.fields, (field) => ({ ...field, sources: resolveSources(field.sources) })),
     },
   ]),
 )
@@ -113,16 +108,14 @@ function configCell(row: ChipConfig, key: keyof typeof configFields): ChipCell {
   return gapCell(at(row.gaps, key))
 }
 
-const cardsByCode = new Map<string, ListedGPU[]>()
 // An unlocked card is the same board, so it is not one more configuration of its chip.
-for (const card of gpus.filter((g) => !unlockedFrom(g)))
-  for (const code of card.codenames) cardsByCode.set(code, [...(cardsByCode.get(code) ?? []), card])
+const sold = gpus.filter((g) => !unlockedFrom(g))
 
 export const chipList: Chip[] = Object.entries(chips).map(([code, spec]) => {
   const row = at(chipConfigs, code)
   const die = dieCell(code, spec, 'die')
   const transistors = dieCell(code, spec, 'transistors')
-  const cards = cardsByCode.get(code) ?? []
+  const cards = sold.filter((g) => g.codenames.includes(code))
   return {
     code,
     arch: spec.arch,

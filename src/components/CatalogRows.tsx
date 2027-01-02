@@ -20,6 +20,10 @@ export const openRow = (open: () => void) => (e: MouseEvent) => {
   if (!(e.target as Element).closest('button')) open()
 }
 
+export const InComparison = ({ t }: { t: (text: string) => string }) => (
+  <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />
+)
+
 type Common = { g: ListedGPU; english: boolean; show: (g: ListedGPU) => void }
 type Named = Common & Picked & { detail: string }
 function Name({ g, detail, english, show, picked, ticked }: Named) {
@@ -29,7 +33,7 @@ function Name({ g, detail, english, show, picked, ticked }: Named) {
     <button className="name" title={nameOf(g) + ' · ' + about} aria-pressed={ticked} onClick={() => show(g)}>
       <b>
         {nameOf(g)}
-        {picked && <Check className="in-comparison" role="img" aria-label={t('已加入对比')} />}
+        {picked && <InComparison t={t} />}
       </b>
       <small>{wrapAfterDots(about)}</small>
     </button>

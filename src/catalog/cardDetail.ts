@@ -1,6 +1,7 @@
 import { scopeInDetail } from '../../data/catalog/filters.json'
 import { displayModes, videoOutputs } from '../../data/catalog/display.json'
 import { forms } from '../../data/catalog/hardware.json'
+import { groupBy } from '../lib/groupBy'
 import type { GPU } from './baseCards'
 import type { Form } from './forms'
 
@@ -44,16 +45,11 @@ export function shortenNames(cards: GPU[]) {
 export function describeCards(cards: GPU[]) {
   for (const g of cards) g.detail = g.mem.replace(/ GB .*/, ' GB')
   for (const extra of extras) {
-    const alike = new Map<string, GPU[]>()
-    for (const g of cards) {
-      const label = g.name + ' · ' + g.detail
-      alike.set(label, [...(alike.get(label) ?? []), g])
-    }
-    for (const group of alike.values())
-      if (new Set(group.map(extra)).size > 1)
-        for (const g of group)
-          // The type belongs to the size, as in 2 GB DDR4.
-          if (extra === typeOf) g.detail = g.detail.replace(/^[\d.]+ GB/, g.mem)
-          else g.detail = [g.detail, extra(g)].filter(Boolean).join(' · ')
+    const alike = groupBy(cards, (g) => g.name + ' · ' + g.detail)
+    const unlike = [...alike.values()].filter((group) => new Set(group.map(extra)).size > 1)
+    for (const g of unlike.flat())
+      // The type belongs to the size, as in 2 GB DDR4.
+      if (extra === typeOf) g.detail = g.detail.replace(/^[\d.]+ GB/, g.mem)
+      else g.detail = [g.detail, extra(g)].filter(Boolean).join(' · ')
   }
 }

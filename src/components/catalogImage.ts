@@ -1,70 +1,67 @@
-import type { Metric } from '../catalog/fields'
 import display from '../../data/catalog/display.json'
 import { categories } from '../catalog/data'
+import type { Metric } from '../catalog/fields'
 import type { Row } from '../catalog/sameFigure'
+import { mapValues } from '../lib/keys'
 import { ranksOf } from '../lib/ranks'
 import type { ShareData } from '../lib/shareImage'
 import { chipName, metrics, textsFor, type useMeasure } from './gpuDisplay'
 
-/** What the picture of the ladder or of the library says about these cards. */
-export function catalogImage({
+type Picture = { rows: Row[]; title: string; english: boolean; measure: ReturnType<typeof useMeasure> }
+
+/** What the picture of the library says about these cards. */
+export function libraryImage({
   rows,
-  max,
-  ranking,
   title,
-  metric,
-  baseLabel,
-  specs,
   english,
-  measure: { fmt, metricTitle, shown },
-}: {
-  rows: Row[]
-  max: number
-  ranking: boolean
-  title: string
-  metric: Metric
-  baseLabel: string | false
-  specs: Metric[]
-  english: boolean
-  measure: ReturnType<typeof useMeasure>
-}): ShareData {
+  measure: { fmt, metricTitle },
+  specs,
+}: Picture & { specs: Metric[] }): ShareData {
   const { t, nameOf, subtitle } = textsFor(english)
-  if (!ranking)
-    return {
-      title,
-      sections: [
-        {
-          labels: [t(display.model), ...specs.map((k) => metricTitle(t, k))],
-          rows: rows.map(({ g }) => ({
-            id: g.id,
-            name: nameOf(g),
-            detail: chipName(g) + ' · ' + subtitle(g),
-            cells: specs.map((k) => t(fmt(g, k))),
-          })),
-        },
-      ],
-    }
-  const rankOf = ranksOf(
-    rows.map(({ g }) => g.values[metric] ?? 0),
-    (n) => shown(metric, n),
-  )
   return {
     title,
-    groups: Object.fromEntries(Object.entries(categories).map(([id, label]) => [id, t(label)])),
     sections: [
       {
-        labels: [
-          t(display.model),
-          baseLabel ? `${t(metrics[metric])} (${baseLabel})` : metricTitle(t, metric),
-        ],
-        rows: rows.map(({ g, detail }) => ({
+        labels: [t(display.model), ...specs.map((k) => metricTitle(t, k))],
+        rows: rows.map(({ g }) => ({
+          id: g.id,
+          name: nameOf(g),
+          detail: chipName(g) + ' · ' + subtitle(g),
+          cells: specs.map((k) => t(fmt(g, k))),
+        })),
+      },
+    ],
+  }
+}
+
+/** What the picture of the ladder says about these cards. */
+export function ladderImage({
+  rows,
+  title,
+  english,
+  measure: { fmt, metricTitle, shown },
+  metric,
+  baseLabel,
+}: Picture & { metric: Metric; baseLabel: string | false }): ShareData {
+  const { t, nameOf, subtitle } = textsFor(english)
+  const figures = rows.map(({ g }) => g.values[metric] ?? 0)
+  const top = Math.max(0, ...figures)
+  const rankOf = ranksOf(figures, (n) => shown(metric, n))
+  const measured = baseLabel ? `${t(metrics[metric])} (${baseLabel})` : metricTitle(t, metric)
+  return {
+    title,
+    groups: mapValues(categories, t),
+    sections: [
+      {
+        labels: [t(display.model), measured],
+        rows: rows.map(({ g, detail }, i) => ({
           id: g.id,
           name: nameOf(g),
           detail: subtitle({ detail }),
           cells: [t(fmt(g, metric))],
           color: g.category,
-          rank: rankOf(g.values[metric] ?? 0),
-          ratio: g.values[metric] != null && max > 0 ? g.values[metric] / max : undefined,
+          rank: rankOf(figures[i]!),
+          ratio: g.values[metric] != null && top > 0 ? g.values[metric] / top : undefined,
         })),
       },
     ],

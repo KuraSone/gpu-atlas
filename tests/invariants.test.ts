@@ -59,22 +59,22 @@ test('a write keeps a value, its state, its sources and its formula in step', ()
       return undefined
     }
   }
+  const pairs = entries.flatMap((first) => entries.map((second) => [first, second] as const))
   for (const key of ['fp32', 'pcie'] as const)
-    for (const first of entries)
-      for (const second of entries)
-        for (const policy of Object.values(Policy)) {
-          const g = fixture()
-          write(g, key, first, 'override')
-          write(g, key, second, policy)
-          const where = JSON.stringify([key, first, second, policy])
-          const value = key === 'fp32' ? g.values.fp32 : g.attrs?.pcie
-          const state = g.state[key]
-          assert.equal(key === 'fp32' ? g.attrs?.fp32 : g.values.pcie, undefined, where)
-          assert.equal(value != null, state !== undefined && !empty.has(state), where)
-          assert.equal(value != null, g.sourceCategories[key] !== undefined, where)
-          if (key === 'fp32' && value != null) assert(Number(value) > 0, where)
-          if (g.calculations?.[key]) assert.equal(state, 'derived', where)
-        }
+    for (const [first, second] of pairs)
+      for (const policy of Object.values(Policy)) {
+        const g = fixture()
+        write(g, key, first, 'override')
+        write(g, key, second, policy)
+        const where = JSON.stringify([key, first, second, policy])
+        const value = key === 'fp32' ? g.values.fp32 : g.attrs?.pcie
+        const state = g.state[key]
+        assert.equal(key === 'fp32' ? g.attrs?.fp32 : g.values.pcie, undefined, where)
+        assert.equal(value != null, state !== undefined && !empty.has(state), where)
+        assert.equal(value != null, g.sourceCategories[key] !== undefined, where)
+        if (key === 'fp32' && value != null) assert(Number(value) > 0, where)
+        if (g.calculations?.[key]) assert.equal(state, 'derived', where)
+      }
 })
 
 test('every calculated figure still follows from the figures it names, and brings their sources along', () => {

@@ -2,16 +2,14 @@ import type { Page } from '@playwright/test'
 import { expect, openPage, pageNames, pages, test, pause, still } from './site'
 import { share, boxOf } from './steps'
 
-test('the dialog of a card tells its FP8 and FP4 figures, in which format, or why there are none', async ({
-  page,
-}) => {
+test('the dialog of a card tells its FP8 and FP4 figures, and in which format', async ({ page }) => {
   await openPage(page, 'library')
   const row = page.locator('.dialog .comparison tr', { hasText: /^FP8 TFLOPS/ })
   for (const [name, text] of [
     ['RTX 4090', /FP8 TFLOPS\s*[\d,.]+.*W8A8.*E4M3.*4 位指数、3 位尾数.*E5M2.*5 位指数、2 位尾数/],
-    ['RTX 3090', /FP8 TFLOPS\s*不适用\s*该代早于 FP8/],
+    ['RTX 3090', /FP8 TFLOPS\s*不适用$/],
     ['RX 9070 XT', /FP8 TFLOPS\s*[\d,.]+/],
-    ['RX 7900 XTX', /FP8 TFLOPS\s*不适用\s*该架构的 AI 加速器不支持 FP8/],
+    ['RX 7900 XTX', /FP8 TFLOPS\s*不适用$/],
   ] as const) {
     await page.locator('aside [data-slot=input]').fill(name)
     await page.locator('tbody .name', { hasText: name }).first().click()
@@ -25,6 +23,14 @@ test('the dialog of a card tells its FP8 and FP4 figures, in which format, or wh
   await expect(page.locator('.dialog .comparison tr', { hasText: /^FP4 TFLOPS/ })).toHaveText(
     /W4A4.*NVFP4.*每 16 个值共用一个 E4M3 缩放系数.*MXFP4.*每 32 个值/,
   )
+})
+
+test('the table of a card holds values, not explanations', async ({ page }) => {
+  await page.locator('aside [data-slot=input]').fill('RTX 3060')
+  await page.locator('.ranking-row .name').last().click()
+  const table = page.locator('.dialog .comparison')
+  await expect(table).toContainText('GA106 / GA104')
+  await expect(table.locator('td:last-child small')).toHaveCount(0)
 })
 
 test('hints look like the rest of the site', async ({ page }) => {

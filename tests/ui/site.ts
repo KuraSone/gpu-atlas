@@ -48,7 +48,11 @@ export const test = base.extend<{ comparing: boolean }>({
   /** Shows the comparison, which readers do not see for now. */
   comparing: [false, { option: true }],
   page: async ({ page, comparing }, use) => {
-    if (comparing) await page.addInitScript(() => localStorage.setItem('gpu-atlas.hidden', 'true'))
+    if (comparing)
+      await page.addInitScript(() => {
+        // An empty page has no storage.
+        if (location.protocol !== 'about:') localStorage.setItem('gpu-atlas.hidden', 'true')
+      })
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     // The page moves its filters between a column and a sheet a moment after the window has changed.

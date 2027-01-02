@@ -10,11 +10,9 @@ import type { CardAction } from '../lib/dialog'
 import { Badge } from './ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { graphicsApiGuide } from '../catalog/rendering'
-import { chips } from '../catalog/chipSpecs'
 import {
   metrics as catalogMetrics,
   attributes as catalogAttributes,
-  unit,
   hideEstimateMarker,
   type GPU,
   type ListedGPU,
@@ -26,19 +24,11 @@ import { sourceCategoryLabels } from '../catalog/sourceCategories'
 import { fieldOwner, vendors, vendorOf } from '../catalog/vendors'
 import { detailed } from '../catalog/details'
 import { encodingInfo, encodingOf } from '../catalog/formats'
-import { chipName, formatCount, localUnit, useMeasure } from './gpuDisplay'
+import { chipName, useMeasure } from './gpuDisplay'
 
 export const blankReason = (g: ListedGPU, k: string) => inspectField(detailed(g), k).reason
 function metricValue(g: GPU, k: string, t: (text: string) => string, fmt: (g: GPU, k: string) => string) {
-  if (g.values[k] == null) {
-    const { label, reason } = inspectField(g, k)
-    return (
-      <span>
-        {t(label)}
-        <small className="block">{t(reason)}</small>
-      </span>
-    )
-  }
+  if (g.values[k] == null) return <span>{t(inspectField(g, k).label)}</span>
   const value = t(fmt(g, k))
   const marked = hideEstimateMarker(g, k)
   return (
@@ -137,25 +127,6 @@ export default function GpuDialog({
               <b>{chipName(g)}</b>
               {g.state.codename === 'measured' && <sup title={t('用户实测')}>‡</sup>}
               {refs(g, 'codename')}
-              {!g.modded &&
-                g.codenames.length > 1 &&
-                g.codenames.map((code) => {
-                  const chip = chips[code]
-                  if (!chip) return null
-                  const scale = localUnit(t, unit('transistors'))
-                  const parts = [
-                    chip.process?.value ?? '',
-                    chip.die ? `${chip.die.value} ${t(unit('die'))}` : '',
-                    chip.transistors
-                      ? formatCount(chip.transistors.value * scale.factor) + ' ' + scale.label
-                      : '',
-                  ].filter(Boolean)
-                  return (
-                    <small className="block" key={code}>
-                      {code}: {parts.join(' · ')}
-                    </small>
-                  )
-                })}
             </TableCell>
           </TableRow>
           <TableRow>
@@ -172,7 +143,6 @@ export default function GpuDialog({
                   {t('图形 API')}
                 </a>
               )}
-              {g.gameRenderingReason && <small className="block">{t(g.gameRenderingReason)}</small>}
             </TableCell>
           </TableRow>
           <TableRow>
@@ -180,12 +150,10 @@ export default function GpuDialog({
             <TableCell>
               {isDisplayMode(g.videoOutput) && t(at(options.video, 'supported')) + ' · '}
               {t(at(options.video, g.videoOutput ?? ''))}
-              {g.videoOutputSource?.startsWith('https://') ? (
+              {g.videoOutputSource?.startsWith('https://') && (
                 <a className="ref" href={g.videoOutputSource} target="_blank" rel="noreferrer">
                   {t('来源')}
                 </a>
-              ) : (
-                g.videoOutputSource && <small className="block">{t(g.videoOutputSource)}</small>
               )}
             </TableCell>
           </TableRow>

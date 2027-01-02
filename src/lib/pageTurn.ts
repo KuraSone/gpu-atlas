@@ -53,6 +53,9 @@ type Props = {
 }
 /** A page that still shows. `at` is how far it lies from the current one. */
 type Sheet = { element: HTMLElement; tab: number; scroll: number; at: number }
+type Slide = { state: 'sliding'; moves: Animation[]; /** In pixels per second. */ speed: () => number }
+/** The strip lies still, follows a finger, or is on its way to the current page. */
+type Motion = { state: 'resting' } | { state: 'held' } | Slide
 type Before = { element: HTMLElement; scroll: number; shift: number; velocity: number }
 
 const strip = {}
@@ -72,10 +75,7 @@ export function scrollToPlace() {
  */
 export class PageTurn extends Component<Props> {
   sheets: Sheet[] = []
-  moves: Animation[] = []
-  /** How the strip moves, in pixels per second. */
-  speed = () => 0
-  held = false
+  motion: Motion = { state: 'resting' }
   forget = () => {}
 
   get main() {
@@ -108,7 +108,8 @@ export class PageTurn extends Component<Props> {
     element.className = 'last-page'
     element.inert = true
     element.append(copy)
-    return { element, scroll: scrollY, shift, velocity: this.speed() }
+    const velocity = this.motion.state === 'sliding' ? this.motion.speed() : 0
+    return { element, scroll: scrollY, shift, velocity }
   }
 
   override componentDidUpdate(last: Props, _state: unknown, before: Before | null) {
@@ -128,7 +129,7 @@ export class PageTurn extends Component<Props> {
     place = { scroll: known?.scroll ?? 0, covered: !!known }
     main.style.visibility = known ? 'hidden' : ''
     this.put(shift + way)
-    if (!this.held) this.run(velocity, true)
+    if (this.motion.state !== 'held') this.run(velocity, true)
   }
 
   /** Every page of the strip, with its distance from the current one. */
@@ -136,11 +137,12 @@ export class PageTurn extends Component<Props> {
     return [{ element: this.main, at: 0 }, ...this.sheets]
   }
 
+  /** Ends a slide. A finger keeps its hold. */
   stop() {
-    const { moves } = this
-    this.moves = []
-    this.speed = () => 0
-    for (const move of moves) move.cancel()
+    const { motion } = this
+    if (motion.state !== 'sliding') return
+    this.motion = { state: 'resting' }
+    for (const move of motion.moves) move.cancel()
   }
 
   put(x: number) {
@@ -165,15 +167,19 @@ export class PageTurn extends Component<Props> {
         { ...timing, fill: 'both' },
       ),
     )
-    this.moves = moves
-    this.speed = () => speedAt(Number(moves[0]!.currentTime) / 1000) * -x
+    const slide: Slide = {
+      state: 'sliding',
+      moves,
+      speed: () => speedAt(Number(moves[0]!.currentTime) / 1000) * -x,
+    }
+    this.motion = slide
     moves[0]!.onfinish = () => this.arrive()
     if (!isNew) return
     // Sets off once it is drawn. Otherwise the first steps would be lost.
     for (const move of moves) move.pause()
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (this.moves === moves) for (const move of moves) move.play()
+        if (this.motion === slide) for (const move of moves) move.play()
       }),
     )
   }
@@ -188,14 +194,14 @@ export class PageTurn extends Component<Props> {
   }
 
   get moving() {
-    return this.moves.length > 0
+    return this.motion.state === 'sliding'
   }
 
   /** A finger takes hold of the strip where it is. */
   grab() {
-    this.held = true
     const x = shiftOf(this.main)
     this.put(x)
+    this.motion = { state: 'held' }
     return x
   }
 
@@ -222,7 +228,7 @@ export class PageTurn extends Component<Props> {
     const aim = shiftOf(this.main) + velocity * 0.25
     const sheet = this.sheets.find(({ at }) => Math.abs(aim + at) < Math.abs(aim))
     if (sheet) this.props.open(sheet.tab)
-    this.held = false
+    this.motion = { state: 'resting' }
     this.props.settled(this.props.tab)
     this.run(velocity)
   }

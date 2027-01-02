@@ -35,7 +35,7 @@ export default function VendorOptions<Id extends string>({
           change={change}
           count={count}
           render={render}
-          labels={{ [domestic]: t('国产') }}
+          labels={{ [domestic]: t('中国') }}
           groupOf={() => domestic}
           unfolded={[domestic]}
         />

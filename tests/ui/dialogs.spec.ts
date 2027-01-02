@@ -37,7 +37,8 @@ test('the table of a card holds values, not explanations', async ({ page }) => {
 
 test('the notes of a card say in which format its figures add up', async ({ page }) => {
   await openPage(page, 'library')
-  const notes = page.locator('.dialog .dialog-body > .legend')
+  // Right under the table. Nobody finds them below the folded sections.
+  const notes = page.locator('.dialog .dialog-body > .legend:has(~ .source-audit)')
   for (const [name, ...lines] of [
     ['L40S', 'TF32 / BF16 / FP16 / FP32 / FP8：FP32 累加'],
     ['MTT S4000', 'FP32：FP32 累加', /BF16.*：累加精度未公布/],

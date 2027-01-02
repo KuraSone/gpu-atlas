@@ -237,13 +237,13 @@ test('the Chinese vendors share a heading, which ticks all of them', async ({ pa
     await openPage(page, name)
     const box = (label: string) => page.locator('aside').getByRole('checkbox', { name: label, exact: true })
     await box('全选').click()
-    if (name === 'compute') await expect(box('国产')).not.toBeChecked()
+    if (name === 'compute') await expect(box('中国')).not.toBeChecked()
     else await box('全选').click()
-    await box('国产').click()
+    await box('中国').click()
     await expect(box(some)).toBeChecked()
     await expect(box(other)).not.toBeChecked()
     await box(some).click()
-    await expect(box('国产')).toHaveAttribute('aria-checked', 'mixed')
+    await expect(box('中国')).toHaveAttribute('aria-checked', 'mixed')
   }
 })
 

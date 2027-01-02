@@ -195,6 +195,13 @@ export default function GpuDialog({
         </DialogHeader>
         <div className="dialog-body">
           {details(modal)}
+          {accumulatorsOf(modal, rowKeys(modal).filter(isMetric)).map(([format, keys]) => (
+            <p className="legend" key={format}>
+              {keys.map((k) => t(titles[k])).join(' / ')}
+              {t('：')}
+              {format ? t('<1> 累加').replace('<1>', format) : t('累加精度未公布')}
+            </p>
+          ))}
           {aiKeys.length > 0 && (
             <Section key={'tensor-' + modal.id} title={t('AI、Tensor 算力与 NVLink')}>
               {() => (
@@ -276,13 +283,6 @@ export default function GpuDialog({
             )}
           </Section>
           {modal.notes && <p>{t(modal.notes)}</p>}
-          {accumulatorsOf(modal, rowKeys(modal).filter(isMetric)).map(([format, keys]) => (
-            <p className="legend" key={format}>
-              {keys.map((k) => t(titles[k])).join(' / ')}
-              {t('：')}
-              {format ? t('<1> 累加').replace('<1>', format) : t('累加精度未公布')}
-            </p>
-          ))}
           <p className="legend">
             {t(display.legend)}
             {'\u3000'}
